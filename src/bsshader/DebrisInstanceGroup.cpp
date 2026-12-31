@@ -1795,7 +1795,7 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGro
 // @f4 0x142838460  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject {
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -1813,7 +1813,7 @@ NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointe
         }
         pointer->object = apObject;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
-            ptmp->Destroy();
+            ptmp->DeleteThis();
         }
     }
     return pointer;

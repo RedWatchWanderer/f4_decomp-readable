@@ -50,7 +50,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual unsigned GetPathCount() const;
+    virtual unsigned GetStrokeStyleCount() const;
     virtual void v4();
     virtual void v5();
     virtual void v6();
@@ -69,7 +69,7 @@ Rect<float> ComputeBoundsFillAndStrokes(const ShapeDataInterface& shape, const M
 {
     Rect<float> bounds;
     ExpandBoundsToFill(shape, trans, &bounds, edgesToCheck);
-    if (shape.GetPathCount())
+    if (shape.GetStrokeStyleCount())
     {
         shape.Rewind();
         ExpandBoundsToStrokes(shape, trans, gen, tol, &bounds);
@@ -764,11 +764,11 @@ struct ShapeDataInterface
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
-    virtual int unk18();
+    virtual int GetStrokeStyleCount();
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38();
+    virtual void Rewind();
 };
 
 bool Scaleform_Render_HitTestFill_Scaleform_Render_TransformerBase(ShapeDataInterface* object);
@@ -779,8 +779,8 @@ bool Scaleform_Render_HitTestFillAndStrokes_Scaleform_Render_TransformerBase(Sha
     if (Scaleform_Render_HitTestFill_Scaleform_Render_TransformerBase(shape))
         return true;
 
-    if (shape->unk18() != 0) {
-        shape->unk38();
+    if (shape->GetStrokeStyleCount() != 0) {
+        shape->Rewind();
         return Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase(shape, trans, x, y, gen, tol);
     }
 
@@ -1097,7 +1097,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* ptr);
+    virtual void Free(void* ptr);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1134,7 +1134,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_dtor(Object* object)
     void* inlineBuffer = &object->unk18;
 
     if (buffer != inlineBuffer)
-        Scaleform_Memory_pGlobalHeap->unk60(buffer);
+        Scaleform_Memory_pGlobalHeap->Free(buffer);
 
     object->unkA8 = inlineBuffer;
     object->unk08 = 0;
@@ -1168,7 +1168,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1179,7 +1179,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_dtor(ArrayStaticBuffPOD* con
     uint32_t* head = object->Static;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->Data = head;
         object->Size = 0;
     }
@@ -1217,7 +1217,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1228,7 +1228,7 @@ void Scaleform_ArrayStaticBuffPOD_dtor_VertexOutput(Object* object)
     void* head = &object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown218 = head;
         object->unknown008 = 0;
     }
@@ -1256,7 +1256,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* ptr);
+    virtual void Free(void* ptr);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1276,7 +1276,7 @@ void Scaleform_ArrayStaticBuffPOD_dtor_ShapeMeshProvider(Object* object)
     void* inlineBuffer = &object->inlineBuffer[0];
 
     if (buffer != inlineBuffer)
-        Scaleform_Memory_pGlobalHeap->unk60(buffer);
+        Scaleform_Memory_pGlobalHeap->Free(buffer);
 
     object->buffer = inlineBuffer;
     object->unk08 = 0;
@@ -1388,7 +1388,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1399,7 +1399,7 @@ void Scaleform_Render_Scale9GridTess_dtor(Scale9GridTess* object)
     void* head = &object->unknown1a0;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown230 = head;
         object->unknown190 = 0;
     }
@@ -1768,7 +1768,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1783,7 +1783,7 @@ void* Scaleform_Render_ShapeDataFloatTempl_scalar_deleting_dtor_ArrayLH_POD(Obje
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1980,7 +1980,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2000,7 +2000,7 @@ void* Scaleform_Render_MorphInterpolator_scalar_deleting_dtor(MorphInterpolator*
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2024,7 +2024,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2035,7 +2035,7 @@ void* Scaleform_Render_MorphShapeData_scalar_deleting_dtor(void* apArg1, int apA
     Scaleform_Render_MorphShapeData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2256,7 +2256,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -2277,7 +2277,7 @@ void Scaleform_ArrayBase_Clear_uint(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -2301,7 +2301,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -2322,7 +2322,7 @@ void Scaleform_ArrayBase_Clear_ShapeMeshProvider(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -2359,7 +2359,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2368,7 +2368,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_Clear(Object* apArg1)
 {
     if (apArg1->ma8 != &apArg1->m18)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->ma8);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1->ma8);
         apArg1->ma8 = &apArg1->m18;
         apArg1->m8 = 0;
         return;
@@ -2405,7 +2405,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2416,7 +2416,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_Clear(ArrayStaticBuffPOD* co
     uint32_t* head = object->Static;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->Data = head;
         object->Size = 0;
     }
@@ -2454,7 +2454,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2465,7 +2465,7 @@ void Scaleform_ArrayStaticBuffPOD_Clear_VertexOutput(Object* object)
     void* head = &object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown218 = head;
         object->unknown008 = 0;
     }
@@ -2506,7 +2506,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2515,7 +2515,7 @@ void Scaleform_ArrayStaticBuffPOD_Clear_ShapeMeshProvider(Object* apArg1)
 {
     if (apArg1->m318 != &apArg1->m18)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m318);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1->m318);
         apArg1->m318 = &apArg1->m18;
         apArg1->m8 = 0;
         return;
@@ -3348,7 +3348,7 @@ struct ShapeDataInterface {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void query(int index, ResultState* state);
+    virtual void GetFillStyle(int index, ResultState* state);
 };
 
 struct MorphShapeData {
@@ -3387,7 +3387,7 @@ void ShapeMeshProvider::GetFillStyle(unsigned int idx, FillStyleType* f1, float 
 
     if (middle != 0 && morphRatio != 0.0f) {
         ResultState f2;
-        middle->inner->query(idx, &f2);
+        middle->inner->GetFillStyle(idx, &f2);
 
         if (f1->field08 == 0) {
             uint32_t stateValue = f2.value;
@@ -4281,13 +4281,13 @@ struct ShapeDataInterface
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
+    virtual void GetStrokeStyleCount();
 };
 
 
 void ShapeMeshProvider::GetStrokeStyleCount()
 {
-    m58->vf3();
+    m58->GetStrokeStyleCount();
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetStrokeStyleCount
 
@@ -4612,11 +4612,11 @@ struct MorphInterpolator {
     virtual uint32_t unk00();
     virtual uint32_t unk08();
     virtual uint32_t unk10();
-    virtual uint32_t hasStrokes();
+    virtual uint32_t GetStrokeStyleCount();
     virtual uint32_t unk20();
     virtual uint32_t unk28();
     virtual void unk30();
-    virtual void generateStrokes();
+    virtual void Rewind();
     uint8_t unk08_data[8];
     void* firstRef;
     void* secondRef;
@@ -4690,8 +4690,8 @@ bool ShapeMeshProvider::HitTestShape(void* m, float x, float y,
     if (gen) {
         if (Scaleform_Render_HitTestFill_Scaleform_Render_TransformerBase(transformer, chosen, x, y))
             result = true;
-        else if (transformer->hasStrokes()) {
-            transformer->generateStrokes();
+        else if (transformer->GetStrokeStyleCount()) {
+            transformer->Rewind();
             result = Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase(transformer, chosen, x, y, gen, tol);
         } else {
             result = false;
@@ -4909,7 +4909,7 @@ struct LogInfo
 struct Logger
 {
     virtual void unknown000();
-    virtual void unknown008(LogInfo* info, const char* format, va_list args);
+    virtual void LogMessageVarg(LogInfo* info, const char* format, va_list args);
 };
 
 void Scaleform_Log_LogWarning(Logger* object, const char* format, ...)
@@ -4918,7 +4918,7 @@ void Scaleform_Log_LogWarning(Logger* object, const char* format, ...)
     info.unknown000 = 0x21000;
     va_list args;
     va_start(args, format);
-    object->unknown008(&info, format, args);
+    object->LogMessageVarg(&info, format, args);
 }
 
 // @f4 0x1421d85c0  Scaleform/render/render_shapedatafloat.h:120

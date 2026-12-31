@@ -1456,7 +1456,7 @@ extern void* FeaturedItem_DO_pForm;
 class FormChecker {
 public:
     virtual void v00();
-    virtual bool Check(void* filter, void* data);
+    virtual bool HasKeyword(void* filter, void* data);
 };
 
 struct BGSKeywordForm {
@@ -1492,7 +1492,7 @@ uint32_t BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_e2efda42(SearchC
         if (!ExtraDataList_GetExtraFlag(node->spExtra, 0x20)) {
             TESForm* form = node->spExtra;
             void* filter = FeaturedItem_DO_pForm;
-            accepted = (*arFunctor->target)->checker.Check(filter, ExtraDataList_GetInstanceData(form));
+            accepted = (*arFunctor->target)->checker.HasKeyword(filter, ExtraDataList_GetInstanceData(form));
         }
         if (accepted) {
             *arFunctor->foundIndex = *arFunctor->index;

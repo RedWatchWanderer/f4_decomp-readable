@@ -54,12 +54,12 @@ struct Owner {
 
 struct Container {
     virtual void Unk00();
-    virtual bool IsValidIndex(uint32_t index, void* item);  // 08
+    virtual bool HandleIsType(uint32_t index, void* item);  // 08
     virtual void Unk10();
     virtual void Unk18();
     virtual void Unk20();
     virtual void Unk28();
-    virtual void* GetEnd();                       // 30
+    virtual void* EmptyHandle();                       // 30
     virtual void* Find(void* key, void* value);   // 38
 };
 
@@ -76,7 +76,7 @@ struct Registry {
     virtual void Unk48();
     virtual void Unk50();
     virtual void Unk58();
-    virtual bool Lookup(BSFixedString* name, uint32_t* index);  // 60
+    virtual bool GetTypeIDForScriptObject(BSFixedString* name, uint32_t* index);  // 60
 };
 
 struct RegistryEx : Registry {
@@ -90,7 +90,7 @@ struct RegistryEx : Registry {
     virtual void Unk148(); virtual void Unk150(); virtual void Unk158(); virtual void Unk160();
     virtual void Unk168(); virtual void Unk170(); virtual void Unk178(); virtual void Unk180();
     virtual void Unk188(); virtual void Unk190(); virtual void Unk198(); virtual void Unk1A0();
-    virtual void* GetManager();  // 1A8
+    virtual void* GetObjectBindPolicy();  // 1A8
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
@@ -103,10 +103,10 @@ void BSScript_Internal_BindCObject_TESForm_BGSTESFurnitureBindings(Owner* owner,
         object = owner->data->object;
         _InterlockedIncrement(&object->refCount);
     }
-    if (registry->Lookup(&object->name, &index)) {
+    if (registry->GetTypeIDForScriptObject(&object->name, &index)) {
         void* item = container->Find(0, key);
-        if (container->IsValidIndex(index, item) || item == container->GetEnd()) {
-            BSScript_ObjectBindPolicy_BindObject(registry->GetManager(), owner, item);
+        if (container->HandleIsType(index, item) || item == container->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(registry->GetObjectBindPolicy(), owner, item);
         }
     }
     if (object) {
@@ -278,7 +278,7 @@ TypeInfo* BSScript_Object_GetHandle(Object* object);
 struct IObjectHandlePolicy
 {
     virtual ~IObjectHandlePolicy();
-    virtual bool IsType(uint32_t typeId, TypeInfo* info);
+    virtual bool HandleIsType(uint32_t typeId, TypeInfo* info);
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -299,7 +299,7 @@ bool BSScript_TypeTraits_TESFurniture_TypeMatches(Variable* akVar)
     if (IsObject(akVar))
     {
         Object* object = *BSScript_Variable_AsObjectReference(akVar);
-        if (object && BSScript_Object_pHandlePolicy->IsType(0x2a, BSScript_Object_GetHandle(object)))
+        if (object && BSScript_Object_pHandlePolicy->HandleIsType(0x2a, BSScript_Object_GetHandle(object)))
             return true;
     }
     return false;

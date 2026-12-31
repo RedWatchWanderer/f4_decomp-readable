@@ -795,7 +795,7 @@ public:
     virtual void UpdateRefLight(); virtual void RemoveItem(); virtual void AddWornOutfitImpl(); virtual void AddWornItem();
     virtual void Vf380(); virtual void Vf388(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent();
     virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject();
-    virtual void Reset3D(uint32_t auiFlags);
+    virtual void Set3DUpdateFlag(uint32_t auiFlags);
     virtual void ClearAll3DUpdateFlags(); virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation();
     virtual void GetMagicCaster(); virtual void GetMagicTarget(); virtual void IsChild(); virtual void GetTemplateActorBase();
     virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround();
@@ -874,7 +874,7 @@ bool BGSObjectInstanceExtra::AttachModToReference(TESObjectREFR& arRef, BGSMod::
     Actor* pactor = arRef.cFormType == 0x41 ? (Actor*)&arRef : 0;
     if (pactor)
     {
-        arRef.Reset3D(0x37);
+        arRef.Set3DUpdateFlag(0x37);
     }
     else if (arRef.pLoadedData || BSTSingletonSDMBase_pinstanceS_ModelLoader->IsReferenceQueued(&arRef))
     {

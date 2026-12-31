@@ -72,7 +72,7 @@ class DisplayObject {
 public:
     virtual ~DisplayObject();
     virtual void reserved();
-    virtual const Matrix2F& getMatrix() const;
+    virtual const Matrix2F& GetMatrix() const;
 };
 namespace Instances { namespace fl_geom {
 class Matrix : public Object {};
@@ -89,7 +89,7 @@ void Transform::matrixGet(SPtr<Matrix>& result) {
     ASVM* vm = pTraits->pVM;
     SPtr<Matrix> instance;
     Value argv[6];
-    const Matrix2F& pmatrix = pDispObj->getMatrix();
+    const Matrix2F& pmatrix = pDispObj->GetMatrix();
     const float a = pmatrix.M[0][0], c = pmatrix.M[0][1], tx = pmatrix.M[0][3];
     const float b = pmatrix.M[1][0], d = pmatrix.M[1][1], ty = pmatrix.M[1][3];
     argv[0].setNumber(a);

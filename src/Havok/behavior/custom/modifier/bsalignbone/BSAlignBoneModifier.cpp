@@ -60,7 +60,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thre
 
 struct hkMemoryAllocator {
     virtual void Unused0();
-    virtual void* BlockAlloc(int size);
+    virtual void* blockAlloc(int size);
 };
 
 struct LocalBSAlignBoneModifier;
@@ -72,7 +72,7 @@ void* BSAlignBoneModifier_ctor(void* memory, const LocalBSAlignBoneModifier* sou
 void* BSAlignBoneModifier_cloneNode(const LocalBSAlignBoneModifier* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->BlockAlloc(0xE0);
+    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0xE0);
     if (memory) {
         return BSAlignBoneModifier_ctor(memory, object);
     }
@@ -239,7 +239,7 @@ class Type
 
 public:
 	virtual void V0();
-	virtual void V1(unsigned __int64, unsigned int, unsigned __int64, unsigned char, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+	virtual void GetTargetInfoImpl(unsigned __int64, unsigned int, unsigned __int64, unsigned char, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 };
 
 extern Type* BSIAlignBoneModifierSingleton_pInstanceS;
@@ -249,6 +249,6 @@ void BSIAlignBoneModifierSingleton_GetTargetInfo(unsigned __int64 auiArg0, unsig
 	Type* v0 = BSIAlignBoneModifierSingleton_pInstanceS;
 	if (v0)
 	{
-	v0->V1(auiArg0, (unsigned int)auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
+	v0->GetTargetInfoImpl(auiArg0, (unsigned int)auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
 	}
 }

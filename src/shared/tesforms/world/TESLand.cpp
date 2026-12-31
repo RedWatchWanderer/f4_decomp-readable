@@ -1893,7 +1893,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetCulled(bool abCull);
+    virtual void SetAppCulled(bool abCull);
 };
 
 class TESObjectLAND {
@@ -1926,7 +1926,7 @@ void TESObjectLAND::UpdateCullState()
                     bCull |= (cell->cCellState != 8 || cell->GetHideLand(iblock) >= 1);
                     bCull |= (IsNoHide() && pParentCell->iHideLandCount == 0);
                 }
-                pblock->SetCulled(bCull);
+                pblock->SetAppCulled(bCull);
             }
         }
     }
@@ -2128,11 +2128,11 @@ public:
     virtual void SetColorRange(float);
     virtual float GetWavePeriod() const;
     virtual void SetWavePeriod(float);
-    virtual bool UsesVertexLighting() const;
+    virtual bool GetVertexLighting() const;
     virtual void SetVertexLighting(bool);
-    virtual bool UsesUniformScaling() const;
+    virtual bool GetUniformScaling() const;
     virtual void SetUniformScaling(bool);
-    virtual bool FitsToSlope() const;
+    virtual bool GetFitToSlope() const;
 
     unsigned char formState[0xc];
     unsigned int formID;
@@ -2245,9 +2245,9 @@ int TESObjectLAND::GetGrassParameters(int aiBlock, int aiVertIndex, TESGrassArea
                 area.colorRange = grass->GetColorRange();
                 area.positionRange = grass->GetPositionRange();
                 area.heightRange = grass->GetHeightRange();
-                area.vertexLighting = grass->UsesVertexLighting();
-                area.fitToSlope = grass->FitsToSlope();
-                area.uniformScaling = grass->UsesUniformScaling();
+                area.vertexLighting = grass->GetVertexLighting();
+                area.fitToSlope = grass->GetFitToSlope();
+                area.uniformScaling = grass->GetUniformScaling();
                 const float density = grass->GetDensity() * 0.01f;
                 area.density[0] = GetDefaultTexturePercent(aiBlock, aiVertIndex - VerticesPerSide - 1) > threshold ? density : 0.0f;
                 area.density[1] = GetDefaultTexturePercent(aiBlock, aiVertIndex - VerticesPerSide) > threshold ? density : 0.0f;
@@ -2298,9 +2298,9 @@ int TESObjectLAND::GetGrassParameters(int aiBlock, int aiVertIndex, TESGrassArea
                     area.colorRange = grass->GetColorRange();
                     area.positionRange = grass->GetPositionRange();
                     area.heightRange = grass->GetHeightRange();
-                    area.vertexLighting = grass->UsesVertexLighting();
-                    area.fitToSlope = grass->FitsToSlope();
-                    area.uniformScaling = grass->UsesUniformScaling();
+                    area.vertexLighting = grass->GetVertexLighting();
+                    area.fitToSlope = grass->GetFitToSlope();
+                    area.uniformScaling = grass->GetUniformScaling();
                     const float density = grass->GetDensity() * 0.01f;
                     const unsigned int alphaThreshold = static_cast<unsigned int>(threshold * 255.0f);
                     area.density[2] =
@@ -5761,7 +5761,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -5773,7 +5773,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -5809,7 +5809,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -5821,7 +5821,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -5857,7 +5857,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -5869,7 +5869,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

@@ -1427,7 +1427,7 @@ class Lock
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void AddRef();
 };
 
 namespace Render {
@@ -1465,7 +1465,7 @@ bool Scaleform::Render::DICommandQueue::AddCommand_NTS(const DICommand_GetPixel3
         DICommand_GetPixel32* target = (DICommand_GetPixel32*)memory;
         target->unknown000 = Scaleform_Render_DICommand_vftable;
         if (src.lock != NULL)
-            src.lock->unknown008();
+            src.lock->AddRef();
         target->lock = src.lock;
         target->unknown000 = Scaleform_Render_DICommand_GetPixel32_vftable;
         target->unknown010 = src.unknown010;
@@ -2108,7 +2108,7 @@ struct DICommand_Compare
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
 };
 
 extern unsigned char Scaleform_Render_DICommand_Compare_vftable[];
@@ -2122,7 +2122,7 @@ void* Scaleform_Construct_Scaleform_Render_DICommand_Compare(Object* p, DIComman
         p->m0 = Scaleform_Render_DICommand_Compare_vftable;
         if (source->pImageCompare1_pObject != 0)
         {
-            source->pImageCompare1_pObject->vf1();
+            source->pImageCompare1_pObject->AddRef();
         }
         p->m30 = source->pImageCompare1_pObject;
         return p;
@@ -2196,7 +2196,7 @@ struct DICommand_CopyPixels
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
 };
 
 extern unsigned char Scaleform_Render_DICommand_CopyPixels_vftable[];
@@ -2210,7 +2210,7 @@ void* Scaleform_Construct_Scaleform_Render_DICommand_CopyPixels(Object* p, DICom
         p->m0 = Scaleform_Render_DICommand_CopyPixels_vftable;
         if (source->m30 != 0)
         {
-            source->m30->vf1();
+            source->m30->AddRef();
         }
         p->m30 = source->m30;
         int value = source->m3c;
@@ -2653,7 +2653,7 @@ struct DICommand_ColorTransform
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform(void*, void*);
@@ -2672,7 +2672,7 @@ void DrawableImage::addCommand(DICommand_ColorTransform* cmd)
     if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
         Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform(pQueue, cmd);
-        if ((cmd->vf3() & 0x10) != 0)
+        if ((cmd->GetRenderCaps() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
         }
@@ -2713,7 +2713,7 @@ struct DICommand_Compare
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_DICommand_Compare(void*, void*);
@@ -2732,7 +2732,7 @@ void DrawableImage::addCommand(DICommand_Compare* cmd)
     if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
         Scaleform_Render_DICommandQueue_AddCommand_DICommand_Compare(m50, cmd);
-        if ((cmd->vf3() & 0x10) != 0)
+        if ((cmd->GetRenderCaps() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -2789,7 +2789,7 @@ struct DICommand_CopyChannel
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
     uint8_t pad8[0x28];
     int m30; // +0x30
     int m34; // +0x34
@@ -2821,7 +2821,7 @@ void DrawableImage::addCommand(DICommand_CopyChannel* cmd)
             result2->m30 = cmd->m30;
             result2->m34 = cmd->m34;
         }
-        unsigned char result4 = cmd->vf3();
+        unsigned char result4 = cmd->GetRenderCaps();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -2863,7 +2863,7 @@ struct DICommand_CopyPixels
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_CopyPixels(void*, void*);
@@ -2882,7 +2882,7 @@ void DrawableImage::addCommand(DICommand_CopyPixels* cmd)
     if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
         Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_CopyPixels(m50, cmd);
-        if ((cmd->vf3() & 0x10) != 0)
+        if ((cmd->GetRenderCaps() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -2923,7 +2923,7 @@ struct DICommand_CreateTexture
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_DICommand_CreateTexture(void*, void*);
@@ -2942,7 +2942,7 @@ void DrawableImage::addCommand(DICommand_CreateTexture* cmd)
     if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
         Scaleform_Render_DICommandQueue_AddCommand_DICommand_CreateTexture(m50, cmd);
-        if ((cmd->vf3() & 0x10) != 0)
+        if ((cmd->GetRenderCaps() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -2990,7 +2990,7 @@ struct DICommand_Draw
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_Draw_ctor(void*, void*);
@@ -3015,7 +3015,7 @@ void DrawableImage::addCommand(DICommand_Draw* cmd)
         {
             Scaleform_Render_DICommand_Draw_ctor(result2, cmd);
         }
-        unsigned char result4 = cmd->vf3();
+        unsigned char result4 = cmd->GetRenderCaps();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3131,7 +3131,7 @@ struct DICommand_FloodFill
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_FloodFill(void*, void*);
@@ -3150,7 +3150,7 @@ void DrawableImage::addCommand(DICommand_FloodFill* cmd)
     if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
         Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_FloodFill(m50, cmd);
-        if ((cmd->vf3() & 0x10) != 0)
+        if ((cmd->GetRenderCaps() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -3198,7 +3198,7 @@ struct DICommand_GetColorBoundsRect
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DICommand_GetColorBoundsRect(void*, void*);
@@ -3223,7 +3223,7 @@ void DrawableImage::addCommand(DICommand_GetColorBoundsRect* cmd)
         {
             Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DICommand_GetColorBoundsRect(result2, cmd);
         }
-        unsigned char result4 = cmd->vf3();
+        unsigned char result4 = cmd->GetRenderCaps();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3265,7 +3265,7 @@ struct DICommand_GetPixel32
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_GetPixel32(void*, void*);
@@ -3284,7 +3284,7 @@ void DrawableImage::addCommand(DICommand_GetPixel32* cmd)
     if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
         Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_GetPixel32(m50, cmd);
-        if ((cmd->vf3() & 0x10) != 0)
+        if ((cmd->GetRenderCaps() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -3332,7 +3332,7 @@ struct DICommand_GetPixels
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_GetPixels_ctor_DICommand_GetPixels(void*, void*);
@@ -3357,7 +3357,7 @@ void DrawableImage::addCommand(DICommand_GetPixels* cmd)
         {
             Scaleform_Render_DICommand_GetPixels_ctor_DICommand_GetPixels(result2, cmd);
         }
-        unsigned char result4 = cmd->vf3();
+        unsigned char result4 = cmd->GetRenderCaps();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3480,7 +3480,7 @@ struct DICommand_HitTest
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(void*, void*);
@@ -3505,7 +3505,7 @@ void DrawableImage::addCommand(DICommand_HitTest* cmd)
         {
             Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(result2, cmd);
         }
-        unsigned char result4 = cmd->vf3();
+        unsigned char result4 = cmd->GetRenderCaps();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3688,7 +3688,7 @@ struct DICommand_PaletteMap
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(void*, void*);
@@ -3713,7 +3713,7 @@ void DrawableImage::addCommand(DICommand_PaletteMap* cmd)
         {
             Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(result2, cmd);
         }
-        unsigned char result4 = cmd->vf3();
+        unsigned char result4 = cmd->GetRenderCaps();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3836,7 +3836,7 @@ struct DICommand_PixelDissolve
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_PixelDissolve_ctor(void*, void*);
@@ -3861,7 +3861,7 @@ void DrawableImage::addCommand(DICommand_PixelDissolve* cmd)
         {
             Scaleform_Render_DICommand_PixelDissolve_ctor(result2, cmd);
         }
-        unsigned char result4 = cmd->vf3();
+        unsigned char result4 = cmd->GetRenderCaps();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -3919,7 +3919,7 @@ struct DICommand_Scroll
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
     uint8_t pad8[0x28];
     int m30; // +0x30
     int m34; // +0x34
@@ -3951,7 +3951,7 @@ void DrawableImage::addCommand(DICommand_Scroll* cmd)
             result2->m30 = cmd->m30;
             result2->m34 = cmd->m34;
         }
-        unsigned char result4 = cmd->vf3();
+        unsigned char result4 = cmd->GetRenderCaps();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -4000,7 +4000,7 @@ struct DICommand_SetPixel32
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(void*, void*);
@@ -4025,7 +4025,7 @@ void DrawableImage::addCommand(DICommand_SetPixel32* cmd)
         {
             Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(result2, cmd);
         }
-        unsigned char result4 = cmd->vf3();
+        unsigned char result4 = cmd->GetRenderCaps();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -4074,7 +4074,7 @@ struct DICommand_SetPixels
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(void*, void*);
@@ -4099,7 +4099,7 @@ void DrawableImage::addCommand(DICommand_SetPixels* cmd)
         {
             Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(result2, cmd);
         }
-        unsigned char result4 = cmd->vf3();
+        unsigned char result4 = cmd->GetRenderCaps();
         if ((result4 & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
@@ -4141,7 +4141,7 @@ struct DICommand_Threshold
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Threshold(void*, void*);
@@ -4160,7 +4160,7 @@ void DrawableImage::addCommand(DICommand_Threshold* cmd)
     if ((Scaleform_Render_DICommand_ExecuteSWOnAddCommand(cmd, this)) == 0)
     {
         Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Threshold(m50, cmd);
-        if ((cmd->vf3() & 0x10) != 0)
+        if ((cmd->GetRenderCaps() & 0x10) != 0)
         {
             Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(m50);
         }
@@ -5897,14 +5897,14 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_2 {
 struct DrawableImage
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void AddRef();
 };
 
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_2(ObjectSlot* slot, DrawableImage* pobj)
 {
     if (pobj)
-        pobj->unknown008();
+        pobj->AddRef();
     slot->object = pobj;
     return slot;
 }
@@ -5938,14 +5938,14 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage_
 struct ImageBase
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void AddRef();
 };
 
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage_2(ObjectSlot* slot, ImageBase* pobj)
 {
     if (pobj)
-        pobj->unknown008();
+        pobj->AddRef();
     slot->object = pobj;
     return slot;
 }
@@ -6273,7 +6273,7 @@ struct Object2
 struct DrawableImage
 {
     virtual void vf0();
-    virtual void vf1() throw();
+    virtual void AddRef() throw();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -6326,7 +6326,7 @@ DICommand_Compare* DICommand_Compare::Scaleform_Render_DICommand_Compare_ctor_Dr
     int value2 = result->m0;
     int value3 = result->m4;
     this->m0 = Scaleform_Render_DICommand_vftable;
-    image->vf1();
+    image->AddRef();
     this->m8 = image;
     this->m0 = Scaleform_Render_DICommand_SourceRect_vftable;
     this->m10 = addref4(cmp0);
@@ -8396,7 +8396,7 @@ extern uint8_t Scaleform_Render_DICommand_vftable;
 struct DrawableImage {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void Release() = 0;
 };
 
 void Scaleform_RefCountImpl_Release(void* item);
@@ -8417,13 +8417,13 @@ void Scaleform_Render_DICommand_ApplyFilter_dtor(DICommand_ApplyFilter* self)
         Scaleform_RefCountImpl_Release(self->pFilter);
 
     if (self->pSource)
-        self->pSource->unk10();
+        self->pSource->Release();
 
     void** slot = &self->vtable;
     *slot++ = &Scaleform_Render_DICommand_vftable;
     DrawableImage* item = (DrawableImage*)*slot;
     if (item)
-        item->unk10();
+        item->Release();
 }
 }   // namespace ns_Scaleform_Render_DICommand_ApplyFilter_dtor
 
@@ -8433,7 +8433,7 @@ struct DrawableImage
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void Release() = 0;
 };
 
 struct DICommand_Compare
@@ -8452,14 +8452,14 @@ extern uint8_t Scaleform_Render_DICommand_vftable;
 void Scaleform_Render_DICommand_Compare_dtor(DICommand_Compare* object)
 {
     if (object->field30)
-        object->field30->unk10();
+        object->field30->Release();
     if (object->field10)
-        object->field10->unk10();
+        object->field10->Release();
     void** slot = &object->vtable;
     *slot = &Scaleform_Render_DICommand_vftable;
     DrawableImage* child = object->field08;
     if (child)
-        child->unk10();
+        child->Release();
 }
 }   // namespace ns_Scaleform_Render_DICommand_Compare_dtor
 
@@ -8469,7 +8469,7 @@ struct DrawableImage
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void Release() = 0;
 };
 
 struct DICommand_CopyPixels
@@ -8488,14 +8488,14 @@ extern uint8_t Scaleform_Render_DICommand_vftable;
 void Scaleform_Render_DICommand_CopyPixels_dtor(DICommand_CopyPixels* object)
 {
     if (object->field30)
-        object->field30->unk10();
+        object->field30->Release();
     if (object->field10)
-        object->field10->unk10();
+        object->field10->Release();
     void** slot = &object->vtable;
     *slot = &Scaleform_Render_DICommand_vftable;
     DrawableImage* child = object->field08;
     if (child)
-        child->unk10();
+        child->Release();
 }
 }   // namespace ns_Scaleform_Render_DICommand_CopyPixels_dtor
 
@@ -8778,8 +8778,8 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_DrawableImage_operator_assign_2 {
 struct DrawableImage
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
@@ -8790,10 +8790,10 @@ struct ObjectSlot
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_DrawableImage_operator_assign_2(ObjectSlot* slot, DrawableImage* psrc)
 {
     if (psrc)
-        psrc->unknown008();
+        psrc->AddRef();
     DrawableImage* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -10181,7 +10181,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -10192,7 +10192,7 @@ void* Scaleform_Render_DrawableImageContext_scalar_deleting_dtor(void* apArg1, i
     Scaleform_Render_DrawableImageContext_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -10293,7 +10293,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -10314,7 +10314,7 @@ void Scaleform_ArrayBase_Clear_TreeRoot(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;

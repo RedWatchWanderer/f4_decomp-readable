@@ -47,14 +47,14 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Release(bool flag);  // slot 3
+    virtual void EnumerateDLCPackages(bool flag);  // slot 3
 };
 
 // When asked to, calls slot 3 with false.
 void BSWin32GameDataSystemUtility_FindAndRegisterDLC(Object* object, bool AllowRegisteringDLC)
 {
     if (AllowRegisteringDLC) {
-        object->Release(false);
+        object->EnumerateDLCPackages(false);
     }
 }
 

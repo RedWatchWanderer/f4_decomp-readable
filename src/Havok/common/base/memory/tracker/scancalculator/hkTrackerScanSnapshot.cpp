@@ -126,7 +126,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc() {}
     virtual void blockFree() {}
     virtual void bufAlloc() {}
-    virtual void Free(void* ptr, int size) {}
+    virtual void bufFree(void* ptr, int size) {}
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
@@ -144,7 +144,7 @@ struct hkArray
         size = 0;
         if (capacityAndFlags >= 0)
         {
-            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * 8);
+            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3fffffff) * 8);
         }
         data = 0;
         capacityAndFlags = (int32_t)0x80000000;
@@ -873,7 +873,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -898,7 +898,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -960,7 +960,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -970,7 +970,7 @@ void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate(ValueBuffer* buf
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -988,7 +988,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -998,7 +998,7 @@ void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2(ValueBuffer* b
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

@@ -665,7 +665,7 @@ public:
     virtual void Function00();
     virtual void Function01();
     virtual void Function02();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -709,7 +709,7 @@ void hclInstantiationUtil::hclInstantiationUtil_addScratchBuffer(void* bufferInd
         } while (_InterlockedCompareExchange(&scratchBuffer->counts, newCounts, oldCounts) != oldCounts);
         if ((uint16_t)newCounts == 0)
         {
-            scratchBuffer->Destroy();
+            scratchBuffer->deleteThisReferencedObject();
         }
     }
 }

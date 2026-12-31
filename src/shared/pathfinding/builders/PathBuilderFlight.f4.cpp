@@ -640,7 +640,7 @@ struct SharedBlockRef {
 };
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    virtual uint32_t GetTypeId();
+    virtual uint32_t GetType();
     int32_t uiRefCount;
 };
 
@@ -656,7 +656,7 @@ bool PathBuilderFlight_BuildFlightPath(CountedRef* target, SharedBlockRef* sourc
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
-    if (request.object != 0 && request.object->GetTypeId() == PathingRequestFly_GetClassType()) {
+    if (request.object != 0 && request.object->GetType() == PathingRequestFly_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
@@ -711,7 +711,7 @@ struct SharedBlockRef {
 };
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    virtual uint32_t GetTypeId();
+    virtual uint32_t GetType();
     int32_t uiRefCount;
 };
 
@@ -727,7 +727,7 @@ bool PathBuilderFlight_BuildFlightActionPath(CountedRef* target, SharedBlockRef*
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
-    if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyAction_GetClassType()) {
+    if (request.object != 0 && request.object->GetType() == PathingRequestFlyAction_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
@@ -782,7 +782,7 @@ struct SharedBlockRef {
 };
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    virtual uint32_t GetTypeId();
+    virtual uint32_t GetType();
     int32_t uiRefCount;
 };
 
@@ -798,7 +798,7 @@ bool PathBuilderFlight_BuildFlightHoverPath(CountedRef* target, SharedBlockRef* 
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
-    if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyHover_GetClassType()) {
+    if (request.object != 0 && request.object->GetType() == PathingRequestFlyHover_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
@@ -853,7 +853,7 @@ struct SharedBlockRef {
 };
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    virtual uint32_t GetTypeId();
+    virtual uint32_t GetType();
     int32_t uiRefCount;
 };
 
@@ -869,7 +869,7 @@ bool PathBuilderFlight_BuildFlightLandPath(CountedRef* target, SharedBlockRef* s
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
-    if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyLand_GetClassType()) {
+    if (request.object != 0 && request.object->GetType() == PathingRequestFlyLand_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
@@ -924,7 +924,7 @@ struct SharedBlockRef {
 };
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    virtual uint32_t GetTypeId();
+    virtual uint32_t GetType();
     int32_t uiRefCount;
 };
 
@@ -940,7 +940,7 @@ bool PathBuilderFlight_BuildFlightOrbitPath(CountedRef* target, SharedBlockRef* 
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
-    if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyOrbit_GetClassType()) {
+    if (request.object != 0 && request.object->GetType() == PathingRequestFlyOrbit_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
@@ -995,7 +995,7 @@ struct SharedBlockRef {
 };
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    virtual uint32_t GetTypeId();
+    virtual uint32_t GetType();
     int32_t uiRefCount;
 };
 
@@ -1011,7 +1011,7 @@ bool PathBuilderFlight_BuildFlightTakeOffPath(CountedRef* target, SharedBlockRef
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyTakeOff(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
-    if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyTakeOff_GetClassType()) {
+    if (request.object != 0 && request.object->GetType() == PathingRequestFlyTakeOff_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)

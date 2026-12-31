@@ -32,7 +32,7 @@ public:
     virtual void  Free(void* p);
     virtual void  Slot13() {}
     virtual void  Slot14() {}
-    virtual MemoryHeap* GetHeapByAddress(const void* p);
+    virtual MemoryHeap* GetAllocHeap(const void* p);
 };
 
 }
@@ -137,7 +137,7 @@ inline MemoryHeap* String::GetHeap() const
         pheap = Scaleform_Memory_pGlobalHeap;
         break;
     case HT_Local:
-        pheap = Scaleform_Memory_pGlobalHeap->GetHeapByAddress(this);
+        pheap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
         break;
     case HT_Dynamic:
         pheap = *(MemoryHeap* const*)((const char*)this + 8);

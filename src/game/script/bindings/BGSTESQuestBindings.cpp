@@ -62,14 +62,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSTESQuestBindings_lambda_3aa5d32d_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -83,14 +83,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSTESQuestBindings_lambda_3aa5d32d_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1644,13 +1644,13 @@ struct PayloadLink {
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
 struct IObjectHandlePolicy {
     virtual void vm00();
-    virtual bool vm01(int id, void* payload);   // +0x08
+    virtual bool HandleIsType(int id, void* payload);   // +0x08
     virtual void vm02();
     virtual void vm03();
     virtual void vm04();
     virtual void vm05();
-    virtual void* vm06();                        // +0x30
-    virtual void* vm07(int kind, void* key);     // +0x38
+    virtual void* EmptyHandle();                        // +0x30
+    virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
@@ -1668,7 +1668,7 @@ struct IVirtualMachine {
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
-    virtual bool vm12(void* value, int* id);     // +0x60
+    virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
     virtual void vm13();
     virtual void vm14();
     virtual void vm15();
@@ -1709,7 +1709,7 @@ struct IVirtualMachine {
     virtual void vm50();
     virtual void vm51();
     virtual void vm52();
-    virtual void* vm53();                        // +0x1a8
+    virtual void* GetObjectBindPolicy();                        // +0x1a8
 };
 
 extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** owner, void* handle);
@@ -1726,10 +1726,10 @@ void BSScript_Internal_BindCObject_BGSBaseAlias(PayloadLink** self, void* akCObj
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->sName, &id)) {
-        void* handle = akHandlePolicy->vm07(0xa0, akCObj);
-        if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+        void* handle = akHandlePolicy->GetHandleForObject(0xa0, akCObj);
+        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }
 

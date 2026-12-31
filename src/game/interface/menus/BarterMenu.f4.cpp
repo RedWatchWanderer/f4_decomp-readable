@@ -3119,7 +3119,7 @@ public:
     virtual void ToggleItemEquipped();
     virtual void GetItemValue();
     virtual void GetInventoryItemByListIndex();
-    virtual void PopulateItemObject(unsigned int* a_hash, const BarterEntryArg* a_entry, Scaleform::GFx::Value& a_obj);
+    virtual void PopulateMenuObj(unsigned int* a_hash, const BarterEntryArg* a_entry, Scaleform::GFx::Value& a_obj);
 
     __forceinline BarterMapEntry* GetBucketEntry(unsigned int a_hash) const
     {
@@ -3181,7 +3181,7 @@ int lambda_b0379038355059498a6c3c9008eeed6b::operator()(const BarterEntryArg* ar
     BarterData* pbarterData;
     {
         unsigned int hash;
-        menu->PopulateItemObject(TESObjectREFR_GetHandle(pPlayer_2, &hash), arEntry, newItemObj);
+        menu->PopulateMenuObj(TESObjectREFR_GetHandle(pPlayer_2, &hash), arEntry, newItemObj);
         pbarterData = 0;
         BarterMenu* m = menu;
         BSCRC32::GenerateCRC(hash, arEntry->m_handleId, 0);
@@ -3405,7 +3405,7 @@ public:
     virtual void ToggleItemEquipped();
     virtual void GetItemValue();
     virtual void GetInventoryItemByListIndex();
-    virtual void PopulateItemObject(unsigned int& a_hash, const BarterEntryArg* a_entry, Scaleform::GFx::Value& a_obj);
+    virtual void PopulateMenuObj(unsigned int& a_hash, const BarterEntryArg* a_entry, Scaleform::GFx::Value& a_obj);
 
     __forceinline BarterMapEntry* GetBucketEntry(unsigned int a_hash) const
     {
@@ -3467,7 +3467,7 @@ int BarterMenu_lambda_e3a3b7fb_operator_call(BarterListClosure* closure, const B
     BarterData* pbarterData;
     {
         unsigned int crc = closure->menu->hContainerRef_iBits;
-        closure->menu->PopulateItemObject(crc, arEntry, newItemObj);
+        closure->menu->PopulateMenuObj(crc, arEntry, newItemObj);
         pbarterData = 0;
         BarterMenu* menu = closure->menu;
         BSCRC32::GenerateCRC(crc, arEntry->m_handleId, 0);

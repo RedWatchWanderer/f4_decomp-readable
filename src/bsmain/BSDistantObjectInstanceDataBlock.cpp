@@ -553,12 +553,12 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint64_t) = 0;
 };
 
 uint64_t NiBinaryStreamLoad_BSDistantObjectInstanceDataBlock_Instance(uint64_t is, uint64_t apValue, uint64_t auiNumEls)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(is)->Invoke(apValue, (static_cast<uint64_t>(static_cast<uint32_t>(auiNumEls)) << 5));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(is)->DoRead(apValue, (static_cast<uint64_t>(static_cast<uint32_t>(auiNumEls)) << 5));
     *reinterpret_cast<uint64_t*>(is + 0x8) = (*reinterpret_cast<const uint64_t*>(is + 0x8) + callResult1);
     return callResult1;
 }
@@ -590,13 +590,13 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint64_t) = 0;
 };
 
 uint64_t NiStreamLoadBinary_BSDistantObjectInstanceDataBlock_Instance(uint64_t kStream, uint64_t pValue, uint64_t uiNumEls)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(pValue, (static_cast<uint64_t>(static_cast<uint32_t>(uiNumEls)) << 5));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1a*>(value1)->DoRead(pValue, (static_cast<uint64_t>(static_cast<uint32_t>(uiNumEls)) << 5));
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }

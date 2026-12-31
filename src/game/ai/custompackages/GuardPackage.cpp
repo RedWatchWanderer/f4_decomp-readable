@@ -450,7 +450,7 @@ public:
     virtual void v23();
     virtual void v24();
     virtual void v25();
-    virtual void v26(GuardPackageBuffer* buffer);
+    virtual void InitLoadGame(GuardPackageBuffer* buffer);
 };
 
 // src: reasoned layout from this function: the argument holds the buffer first
@@ -474,16 +474,16 @@ void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, GuardPa
 {
     GuardPackageBuffer* pbuffer = apLoadGameBuffer->buffer;
     if (data->unk20) {
-        data->unk20->v26(pbuffer);
+        data->unk20->InitLoadGame(pbuffer);
     }
     if (data->unk18) {
-        data->unk18->v26(pbuffer);
+        data->unk18->InitLoadGame(pbuffer);
     }
     if (data->unk28) {
-        data->unk28->v26(pbuffer);
+        data->unk28->InitLoadGame(pbuffer);
     }
     if (data->unk38) {
-        data->unk38->v26(pbuffer);
+        data->unk38->InitLoadGame(pbuffer);
     }
 }
 

@@ -2690,7 +2690,7 @@ namespace Scaleform { namespace Render {
     {
     public:
         virtual void Unused0();
-        virtual void SendCommands(void* pcommand);            // slot 1
+        virtual void PushThreadCommand(void* pcommand);            // slot 1
     };
 
     class Texture
@@ -2767,7 +2767,7 @@ namespace Scaleform { namespace Render {
             if (pCommandQueue)
             {
                 this->pLocks->TextureMutex.Unlock();
-                pCommandQueue->SendCommands(ServiceCommandInstance);
+                pCommandQueue->PushThreadCommand(ServiceCommandInstance);
                 this->pLocks->TextureMutex.DoLock();
             }
 

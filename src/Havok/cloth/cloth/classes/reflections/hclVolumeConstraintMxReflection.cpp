@@ -287,7 +287,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *memory, int size);
+    virtual void bufFree(void *memory, int size);
 };
 
 struct ArrayStorage
@@ -302,7 +302,7 @@ void hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate(ArraySt
     int capacity = array->capacity;
     array->size = 0;
     if (capacity >= 0) {
-        alloc->Free(array->data, (capacity & 0x3fffffff) * 0x160);
+        alloc->bufFree(array->data, (capacity & 0x3fffffff) * 0x160);
     }
     array->data = 0;
     array->capacity = (int)0x80000000;
@@ -317,7 +317,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     ApplySingleData* data;
@@ -329,7 +329,7 @@ struct Array {
 void Array::hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ApplySingleData));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(ApplySingleData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -395,7 +395,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -409,7 +409,7 @@ void Array::hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(FrameSingleData));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(FrameSingleData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -501,7 +501,7 @@ struct hkMemoryAllocator
     virtual void ReservedSlot1();
     virtual void ReservedSlot2();
     virtual void ReservedSlot3();
-    virtual void FreeBlock(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -518,7 +518,7 @@ struct EntryBuffer
 inline void FreeEntries(void* entries, uint32_t bytes)
 {
     hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-    allocator->FreeBlock(entries, bytes);
+    allocator->bufFree(entries, bytes);
 }
 
 void EntryBuffer::hkArray_clearAndDeallocate_FrameSingleData()

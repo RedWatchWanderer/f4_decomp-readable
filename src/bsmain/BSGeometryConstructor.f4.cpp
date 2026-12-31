@@ -157,7 +157,7 @@ class BSShapeConstructor
 {
 public:
     virtual ~BSShapeConstructor();
-    virtual bool CreateData(BSScrapArray<NiPoint3>& vertices, BSScrapArray<NiColorA>& colors,
+    virtual bool CreateTriangleData(BSScrapArray<NiPoint3>& vertices, BSScrapArray<NiColorA>& colors,
                             BSScrapArray<unsigned short>& indices);
 };
 
@@ -191,7 +191,7 @@ void BSGeometryConstructor::AddShape(BSShapeConstructor& arShapeConstructor, con
     BSScrapArray<NiPoint3> vertexArray;
     BSScrapArray<NiColorA> colorArray;
     BSScrapArray<unsigned short> indicesArray;
-    arShapeConstructor.CreateData(vertexArray, colorArray, indicesArray);
+    arShapeConstructor.CreateTriangleData(vertexArray, colorArray, indicesArray);
     if (vertexArray.GetSize()) {
         TransformVertices(vertexArray, arCenter, arOrientation);
         const unsigned int vertexCount = vertexArray.GetSize();
@@ -274,7 +274,7 @@ public:
     // src: reasoned name
     virtual void BuildTriangles(BSScrapArray<NiPoint3>& vertices, BSScrapArray<NiColorA>& colors, BSScrapArray<unsigned short>& indices);
     // src: reasoned name
-    virtual void BuildLines(BSScrapArray<NiPoint3>& vertices, BSScrapArray<NiColorA>& colors, BSScrapArray<unsigned char>& flags);
+    virtual void CreateWireData(BSScrapArray<NiPoint3>& vertices, BSScrapArray<NiColorA>& colors, BSScrapArray<unsigned char>& flags);
 };
 
 // src: PC_PDB_2019 (class name)
@@ -308,7 +308,7 @@ void BSGeometryConstructor::AddWireShape(BSShapeConstructor& arShapeConstructor,
     BSScrapArray<NiPoint3> vertexArray;
     BSScrapArray<NiColorA> colorArray;
     BSScrapArray<unsigned char> boolArray;
-    arShapeConstructor.BuildLines(vertexArray, colorArray, boolArray);
+    arShapeConstructor.CreateWireData(vertexArray, colorArray, boolArray);
     if (vertexArray.size) {
         TransformVertices(vertexArray, arCenter, arOrientation);
         uint32_t count = vertexArray.size;

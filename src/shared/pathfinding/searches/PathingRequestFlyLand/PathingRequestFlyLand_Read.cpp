@@ -54,7 +54,7 @@ public:
     virtual bool ReadFloat(float& arValue);                  // slot 1 (+0x08)
     virtual void vslot02();
     virtual void vslot03();
-    virtual bool ReadInt(int& arValue);                      // slot 4 (+0x20)
+    virtual bool DoRead(int& arValue);                      // slot 4 (+0x20)
     virtual void vslot05();
     virtual bool ReadUShort(unsigned short& arValue);        // slot 6 (+0x30)
     virtual void vslot07();
@@ -117,7 +117,7 @@ void PathingRequestFlyLand::Read(BSPathingStreamRead& arStream)
 
     {
         int iLandingType;
-        arStream.ReadInt(iLandingType);
+        arStream.DoRead(iLandingType);
         eLandingType = static_cast<LANDING_TYPE>(iLandingType);
     }
 

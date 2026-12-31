@@ -9,7 +9,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -25,7 +25,7 @@ int init_fASFadeOutTime()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fASFadeOutTime);
+	SettingT_INISettingCollection_pCollection->Add(&fASFadeOutTime);
 	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fASFadeOutTime_Audio);
 }
@@ -81,7 +81,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INIPrefSettingCollection_pCollection;
@@ -97,7 +97,7 @@ int init_TESAudio_fAudioMasterVolume()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INIPrefSettingCollection_InitCollection();
-	SettingT_INIPrefSettingCollection_pCollection->Register(&TESAudio_fAudioMasterVolume);
+	SettingT_INIPrefSettingCollection_pCollection->Add(&TESAudio_fAudioMasterVolume);
 	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fAudioMasterVolume_AudioMenu);
 }
@@ -111,7 +111,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -127,7 +127,7 @@ int init_TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs);
+	SettingT_INISettingCollection_pCollection->Add(&TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs);
 	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fDialogueDuckingCooldownSecs_Audio);
 }
@@ -459,7 +459,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -475,7 +475,7 @@ int init_TESAudio_fSnapshotTransitionSecsDefault()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&TESAudio_fSnapshotTransitionSecsDefault);
+	SettingT_INISettingCollection_pCollection->Add(&TESAudio_fSnapshotTransitionSecsDefault);
 	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fSnapshotTransitionSecsDefault_Audio);
 }

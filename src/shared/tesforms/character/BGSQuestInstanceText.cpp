@@ -662,14 +662,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSQuestInstanceText_lambda_41165f27_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -683,14 +683,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSQuestInstanceText_lambda_41165f27_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1420,7 +1420,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();
     virtual void InitItem();
-    virtual const NiRTTI* GetRTTI() const;
+    virtual const NiRTTI* QType() const;
 };
 
 extern NiRTTI BGSRefAlias_Type;
@@ -1432,7 +1432,7 @@ NiObject* BGSRefAlias_IsRefAlias(NiObject* apBase)
     NiObject* pretalias = 0;
     if (apBase)
     {
-        if (apBase->GetRTTI()->name == BGSRefAlias_Type.name || apBase->GetRTTI()->name == BGSRefAlias_CollType.name)
+        if (apBase->QType()->name == BGSRefAlias_Type.name || apBase->QType()->name == BGSRefAlias_CollType.name)
             pretalias = apBase;
     }
     return pretalias;

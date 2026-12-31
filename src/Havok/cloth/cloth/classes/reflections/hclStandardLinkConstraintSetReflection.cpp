@@ -193,7 +193,7 @@ struct Allocator
     virtual void slot1();
     virtual void slot2();
     virtual void slot3();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -208,7 +208,7 @@ void Array::hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate(All
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -225,7 +225,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void BlockFree(void* a_block, int a_bytes);
+    virtual void bufFree(void* a_block, int a_bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -249,7 +249,7 @@ void Element12Array::hkArray_clearAndDeallocate_hclStandardLinkConstraintSet()
     size = 0;
     if (capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->BlockFree(data, (capacityAndFlags & 0x3fffffff) * sizeof(Link));
+        allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * sizeof(Link));
     }
     data = 0;
     capacityAndFlags = 0x80000000;

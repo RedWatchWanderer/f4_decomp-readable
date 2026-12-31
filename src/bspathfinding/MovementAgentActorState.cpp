@@ -205,7 +205,7 @@ extern const void* IMovementQueryState_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
+    virtual void RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementAgentActorState's vtable); the function's name is not known. Keeps the registry at
@@ -214,8 +214,8 @@ void MovementAgentActorState_RegisterWithController(MovementAgentActorState* obj
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x50) = &arRegisterInterface;
-    arRegisterInterface.Find(&IMovementSetState_TypeString, bytes + 0x20);
-    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x50))->Find(&IMovementQueryState_TypeString, bytes + 0x28);
+    arRegisterInterface.RegisterInterface(&IMovementSetState_TypeString, bytes + 0x20);
+    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x50))->RegisterInterface(&IMovementQueryState_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementAgentActorState_RegisterWithController
 
@@ -231,7 +231,7 @@ struct IMovementControllerRegisterInterface {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Remove(const void* const* id);
+    virtual void UnregisterInterface(const void* const* id);
 };
 
 // src: RTTI (slot 10 of MovementAgentActorState's vtable); the function's name is not known. Withdraws its two
@@ -240,8 +240,8 @@ void MovementAgentActorState_UnregisterWithController(MovementAgentActorState* o
 {
     IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x50);
     if (registry) {
-        registry->Remove(&IMovementSetState_TypeString);
-        registry->Remove(&IMovementQueryState_TypeString);
+        registry->UnregisterInterface(&IMovementSetState_TypeString);
+        registry->UnregisterInterface(&IMovementQueryState_TypeString);
         registry = 0;
     }
 }
@@ -253,7 +253,7 @@ class MovementAgentActorState;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual uint32_t GetValue();
+    virtual uint32_t DoGetNumericID();
 };
 
 // src: RTTI (slot 6 of MovementAgentActorState's vtable); the function's name is not known. Caches the value the object at +0x10
@@ -261,7 +261,7 @@ struct IMovementState {
 void MovementAgentActorState_Activate(MovementAgentActorState* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x4C) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x4C) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->DoGetNumericID();
 }
 }   // namespace ns_MovementAgentActorState_Activate
 

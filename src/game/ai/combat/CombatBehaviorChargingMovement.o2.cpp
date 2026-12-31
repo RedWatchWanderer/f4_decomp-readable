@@ -3820,7 +3820,7 @@ namespace ns_CombatPathingGoalPolicyFindTargetLocation_operator_assign {
 // object destroys itself through its second virtual slot when the count reaches zero.
 struct NiRefObject {
     virtual void Slot0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -3854,7 +3854,7 @@ Record* CombatPathingGoalPolicyFindTargetLocation_operator_assign(Record* destin
         }
         destination->target = next;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount)) == 0) {
-            previous->Destroy();
+            previous->DeleteThis();
         }
     }
     return destination;
@@ -9581,14 +9581,14 @@ struct Search {
     virtual void v0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void Visit(Elem* e, float f);
+    virtual void AddStartNode(Elem* e, float f);
 };
 
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge(Search* self, ElemList* arStartNodeArray) {
     Elem* it = arStartNodeArray->begin();
     Elem* last = arStartNodeArray->end();
     for (; it != last; ++it)
-        self->Visit(it, 0.0f);
+        self->AddStartNode(it, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge
 
@@ -11488,7 +11488,7 @@ void* CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_2(void* me
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     virtual void GetType();
-    virtual void Attach(CombatPathingRequest* other);
+    virtual void CopyTo(CombatPathingRequest* other);
     long uiRefCount;
 };
 
@@ -11515,7 +11515,7 @@ CombatPathingRequest* AttachNewChild(Ptr* self) {
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1f8, 0, false);
     CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_2(mem) : 0;
-    self->ptr->Attach(pnewRequest);
+    self->ptr->CopyTo(pnewRequest);
     return self->Assign(pnewRequest);
 }
 }   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge

@@ -1737,7 +1737,7 @@ namespace ns_init_TESLevItem_iLevItemLevelDifferenceMax {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1752,7 +1752,7 @@ int RegisterILevItemLevelDifferenceMax() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESLevItem_iLevItemLevelDifferenceMax);
+    SettingT_GameSettingCollection_pCollection->Add(TESLevItem_iLevItemLevelDifferenceMax);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESLevItem_iLevItemLevelDifferenceMax);
 }

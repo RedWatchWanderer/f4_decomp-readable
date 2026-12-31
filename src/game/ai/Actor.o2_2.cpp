@@ -1052,10 +1052,10 @@ public:
     virtual void Initialize();
     virtual void Convert();
     virtual void LockMotionImpl();
-    virtual void SetOwner(void* owner);
+    virtual void CreateInstance(void* owner);
     virtual void AddToWorld();
     virtual void RemoveFromWorld();
-    virtual void SetFilterInfo(FilterInfo info);
+    virtual void SetCollisionFilterInfo(FilterInfo info);
 
     FilterInfo bhkNPCollisionObject_GetCollisionFilterInfo();
 };
@@ -1071,10 +1071,10 @@ struct GroupAssigner {
 // Sets the target's owner and replaces the group half of its filter word. Always returns 0.
 uint32_t GroupAssigner::Actor_lambda_c16cb036_operator_call(bhkNPCollisionObject* apColObj)
 {
-    apColObj->SetOwner(owner);
+    apColObj->CreateInstance(owner);
     FilterInfo colFilter = apColObj->bhkNPCollisionObject_GetCollisionFilterInfo();
     colFilter.group = group;
-    apColObj->SetFilterInfo(colFilter);
+    apColObj->SetCollisionFilterInfo(colFilter);
     return BSVisit::Continue;
 }
 }   // namespace ns_Actor_lambda_c16cb036_operator_call
@@ -1908,7 +1908,7 @@ struct MagicTarget
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect() throw();
     virtual void GetActiveEffectList();
-    virtual float notify(void* first, void* second, void* third);
+    virtual float CheckResistance(void* first, void* second, void* third);
 };
 
 class MagicItem;
@@ -1946,7 +1946,7 @@ int Actor_lambda_1f3cc53e_operator_call(void*, EffectHolder* arspEffect)
     float value = (float)duration + offset;
     void* arg48 = effect->arg48;
     (&effect->magnitude)[0] = value;
-    float notified = callback->notify(arg48, arg50, arg60);
+    float notified = callback->CheckResistance(arg48, arg50, arg60);
     ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(effect, notified, nullptr, nullptr);
     return BSContainer::Continue;
 }
@@ -11035,14 +11035,14 @@ public:
     virtual void VirtualFunction16();
     virtual void VirtualFunction17();
     virtual void VirtualFunction18();
-    virtual bool VirtualFunction19();
+    virtual bool IsPhysicsDrivenImpl();
 };
 
 // The lambda: stores the graph's answer and stops at the first graph that says yes.
 struct AskEachGraph {
     LocalForEachResult operator()(BShkbAnimationGraph* apGraph) const
     {
-        rbResult = apGraph->VirtualFunction19();
+        rbResult = apGraph->IsPhysicsDrivenImpl();
         return rbResult ? kStop : kContinue;
     }
     bool& rbResult;
@@ -11459,7 +11459,7 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual bool GetObject(RefCountedObject** out);
+    virtual bool GetAnimationGraphManagerImpl(RefCountedObject** out);
 };
 
 extern void BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941(RefCountedObject* object, void* target);
@@ -11468,7 +11468,7 @@ extern void BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941(RefCou
 void IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_45bbf941(ObjectSource* source, void* target)
 {
     RefCountedObject* object = 0;
-    if (source->GetObject(&object)) {
+    if (source->GetAnimationGraphManagerImpl(&object)) {
         BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941(object, target);
     }
     RefCountedObject* released = object;
@@ -12611,7 +12611,7 @@ struct TBO_InstanceData
     virtual void Attach();
     virtual void Detach();
     virtual void Refresh();
-    virtual EnchantmentList* GetEnchantments();
+    virtual EnchantmentList* GetEnchantmentArray();
 };
 
 TBO_InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* extraData);
@@ -12628,7 +12628,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_56ca07aa(TESForm* apForm,
         apData = ExtraDataList_GetInstanceData(apExtra);
     if (apData)
     {
-        EnchantmentList* list = apData->GetEnchantments();
+        EnchantmentList* list = apData->GetEnchantmentArray();
         if (list)
         {
             Enchantment** entry = list->GetIterator(0);
@@ -12681,7 +12681,7 @@ public:
     virtual void GetBlockBashData();
     virtual void DeleteBlockBashData();
     virtual void CreateBlockBashData();
-    virtual ItemList* GetItems();
+    virtual ItemList* GetEnchantmentArray();
 };
 
 void MagicItem_Preload(void* item);
@@ -12698,7 +12698,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_7ec0060f(TESForm* apForm,
             apData = ExtraDataList_GetInstanceData(apExtra);
         if (apData)
         {
-            ItemList* list = apData->GetItems();
+            ItemList* list = apData->GetEnchantmentArray();
             if (list)
             {
                 void** it = list->begin();
@@ -15022,7 +15022,7 @@ class Actor
 {
 public:
 	virtual void V00();
-	virtual void Visit(TESForm* apForm);
+	virtual void GetActorValue(TESForm* apForm);
 };
 
 class VisitorOwner
@@ -15050,7 +15050,7 @@ struct ActorFormLambda
 	void operator()(TESForm* apForm) const
 	{
 		if (apForm && (*piWanted == 10 || apForm->iTypeValue == *piWanted) && !apForm->IsExcluded())
-			(*ppOwner)->Visitor.Visit(apForm);
+			(*ppOwner)->Visitor.GetActorValue(apForm);
 	}
 
 	const int* piWanted;
@@ -20146,7 +20146,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual Node* v4();
+    virtual Node* IsNode();
 };
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_ff58aef5(NiAVObject* apAVObject, void** visitor)
@@ -20157,7 +20157,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_ff58aef5(NiAVObject* apAVObject, 
         if (casted) {
             BSClothExtraData_SetWorld(casted, *visitor);
         }
-        Node* node = apAVObject->v4();
+        Node* node = apAVObject->IsNode();
         if (node) {
             uint32_t icount = node->children.esize;
             for (uint32_t i = 0; i < icount && result != 1; ++i) {
@@ -20180,7 +20180,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -20204,7 +20204,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_770c739d(NiAVObject* apAVObject,
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             NiObjectNET_RemoveExtraData(pgeom, &BSDismember_BSShaderDismembermentExtraData_sTag);
-        } else if (Node* node = apAVObject->unk20()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -20230,11 +20230,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -20252,9 +20252,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_dd887424(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = Actor_lambda_dd887424_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

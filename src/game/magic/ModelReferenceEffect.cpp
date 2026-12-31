@@ -178,7 +178,7 @@ public:
     virtual void GetGoryVisuals();
     virtual void RemoveHitEffect();
     virtual void GetTargetReference();
-    virtual BGSArtObject* GetArtObject();
+    virtual BGSArtObject* GetHitEffectArt();
 };
 
 struct LocalBSFixedString
@@ -277,7 +277,7 @@ struct LocalModelReferenceEffect : ModelReferenceEffectBases
 
 LocalModelReferenceEffect::LocalModelReferenceEffect(ReferenceEffectController& arController) : ModelReferenceEffectBases(arController), uiFlags(0)
 {
-    pArtObject = arController.GetArtObject();
+    pArtObject = arController.GetHitEffectArt();
 }
 }   // namespace ns_ModelReferenceEffect_ctor_ReferenceEffectController
 

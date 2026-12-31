@@ -833,8 +833,8 @@ class ActorValueOwner
 {
 public:
     virtual void slot0();
-    virtual float GetValue(const ActorValueInfo* akInfo) const;
-    virtual float GetBaseValue(const ActorValueInfo* akInfo) const;
+    virtual float GetActorValue(const ActorValueInfo* akInfo) const;
+    virtual float GetPermanentActorValue(const ActorValueInfo* akInfo) const;
     virtual void GetBaseActorValue();
     virtual void SetBaseActorValue();
     virtual void ModBaseActorValue();
@@ -859,12 +859,12 @@ public:
 float AiFormulas::AVDeriveFatigueAPMax(const ActorValueOwner* apOwner, const ActorValueInfo&)
 {
     const ActorValueInfo* pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
-    float fBase = apOwner->GetBaseValue(pInfo);
+    float fBase = apOwner->GetPermanentActorValue(pInfo);
     pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
     float fMod = apOwner->GetModifier(1, pInfo);
     float fTotal = fMod + fBase;
     pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pFatigue;
-    float ffatigue = apOwner->GetValue(pInfo);
+    float ffatigue = apOwner->GetActorValue(pInfo);
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kAPMax, (Actor*)((char*)apOwner - 0x58), &ffatigue);
     float fMin = fFatigueAPMin_uValue_str * fTotal;
     float fResult = powf((fLethalFatigue_uValue_str - ffatigue) / fLethalFatigue_uValue_str, fFatigueAPCurve_uValue_str) * (fTotal - fMin) + fMin;
@@ -2241,7 +2241,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2253,7 +2253,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

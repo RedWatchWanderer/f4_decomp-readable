@@ -251,7 +251,7 @@ public:
     virtual void VirtualSlots48();
     virtual void VirtualSlots49();
     virtual void VirtualSlots50();
-    virtual TESObjectREFR* AsReference();
+    virtual TESObjectREFR* IsReference();
     virtual void VirtualSlots52();
     virtual void VirtualSlots53();
     virtual void VirtualSlots54();
@@ -440,7 +440,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
             uiResult = BGSSaveLoadInitialData::LoadInitialDataStruct(apFile, apLoadFormData->uiUncompressedSize ? apLoadFormData->uiDataSize : 0, einitialDataType, &refData);
             TESObjectREFR* pRef = 0;
             if (pForm) {
-                pRef = pForm->AsReference();
+                pRef = pForm->IsReference();
                 if (einitialDataType == INITIAL_DATA_CREATED
                     && (!pRef || pRef->IsFlagSet(5) || static_cast<TESForm*>(ResolveExtraOrBaseReferenceData(pRef))->iFormID != refData.iBaseFormID)) {
                     ClearForm(pForm);
@@ -517,7 +517,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
                     apOldFormIDMap->Swap(FormIDMap);
                 }
             } else {
-                TESObjectREFR* pRef = pForm->AsReference();
+                TESObjectREFR* pRef = pForm->IsReference();
                 if (pRef && !apLoadFormData->iChangeFlags.IsSet(25) && !pRef->GetPermanentlyPersistent()) {
                     NiPoint3 loc(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
                     NiPoint3 angle(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);

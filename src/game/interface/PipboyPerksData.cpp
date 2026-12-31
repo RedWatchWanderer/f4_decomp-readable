@@ -376,7 +376,7 @@ public:
     virtual void vfn10();
     virtual void vfn18();
     virtual void vfn20();
-    virtual void NotifyChanged();
+    virtual void OnValueChanged();
 
     uint64_t unk08;
     uint64_t pParentValue;
@@ -451,7 +451,7 @@ void PipboyPerksData::UpdatePerkChainRank(PipboyObject& arPerkChain, unsigned in
     if (found->uiValue != auiNewRank)
     {
         found->uiValue = auiNewRank;
-        found->NotifyChanged();
+        found->OnValueChanged();
     }
 }
 }   // namespace ns_PipboyPerksData_UpdatePerkChainRank

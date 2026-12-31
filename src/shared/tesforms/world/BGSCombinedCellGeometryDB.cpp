@@ -466,7 +466,7 @@ class NiRefObject
 {
 public:
     virtual void Unused0();
-    virtual void Destroy();                 // +8
+    virtual void DeleteThis();                 // +8
     volatile long refCount;                 // 0x08
 };
 
@@ -496,7 +496,7 @@ Handles* Handles::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operato
             _InterlockedIncrement(&newFirst->refCount);
         first = newFirst;
         if (oldFirst && AtomicDecrement(&oldFirst->refCount) == 0)
-            oldFirst->Destroy();
+            oldFirst->DeleteThis();
     }
     IOTask* oldSecond = second;
     IOTask* newSecond = arRhs->second;

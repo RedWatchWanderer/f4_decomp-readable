@@ -117,7 +117,7 @@ struct Object2
 struct Object3
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -144,7 +144,7 @@ void Object::CommandSummonedEffect_Start()
         Object3* sub = (Object3*)&value4->m20;
         if ((((_InterlockedExchangeAdd((long*)&sub->m8, -1)) - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
             return;
         }
     }

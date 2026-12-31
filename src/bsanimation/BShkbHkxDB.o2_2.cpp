@@ -262,7 +262,7 @@ public:
     virtual void* BlockAlloc(int32_t numBytes);
     virtual void BlockFree(void* block, int32_t numBytes);
     virtual void* BufAlloc(int32_t& numBytes);
-    virtual void BufFree(void* buffer, int32_t numBytes);
+    virtual void bufFree(void* buffer, int32_t numBytes);
 };
 
 // src: CommonLibF4 (RE/Havok/hkArray.h); a private stand-in until include/ has the type.
@@ -286,7 +286,7 @@ void hkArray::hkArrayBase_hkResource_clearAndDeallocate(hkMemoryAllocator& alloc
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
-        alloc.BufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(uint64_t));
+        alloc.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(uint64_t));
     _data = 0;
     _capacityAndFlags = kDontDeallocate;
 }
@@ -351,7 +351,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -373,7 +373,7 @@ void BufferStub::hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate(
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -465,7 +465,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, int64_t, uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t, int64_t, uint64_t) = 0;
 };
 
 uint64_t BShkbHkxDB_StreamAdaptor_read(uint64_t self, uint64_t apBuf, uint64_t aiBytes)
@@ -475,7 +475,7 @@ uint64_t BShkbHkxDB_StreamAdaptor_read(uint64_t self, uint64_t apBuf, uint64_t a
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xc);
     if (!((value2 & 1) != 0)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
-        reinterpret_cast<DispatchInterface_1e*>(value1)->Invoke(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))), reinterpret_cast<uintptr_t>(&outputValue1));
+        reinterpret_cast<DispatchInterface_1e*>(value1)->DoRead(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))), reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value5 = outputValue1;
         *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + value5);
         return value5;

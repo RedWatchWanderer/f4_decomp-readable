@@ -105,7 +105,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(unsigned __int64);
+	virtual void Free(unsigned __int64);
 };
 
 extern char Scaleform_Render_TextLayout_vftable[];
@@ -118,7 +118,7 @@ void Scaleform_Render_TextLayout_dtor(TextLayout* apThis)
 	apThis->p0 = Scaleform_Render_TextLayout_vftable;
 	Scaleform_Render_TextLayout_Clear();
 	unsigned __int64 u702 = apThis->u70;
-	Scaleform_Memory_pGlobalHeap->V12(u702);
+	Scaleform_Memory_pGlobalHeap->Free(u702);
 	Scaleform_RefCountImplCore_dtor(apThis);
 }
 }   // namespace ns_Scaleform_Render_TextLayout_dtor
@@ -140,7 +140,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -150,7 +150,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_TextLayout(void* apThis, unsig
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_TextLayout

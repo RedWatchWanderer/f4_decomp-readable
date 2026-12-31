@@ -6387,7 +6387,7 @@ extern "C" char MemoryManager_Instance_cbuffer[];
 class CombatInventoryItemMagic {
 public:
     virtual void slot00();
-    virtual void release();
+    virtual void DeleteThis();
     volatile long refCount; // +8
 };
 
@@ -6404,7 +6404,7 @@ void* CombatMagicCasterBoundItem_scalar_deleting_dtor(CombatMagicCaster* self, i
 
     CombatInventoryItemMagic* effect = self->effect;
     if (effect && _InterlockedDecrement(&effect->refCount) == 0)
-        effect->release();
+        effect->DeleteThis();
 
     CombatObjectBase_dtor(self);
 

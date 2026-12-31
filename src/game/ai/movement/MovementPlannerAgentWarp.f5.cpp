@@ -12,7 +12,7 @@ struct LocalSetting;
 struct SettingCollection
 {
 	virtual void Unk00();
-	virtual void AddSetting(LocalSetting* a_setting);  // 08
+	virtual void Add(LocalSetting* a_setting);  // 08
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // per-thread memory context id
@@ -28,7 +28,7 @@ void InitINISetting_fMinFailureDistance_Pathfinding()
 	uint32_t saved = etMemContextS;
 	etMemContextS = 0x63;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->AddSetting(&fMinFailureDistanceSC);
+	SettingT_INISettingCollection_pCollection->Add(&fMinFailureDistanceSC);
 	etMemContextS = saved;
 	atexit_atonexit(DestroyINISetting_fMinFailureDistance_Pathfinding);
 }

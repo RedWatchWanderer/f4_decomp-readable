@@ -187,7 +187,7 @@ struct Object {
     virtual void unkc0() = 0;
     virtual void unkc8() = 0;
     virtual void unkd0() = 0;
-    virtual void unkd8(Setup* setup, Object2* result) = 0;
+    virtual void buildMassProperties(Setup* setup, Object2* result) = 0;
 
     uint8_t unk08data[0x18];
     Holder* holder;
@@ -221,7 +221,7 @@ useDefault:
         input.unk00 = 0;
 
         Object2 result;
-        object->unkd8(&input, &result);
+        object->buildMassProperties(&input, &result);
         hkDiagonalizedMassProperties_unpack(&result, arg);
     }
 }

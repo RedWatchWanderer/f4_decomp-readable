@@ -40,7 +40,7 @@ class ButtonEvent
 public:
     virtual void Slot0();
     virtual void HasIDCode();
-    virtual const BSFixedString* GetUserEvent() const;
+    virtual const BSFixedString* QUserEvent() const;
 
     unsigned int device;            // 0x08
     unsigned int _DeviceID;             // 0x0C
@@ -167,7 +167,7 @@ void LoadingMenu::HandleEvent(const ButtonEvent* apEvent)
             new (&UserEvents_QXButton_XButtonStr) BSFixedString("XButton");
             atexit(atexit_UserEvents_QXButton_XButtonStr);
         }
-        if (apEvent->GetUserEvent()->pData == UserEvents_QXButton_XButtonStr.pData && apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f)
+        if (apEvent->QUserEvent()->pData == UserEvents_QXButton_XButtonStr.pData && apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f)
         {
             // Q14: the handle is read again through its address, as a resource handle does on every access.
             ModelEntry** ppEntry = &hForegroundModel;
@@ -188,7 +188,7 @@ void LoadingMenu::HandleEvent(const ButtonEvent* apEvent)
             new (&UserEvents_QLTrigger_LTriggerStr) BSFixedString("LTrigger");
             atexit(atexit_UserEvents_QLTrigger_LTriggerStr);
         }
-        if (apEvent->GetUserEvent()->pData == UserEvents_QLTrigger_LTriggerStr.pData && apEvent->fValue != 0.0f && apEvent->fHeldDownSecs >= 0.0f)
+        if (apEvent->QUserEvent()->pData == UserEvents_QLTrigger_LTriggerStr.pData && apEvent->fValue != 0.0f && apEvent->fHeldDownSecs >= 0.0f)
         {
             AdjustZoom(-fLoadingModel_TriggerZoomSpeed_uValue_str);
         }
@@ -203,7 +203,7 @@ void LoadingMenu::HandleEvent(const ButtonEvent* apEvent)
                 new (&UserEvents_QRTrigger_RTriggerStr) BSFixedString("RTrigger");
                 atexit(atexit_UserEvents_QRTrigger_RTriggerStr);
             }
-            if (apEvent->GetUserEvent()->pData == UserEvents_QRTrigger_RTriggerStr.pData && apEvent->fValue != 0.0f && apEvent->fHeldDownSecs >= 0.0f)
+            if (apEvent->QUserEvent()->pData == UserEvents_QRTrigger_RTriggerStr.pData && apEvent->fValue != 0.0f && apEvent->fHeldDownSecs >= 0.0f)
                 AdjustZoom(fLoadingModel_TriggerZoomSpeed_uValue_str);
         }
     }

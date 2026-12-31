@@ -11,55 +11,55 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 class DispatchInterface_26 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_34 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_42 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_50 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_5e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_76 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 
 uint64_t BSPathingFaceTarget_Write(uint64_t self, uint64_t arStream)
 {
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
-    reinterpret_cast<BSPathingStreamWrite*>(arStream)->Invoke(value2);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value2);
     const float value5 = *reinterpret_cast<const float*>(self + 0x10);
-    reinterpret_cast<DispatchInterface_26*>(arStream)->Invoke(value5);
+    reinterpret_cast<DispatchInterface_26*>(arStream)->DoWrite(value5);
     const float value8 = *reinterpret_cast<const float*>(self + 0x4);
-    reinterpret_cast<DispatchInterface_34*>(arStream)->Invoke(value8);
+    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value8);
     const float value11 = *reinterpret_cast<const float*>(self + 0x8);
-    reinterpret_cast<DispatchInterface_42*>(arStream)->Invoke(value11);
+    reinterpret_cast<DispatchInterface_42*>(arStream)->DoWrite(value11);
     const float value14 = *reinterpret_cast<const float*>(self + 0xc);
-    reinterpret_cast<DispatchInterface_50*>(arStream)->Invoke(value14);
+    reinterpret_cast<DispatchInterface_50*>(arStream)->DoWrite(value14);
     const float value17 = *reinterpret_cast<const float*>(self + 0x14);
-    reinterpret_cast<DispatchInterface_5e*>(arStream)->Invoke(value17);
+    reinterpret_cast<DispatchInterface_5e*>(arStream)->DoWrite(value17);
     const float value20 = *reinterpret_cast<const float*>(self + 0x18);
-    return reinterpret_cast<DispatchInterface_76*>(arStream)->Invoke(value20);
+    return reinterpret_cast<DispatchInterface_76*>(arStream)->DoWrite(value20);
 }
 
 // @f4 0x142534630  bspathfinding/BSPathingFaceTarget.cpp:40

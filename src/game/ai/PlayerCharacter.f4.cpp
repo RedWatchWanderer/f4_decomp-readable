@@ -14807,7 +14807,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual void Lookup(IndexedHandle& out);
+    virtual void GetAnimationGraphManagerImpl(IndexedHandle& out);
 };
 
 class TESObjectREFR
@@ -14838,7 +14838,7 @@ inline uint32_t GetIndex(const IndexedHandle& handle)
 bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR(TESObjectREFR* owner, void* arpEventSource, uint32_t auiGraph)
 {
     IndexedHandle handle;
-    owner->source.Lookup(handle);
+    owner->source.GetAnimationGraphManagerImpl(handle);
     return AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_BSTSmartPointer(&handle, auiGraph != 0xFFFFFFFF ? auiGraph : GetIndex(handle), arpEventSource);
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR
@@ -14899,7 +14899,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual void Lookup(IndexedHandle& out);
+    virtual void GetAnimationGraphManagerImpl(IndexedHandle& out);
 };
 
 class TESObjectREFR
@@ -14930,7 +14930,7 @@ inline uint32_t GetIndex(const IndexedHandle& handle)
 bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR(TESObjectREFR* owner, void* arpEventSource, uint32_t auiGraph)
 {
     IndexedHandle handle;
-    owner->source.Lookup(handle);
+    owner->source.GetAnimationGraphManagerImpl(handle);
     return AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_BSTSmartPointer(&handle, auiGraph != 0xFFFFFFFF ? auiGraph : GetIndex(handle), arpEventSource);
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR

@@ -41,7 +41,7 @@ struct SharedBlockRef {
 };
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    virtual uint32_t GetTypeId();
+    virtual uint32_t GetType();
     int32_t uiRefCount;
 };
 
@@ -57,7 +57,7 @@ bool PathBuilderOptimalLocation_BuildOptimalLocationPath(CountedRef* target, Sha
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestOptimalLocation(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
-    if (request.object != 0 && request.object->GetTypeId() == PathingRequestOptimalLocation_GetClassType()) {
+    if (request.object != 0 && request.object->GetType() == PathingRequestOptimalLocation_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)

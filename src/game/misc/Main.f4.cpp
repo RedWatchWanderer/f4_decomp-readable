@@ -3223,10 +3223,10 @@ struct Target
 {
     virtual void Release(uint32_t flags) = 0;
     virtual void unk08() = 0;
-    virtual float unk10() = 0;
-    virtual float unk18() = 0;
-    virtual float unk20() = 0;
-    virtual void unk28(Vec3* out) = 0;
+    virtual float GetAcceleration() = 0;
+    virtual float GetDeceleration() = 0;
+    virtual float GetAngleAcceleration() = 0;
+    virtual void GetRotationSpeedMult(Vec3* out) = 0;
 
     long refCount;
     uint32_t unk0c;
@@ -3315,10 +3315,10 @@ void ApplyPlayerFlyMountSpeedScaling(Source* aspMount, Holder* aspRequest)
     Target* target = aspRequest->link->target;
     TargetRef targetRef(target);
     Vec3 rotSpeedMult;
-    target->unk28(&rotSpeedMult);
-    float a = target->unk20();
-    float b = target->unk18();
-    float c = target->unk10();
+    target->GetRotationSpeedMult(&rotSpeedMult);
+    float a = target->GetAngleAcceleration();
+    float b = target->GetDeceleration();
+    float c = target->GetAcceleration();
     target->blend = blend;
     target->value24 = b;
     target->value20 = c;
@@ -3493,7 +3493,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk8b();
-    virtual TESNPC* GetNPC();
+    virtual TESNPC* Get3D();
     char pad8[0x18];
     BSHandleRefObject handleRef;
 };
@@ -3530,7 +3530,7 @@ BSContainer::ForEachResult Main_lambda_ac06c835_operator_call_lambda::Main_lambd
 {
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aActor, spactor);
-    *pbResult = spactor.m_pObject && spactor.m_pObject->GetNPC() && !spactor.m_pObject->GetNPC()->IsFlagSet();
+    *pbResult = spactor.m_pObject && spactor.m_pObject->Get3D() && !spactor.m_pObject->Get3D()->IsFlagSet();
     return *pbResult ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace ns_Main_lambda_ac06c835_operator_call

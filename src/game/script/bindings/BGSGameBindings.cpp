@@ -163,13 +163,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // BGSGameBindings_lambda_04a9f9a4_operator_call: notify the optional object, then report success.
 int BGSGameBindings_lambda_04a9f9a4_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -182,14 +182,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSGameBindings_lambda_04a9f9a4_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -600,7 +600,7 @@ struct IVirtualMachine {
     virtual void Slot58() {}
     virtual void Slot59() {}
     virtual void Slot60() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId) {}
+    virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId) {}
 };
 
 struct BSAwardsSystemUtility {
@@ -642,7 +642,7 @@ void GameScript_st_Game_AddAchievement(IVirtualMachine* apVM, unsigned int auiSt
     errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
     errorMessage.message = sbuffer;
     BSFixedString_ctor(&errorMessage.name);
-    apVM->LogError(&errorMessage, 0);
+    apVM->PostCachedErrorToLogger(&errorMessage, 0);
     BSFixedString_dtor(&errorMessage.name);
     BSScript_ICachedErrorMessage_dtor(&errorMessage);
     if (!TESDataHandler_CheckModsLoaded(BSTSingletonSDMBase_pinstanceS_TESDataHandler, true)) {
@@ -778,7 +778,7 @@ struct Object
     virtual void unk1c8();
     virtual void unk1d0();
     virtual void unk1d8();
-    virtual void unk1e0(void*, int, int);
+    virtual void PostCachedErrorToLogger(void*, int, int);
 };
 
 struct StackObj20
@@ -803,7 +803,7 @@ void GameScript_st_Game_Error(Object* apArg1, int auiStackID, void* apArg3, void
     tmp.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_vftable;
     tmp.m8 = &tmp2;
     BSFixedString_ctor(tmp3);
-    apArg1->unk1e0(&tmp, auiStackID, 2);
+    apArg1->PostCachedErrorToLogger(&tmp, auiStackID, 2);
     BSFixedString_dtor(tmp3);
     BSScript_ICachedErrorMessage_dtor(&tmp);
 }
@@ -927,7 +927,7 @@ public:
     virtual void Unk57();
     virtual void Unk58();
     virtual void Unk59();
-    virtual void Log(void* msg, uint32_t stackId, int severity);
+    virtual void PostCachedErrorToLogger(void* msg, uint32_t stackId, int severity);
 };
 
 }
@@ -946,7 +946,7 @@ void GameScript_st_Game_FastTravel(BSScript::Logger* apVM, uint32_t auiStackID, 
         return;
     }
     BSScript::Internal::CachedErrorMessageImpl<const char*> msg("Cannot fast-travel to a None object's location");
-    apVM->Log(&msg, auiStackID, 2);
+    apVM->PostCachedErrorToLogger(&msg, auiStackID, 2);
     BSFixedString_dtor(&msg.text);
     BSScript_ICachedErrorMessage_dtor(&msg);
 }
@@ -1039,7 +1039,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool IsCollectible();
+    virtual bool IsBoundObject();
 };
 
 
@@ -1056,7 +1056,7 @@ struct FormCollector {
 
 // Collects forms that qualify; always continues.
 uint32_t FormCollector::BGSGameBindings_lambda_81d0e461_operator_call(TESForm* apForm) {
-    if (apForm && apForm->IsCollectible()) {
+    if (apForm && apForm->IsBoundObject()) {
         FormCollection* target = collection;
         uint32_t index = target->base.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&target->allocator), target->allocator.capacity, sizeof(TESForm*));
         TESForm** slot = static_cast<TESForm**>(target->allocator.data) + index;
@@ -2066,7 +2066,7 @@ struct IVirtualMachine {
     virtual void Slot57() {}
     virtual void Slot58() {}
     virtual void Slot59() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+    virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
 struct ActorValueInfo {
@@ -2101,7 +2101,7 @@ void GameScript_st_Game_IncrementSkill(IVirtualMachine* apVM, unsigned int auiSt
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         errorMessage.message = "Cannot increment a None skill";
         BSFixedString_ctor(&errorMessage.name);
-        apVM->LogError(&errorMessage, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
         return;
@@ -2561,7 +2561,7 @@ struct IVirtualMachine {
     virtual void Slot57() {}
     virtual void Slot58() {}
     virtual void Slot59() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+    virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
 struct CachedErrorMessageBase {
@@ -2595,7 +2595,7 @@ int GameScript_st_Game_QueryStat(IVirtualMachine* apVM, unsigned int auiStackID,
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
         errorMessage.message = smessageBuffer;
         BSFixedString_ctor(&errorMessage.name);
-        apVM->LogError(&errorMessage, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
         return 0;
@@ -4698,13 +4698,13 @@ struct Wrapper
 struct IObjectHandlePolicy
 {
     virtual void slot_00();
-    virtual bool slot_08(uint32_t value, void* item);
+    virtual bool HandleIsType(uint32_t value, void* item);
     virtual void slot_10();
     virtual void slot_18();
     virtual void slot_20();
     virtual void slot_28();
-    virtual void* slot_30();
-    virtual void* slot_38(uint32_t size, void* owner);
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t size, void* owner);
 };
 
 struct Registry;
@@ -4724,7 +4724,7 @@ struct IVirtualMachine
     virtual void slot_48();
     virtual void slot_50();
     virtual void slot_58();
-    virtual bool slot_60(void* key, uint32_t* result);
+    virtual bool GetTypeIDForScriptObject(void* key, uint32_t* result);
     virtual void slot_68();
     virtual void slot_70();
     virtual void slot_78();
@@ -4765,7 +4765,7 @@ struct IVirtualMachine
     virtual void slot_190();
     virtual void slot_198();
     virtual void slot_1a0();
-    virtual Registry* slot_1a8();
+    virtual Registry* GetObjectBindPolicy();
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
@@ -4777,10 +4777,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameBindings(Wrapper* wrappe
         shared = wrapper->node->shared;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (arVM->slot_60(&shared->field_10, &value)) {
-        void* item = akHandlePolicy->slot_38(0x40, akCObj);
-        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
+    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
+        if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
         }
     }
     if (shared) {
@@ -4814,12 +4814,12 @@ struct Owner {
 
 struct IObjectHandlePolicy {
     virtual void Unk00();
-    virtual bool IsValidIndex(uint32_t index, void* item);  // 08
+    virtual bool HandleIsType(uint32_t index, void* item);  // 08
     virtual void Unk10();
     virtual void Unk18();
     virtual void Unk20();
     virtual void Unk28();
-    virtual void* GetEnd();                       // 30
+    virtual void* EmptyHandle();                       // 30
     virtual void* Find(void* key, void* value);   // 38
 };
 
@@ -4836,7 +4836,7 @@ struct Registry {
     virtual void Unk48();
     virtual void Unk50();
     virtual void Unk58();
-    virtual bool Lookup(BSFixedString* name, uint32_t* index);  // 60
+    virtual bool GetTypeIDForScriptObject(BSFixedString* name, uint32_t* index);  // 60
 };
 
 struct IVirtualMachine : Registry {
@@ -4850,7 +4850,7 @@ struct IVirtualMachine : Registry {
     virtual void Unk148(); virtual void Unk150(); virtual void Unk158(); virtual void Unk160();
     virtual void Unk168(); virtual void Unk170(); virtual void Unk178(); virtual void Unk180();
     virtual void Unk188(); virtual void Unk190(); virtual void Unk198(); virtual void Unk1A0();
-    virtual void* GetManager();  // 1A8
+    virtual void* GetObjectBindPolicy();  // 1A8
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
@@ -4863,10 +4863,10 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameBindings(Owner* owner, void* a
         object = owner->data->object;
         _InterlockedIncrement(&object->refCount);
     }
-    if (arVM->Lookup(&object->name, &index)) {
+    if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
         void* item = akHandlePolicy->Find(0, akCObj);
-        if (akHandlePolicy->IsValidIndex(index, item) || item == akHandlePolicy->GetEnd()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetManager(), owner, item);
+        if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
         }
     }
     if (object) {
@@ -5018,13 +5018,13 @@ struct Holder {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool v1(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
     virtual void v2();
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual void* v6();
-    virtual void* v7(uint32_t tag, void* key);
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t tag, void* key);
 };
 
 struct IVirtualMachine {
@@ -5040,7 +5040,7 @@ struct IVirtualMachine {
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool Resolve(const char* name, uint32_t* outId);
+    virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
         typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
@@ -5062,9 +5062,9 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->Resolve(sp->data, &id)) {
-        void* val = akHandlePolicy->v7(0x62, akCObj);
-        if (akHandlePolicy->v1(id, val) || val == akHandlePolicy->v6()) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
+        void* val = akHandlePolicy->GetHandleForObject(0x62, akCObj);
+        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -9542,7 +9542,7 @@ namespace BSScript
         virtual ~IObjectHandlePolicy();
         virtual bool HandleIsType(uint32_t type, uint64_t handle);
         virtual bool Unk02();
-        virtual bool IsHandleObjectAvailable(uint64_t handle);
+        virtual bool IsHandleLoaded(uint64_t handle);
         virtual void Unk04();
         virtual void Unk05();
         virtual void Unk06();
@@ -9586,7 +9586,7 @@ void* BSScript_TypeTraits_BGSCameraShot_ExtractFromVariable(const BSScript::Vari
             if (bound)
             {
                 uint64_t handle = bound->BSScript_Object_GetHandle();
-                if (BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(handle))
+                if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle))
                     return BSScript_Object_pHandlePolicy->GetObjectForHandle(0x63, handle);
             }
         }
@@ -13652,7 +13652,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -13664,7 +13664,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x62, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x62, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }
@@ -13682,7 +13682,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -13694,7 +13694,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x63, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x63, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }
@@ -13712,7 +13712,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -13724,7 +13724,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x5e, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x5e, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }
@@ -13742,7 +13742,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -13754,7 +13754,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x84, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x84, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }

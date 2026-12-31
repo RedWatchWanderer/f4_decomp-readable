@@ -247,7 +247,7 @@ public:
     virtual void Unknown20();
     virtual void Unknown28();
     virtual void Unknown30();
-    virtual void HandlePathUpdate(CombatPath* apPath);   // slot 7
+    virtual void Update(CombatPath* apPath);   // slot 7
 
     void* pUnknown08;
     CombatPathController* spNextController;   // 0x10
@@ -309,7 +309,7 @@ protected:
         while (pListener)
         {
             CombatPathController* pNext = pListener->spNextController;
-            pListener->HandlePathUpdate(this);
+            pListener->Update(this);
             pListener = pNext;
         }
     }
@@ -623,7 +623,7 @@ public:
     virtual void ReservedSlot24() = 0;
     virtual void ReservedSlot25() = 0;
     virtual void ReservedSlot26() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t BuildPath() = 0;
 };
 uint64_t CombatPath_SetState(uint64_t, uint32_t);
 
@@ -633,7 +633,7 @@ void CombatPath_Build(uint64_t self)
     if ((value1 - 5) <= 1) {
         return;
     }
-    const uint64_t callResult1 = reinterpret_cast<CombatPath*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<CombatPath*>(self)->BuildPath();
     CombatPath_SetState(self, (static_cast<uint8_t>(callResult1) != 0) ? 8 : 6);
     return;
 }
@@ -824,7 +824,7 @@ public:
     virtual void Init() {}
     virtual void Start() {}
     virtual void Update() {}
-    virtual void stop(void* path);
+    virtual void Finish(void* path);
     unsigned char pad_[8];
     CombatPathController* spNextController;
 };
@@ -868,7 +868,7 @@ void CombatPath::StopImmediate()
         while (controller)
         {
             CombatPathController* next = controller->spNextController;
-            controller->stop(this);
+            controller->Finish(this);
             controller = next;
         }
         NiPointer<Actor> pActor;
@@ -1224,7 +1224,7 @@ struct CombatPathController {
   virtual void v06();
   virtual void v07();
   virtual void v08();
-  virtual void Notify(CombatPath *obj);   // slot 9
+  virtual void Fail(CombatPath *obj);   // slot 9
   char pad08[8];
   CombatPathController *spNextController;       // 0x10
 };
@@ -1260,7 +1260,7 @@ void CombatPath::CombatPath_Fail() {
     eState = 6;
     for (CombatPathController *node = spPathController; node;) {
       CombatPathController *next = node->spNextController;
-      node->Notify(this);
+      node->Fail(this);
       node = next;
     }
     OwnerRef found;
@@ -1674,7 +1674,7 @@ class KeyedNode
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual uint32_t unk10();
+    virtual uint32_t GetObjectType();
 
     KeyedNode* field08;
     KeyedNode* next;
@@ -1695,7 +1695,7 @@ KeyedNode* CombatPath_GetPathController(KeyedOwner* owner, uint32_t auiType)
 {
     KeyedNode* pcurrentPathController = owner->head;
     while (pcurrentPathController != 0) {
-        if (pcurrentPathController->unk10() == auiType)
+        if (pcurrentPathController->GetObjectType() == auiType)
             break;
         pcurrentPathController = pcurrentPathController->next;
     }
@@ -2377,7 +2377,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t CombatPath_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
@@ -2401,7 +2401,7 @@ uint64_t CombatPath_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
             const uint32_t atomicValue1671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value));
             if (!(atomicValue1671 != 0)) {
                 const uint64_t value1731 = *reinterpret_cast<const uint64_t*>(value1401);
-                const uint64_t callResult1761 = reinterpret_cast<NiRefObject*>(value1401)->Invoke();
+                const uint64_t callResult1761 = reinterpret_cast<NiRefObject*>(value1401)->DeleteThis();
                 return callResult1761;
             } else {
                 return callResult1351;
@@ -2952,8 +2952,8 @@ public:
     virtual void Unused05();
     virtual void Unused06();
     virtual void Unused07();
-    virtual void RemovePath(CombatPath* pPath);   // +0x40
-    virtual void AddPath(CombatPath* pPath);      // +0x48
+    virtual void Finish(CombatPath* pPath);   // +0x40
+    virtual void Fail(CombatPath* pPath);      // +0x48
     void* m_pUnk08;                               // +0x08
     CombatPathController* m_pNext;                // +0x10
 };
@@ -3039,7 +3039,7 @@ void CombatPath::SetState(STATE aeState)
             CombatPathController* pController = spPathController;
             while (pController) {
                 CombatPathController* pNext = pController->m_pNext;
-                pController->RemovePath(this);
+                pController->Finish(this);
                 pController = pNext;
             }
         }
@@ -3049,7 +3049,7 @@ void CombatPath::SetState(STATE aeState)
             CombatPathController* pController = spPathController;
             while (pController) {
                 CombatPathController* pNext = pController->m_pNext;
-                pController->AddPath(this);
+                pController->Fail(this);
                 pController = pNext;
             }
         }
@@ -3259,7 +3259,7 @@ struct BSPathingRequest
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11(BSPathingSolution**);
+    virtual void FinishedPath(BSPathingSolution**);
     virtual void vf12();
     virtual void vf13(int);
     long refCount;
@@ -3324,7 +3324,7 @@ bool CombatPathRequestStraightPath::Build(CombatPath* apPath)
     {
         _InterlockedIncrement((long*)&sppath->refCount);
     }
-    this->request->vf11(&sppath);
+    this->request->FinishedPath(&sppath);
     this->request->vf13(0);
     BSPathingRequest* req = this->request;
     if (req)
@@ -3972,12 +3972,12 @@ public:
     virtual void ReservedSlot14() = 0;
     virtual void ReservedSlot15() = 0;
     virtual void ReservedSlot16() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRequest() = 0;
 };
 
 uint64_t CombatPathDestinationNone_SetupRequest(uint64_t self, uint64_t apPath)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_a*>(apPath)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_a*>(apPath)->GetRequest();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x144);
     if ((static_cast<uint8_t>((value3 >> 1)) & 1) != 0) {
         return callResult1;
@@ -4032,7 +4032,7 @@ public:
     virtual void Unk_0E();
     virtual void Unk_0F();
     virtual void Unk_10();
-    virtual ActorProcess* GetProcess();
+    virtual ActorProcess* GetRequest();
 };
 
 struct CombatPathDestinationLocation;
@@ -4049,7 +4049,7 @@ struct CombatPathDestinationLocation
 
 void CombatPathDestinationLocation::CombatPathDestinationLocation_SetupRequest(CombatPath* apPath)
 {
-    ActorProcess* prequest = apPath->GetProcess();
+    ActorProcess* prequest = apPath->GetRequest();
     ProcessBlock built;
     ProcessBlock* source = Pathing_MakePathingLocation_BGSWorldLocation(BSTSingletonSDMBase_pinstanceS_Pathing, &built, this);
     unsigned char flags = prequest->blockFlags;
@@ -4155,7 +4155,7 @@ struct CombatPath
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    virtual Object2* vf17();
+    virtual Object2* GetRequest();
 };
 
 struct Object2
@@ -4192,7 +4192,7 @@ void CombatPathDestinationLocations::SetupRequest(CombatPath* apPath)
 {
     unsigned char tmp[48];
     unsigned char tmp2[48];
-    Object2* result = apPath->vf17();
+    Object2* result = apPath->GetRequest();
     if ((((uint8_t)(result->m144 >> 1) & 1)) == 0)
     {
         void* value3 = 0;
@@ -6275,7 +6275,7 @@ struct CombatPathController {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void s8(__int64);
+    virtual void Finish(__int64);
 };
 struct NiRefObject {
     virtual void s0();
@@ -6392,7 +6392,7 @@ __int64 CombatAnimatedPath_Update(__int64 self)
                 v1078 = (__int64)(*(__int64*)((char*)(v1077)));
                 v1079 = (__int64)(*(__int64*)((char*)(v1077) + 16));
                 v1080 = (__int64)(v1009);
-                ((CombatPathController*)(v1077))->s8((__int64)(v1080));
+                ((CombatPathController*)(v1077))->Finish((__int64)(v1080));
                 v1077 = (__int64)(v1079);
             } while (v1079 != (__int64)0);
         }
@@ -6615,12 +6615,12 @@ struct CombatPathController
     virtual void unknown028();
     virtual void unknown030();
     virtual void unknown038();
-    virtual void unknown040(void* value);
+    virtual void Finish(void* value);
 };
 
 int CombatPath_lambda_46fd67cf_operator_call(void* const& value, CombatPathController* apPathController)
 {
-    apPathController->unknown040(value);
+    apPathController->Finish(value);
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatPath_lambda_46fd67cf_operator_call
@@ -6646,14 +6646,14 @@ struct CombatPathController
     virtual void V6();
     virtual void V7();
     virtual void V8();
-    virtual void Method(void* value);   // slot 9
+    virtual void Fail(void* value);   // slot 9
 };
 
 // src: reasoned name — forwards the source value to the target and reports
 // success.
 int32_t CombatPath_lambda_fedd8e83_operator_call(Source* source, CombatPathController* apPathController)
 {
-    apPathController->Method(source->m_pValue);
+    apPathController->Fail(source->m_pValue);
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatPath_lambda_fedd8e83_operator_call
@@ -6667,12 +6667,12 @@ struct Caller
     virtual void unknown018();
     virtual void unknown020();
     virtual void unknown028();
-    virtual void unknown030(void* value);
+    virtual void Start(void* value);
 };
 
 int CombatPath_lambda_5bf1a0fa_operator_call(void* const& value, Caller* apPathController)
 {
-    apPathController->unknown030(value);
+    apPathController->Start(value);
     return 1;
 }
 
@@ -6687,12 +6687,12 @@ struct CombatPathController
     virtual void unknown020();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038(void* value);
+    virtual void Update(void* value);
 };
 
 int CombatPath_lambda_dbde230e_operator_call(void* const& source, CombatPathController* apPathController)
 {
-    apPathController->unknown038(source);
+    apPathController->Update(source);
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatPath_lambda_dbde230e_operator_call
@@ -7060,7 +7060,7 @@ public:
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
-    virtual void unk40(void* arg);
+    virtual void Finish(void* arg);
 
     uint8_t field08[0x8];
     CombatPathController* spNextController;
@@ -7075,7 +7075,7 @@ void CombatPath::ForEachPathController(void** arFunctor)
     do
     {
         pnextPathController = pcurrentPathController->spNextController;
-        pcurrentPathController->unk40(*arFunctor);
+        pcurrentPathController->Finish(*arFunctor);
         pcurrentPathController = pnextPathController;
     } while (pcurrentPathController != 0);
 }

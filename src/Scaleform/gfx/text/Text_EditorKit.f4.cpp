@@ -1372,7 +1372,7 @@ namespace Scaleform
         virtual void unknown048() = 0;
         virtual void unknown050() = 0;
         virtual void* unknown058(void*, size_t) = 0;
-        virtual void unknown060(void*) = 0;
+        virtual void Free(void*) = 0;
     };
 
     // The library's global heap pointer has no name in the shared map.
@@ -1428,7 +1428,7 @@ namespace Scaleform
             void Release()
             {
                 if ((AtomicOps<long>::ExchangeAdd_NoSync(&RefCount, -1) - 1) == 0)
-                    Scaleform_Memory_pGlobalHeap->unknown060(this);
+                    Scaleform_Memory_pGlobalHeap->Free(this);
             }
         };
 

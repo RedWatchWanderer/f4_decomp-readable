@@ -201,7 +201,7 @@ public:
 	virtual void V1();
 	virtual void V2();
 	virtual void V3();
-	virtual void V4(void*);
+	virtual void DoRead(void*);
 };
 
 void PathingRequest_Read();
@@ -211,7 +211,7 @@ void PathingRequestClosestGoal_Read(PathingRequestClosestGoal* apThis, BSPathing
 {
 	PathingRequest_Read();
 	BSPathingStream_Trait_Read_BSPathingLocation(&arStream, &apThis->k140);
-	arStream.V4(&apThis->k158);
+	arStream.DoRead(&apThis->k158);
 }
 }   // namespace ns_PathingRequestClosestGoal_Read
 
@@ -1369,7 +1369,7 @@ struct BSPathingStreamRead {
     virtual void slot1();                     // +0x08
     virtual void slot2();                     // +0x10
     virtual void slot3();                     // +0x18
-    virtual void GetCount(uint32_t* pCount);  // +0x20
+    virtual void DoRead(uint32_t* pCount);  // +0x20
 };
 
 // One 0x30-byte entry.  src: reasoned name
@@ -1391,7 +1391,7 @@ extern "C" void BSPathingLocation_Read(Entry* pEntry, BSPathingStreamRead* pSour
 bool BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead* pSource, EntryArray* arRetVal)
 {
     uint32_t isize;
-    pSource->GetCount(&isize);
+    pSource->DoRead(&isize);
 
     BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
 

@@ -169,7 +169,7 @@ namespace ns_MovementMessagePlayIdle_Read {
 class BSPathingStreamRead
 {
 public:
-    virtual void ReadPointer(void* value); // slot 0
+    virtual void DoRead(void* value); // slot 0
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -181,10 +181,10 @@ public:
     virtual void Unk09();
     virtual void Unk10();
     virtual void Unk11();
-    virtual void ReadUInt32(uint32_t* value); // slot 12
+    virtual void DoReadNumericID(uint32_t* value); // slot 12
     virtual void DoReadPathingRequest();
     virtual void DoReadPathingSolution();
-    virtual void ReadFloat(float* value);     // slot 15
+    virtual void DoReadPlayIdleResult(float* value);     // slot 15
 };
 
 void MovementCorrection_Read(void* message, BSPathingStreamRead* stream); // loads the base message
@@ -211,10 +211,10 @@ public:
 void MovementMessagePlayIdle::Load(BSPathingStreamRead* arStream)
 {
     IdleFormID = 0;
-    arStream->ReadUInt32(&IdleFormID);
+    arStream->DoReadNumericID(&IdleFormID);
     MovementCorrection_Read(base, arStream);
-    arStream->ReadFloat(&unkA8);
-    arStream->ReadPointer(&idle);
+    arStream->DoReadPlayIdleResult(&unkA8);
+    arStream->DoRead(&idle);
 }
 }   // namespace ns_MovementMessagePlayIdle_Read
 

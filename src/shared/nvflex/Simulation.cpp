@@ -1908,7 +1908,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_78 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NVFlex_Simulation_Instance_operator_assign(uint64_t arg1, uint64_t arg2)
@@ -1946,7 +1946,7 @@ uint64_t NVFlex_Simulation_Instance_operator_assign(uint64_t arg1, uint64_t arg2
             const uint32_t atomicValue1111 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value801)->value));
             if (!(atomicValue1111 != 0)) {
                 const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(value801);
-                reinterpret_cast<DispatchInterface_78*>(value801)->Invoke();
+                reinterpret_cast<DispatchInterface_78*>(value801)->DeleteThis();
             }
         }
     }
@@ -4011,7 +4011,7 @@ struct PreferenceCollectionStorage
 {
     virtual void Slot0();
     virtual void Add();
-    virtual void Register(PreferenceSettingStorage* setting);
+    virtual void Remove(PreferenceSettingStorage* setting);
 };
 
 extern const void* SettingT_INIPrefSettingCollection_vftable[];
@@ -4025,7 +4025,7 @@ void RegisterStaticPreferenceSetting()
 {
     NVFlex_iMaxNeighbors1.vtable = SettingT_INIPrefSettingCollection_vftable;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->Register(&NVFlex_iMaxNeighbors1);
+    SettingT_INIPrefSettingCollection_pCollection->Remove(&NVFlex_iMaxNeighbors1);
     Setting_dtor(&NVFlex_iMaxNeighbors1);
 }
 }   // namespace ns_atexit_NVFlex_iMaxNeighbors1

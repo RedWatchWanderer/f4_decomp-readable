@@ -30,7 +30,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INIPrefSettingCollection_pCollection;
@@ -46,7 +46,7 @@ int init_fHUDOpacity()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INIPrefSettingCollection_InitCollection();
-	SettingT_INIPrefSettingCollection_pCollection->Register(&fHUDOpacity);
+	SettingT_INIPrefSettingCollection_pCollection->Add(&fHUDOpacity);
 	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fHUDOpacity);
 }

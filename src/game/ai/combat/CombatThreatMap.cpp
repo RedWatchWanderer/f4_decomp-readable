@@ -698,7 +698,7 @@ public:
     virtual void Unk0A8();
     virtual void Unk0A9();
     virtual void Unk0AA();
-    virtual void Unk0AB();    virtual void Handle(void* data); // 0x560
+    virtual void Unk0AB();    virtual void GetLinearVelocity(void* data); // 0x560
 };
 
 // Reasoned: hands this object's data (0x5c) to the target.
@@ -712,7 +712,7 @@ struct CombatThreat_CalculateCachedLinearVelocity_Owner
 
 void CombatThreat_CalculateCachedLinearVelocity_Owner::CombatThreat_CalculateCachedLinearVelocity(CombatThreat_CalculateCachedLinearVelocity_Target* target)
 {
-    target->Handle(data);
+    target->GetLinearVelocity(data);
 }
 
 // @f4 0x1410a76d0  game/ai/combat/CombatThreatMap.cpp:381
@@ -4973,7 +4973,7 @@ void CombatThreatMap::CombatThreatMap_ForEachThreat_lambda_d01f0cae(void* arFunc
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap {
 struct CombatThreat {
     virtual void unk00();
-    virtual void Destroy();
+    virtual void DeleteThis();
 
     uint32_t m_uiRefCount;
 };
@@ -5021,7 +5021,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_Co
                 _InterlockedIncrement((long*)&incoming->m_uiRefCount);
             *aValue = incoming;
             if (current && _InterlockedDecrement((long*)&current->m_uiRefCount) == 0)
-                current->Destroy();
+                current->DeleteThis();
         }
     }
 
@@ -6115,7 +6115,7 @@ ValuePointerValueac5d0& ValuePointerValueac5d0::BSTScatterTableEntry_operator_as
 // @f4 0x1410ac6d0  bscore/BSTScatterTable.h:137
 struct RefCountedObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     long refCount;
 };
@@ -6137,7 +6137,7 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CombatTh
         holder->object = incoming;
         if (current != 0) {
             if (_InterlockedDecrement(&current->refCount) == 0) {
-                current->unk08();
+                current->DeleteThis();
             }
         }
     }

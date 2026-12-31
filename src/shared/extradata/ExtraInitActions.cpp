@@ -792,14 +792,14 @@ struct I {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3(void*);
+    virtual void SaveGame(void*);
 };
 struct Holder { void* ptr; };
 
 bool ExtraInitActions_lambda_6acc13bd_operator_call(Holder* a, I* arAction)
 {
     void* x = **(void***)a;
-    arAction->vf3(x);
+    arAction->SaveGame(x);
     return true;
 }
 
@@ -933,7 +933,7 @@ struct InitActionI
 	virtual void Unk00();
 	virtual void OnInit();
 	virtual void OnDetach();
-	virtual void Notify(void* a_data);
+	virtual void SaveGame(void* a_data);
 
 	InitActionI* upNext;  // 08
     void ForEach(EventPayload** a_event);
@@ -942,7 +942,7 @@ struct InitActionI
 void InitActionI::ForEach(EventPayload** arFunc)
 {
 	for (InitActionI* paction = this; paction; paction = paction->upNext)
-		paction->Notify((*arFunc)->data);
+		paction->SaveGame((*arFunc)->data);
 }
 }   // namespace ns_InitActionI_ForEach_lambda_6acc13bd
 

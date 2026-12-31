@@ -1380,8 +1380,8 @@ public:
     virtual void GetRQCacheInterface();
     virtual void GetRQProcessor();
     virtual void GetRenderSync();
-    virtual void Read(uint32_t id, void* data, void** a, void** b, void** c, int flag);     // 0x210
-    virtual int Count(Primitive* source);                                  // 0x218
+    virtual void MapVertexFormat(uint32_t id, void* data, void** a, void** b, void** c, int flag);     // 0x210
+    virtual int GetMaximumBatchCount(Primitive* source);                                  // 0x218
 };
 
 struct PrimitivePrepareBuffer
@@ -1416,8 +1416,8 @@ void PrimitivePrepareBuffer::Scaleform_Render_PrimitivePrepareBuffer_StartPrimit
     data = p->info->data;
     if (data)
     {
-        hal->Read(p->info->Data_Type, data, &a, &b, &c, 0);
-        count = reader->Count(p);
+        hal->MapVertexFormat(p->info->Data_Type, data, &a, &b, &c, 0);
+        count = reader->GetMaximumBatchCount(p);
     }
     else
     {

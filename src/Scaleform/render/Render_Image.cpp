@@ -249,14 +249,14 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_Image_ctor {
 struct Image
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void AddRef();
 };
 
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_Image_ctor(ObjectSlot* slot, Image* pobj)
 {
     if (pobj)
-        pobj->unknown008();
+        pobj->AddRef();
     slot->object = pobj;
     return slot;
 }
@@ -376,7 +376,7 @@ struct MemoryHeap {
     virtual void Unk_09();
     virtual void Unk_0A();
     virtual void Unk_0B();
-    virtual void Unk_0C(__int64);
+    virtual void Free(__int64);
 };
 typedef void (*Callback)(__int64);
 
@@ -395,7 +395,7 @@ void Scaleform_Render_Image_dtor(__int64 obj)
     }
     __int64 value = *(__int64*)(obj + 0x20);
     if (value != 0) {
-        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0C(value);
+        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(value);
     }
     Scaleform_RefCountImplCore_dtor(obj);
 }
@@ -416,7 +416,7 @@ struct Image
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void Release();
 };
 
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -425,7 +425,7 @@ void Scaleform_Render_ImageUpdate_dtor(ImageUpdate* apArg1)
 {
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2();
+        apArg1->pImage->Release();
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -481,7 +481,7 @@ struct MemoryHeap
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void deallocate(void* ptr) = 0;
+    virtual void Free(void* ptr) = 0;
 };
 
 struct RefCounter
@@ -534,7 +534,7 @@ RawImage* Scaleform_Render_RawImage_dtor(RawImage* object)
     if (flags & 2) {
         void* oldData = object->data;
         object->flags = flags & 0xFD;
-        Scaleform_Memory_pGlobalHeap->deallocate(oldData);
+        Scaleform_Memory_pGlobalHeap->Free(oldData);
     }
 
     object->data = &object->inlineData;
@@ -542,7 +542,7 @@ RawImage* Scaleform_Render_RawImage_dtor(RawImage* object)
     RefCounter* counter = (&object->counter)[0];
     if (counter != 0) {
         if (_InterlockedDecrement(&counter->refCount) == 0)
-            Scaleform_Memory_pGlobalHeap->deallocate(counter);
+            Scaleform_Memory_pGlobalHeap->Free(counter);
     }
 
     Texture* previous = 0;
@@ -556,7 +556,7 @@ RawImage* Scaleform_Render_RawImage_dtor(RawImage* object)
 
     void* extra = object->unk20;
     if (extra != 0)
-        Scaleform_Memory_pGlobalHeap->deallocate(extra);
+        Scaleform_Memory_pGlobalHeap->Free(extra);
 
     return Scaleform_RefCountImplCore_dtor(object);
 }
@@ -577,7 +577,7 @@ struct MemoryHeap {
     virtual void Unk_09();
     virtual void Unk_0A();
     virtual void Unk_0B();
-    virtual void Unk_0C(__int64);
+    virtual void Free(__int64);
 };
 typedef void (*Callback)(__int64);
 
@@ -596,7 +596,7 @@ void Scaleform_Render_TextureImage_dtor(__int64 obj)
     }
     __int64 value = *(__int64*)(obj + 0x20);
     if (value != 0) {
-        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0C(value);
+        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(value);
     }
     Scaleform_RefCountImplCore_dtor(obj);
 }
@@ -648,7 +648,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -657,7 +657,7 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_72_operator_new(void*
 {
     int tmp;
     tmp = 0x48;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_72_operator_new
 
@@ -726,7 +726,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(RefObject* obj);
+    virtual void Free(RefObject* obj);
 };
 
 extern LocalObject* Scaleform_Memory_pGlobalHeap;
@@ -738,7 +738,7 @@ RefObject** Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_Render_Image(
 
     RefObject* old = *slot;
     if (old != 0 && _InterlockedDecrement(&old->refCount) == 0)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(old);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(old);
 
     *slot = psrc;
     return slot;
@@ -1567,7 +1567,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1578,7 +1578,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_72(void* 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1640,7 +1640,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1655,7 +1655,7 @@ void* Scaleform_Render_ImageUpdate_scalar_deleting_dtor(ImageUpdate* apArg1, int
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1702,7 +1702,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1713,7 +1713,7 @@ void* Scaleform_Render_RawImage_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_Render_RawImage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1772,7 +1772,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1783,7 +1783,7 @@ void* Scaleform_Render_SubImage_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_Render_SubImage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1807,7 +1807,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1818,7 +1818,7 @@ void* Scaleform_Render_TextureManager_scalar_deleting_dtor(void* apArg1, int apA
     Scaleform_Render_TextureManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2094,7 +2094,7 @@ struct TextureManager : FieldBase
     virtual void unknown028();
     virtual void unknown030();
     virtual void unknown038();
-    virtual void unknown040();
+    virtual void ProcessQueues();
     Child* child;
 };
 
@@ -2103,7 +2103,7 @@ struct TextureManager : FieldBase
 
 void Scaleform_Render_TextureManager_BeginFrame(Scaleform::Render::TextureManager* object)
 {
-    object->unknown040();
+    object->ProcessQueues();
     Scaleform::Render::Child* child = object->child;
     if (child != NULL)
         child->unknown008();
@@ -2185,7 +2185,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -2206,7 +2206,7 @@ void Scaleform_ArrayBase_Clear_TextureFormat(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -2290,7 +2290,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2299,7 +2299,7 @@ void Scaleform_Ptr_Scaleform_Render_Palette_Clear(Owner* owner)
 {
     RefCountedBlock* block = owner->block;
     if (block != 0 && _InterlockedDecrement(&block->refCount) == 0)
-        Scaleform_Memory_pGlobalHeap->unk60(block);
+        Scaleform_Memory_pGlobalHeap->Free(block);
     owner->block = 0;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_Clear
@@ -2338,7 +2338,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 struct Palette
@@ -2363,7 +2363,7 @@ void ImageData::Clear()
     {
         void* value = m10;
         m8 = m8 & 0xfd;
-        Scaleform_Memory_pGlobalHeap->vf12(value);
+        Scaleform_Memory_pGlobalHeap->Free(value);
     }
     m8 &= -5;
     m0 = 0;
@@ -2375,7 +2375,7 @@ void ImageData::Clear()
         void* value3 = m18;
         if (_InterlockedDecrement((long*)&m18->m0) == 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(value3);
+            Scaleform_Memory_pGlobalHeap->Free(value3);
         }
     }
     m18 = 0;
@@ -2966,13 +2966,13 @@ struct TextureManager
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void ProcessQueues();
 };
 
 
 void Scaleform_Render_TextureManager_ServiceCommand_Execute(ServiceCommand* apArg1)
 {
-    apArg1->pManager->vf8();
+    apArg1->pManager->ProcessQueues();
 }
 }   // namespace ns_Scaleform_Render_TextureManager_ServiceCommand_Execute
 
@@ -2994,14 +2994,14 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AllocatorBaseLH_72_Free(void* p)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(p);
+    Scaleform_Memory_pGlobalHeap->Free(p);
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_72_Free
 
@@ -5830,7 +5830,7 @@ struct TextureManager
     virtual void unk12() = 0;
     virtual void unk13() = 0;
     virtual void unk14() = 0;
-    virtual void* resolve(Texture* source, uint32_t arg2, uint32_t arg3) = 0;
+    virtual void* mapTexture(Texture* source, uint32_t arg2, uint32_t arg3) = 0;
 };
 
 struct TextureManagerLocks
@@ -5847,7 +5847,7 @@ struct Texture
     virtual void unk02() = 0;
     virtual void unk03() = 0;
     virtual void unk04() = 0;
-    virtual uint32_t getStatus() = 0;
+    virtual uint32_t GetImageFormat() = 0;
 
     uint8_t unk08[0x18];
     TextureManagerLocks* provider;
@@ -5885,14 +5885,14 @@ bool Scaleform_Render_Texture_Map(Texture* source, ImageData* pdata, uint32_t mi
     else
         resolver = 0;
 
-    void* result = resolver->resolve(source, mipLevel, value);
+    void* result = resolver->mapTexture(source, mipLevel, value);
     if (!result)
         return false;
 
     MappedTextureBase* detail = source->detail;
     ImagePlane* payload = detail->payload;
     uint32_t kind = detail->kind;
-    uint32_t status = source->getStatus();
+    uint32_t status = source->GetImageFormat();
 
     Scaleform_Render_ImageData_Clear(pdata);
 
@@ -6114,8 +6114,8 @@ struct TextureManager
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
+    virtual void processTextureKillList();
+    virtual void processInitTextures();
     uint8_t pad8[0x40];
     TextureManagerLocks* m48; // +0x48
     unsigned char m50; // +0x50
@@ -6135,8 +6135,8 @@ void Scaleform_Render_TextureManager_ProcessQueues(TextureManager* apArg1)
 {
     TextureManagerLocks* value = apArg1->m48;
     Scaleform_Mutex_DoLock(&apArg1->m48->m40);
-    apArg1->vf16();
-    apArg1->vf17();
+    apArg1->processTextureKillList();
+    apArg1->processInitTextures();
     Scaleform_Render_ImageUpdateQueue_ProcessUpdates(&apArg1->m50, apArg1);
     Scaleform_Mutex_Unlock(&value->m40);
 }
@@ -7674,7 +7674,7 @@ struct TextureManager
     virtual void unk98();
     virtual void unka0();
     virtual void unka8();
-    virtual void unkb0(Texture* handler, bool flag);
+    virtual void unmapTexture(Texture* handler, bool flag);
 };
 
 struct TextureManagerLocks
@@ -7710,7 +7710,7 @@ bool Scaleform_Render_Texture_Unmap(Texture* handler)
     else
         dispatcher = 0;
 
-    dispatcher->unkb0(handler, true);
+    dispatcher->unmapTexture(handler, true);
     return true;
 }
 }   // namespace ns_Scaleform_Render_Texture_Unmap
@@ -7742,13 +7742,13 @@ struct Texture
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14();
+    virtual void Unmap();
 };
 
 
 void Scaleform_Render_TextureImage_Unmap(TextureImage* apArg1)
 {
-    apArg1->pTexture->vf14();
+    apArg1->pTexture->Unmap();
 }
 }   // namespace ns_Scaleform_Render_TextureImage_Unmap
 
@@ -8235,7 +8235,7 @@ void ImageData::freePlanes()
 // @f4 0x14213d8d0  Scaleform/render/Render_Image.cpp:1699
 struct Item {
     virtual void unk00();
-    virtual int unk08();
+    virtual int GetImageFormat();
 };
 
 struct ItemList {
@@ -8252,7 +8252,7 @@ Item* Scaleform_Render_TextureManager_getTextureFormat(ItemList* list, int id)
         do
         {
             Item* item = list->items[index];
-            if (item != 0 && item->unk08() == id)
+            if (item != 0 && item->GetImageFormat() == id)
                 return list->items[index];
             ++index;
         } while (index < list->count);
@@ -8394,7 +8394,7 @@ public:
     virtual int      Reserved1() { return 0; }
     virtual int      Reserved2() { return 0; }
     virtual int      GetImageType() const { return 0; }
-    virtual unsigned GetFormatNoConv() const { return 0; }
+    virtual unsigned GetFormat() const { return 0; }
 };
 
 class TextureManager
@@ -8428,7 +8428,7 @@ const TextureFormat* TextureManager::precreateTexture(unsigned format, unsigned 
 {
     if (pimage)
     {
-        if ((format & ImageFormat_Mask) != (pimage->GetFormatNoConv() & ImageFormat_Mask))
+        if ((format & ImageFormat_Mask) != (pimage->GetFormat() & ImageFormat_Mask))
             return 0;
         if ((pimage->GetImageType() == Type_ImageBase_Value) && !(use & ImageUse_InitOnly))
             return 0;

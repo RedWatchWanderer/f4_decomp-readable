@@ -268,7 +268,7 @@ struct NiAVObject {
     virtual void VirtualSlot54();
     virtual void VirtualSlot55();
     virtual void VirtualSlot56();
-    virtual void VirtualSlot57(NiCullingProcess* cullingProcess);
+    virtual void OnVisible(NiCullingProcess* cullingProcess);
     uint8_t unknownPrefix[0x100];
     uint64_t flags;
 };
@@ -290,7 +290,7 @@ void NiCullingProcess_Process(NiCullingProcess* cullingProcess, NiAVObject* pkOb
             return NiCullingProcess_DoCulling(cullingProcess, pkObject);
         }
     }
-    pkObject->VirtualSlot57(cullingProcess);
+    pkObject->OnVisible(cullingProcess);
 }
 }   // namespace ns_NiCullingProcess_Process
 

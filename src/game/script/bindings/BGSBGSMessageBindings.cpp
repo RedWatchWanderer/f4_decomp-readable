@@ -103,14 +103,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSBGSMessageBindings_lambda_b36daa5a_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -163,7 +163,7 @@ public:
     virtual void Unk_04();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual void* GetEntry(unsigned int a_id, const char* a_name);
+    virtual void* RegisterObjectType(unsigned int a_id, const char* a_name);
 };
 
 struct NamedEntrySourceRef
@@ -175,7 +175,7 @@ struct NamedEntrySourceRef
 
 void* NamedEntrySourceRef::GameScript_BindBGSMessageTypeToScript()
 {
-    return source->GetEntry(0x6c, "Message");
+    return source->RegisterObjectType(0x6c, "Message");
 }
 
 // @f4 0x1413af660  game/script/bindings/BGSBGSMessageBindings.cpp:157
@@ -1826,7 +1826,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -1838,7 +1838,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x6c, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x6c, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }

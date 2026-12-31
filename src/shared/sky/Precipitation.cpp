@@ -2290,7 +2290,7 @@ namespace ns_ShadowSceneNode_SetWetnessEnvMap {
 struct NiTexture
 {
     virtual void Unk00();
-    virtual void Release();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -2315,7 +2315,7 @@ void ShadowSceneNode::SetWetnessEnvMap(NiTexture** wetnessEnvMap)
         spWetnessEnvMap = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->Release();
+            previous->DeleteThis();
     }
 }
 }   // namespace ns_ShadowSceneNode_SetWetnessEnvMap

@@ -2461,8 +2461,8 @@ struct Connection;
 
 struct ConnectionSource {
     virtual void Release();
-    virtual uint32_t GetFlags();
-    virtual void Attach(Connection*);
+    virtual uint32_t GetType();
+    virtual void Write(Connection*);
 };
 
 struct Connection {
@@ -2478,9 +2478,9 @@ struct Connection {
 bool Connection::BSTPathingFactoryManager_Write_BSPathingCell(ConnectionSource* const& source)
 {
     if (source) {
-        const uint32_t flags = source->GetFlags();
+        const uint32_t flags = source->GetType();
         SetFlags(flags);
-        source->Attach(this);
+        source->Write(this);
     } else {
         SetFlags(0);
     }

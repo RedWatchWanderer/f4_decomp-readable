@@ -733,7 +733,7 @@ public:
     virtual void Unk37();
     virtual void Unk38();
     virtual void Unk39();
-    virtual void OnVisible(SwitchCullingProcess& culler);
+    virtual void UpdateControllers(SwitchCullingProcess& culler);
 };
 
 // src: reasoned. One entry of the node's controller list (next at +0x40); vtable slot 42 is told about visibility.
@@ -781,7 +781,7 @@ public:
     virtual void Unk39();
     virtual void Unk40();
     virtual void Unk41();
-    virtual void OnVisible(SwitchCullingProcess& culler);
+    virtual void Update(SwitchCullingProcess& culler);
 
     void* unk08[7];
     SwitchController* next;  // 40
@@ -845,12 +845,12 @@ void OnVisible(NiSwitchNodeView* node, SwitchCullingProcess& culler)
         if (node->index >= 0) {
             if (culler.flags & 1) {
                 for (SwitchController* controller = node->controllers; controller; controller = controller->next) {
-                    controller->OnVisible(culler);
+                    controller->Update(culler);
                 }
             }
             SwitchChild* pkChild = node->children[(uint32_t)node->index];
             if (pkChild) {
-                pkChild->OnVisible(culler);
+                pkChild->UpdateControllers(culler);
             }
         }
     } else {
@@ -1472,14 +1472,14 @@ public:
     virtual bool Seek(size_t offset);
     virtual size_t Size() const;
     virtual size_t Read(void* destination, size_t byteCount);
-    virtual size_t Write(const void* source, size_t byteCount);
+    virtual size_t DoRead(const void* source, size_t byteCount);
 
     size_t m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode(NiBinaryStream* is, const wchar_t* apValue, uint32_t auiNumEls)
 {
-    is->m_uiAbsoluteCurrentPos += is->Write(apValue, size_t(auiNumEls) * sizeof(wchar_t));
+    is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, size_t(auiNumEls) * sizeof(wchar_t));
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode
 

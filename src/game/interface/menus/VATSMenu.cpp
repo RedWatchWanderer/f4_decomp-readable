@@ -5071,7 +5071,7 @@ void Camera::ActivateState(unsigned __int64 arData, float afTransitionSec)
 namespace ns_BSTArray_Add_PartInfo_896 {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable[];
@@ -5150,14 +5150,14 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, __int64 aP1)
             t18 = (__int64)((__int64)&*(int*)((char*)(v1028) + 8));
             t20 = (int)_InterlockedDecrement((long*)(t18));
             if (t20 == (int)0) {
-                ((NiRefObject*)(v1028))->s1();
+                ((NiRefObject*)(v1028))->DeleteThis();
             }
         }
     }
     v1048 = (__int64)(*(__int64*)((char*)(aP1)));
     if (v1048 != (__int64)0) {
         if (_InterlockedDecrement((long*)(v1048 + 8)) == 0) {
-            ((NiRefObject*)(v1048))->s1();
+            ((NiRefObject*)(v1048))->DeleteThis();
         }
     }
     return iindex;

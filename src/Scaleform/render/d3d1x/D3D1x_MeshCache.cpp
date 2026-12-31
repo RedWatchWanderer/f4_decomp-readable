@@ -252,7 +252,7 @@ struct MemoryHeap {
     virtual void slot9() = 0;
     virtual void slotA() = 0;
     virtual void slotB() = 0;
-    virtual void unregister(void* payload) = 0;
+    virtual void Free(void* payload) = 0;
 };
 
 // A registered entry: a vptr-like header, the payload handed to the service,
@@ -274,7 +274,7 @@ void Scaleform_Render_D3D1x_MeshBufferSetImpl_dtor_VertexBuffer(Entry* entry)
 {
     entry->header = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
     Scaleform_AllocAddr_dtor(entry->subObject);
-    Scaleform_Memory_pGlobalHeap->unregister(entry->payload);
+    Scaleform_Memory_pGlobalHeap->Free(entry->payload);
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSetImpl_dtor_VertexBuffer
 
@@ -382,7 +382,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(unsigned __int64);
+	virtual void Free(unsigned __int64);
 };
 
 class ID3D11DeviceContext
@@ -423,10 +423,10 @@ void Scaleform_Render_D3D1x_MeshCache_dtor(MeshCache* apThis)
 	}
 	apThis->p198 = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
 	Scaleform_AllocAddr_dtor(&apThis->k1b8);
-	Scaleform_Memory_pGlobalHeap->V12(apThis->u1a0);
+	Scaleform_Memory_pGlobalHeap->Free(apThis->u1a0);
 	apThis->p150 = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
 	Scaleform_AllocAddr_dtor(&apThis->k170);
-	Scaleform_Memory_pGlobalHeap->V12(apThis->u158);
+	Scaleform_Memory_pGlobalHeap->Free(apThis->u158);
 	ID3D11DeviceContext* pa82 = apThis->pa8;
 	if (pa82)
 	{
@@ -588,7 +588,7 @@ public:
     virtual void unknown48();
     virtual void unknown50();
     virtual void Realloc();
-    virtual void Detach(void* payload);  // 0x60
+    virtual void Free(void* payload);  // 0x60
 };
 
 // The destroyed object: the vtable, the tracked payload at 0x08 and a sub-object at 0x20.  src: reasoned name
@@ -605,7 +605,7 @@ void* TrackedObject_ScalarDelete(TrackedObject* self, uint32_t flags)
     *(void**)self = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
     Scaleform_AllocAddr_dtor(self->subObject);
 
-    ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Detach(self->payload);
+    ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(self->payload);
 
     if (flags & 1)
         FreeDefaultAlignedAllocation(self);
@@ -643,7 +643,7 @@ public:
     virtual void unknown48();
     virtual void unknown50();
     virtual void unknown58();
-    virtual void Detach(void* payload);  // 0x60
+    virtual void Free(void* payload);  // 0x60
 };
 
 // The destroyed object: the vtable, the tracked payload at 0x08 and a sub-object at 0x20.  src: reasoned name
@@ -660,7 +660,7 @@ void* TrackedObject_Delete(TrackedObject* self, uint32_t flags)
     *(void**)self = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
     Scaleform_AllocAddr_dtor(self->subObject);
 
-    ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Detach(self->payload);
+    ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(self->payload);
 
     if (flags & 1)
         FreeDefaultAlignedAllocation(self);
@@ -3311,12 +3311,12 @@ struct VirtualObject {
   virtual void U60();
   virtual void U68();
   virtual void U70();
-  virtual void Slot78(void *value, int zero);
+  virtual void Unmap(void *value, int zero);
 };
 
 void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_VertexBuffer(void *holder, VirtualObject *object) {
   void *value = *reinterpret_cast<void **>(static_cast<char *>(holder) + 0x40);
-  object->Slot78(value, 0);
+  object->Unmap(value, 0);
   *reinterpret_cast<void **>(static_cast<char *>(holder) + 0x28) = nullptr;
 }
 

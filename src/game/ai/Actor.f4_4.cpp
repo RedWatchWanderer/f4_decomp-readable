@@ -1570,7 +1570,7 @@ public:
     VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
     VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
     VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57)
-    virtual void SetLinearVelocity(const hkVector4f& arVelocity);   // slot 58 (+0x1d0)
+    virtual void SetLinearVelocityImpl(const hkVector4f& arVelocity);   // slot 58 (+0x1d0)
 
     hknpBSWorld* bhkNPCollisionObject_GetWorld();
     bool bhkNPCollisionObject_SetAngularVelocity(const hkVector4f& arVelocity);   // SetAngularVelocity
@@ -1675,7 +1675,7 @@ void Actor::SetProcessMe(bool abFlags, bool abStopVoice)
             velocity(1) = fBS2HkScaleSC_Actor * NiPoint3_ZERO.y;
             velocity(2) = fBS2HkScaleSC_Actor * NiPoint3_ZERO.z;
             velocity(3) = 0.0f;
-            pcon->SetLinearVelocity(velocity);
+            pcon->SetLinearVelocityImpl(velocity);
             pcon->bhkNPCollisionObject_SetAngularVelocity(hkVector4f::getZero());
         }
     }

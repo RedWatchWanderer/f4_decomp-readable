@@ -329,7 +329,7 @@ struct IMovementState {
     virtual void Vfn02();
     virtual void Vfn03();
     virtual void Vfn04();
-    virtual float GetCurrentParameter() const;
+    virtual float DoGetMovementSpeed() const;
     bool CanMoveVertical() const;
 };
 
@@ -364,7 +364,7 @@ bool CheckParameterReachedFunctor::IsEndReached(PathFollowerStateUpdateData cons
 {
     bool bReached = !(fParameter > arUpdateData.fCurrentParameter);
     if (!bReached) {
-        if (!(arUpdateData.rMovementState->GetCurrentParameter() >= real_40a00000)) {
+        if (!(arUpdateData.rMovementState->DoGetMovementSpeed() >= real_40a00000)) {
             bool bClose = !((fParameter - real_3dcccccd) > arUpdateData.fCurrentParameter);
             if (bClose)
                 return bClose;
@@ -405,7 +405,7 @@ namespace ns_CheckParameterReachedFunctor_SaveGame {
 struct BSPathingStreamWrite
 {
 	virtual void Unk00();
-	virtual void SetValue(float a_value);  // 08
+	virtual void DoWrite(float a_value);  // 08
 };
 
 // An object holding a float at +8.
@@ -420,7 +420,7 @@ struct CheckParameterReachedFunctor
 // Hands the float to the sink.
 void CheckParameterReachedFunctor::CheckParameterReachedFunctor_SaveGame(BSPathingStreamWrite& arStream) const
 {
-	arStream.SetValue(fParameter);
+	arStream.DoWrite(fParameter);
 }
 }   // namespace ns_CheckParameterReachedFunctor_SaveGame
 
@@ -430,14 +430,14 @@ struct CheckParameterReachedFunctor;
 
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void Visit(void* value);
+    virtual void DoRead(void* value);
 };
 
 // src: RTTI (slot 3 of CheckParameterReachedFunctor's vtable); the function's name is not known. Lets the visitor it is
 // given visit the functor's member at +0x8.
 void CheckParameterReachedFunctor_LoadGame(CheckParameterReachedFunctor* object, BSPathingStreamRead& arStream)
 {
-    arStream.Visit(reinterpret_cast<char*>(object) + 0x8);
+    arStream.DoRead(reinterpret_cast<char*>(object) + 0x8);
 }
 }   // namespace ns_CheckParameterReachedFunctor_LoadGame
 
@@ -466,7 +466,7 @@ namespace ns_CheckGoalReachedFunctor_SaveGame {
 struct BSPathingStreamWrite
 {
 	virtual void Unk00();
-	virtual void SetValue(float a_value);  // 08
+	virtual void DoWrite(float a_value);  // 08
 };
 
 // An object holding a float at +8.
@@ -481,7 +481,7 @@ struct CheckGoalReachedFunctor
 // Hands the float to the sink.
 void CheckGoalReachedFunctor::CheckGoalReachedFunctor_SaveGame(BSPathingStreamWrite& arStream) const
 {
-	arStream.SetValue(fPointOnRadiusParameter);
+	arStream.DoWrite(fPointOnRadiusParameter);
 }
 }   // namespace ns_CheckGoalReachedFunctor_SaveGame
 
@@ -491,14 +491,14 @@ struct CheckGoalReachedFunctor;
 
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void Visit(void* value);
+    virtual void DoRead(void* value);
 };
 
 // src: RTTI (slot 3 of CheckGoalReachedFunctor's vtable); the function's name is not known. Lets the visitor it is
 // given visit the functor's member at +0x8.
 void CheckGoalReachedFunctor_LoadGame(CheckGoalReachedFunctor* object, BSPathingStreamRead& arStream)
 {
-    arStream.Visit(reinterpret_cast<char*>(object) + 0x8);
+    arStream.DoRead(reinterpret_cast<char*>(object) + 0x8);
 }
 }   // namespace ns_CheckGoalReachedFunctor_LoadGame
 
@@ -530,14 +530,14 @@ struct IMovementState {
     virtual void Unused2();
     virtual void Unused3();
     virtual void Unused4();
-    virtual float GetSpeed();
+    virtual float DoGetMovementSpeed();
 };
 
 // src: RTTI (slot 1 of CheckStoppedMovingFunctor's vtable); the function's name is not known. Answers whether the speed
 // the context's mover (+0x30) reports is below the threshold real_40a00000.
 bool CheckStoppedMovingFunctor_IsEndReached(const CheckStoppedMovingFunctor* object, char* arUpdateData)
 {
-    return !((*reinterpret_cast<IMovementState**>(arUpdateData + 0x30))->GetSpeed() >= real_40a00000);
+    return !((*reinterpret_cast<IMovementState**>(arUpdateData + 0x30))->DoGetMovementSpeed() >= real_40a00000);
 }
 }   // namespace ns_CheckStoppedMovingFunctor_IsEndReached
 
@@ -1131,7 +1131,7 @@ namespace ns_MovementAgentPathFollowerStandard_Init {
 class BSPathingStreamRead {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void ReadUInt32(uint32_t* value);
+    virtual void DoRead(uint32_t* value);
 };
 
 // src: reasoned layout from this function: a blackboard value (slot 5 refreshes it)
@@ -1170,7 +1170,7 @@ void MovementAgentPathFollowerStandard_Init(MovementAgentPathFollowerStandard* a
 {
     {
         uint32_t value;
-        arInitStream.ReadUInt32(&value);
+        arInitStream.DoRead(&value);
         agent->eCannedTurnState = value;
     }
     int32_t state = agent->eState;
@@ -1199,7 +1199,7 @@ extern const void* IMovementSetPathFollowing_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
+    virtual void RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Keeps the
@@ -1208,8 +1208,8 @@ void MovementAgentPathFollowerStandard_RegisterWithController(MovementAgentPathF
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x198) = &arRegisterInterface;
-    arRegisterInterface.Find(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
-    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x198))->Find(&IMovementSetPathFollowing_TypeString, bytes + 0x30);
+    arRegisterInterface.RegisterInterface(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
+    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x198))->RegisterInterface(&IMovementSetPathFollowing_TypeString, bytes + 0x30);
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_RegisterWithController
 
@@ -1225,7 +1225,7 @@ struct IMovementControllerRegisterInterface {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Remove(const void* const* id);
+    virtual void UnregisterInterface(const void* const* id);
 };
 
 // src: RTTI (slot 10 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Withdraws its two interfaces from the
@@ -1234,8 +1234,8 @@ void MovementAgentPathFollowerStandard_UnregisterWithController(MovementAgentPat
 {
     IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x198);
     if (registry) {
-        registry->Remove(&IMovementQueryPathFollowing_TypeString);
-        registry->Remove(&IMovementSetPathFollowing_TypeString);
+        registry->UnregisterInterface(&IMovementQueryPathFollowing_TypeString);
+        registry->UnregisterInterface(&IMovementSetPathFollowing_TypeString);
         registry = 0;
     }
 }
@@ -2353,7 +2353,7 @@ struct MovementAgent {
     virtual void Slot0();
     virtual void GetAgentType();
     virtual void GetAgentSaveType();
-    virtual void GetPosition(__m128* position);
+    virtual void DoGetLocation(__m128* position);
 };
 
 struct BSPathingSolution {
@@ -2419,7 +2419,7 @@ bool MovementAgentPathFollowerStandard::GetCurrentPathDirection(void* arRetPathT
     }
     MovementAgent* agent = *reinterpret_cast<MovementAgent**>(reinterpret_cast<char*>(this) - 0x18);
     __m128 location;
-    agent->GetPosition(&location);
+    agent->DoGetLocation(&location);
     float speed = parameters->speed;
     NiPoint3A offset = target - location;
     return PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(path, &offset, speed, radius, &target, arRetPathTangent);
@@ -2463,7 +2463,7 @@ extern char IMovementQueryState_TypeString;
 struct IMovementQueryState
 {
     virtual ~IMovementQueryState();
-    virtual BSPathingFaceTarget* Get();
+    virtual BSPathingFaceTarget* QFaceTarget();
 };
 
 class IMovementControllerRegisterInterface
@@ -2528,7 +2528,7 @@ IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT MovementAgentPat
     else if (pRegisterInterface)
     {
         IMovementQueryState* pqueryState = pRegisterInterface->GetData(&IMovementQueryState_TypeString);
-        if (pqueryState && pqueryState->Get()->HasFaceTarget() && !IMovementState_RequestedMoving(pController))
+        if (pqueryState && pqueryState->QFaceTarget()->HasFaceTarget() && !IMovementState_RequestedMoving(pController))
             return kFour;
     }
     return kNone;
@@ -2746,7 +2746,7 @@ class MovementAgentPathFollowerStandard_GetHandlerAgentType_Outer
 {
 public:
     virtual void Unk00();
-    virtual void Run();
+    virtual void GetAgentType();
 };
 
 struct MovementAgentPathFollowerStandard
@@ -2756,7 +2756,7 @@ struct MovementAgentPathFollowerStandard
 
 void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_GetHandlerAgentType()
 {
-    reinterpret_cast<MovementAgentPathFollowerStandard_GetHandlerAgentType_Outer*>(reinterpret_cast<char*>(this) - 0x40)->Run();
+    reinterpret_cast<MovementAgentPathFollowerStandard_GetHandlerAgentType_Outer*>(reinterpret_cast<char*>(this) - 0x40)->GetAgentType();
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetHandlerAgentType
 
@@ -2943,7 +2943,7 @@ struct StandardFollowedPath {
 class IMovementParameters {
 public:
     virtual void Slot00();
-    virtual float GetSpeed();  // slot 1
+    virtual float GetMaxSpeed();  // slot 1
 };
 
 // src: reasoned layout: the follower's path data (its speed source at +0x100)
@@ -2980,7 +2980,7 @@ void MovementAgentPathFollowerStandard_RecalculateNextActionNode(MovementAgentPa
     MovementAgentPathFollowerStandard_SetNextActionParameter(follower);
     float speed;
     if (part->path && part->currentNode < part->path->nodeCount - 1) {
-        speed = part->pathData->speed->GetSpeed();
+        speed = part->pathData->speed->GetMaxSpeed();
     } else {
         speed = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(follower);
     }
@@ -3844,7 +3844,7 @@ public:
     virtual void IsClosing();
     virtual void GetThisSideDoorLoc();
     virtual void GetOtherSideDoorLoc();
-    virtual bool GetDoorHeading(float& arHeading) const;  // +0x60
+    virtual bool GetThisSideHeading(float& arHeading) const;  // +0x60
 };
 
 struct BSPathingDoorData {
@@ -4025,7 +4025,7 @@ bool MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget(BSPathingFaceTa
                           (spPath->uiCurrentSegment != spPath->uiSegmentCount - 1 && pNode->IsTeleportDoorNode()))) {
                 arOutFaceTarget.eType = BSPathingFaceTarget::FACE_TARGET_ANGLE;
                 if (pNode->IsTeleportDoorNode() && pNode->pDoorData &&
-                    pNode->pDoorData->pDoor->GetDoorHeading(arOutFaceTarget.fAngle)) {
+                    pNode->pDoorData->pDoor->GetThisSideHeading(arOutFaceTarget.fAngle)) {
                     arOutFaceTarget.fAngle += 3.1415927f;
                 } else {
                     arOutFaceTarget.fAngle = MovementUtils::ComputeHeadingFromVector(pNode->Direction);
@@ -5568,15 +5568,15 @@ bool ScrapPointerArray::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_I
 namespace ns_BSPathingStream_Trait_NiPoint3A_Read {
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void Transfer(void* value);
+    virtual void DoRead(void* value);
 };
 
 // Hands each of the point's three 32-bit values to the stream's second virtual function in turn; answers true.
 bool BSPathingStream_Trait_NiPoint3A_Read(BSPathingStreamRead* arStream, uint32_t* arRetVal)
 {
-    arStream->Transfer(arRetVal);
-    arStream->Transfer(arRetVal + 1);
-    arStream->Transfer(arRetVal + 2);
+    arStream->DoRead(arRetVal);
+    arStream->DoRead(arRetVal + 1);
+    arStream->DoRead(arRetVal + 2);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_NiPoint3A_Read

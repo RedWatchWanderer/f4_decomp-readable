@@ -821,7 +821,7 @@ public:
     virtual void QMaterialAlpha();
     virtual void GetRootName();
     virtual void ForEachTexture();
-    virtual int Kind();  // slot 54
+    virtual int QShader();  // slot 54
     char pad08[0x50];
     Data* pMaterial;  // 58
 };
@@ -830,7 +830,7 @@ void BSShaderProperty_SetMaterial(BSShaderProperty* object, Data* data, bool fla
 // For kind 8: runs BSShaderProperty_SetMaterial when the data's state is 0, then sets its weight to 1.
 void UpdatePropertyMaterialForColor(BSShaderProperty* object)
 {
-    if (object->Kind() == 8) {
+    if (object->QShader() == 8) {
         if (object->pMaterial->state == 0) {
             BSShaderProperty_SetMaterial(object, object->pMaterial, true);
         }
@@ -2808,7 +2808,7 @@ public:
     virtual void CreateTriShapeRendererData();
     virtual void CreateSubIndexTriShape();
     virtual void IncRefTriShape();
-    virtual void ReleaseTriShape(BSGraphics::TriShape* apShape);
+    virtual void DecRefTriShape(BSGraphics::TriShape* apShape);
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
@@ -2820,7 +2820,7 @@ struct Killer
     void operator()(BSGraphics::TriShape* apKey, unsigned int) const
     {
         if (pOwner->bOwnShapeData)
-            IRendererResourceManager_pInstance->ReleaseTriShape(apKey);
+            IRendererResourceManager_pInstance->DecRefTriShape(apKey);
     }
 
     BSPackedCombinedGeomDataExtra* pOwner;

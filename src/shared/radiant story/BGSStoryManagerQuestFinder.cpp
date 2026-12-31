@@ -710,13 +710,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // BGSStoryManagerQuestFinder_lambda_e37ddb7f_operator_call: notify the optional object, then report success.
 int BGSStoryManagerQuestFinder_lambda_e37ddb7f_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -729,14 +729,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSStoryManagerQuestFinder_lambda_e37ddb7f_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

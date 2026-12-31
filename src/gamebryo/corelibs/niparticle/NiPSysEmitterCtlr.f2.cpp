@@ -30,7 +30,7 @@ class NiInterpolator
 {
 public:
     virtual void v00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;           // 0x08
 };
 
@@ -63,7 +63,7 @@ public:
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
     virtual void IsbhkNPCollisionObject();
-    virtual NiInterpolator* Get(void* arg);   // 0xd0
+    virtual NiInterpolator* CreateClone(void* arg);   // 0xd0
 };
 
 class NiPSysEmitterCtlr
@@ -92,7 +92,7 @@ void Owner::NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* pkDest, void* kClon
     NiPSysModifierCtlr_CopyMembers(pkDest, kCloning);
     if (source)
     {
-        NiInterpolator* newRef = source->Get(kCloning);
+        NiInterpolator* newRef = source->CreateClone(kCloning);
         NiInterpolator* old = pkDest->m_spEmitterActiveInterpolator;
         if (old != newRef)
         {
@@ -100,7 +100,7 @@ void Owner::NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* pkDest, void* kClon
                 _InterlockedIncrement(&newRef->refCount);
             pkDest->m_spEmitterActiveInterpolator = newRef;
             if (old && AtomicDecrement(&old->refCount) == 0)
-                old->Destroy();
+                old->DeleteThis();
         }
     }
     if (!(pkDest->flags & 6) && 0.0f == pkDest->m_fPhase)

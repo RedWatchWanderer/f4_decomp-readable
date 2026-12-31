@@ -731,13 +731,13 @@ public:
     virtual void GetBoundMax(); virtual void GetBehaviorRootNameOverrides(); virtual void GetBehaviorRootNameReplacement(); virtual void GetBehaviorRootData();
     virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation(); virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData();
     virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving(); virtual void ShouldPerformRevert(); virtual void UpdateAnimation();
-    virtual void Update3D(); // slot 160 (+0x500)
+    virtual void CollectPickNodes(); // slot 160 (+0x500)
     virtual void v161(); virtual void v162(); virtual void GetCurrentBiped(); virtual void SetBiped();
     virtual void AttachWeapon(); virtual void RemoveWeapon(); virtual void CreateInventoryList(); virtual void DestroyInventoryList();
     virtual void SetRunsInLow(); virtual void SetObjectReference(); virtual void MoveHavok(); virtual void GetLinearVelocity();
     virtual void ApplyMovementDelta(); virtual void SetActionComplete(); virtual void SetMovementComplete(); virtual void Disable();
     virtual void ResetInventory();
-    virtual NiAVObject* Get3D(); // slot 178 (+0x590)
+    virtual NiAVObject* GetCurrent3D(); // slot 178 (+0x590)
 
     void AddLight();
 
@@ -812,7 +812,7 @@ bool ModelReferenceEffect::AttachHitEffectArt() {
         prootObject = pController->GetAttachRoot();
     }
     if (!prootObject && actor.value) {
-        prootObject = actor.value->Get3D();
+        prootObject = actor.value->GetCurrent3D();
     }
     if (!prootObject) {
         return false;
@@ -860,7 +860,7 @@ bool ModelReferenceEffect::AttachHitEffectArt() {
         return attached.value;
     }
     {
-        actor.value->Update3D();
+        actor.value->CollectPickNodes();
         if (spArtObject3D) {
             BSXFlags* pFlags = BSXFlags::Find(spArtObject3D);
             if (pFlags ? (pFlags->m_uiFlags & 0x800) : 0) {

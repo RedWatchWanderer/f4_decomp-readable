@@ -112,7 +112,7 @@ public:
     virtual void GetFilePath();
     virtual void IsValid();
     virtual void IsWritable();
-    virtual uint32_t GetSize();
+    virtual uint32_t Tell();
 };
 
 void Scaleform_RefCountImpl_AddRef(File* source);
@@ -160,7 +160,7 @@ struct InflateReader {
 // Takes source (holding a reference) and starts inflating it.
 InflateReader::InflateReader(File* pin) {
     source = pin;
-    sourceSize = pin->GetSize();
+    sourceSize = pin->Tell();
     sourceRead = 0;
     finished = false;
     failed = 0;
@@ -259,7 +259,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -269,7 +269,7 @@ void* Scaleform_GFx_ZLibFile_scalar_deleting_dtor(void* apThis, unsigned int aui
 {
 	Scaleform_GFx_ZLibFile_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_ZLibFile_scalar_deleting_dtor
@@ -809,7 +809,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke(uint32_t, uint32_t) = 0;
+    virtual uint64_t Seek(uint32_t, uint32_t) = 0;
 };
 
 uint64_t Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
@@ -827,7 +827,7 @@ uint64_t Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_59*>(value4)->Invoke(value5, 0);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_59*>(value4)->Seek(value5, 0);
     *reinterpret_cast<uint32_t*>(self + 0x64) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x74) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x70) = 0;

@@ -139,14 +139,14 @@ namespace ns_Scaleform_Ptr_ID3D11RenderTargetView_ctor {
 struct Object
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void AddRef();
 };
 
 
 ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_ctor(ObjectSlot* slot, Object* pobj)
 {
     if (pobj)
-        pobj->unknown008();
+        pobj->AddRef();
     slot->object = pobj;
     return slot;
 }
@@ -190,7 +190,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_ctor(ObjectSlot* s
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_2 {
 struct RenderBuffer {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
 };
 
 struct Source {
@@ -205,7 +205,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_2(Holder* hol
 {
     RenderBuffer* previous = src->ref;
     if (previous != 0)
-        previous->unk08();
+        previous->AddRef();
     holder->ref = src->ref;
     return holder;
 }
@@ -342,7 +342,7 @@ struct BlendStackEntry
 struct RenderBuffer
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
 };
 
 struct Object4
@@ -362,7 +362,7 @@ void* Scaleform_Render_HAL_BlendStackEntry_ctor(BlendStackEntry* apArg1, Object*
     apArg1->m0 = apArg2->m0;
     if (apArg2->m8 != 0)
     {
-        apArg2->m8->vf1();
+        apArg2->m8->AddRef();
     }
     apArg1->m8 = apArg2->m8;
     if (apArg2->m10 != 0)
@@ -995,7 +995,7 @@ public:
     virtual void slot9() = 0;
     virtual void slot10() = 0;
     virtual void slot11() = 0;
-    virtual void Release(Scaleform::String::DataDesc* data) = 0;
+    virtual void Free(Scaleform::String::DataDesc* data) = 0;
 };
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -1038,7 +1038,7 @@ Scaleform::Render::ScopedRenderEvent::ScopedRenderEvent(
     Scaleform::String::DataDesc* data = (Scaleform::String::DataDesc*)
         ((uintptr_t)eventName.pData & ~(uintptr_t)3);
     if (_InterlockedDecrement(&data->RefCount) == 0)
-        Scaleform_Memory_pGlobalHeap->Release(data);
+        Scaleform_Memory_pGlobalHeap->Free(data);
 }
 }   // namespace ns_Scaleform_Render_ScopedRenderEvent_ctor
 
@@ -1105,7 +1105,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1114,7 +1114,7 @@ void Scaleform_ConstructorMov_DestructArray_HAL(void*, void*);
 void Scaleform_ArrayData_dtor_HAL(Object* apArg1)
 {
     Scaleform_ConstructorMov_DestructArray_HAL(apArg1->m0, apArg1->m8);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m0);
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_HAL
 
@@ -1155,7 +1155,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void Deallocate(void* ptr);
+    virtual void Free(void* ptr);
 };
 
 extern Object1478a0* Scaleform_Memory_pGlobalHeap;
@@ -1183,7 +1183,7 @@ void Scaleform_ArrayDataBase_dtor_FilterStackEntry(Container* container)
 
     MemoryHeap* allocator = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
     void* data = container->data;
-    allocator->Deallocate(data);
+    allocator->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_FilterStackEntry
 
@@ -1265,7 +1265,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1274,7 +1274,7 @@ void Scaleform_ConstructorMov_DestructArray_HAL(void*, void*);
 void Scaleform_ArrayDataBase_dtor_RenderTargetEntry(Object* apArg1)
 {
     Scaleform_ConstructorMov_DestructArray_HAL(apArg1->m0, apArg1->m8);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m0);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_RenderTargetEntry
 
@@ -1303,7 +1303,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1312,7 +1312,7 @@ void Scaleform_ConstructorMov_DestructArray_HAL(void*, void*);
 void Scaleform_ArrayLH_dtor_HAL(Object* apArg1)
 {
     Scaleform_ConstructorMov_DestructArray_HAL(apArg1->m0, apArg1->m8);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m0);
 }
 }   // namespace ns_Scaleform_ArrayLH_dtor_HAL
 
@@ -1617,7 +1617,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* arg);
+    virtual void Free(void* arg);
 };
 
 struct Node1478a0 {
@@ -1635,7 +1635,7 @@ void Scaleform_ListAllocBase_dtor_Fence(Node1478a0** handle)
 
     do {
         Node1478a0* next = node->next;
-        Scaleform_Memory_pGlobalHeap->unk60(node);
+        Scaleform_Memory_pGlobalHeap->Free(node);
         node = next;
     } while (node != 0);
 }
@@ -1711,7 +1711,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Node* node) = 0;
+    virtual void Free(Node* node) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1726,7 +1726,7 @@ void Scaleform_ListAllocBase_dtor_FenceImpl(Node** object)
     {
         MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         next = current->next;
-        iface->unknown060(current);
+        iface->Free(current);
         current = next;
     } while (next != NULL);
 }
@@ -1747,7 +1747,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* arg);
+    virtual void Free(void* arg);
 };
 
 struct Node1478a0 {
@@ -1765,7 +1765,7 @@ void Scaleform_ListAllocLH_Scaleform_Render_Fence_127_2_dtor(Node1478a0** handle
 
     do {
         Node1478a0* next = node->next;
-        Scaleform_Memory_pGlobalHeap->unk60(node);
+        Scaleform_Memory_pGlobalHeap->Free(node);
         node = next;
     } while (node != 0);
 }
@@ -1889,7 +1889,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Node* node) = 0;
+    virtual void Free(Node* node) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1904,7 +1904,7 @@ void Scaleform_ListAllocLH_POD_Scaleform_Render_FenceImpl_127_2_dtor(Node** obje
     {
         MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         next = current->next;
-        iface->unknown060(current);
+        iface->Free(current);
         current = next;
     } while (next != NULL);
 }
@@ -2147,7 +2147,7 @@ struct RenderBuffer
 {
     virtual void unk00();
     virtual void AddRef();
-    virtual void unk10();
+    virtual void Release();
 };
 
 struct BlendStackEntry
@@ -2163,11 +2163,11 @@ void Scaleform_Render_HAL_BlendStackEntry_dtor(BlendStackEntry* holder)
 {
     RenderBuffer* first = holder->unk10;
     if (first)
-        first->unk10();
+        first->Release();
 
     RenderBuffer* second = holder->unk08;
     if (second)
-        second->unk10();
+        second->Release();
 
     RenderBuffer* third = holder->unk00;
     if (third)
@@ -3089,8 +3089,8 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_H
 struct RenderBuffer
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
@@ -3101,10 +3101,10 @@ struct ObjectSlot
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_3(ObjectSlot* slot, RenderBuffer* psrc)
 {
     if (psrc)
-        psrc->unknown008();
+        psrc->AddRef();
     RenderBuffer* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -3830,7 +3830,7 @@ struct RenderBuffer
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void Release();
 };
 
 void operator_delete_BGSAIWorldLocation(void*);
@@ -3844,7 +3844,7 @@ void* Scaleform_Render_HAL_BlendStackEntry_scalar_deleting_dtor(BlendStackEntry*
     }
     if (apArg1->m8 != 0)
     {
-        apArg1->m8->vf2();
+        apArg1->m8->Release();
     }
     if (apArg1->m0 != 0)
     {
@@ -4350,7 +4350,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4368,7 +4368,7 @@ void* Scaleform_Render_RenderBuffer_scalar_deleting_dtor(RenderBuffer* apArg1, i
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4392,7 +4392,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4403,7 +4403,7 @@ void* Scaleform_Render_D3D1x_RenderSync_scalar_deleting_dtor(void* apArg1, int a
     Scaleform_Render_D3D1x_RenderSync_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4427,7 +4427,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4438,7 +4438,7 @@ void* Scaleform_Render_RenderSync_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_Render_RenderSync_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -5058,7 +5058,7 @@ struct Texture {
     virtual void LocalUnk08();
     virtual void LocalUnk10();
     virtual void LocalUnk18();
-    virtual uint32_t getFormat();
+    virtual uint32_t GetFormat();
 
     uint64_t unk08;
     uint64_t unk10;
@@ -5152,7 +5152,7 @@ RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* t
 
     DeviceVtable* vtable = *(DeviceVtable**)hal->device;
     RenderBufferManager* device = hal->device;
-    uint32_t format = texture->getFormat();
+    uint32_t format = texture->GetFormat();
     RenderBuffer* buffer = vtable->createRenderTarget(device, &size, 4, format, texture);
     if (buffer == 0)
         return 0;
@@ -5207,7 +5207,7 @@ struct RenderBuffer
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void Release();
 };
 
 struct BlendStackEntry
@@ -5222,11 +5222,11 @@ void Scaleform_ConstructorMov_Scaleform_Render_HAL_BlendStackEntry_Destruct(Blen
 {
     RenderBuffer* first = p->pLayerAlpha_pObject;
     if (first)
-        first->unk10();
+        first->Release();
 
     RenderBuffer* second = p->pRenderTarget;
     if (second)
-        second->unk10();
+        second->Release();
 
     RenderBuffer* third = p->pPrimitive;
     if (third)
@@ -5404,7 +5404,7 @@ struct ID3D11DeviceContextLike
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28(void* query);
+    virtual void End(void* query);
 };
 
 class RefCountVImpl
@@ -5455,7 +5455,7 @@ bool RenderSync::EndFrame()
         if (!Render::RenderSync::EndFrame())
             return false;
         if (pNextEndFrameFence)
-            pNextEndFrameFence->pContext->vf28(pNextEndFrameFence->pQuery);
+            pNextEndFrameFence->pContext->End(pNextEndFrameFence->pQuery);
         if (pNextEndFrameFence)
             Scaleform_RefCountImpl_Release(pNextEndFrameFence);
         pNextEndFrameFence = 0;
@@ -12162,7 +12162,7 @@ struct HAL
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char shutdownHAL();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
@@ -12186,7 +12186,7 @@ struct HAL
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
-    virtual void* vf27();
+    virtual void* destroyRenderBuffers();
     uint8_t pad8[0x8];
     unsigned char m10;
     uint8_t pad11[0x8f];
@@ -12278,7 +12278,7 @@ bool Scaleform_Render_D3D1x_HAL_ShutdownHAL(HAL* apArg1)
 {
     if ((apArg1->m10 & 1) != 0)
     {
-        unsigned char result = apArg1->vf3();
+        unsigned char result = apArg1->shutdownHAL();
         if (result == 0)
         {
             return 0;
@@ -12299,7 +12299,7 @@ bool Scaleform_Render_D3D1x_HAL_ShutdownHAL(HAL* apArg1)
             apArg1->m386a0->Release();
         }
         (&apArg1->m386a0)[0] = 0;
-        apArg1->vf27();
+        apArg1->destroyRenderBuffers();
         if (apArg1->ma0 != 0)
         {
             Scaleform_RefCountImpl_Release(apArg1->ma0);
@@ -13137,7 +13137,7 @@ struct MainObject {
     virtual void unk2d0() = 0;
     virtual void unk2d8() = 0;
     virtual void unk2e0() = 0;
-    virtual void unk2e8(uint32_t arg0, uint32_t arg1) = 0;
+    virtual void drawPrimitive(uint32_t arg0, uint32_t arg1) = 0;
 
     uint8_t pad08[0x38688];
     SubObject* subObject;
@@ -13149,7 +13149,7 @@ void Scaleform_Render_D3D1x_HAL_drawScreenQuad(MainObject* object)
 {
     uint64_t current = object->value;
     object->subObject->unk90(0, 1, &current, &stride_D3D1x_HAL_2, &offset_D3D1x_HAL_2);
-    object->unk2e8(6, 1);
+    object->drawPrimitive(6, 1);
 }
 
 // @f4 0x142155070  Scaleform/kernel/sf_listalloc.h:180
@@ -13220,7 +13220,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* arg);
+    virtual void Free(void* arg);
 };
 
 struct Node1478a0 {
@@ -13238,7 +13238,7 @@ void Scaleform_ListAllocBase_freeMem_Fence(Node1478a0** handle)
 
     do {
         Node1478a0* next = node->next;
-        Scaleform_Memory_pGlobalHeap->unk60(node);
+        Scaleform_Memory_pGlobalHeap->Free(node);
         node = next;
     } while (node != 0);
 }
@@ -13275,7 +13275,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13290,7 +13290,7 @@ void Scaleform_ListAllocBase_freeMem_FenceFrame(Object* apArg1)
         do
         {
             value3 = cur->m1fc0;
-            Scaleform_Memory_pGlobalHeap->vf12(cur);
+            Scaleform_Memory_pGlobalHeap->Free(cur);
             cur = (Object2*)value3;
         } while (cur != 0);
     }
@@ -13319,7 +13319,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Node* node) = 0;
+    virtual void Free(Node* node) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13334,7 +13334,7 @@ void Scaleform_ListAllocBase_freeMem_FenceImpl(Node** object)
     {
         MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         next = current->next;
-        iface->unknown060(current);
+        iface->Free(current);
         current = next;
     } while (next != NULL);
 }

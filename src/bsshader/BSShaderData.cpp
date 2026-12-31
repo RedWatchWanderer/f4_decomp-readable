@@ -551,7 +551,7 @@ struct BSShaderTextureSet {
     virtual void SetGroup();
     virtual void IsNiControllerManager();
     virtual void GetTextureFilenameFS();
-    virtual const char* GetName(uint32_t flags);
+    virtual const char* GetTextureFilename(uint32_t flags);
 };
 
 struct BSShaderData {
@@ -579,7 +579,7 @@ struct BSGrassShaderProperty {
 void BSShaderData_SetupTexturesTallGrassShader(BSShaderData* owner, BSGrassShaderProperty* pTGShaderProp)
 {
     if (owner->spTextureSet) {
-        BSFixedString_operator_assign(&pTGShaderProp->TextureFilename, BSFixedString(owner->spTextureSet->GetName(0)));
+        BSFixedString_operator_assign(&pTGShaderProp->TextureFilename, BSFixedString(owner->spTextureSet->GetTextureFilename(0)));
     }
 }
 }   // namespace ns_BSShaderData_SetupTexturesTallGrassShader
@@ -3469,7 +3469,7 @@ struct BSShaderTextureSet {
     virtual void SetGroup();
     virtual void IsNiControllerManager();
     virtual void GetTextureFilenameFS();
-    virtual const char* getName(int index);
+    virtual const char* GetTextureFilename(int index);
 };
 
 extern "C" {
@@ -3483,7 +3483,7 @@ StringToken* Json_Value_ctor_bool(StringToken* token, bool flag);
 void BSShader_Util_SetJSONTextureName(void* arRoot, void* apMemberName, void* apHasTextureFlagName, BSShaderTextureSet* arSet, int aeType)
 {
     StringToken token;
-    const char* name = arSet->getName(aeType);
+    const char* name = arSet->GetTextureFilename(aeType);
     StringToken* first = token.InitFromString(name ? name : &str_empty);
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, apMemberName), first);
     int empty = (name == 0) || (*name == 0);
@@ -4466,7 +4466,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -4488,7 +4488,7 @@ int TraverseScenegraphGeometries(NiAVObject* apAVObject, void* visitor)
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             BSShaderData_LoadAndApplyMaterialData(pgeom);
-        } else if (Node* pnode = apAVObject->unk20()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

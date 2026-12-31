@@ -27035,14 +27035,14 @@ public:
 	virtual void InitializeOnDemand();
 	virtual void GetEventName();
 	virtual void GetEventClass();
-	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+	virtual SPtrStub *Clone(TempSPtr *out) throw();
 };
 
 SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_AS3_Obj_Events_All(FocusEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = self->Clone(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 	return result;
 }
@@ -27185,14 +27185,14 @@ public:
 	virtual void InitializeOnDemand();
 	virtual void GetEventName();
 	virtual void GetEventClass();
-	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+	virtual SPtrStub *Clone(TempSPtr *out) throw();
 };
 
 SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_AS3_Obj_Events_All(GestureEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = self->Clone(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 	return result;
 }
@@ -27335,14 +27335,14 @@ public:
 	virtual void InitializeOnDemand();
 	virtual void GetEventName();
 	virtual void GetEventClass();
-	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+	virtual SPtrStub *Clone(TempSPtr *out) throw();
 };
 
 SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_AS3_Obj_Events_All(IOErrorEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = self->Clone(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 	return result;
 }
@@ -27485,14 +27485,14 @@ public:
 	virtual void InitializeOnDemand();
 	virtual void GetEventName();
 	virtual void GetEventClass();
-	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+	virtual SPtrStub *Clone(TempSPtr *out) throw();
 };
 
 SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_AS3_Obj_Events_All(KeyboardEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = self->Clone(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 	return result;
 }
@@ -27635,14 +27635,14 @@ public:
 	virtual void Slot19();
 	virtual void Slot20();
 	virtual void Slot21();
-	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+	virtual SPtrStub *Clone(TempSPtr *out) throw();
 };
 
 SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_clone_AS3_Obj_Events_All(MouseEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = self->Clone(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 	return result;
 }
@@ -27794,14 +27794,14 @@ public:
 	virtual void InitializeOnDemand();
 	virtual void GetEventName();
 	virtual void GetEventClass();
-	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+	virtual SPtrStub *Clone(TempSPtr *out) throw();
 };
 
 SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_AS3_Obj_Events_All(NetStatusEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = self->Clone(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 	return result;
 }
@@ -27944,14 +27944,14 @@ public:
 	virtual void InitializeOnDemand();
 	virtual void GetEventName();
 	virtual void GetEventClass();
-	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+	virtual SPtrStub *Clone(TempSPtr *out) throw();
 };
 
 SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_AS3_Obj_Events_All(PressAndTapGestureEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = self->Clone(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 	return result;
 }
@@ -28255,14 +28255,14 @@ public:
 	virtual void InitializeOnDemand();
 	virtual void GetEventName();
 	virtual void GetEventClass();
-	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+	virtual SPtrStub *Clone(TempSPtr *out) throw();
 };
 
 SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_AS3_Obj_Events_All(StageOrientationEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = self->Clone(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 	return result;
 }
@@ -28405,14 +28405,14 @@ public:
 	virtual void InitializeOnDemand();
 	virtual void GetEventName();
 	virtual void GetEventClass();
-	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+	virtual SPtrStub *Clone(TempSPtr *out) throw();
 };
 
 SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_clone_AS3_Obj_Events_All(StatusEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = self->Clone(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 	return result;
 }
@@ -28480,14 +28480,14 @@ public:
 	virtual void InitializeOnDemand();
 	virtual void GetEventName();
 	virtual void GetEventClass();
-	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
+	virtual SPtrStub *Clone(TempSPtr *out) throw();
 };
 
 SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_AS3_Obj_Events_All(TextEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
-	SPtrStub *made = self->MakeEvent(&temp);
+	SPtrStub *made = self->Clone(&temp);
 	Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, made->pObject);
 	return result;
 }

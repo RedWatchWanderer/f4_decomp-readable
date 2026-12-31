@@ -645,7 +645,7 @@ public:
   virtual void GetObjectType();
   virtual void SaveGame();
   virtual void LoadGame();
-  virtual bool Contains(const BSPathingLocation &, float) throw();
+  virtual bool CheckLocation(const BSPathingLocation &, float) throw();
   virtual void slot06();
   virtual void slot07();
   virtual void CheckStraightLine();
@@ -669,7 +669,7 @@ public:
   virtual void PathOperation12();
   virtual void PathOperation13();
 
-  virtual unsigned GetClassType() const throw();
+  virtual unsigned GetBuilderType() const throw();
   char startState[0x50];
   BSPathingLocation GoalLocation;
   char goalRange[4];
@@ -769,9 +769,9 @@ bool CombatController::SetupPathingRequest(
   if (pActiveCombatArea) {
     if (!apRequest->HasGoalFlag(1) && !apRequest->HasFlag(21) &&
         !(apRequest->searchFlags & 1) &&
-        apRequest->GetClassType() ==
+        apRequest->GetBuilderType() ==
             CombatPathBuilderStandard::GetClassType() &&
-        !pActiveCombatArea->Contains(apRequest->GoalLocation,
+        !pActiveCombatArea->CheckLocation(apRequest->GoalLocation,
                                      apRequest->fGoalRadius)) {
       success = false;
       goto done;

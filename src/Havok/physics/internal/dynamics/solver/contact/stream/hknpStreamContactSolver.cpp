@@ -13600,7 +13600,7 @@ public:
     virtual void postContactJacobianReused();
     virtual void postContactSolve(const hknpSimulationThreadContext& tc,
         const ContactSolverCallbackInput& input, const hkVector4f& contactImpulses, float frictionFraction);
-    virtual void postContactSolveImpulseClipped(const hknpSimulationThreadContext& tc,
+    virtual void postContactImpulseClipped(const hknpSimulationThreadContext& tc,
         const ContactSolverCallbackInput& input, const float& sumUnclipped, const float& sumClipped);
 };
 
@@ -13770,7 +13770,7 @@ void StreamContactSolver::firePostSolveModifiers(const hknpSimulationThreadConte
                 const hkUint32 enabledFlags = uniqueIterator.getEnabledFlags();
                 if (enabledFlags & jmh->m_enabledFlags)
                 {
-                    uniqueIterator->postContactSolveImpulseClipped(tc, callbackInput, clipper.sumUnclipped, clipper.sumClipped);
+                    uniqueIterator->postContactImpulseClipped(tc, callbackInput, clipper.sumUnclipped, clipper.sumClipped);
                 }
                 uniqueIterator.advance();
             } while (++modifierIndex < entries.m_numModifiers);

@@ -518,7 +518,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -529,7 +529,7 @@ void* Scaleform_GFx_DrawingContext_scalar_deleting_dtor(void* apArg1, int apArg2
     Scaleform_GFx_DrawingContext_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -554,7 +554,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 struct PackedShape
@@ -574,13 +574,13 @@ void Scaleform_RefCountImplCore_dtor(void*);
 
 void* Scaleform_GFx_DrawingContext_PackedShape_scalar_deleting_dtor(PackedShape* apArg1, int apArg2)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m60);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m60);
     Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(&apArg1->m48);
     Scaleform_ArrayDataBase_dtor_Render_FillStyleType(&apArg1->m30);
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -593,7 +593,7 @@ struct Object;
 struct PackedShape
 {
     virtual bool unk00();
-    virtual bool unk08();
+    virtual bool IsEmpty();
     uint64_t field08;
     uint64_t unk10;
     uint8_t unk18[0x14];
@@ -620,7 +620,7 @@ void Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(Temp* temp);
 bool DrawingContext::AcquirePath(bool newShapeFlag)
 {
     PackedShape* child = this->child;
-    if (child == 0 || child->unk08())
+    if (child == 0 || child->IsEmpty())
         return false;
 
     flags |= 0x80;
@@ -813,9 +813,9 @@ struct DrawingContext
 struct PackedShape
 {
     virtual void vf0();
-    virtual unsigned char vf1();
+    virtual unsigned char IsEmpty();
     virtual void vf2();
-    virtual int vf3();
+    virtual int GetStrokeStyleCount();
     uint8_t pad8[0x8];
     void* m10;
     char pad18[0x14];
@@ -851,7 +851,7 @@ void DrawingContext::ChangeLineStyle(float apArg2, unsigned int apArg3, bool hin
         {
             if (m38 != 0)
             {
-                if (!m38->vf1())
+                if (!m38->IsEmpty())
                 {
                     mcc |= -0x80;
                     if ((mcc & 8) != 0)
@@ -869,11 +869,11 @@ void DrawingContext::ChangeLineStyle(float apArg2, unsigned int apArg3, bool hin
         }
         return;
     }
-    if (m38->vf3() != 0 && m78)
+    if (m38->GetStrokeStyleCount() != 0 && m78)
     {
         if (0 != (&m38)[0])
         {
-            if (!m38->vf1())
+            if (!m38->IsEmpty())
             {
                 (&mcc)[0] |= -0x80;
                 if ((mcc & 8) != 0)
@@ -2603,7 +2603,7 @@ struct Inner
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
-    virtual int unk18();
+    virtual int GetStrokeStyleCount();
 };
 
 struct Outer
@@ -2628,7 +2628,7 @@ struct Outer
 
 bool Scaleform_GFx_DrawingContext_NoLine(Outer* outer)
 {
-    if (outer->inner->unk18() && outer->unk78 != 0)
+    if (outer->inner->GetStrokeStyleCount() && outer->unk78 != 0)
         return false;
     return true;
 }

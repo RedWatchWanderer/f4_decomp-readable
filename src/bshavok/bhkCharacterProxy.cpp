@@ -96,7 +96,7 @@ public:
     virtual void Slot00();
     virtual void Slot08();
     virtual void getClassType();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union RefCountWord {
         uint32_t value;   // +0x08 the word the atomics compare and swap
@@ -128,7 +128,7 @@ public:
             } while (_InterlockedCompareExchange((long*)&object->refCount.value,
                                                  (long)newValue, (long)oldValue) != (long)oldValue);
             if ((uint16_t)newValue == 0)
-                object->Destroy();
+                object->deleteThisReferencedObject();
         }
         m_pObject = 0;
     }

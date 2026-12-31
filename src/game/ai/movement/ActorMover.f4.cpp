@@ -938,7 +938,7 @@ class IMovementQueryPathingState
 public:
     virtual ~IMovementQueryPathingState();
     virtual bool unresolved_vfunc_1(void* apRequest) const;
-    virtual bool unresolved_vfunc_2(BSTSmartPointer<BSPathingSolution>& arspPath) const;   // fills the current path
+    virtual bool GetCurrentPath(BSTSmartPointer<BSPathingSolution>& arspPath) const;   // fills the current path
 };
 
 // src: PC_PDB_2019 (MovementControllerNPC; slot 3 looks an interface up by its id)
@@ -982,7 +982,7 @@ bool ActorMover::ComputeDistanceFromPathAndGoal(const BSPathingLocation& arLocat
         if (pqueryPathingState)
         {
             BSTSmartPointer<BSPathingSolution> sppath;
-            if (pqueryPathingState->unresolved_vfunc_2(sppath))
+            if (pqueryPathingState->GetCurrentPath(sppath))
                 bres = sppath->ComputeDistanceFromPathAndGoal(arLocation, arRetDistanceInfo);
         }
     }

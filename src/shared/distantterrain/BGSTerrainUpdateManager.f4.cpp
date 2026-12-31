@@ -214,7 +214,7 @@ public:
     virtual ~BGSQueuedTerrainUpdate();
     virtual void QReady();
     virtual void Perform();
-    virtual bool Start();
+    virtual bool CheckValid();
     virtual void Cancel();
     virtual int GetState();
 
@@ -314,7 +314,7 @@ bool BGSTerrainUpdateManager::RequestObjectExistence(BGSTerrainNode* apNode) {
                 bResult = false;
             } else {
                 BGSQueuedObjectInitialLoad* pLoad = new BGSQueuedObjectInitialLoad(apNode);
-                if (pLoad->Start()) {
+                if (pLoad->CheckValid()) {
                     pLoad->NewBlock = static_cast<BtoHandle&&>(newBlock);
                     PendingUpdates.Add(pLoad);
                 } else {

@@ -145,7 +145,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 struct Command
@@ -179,7 +179,7 @@ void DrawableImage::PaletteMap(DrawableImage* source, void* sourceRect, void* de
     void* field30 = command->field30;
     if (field30 != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(field30);
+        Scaleform_Memory_pGlobalHeap->Free(field30);
     }
     command->field30 = 0;
 

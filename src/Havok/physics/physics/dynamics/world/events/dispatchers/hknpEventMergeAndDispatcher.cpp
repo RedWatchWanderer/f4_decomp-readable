@@ -311,7 +311,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -343,7 +343,7 @@ void hknpEventMergeAndDispatcher_dtor(hknpEventMergeAndDispatcher* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 32;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->Deallocate(buffer->m_triggerEvents_m_data, bytes);
+        allocator->bufFree(buffer->m_triggerEvents_m_data, bytes);
     }
     buffer->m_triggerEvents_m_data = 0;
     buffer->m_triggerEvents_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

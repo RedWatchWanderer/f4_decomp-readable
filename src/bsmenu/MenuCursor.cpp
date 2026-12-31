@@ -329,7 +329,7 @@ int atexit_atonexit(void (*function)());
 struct InputEvent {
     virtual void Slot0();
     virtual void HasIDCode();
-    virtual const FixedString* GetUserEvent();
+    virtual const FixedString* QUserEvent();
     char pad08[8];
     uint32_t eventType;  // 10
 };
@@ -349,7 +349,7 @@ bool MenuCursor::MenuCursor_ShouldHandleEvent(InputEvent* apEvent)
             BSFixedString_ctor_char(&UserEvents_QCursor_CursorStr, "Cursor");
             atexit_atonexit(atexit_UserEvents_QCursor_CursorStr);
         }
-        if (apEvent->GetUserEvent()->data != UserEvents_QCursor_CursorStr.data)
+        if (apEvent->QUserEvent()->data != UserEvents_QCursor_CursorStr.data)
         {
             return false;
         }

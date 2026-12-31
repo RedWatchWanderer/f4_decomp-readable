@@ -434,7 +434,7 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual size_t Write(const void* buffer, size_t byteCount);
+    virtual size_t DoWrite(const void* buffer, size_t byteCount);
 
     size_t bytesWritten;
 };
@@ -459,12 +459,12 @@ struct NiStream {
 
     template <class T> void WriteValue(T value) {
         NiBinaryStream* sink = binaryStream;
-        sink->bytesWritten += sink->Write(&value, sizeof(T));
+        sink->bytesWritten += sink->DoWrite(&value, sizeof(T));
     }
 
     void WriteBytes(const void* buffer, size_t byteCount) {
         NiBinaryStream* sink = binaryStream;
-        sink->bytesWritten += sink->Write(buffer, byteCount);
+        sink->bytesWritten += sink->DoWrite(buffer, byteCount);
     }
 };
 
@@ -734,7 +734,7 @@ struct GraphManager
     virtual void Slot1d();
     virtual void Slot1e();
     virtual void Slot1f();
-    virtual void SendEvent(void* arg);  // 0x100
+    virtual void ProcessClone(void* arg);  // 0x100
 };
 
 struct GraphHolder
@@ -746,7 +746,7 @@ struct GraphHolder
 void NiMeshPSysData_ProcessClone(GraphHolder* self, void* arg)
 {
     NiObject_ProcessClone(self, arg);
-    self->m_pManager->SendEvent(arg);
+    self->m_pManager->ProcessClone(arg);
 }
 
 // @f4 0x141c67040  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:64

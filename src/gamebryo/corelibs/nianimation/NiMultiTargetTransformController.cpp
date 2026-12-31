@@ -751,7 +751,7 @@ public:
     virtual void IsColorAValueSupported();
     virtual void IsTransformValueSupported();
     virtual void Collapse();
-    virtual void Update(float time, float weight);
+    virtual void GuaranteeTimeRange(float time, float weight);
 
     void* unk08;
     void* unk10;
@@ -785,7 +785,7 @@ public:
 void UpdateInterpolators(NiMultiTargetTransformController* controller, float fStartTime, float fEndTime)
 {
     for (uint16_t us = 0; us < controller->interpolatorCount; ++us) {
-        controller->interpolators[us].Update(fStartTime, fEndTime);
+        controller->interpolators[us].GuaranteeTimeRange(fStartTime, fEndTime);
     }
 }
 }   // namespace ns_NiMultiTargetTransformController_GuaranteeTimeRange

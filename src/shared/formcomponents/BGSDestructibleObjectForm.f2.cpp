@@ -1035,7 +1035,7 @@ public:
     virtual void v082();
     virtual void v083();
     virtual void v084();
-    virtual void v085();
+    virtual void InitHavok();
     virtual void v086();
     virtual void v087();
     virtual void v088(uint32_t a, uint32_t b);
@@ -1183,7 +1183,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
                         }
                     }
                     if (!apRef->LoadedFlag())
-                        apRef->v085();
+                        apRef->InitHavok();
                     if (TestBit32(apRef->cInGameFormFlags, 2))
                     {
                         apRef->AttachToParentRef3D();

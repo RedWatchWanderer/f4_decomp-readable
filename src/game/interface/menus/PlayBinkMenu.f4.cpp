@@ -431,8 +431,8 @@ public:
 class MoviePlayer {
 public:
     virtual ~MoviePlayer();
-    virtual void PauseSound() = 0;
-    virtual void UnPauseSound() = 0;
+    virtual void MuteAudio() = 0;
+    virtual void UnmuteAudio() = 0;
     virtual void PauseMusic() = 0;
     virtual void UnPauseMusic() = 0;
     // src: PC_PDB_2019 (bound names)
@@ -554,7 +554,7 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
         BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_Menu);
         BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_PlayBinkMenu);
         if (static_cast<bool>((MenuInitData.flags >> 2) & 1)) {
-            pMoviePlayer->PauseSound();
+            pMoviePlayer->MuteAudio();
         }
         if (static_cast<bool>((MenuInitData.flags >> 3) & 1)) {
             pMoviePlayer->PauseMusic();
@@ -588,7 +588,7 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
             }
         }
         if (static_cast<bool>((MenuInitData.flags >> 2) & 1)) {
-            pMoviePlayer->UnPauseSound();
+            pMoviePlayer->UnmuteAudio();
         }
         if (static_cast<bool>((MenuInitData.flags >> 3) & 1)) {
             pMoviePlayer->UnPauseMusic();

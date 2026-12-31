@@ -5615,7 +5615,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -5624,7 +5624,7 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_328_operator_new(void
 {
     int tmp;
     tmp = 0x148;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_328_operator_new
 
@@ -5796,8 +5796,8 @@ RefHolder* Scaleform_Ptr_Scaleform_Render_ImageBase_operator_assign_AS3_Obj_Disp
 struct ManagedObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
@@ -5808,10 +5808,10 @@ struct ObjectSlot
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_ImageBase_operator_assign_AS3_Obj_Display_All_2(ObjectSlot* slot, ManagedObject* object)
 {
     if (object)
-        object->unknown008();
+        object->AddRef();
     ManagedObject* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = object;
     return slot;
 }
@@ -7206,7 +7206,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -7217,7 +7217,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_DisplayObjectContainer_scalar_
     Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -7396,7 +7396,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* object);
+    virtual void Free(void* object);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -7410,7 +7410,7 @@ FrameLabel* Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_scalar_deleting_dt
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)sub);
     Scaleform_GFx_AS3_Instance_dtor((Owner*)object);
     if ((uint8_t)flags & 1)
-        Scaleform_Memory_pGlobalHeap->unk60(object);
+        Scaleform_Memory_pGlobalHeap->Free(object);
     return object;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_scalar_deleting_dtor
@@ -8509,7 +8509,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -8520,7 +8520,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_MorphShape_scalar_deleting_dto
     Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -8646,7 +8646,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* object);
+    virtual void Free(void* object);
 };
 
 void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -8656,7 +8656,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_scalar_deleting_dtor(void
     if (flags & 1)
     {
         MemoryHeap* manager = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
-        manager->unk60(object);
+        manager->Free(object);
     }
     return object;
 }
@@ -9673,7 +9673,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -9684,7 +9684,7 @@ void* Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_scalar_deleting_dto
     Scaleform_GFx_AS3_Class_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -9737,7 +9737,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -9748,7 +9748,7 @@ void* Scaleform_GFx_AS3_Classes_fl_display_StageQuality_scalar_deleting_dtor(voi
     Scaleform_GFx_AS3_Class_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -9801,7 +9801,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -9812,7 +9812,7 @@ void* Scaleform_GFx_AS3_Classes_fl_display_StageScaleMode_scalar_deleting_dtor(v
     Scaleform_GFx_AS3_Class_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -10215,7 +10215,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void onDone(uint8_t* data);
+    virtual void Free(uint8_t* data);
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -10270,7 +10270,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::Clear()
         }
     }
 
-    Scaleform_Memory_pGlobalHeap->onDone(pData);
+    Scaleform_Memory_pGlobalHeap->Free(pData);
     pData = 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_FrameScript_Clear

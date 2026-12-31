@@ -921,13 +921,13 @@ struct PayloadLink {
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
 struct IObjectHandlePolicy {
     virtual void vm00();
-    virtual bool vm01(int id, void* payload);   // +0x08
+    virtual bool HandleIsType(int id, void* payload);   // +0x08
     virtual void vm02();
     virtual void vm03();
     virtual void vm04();
     virtual void vm05();
-    virtual void* vm06();                        // +0x30
-    virtual void* vm07(int kind, void* key);     // +0x38
+    virtual void* EmptyHandle();                        // +0x30
+    virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
@@ -945,7 +945,7 @@ struct IVirtualMachine {
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
-    virtual bool vm12(void* value, int* id);     // +0x60
+    virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
     virtual void vm13();
     virtual void vm14();
     virtual void vm15();
@@ -986,7 +986,7 @@ struct IVirtualMachine {
     virtual void vm50();
     virtual void vm51();
     virtual void vm52();
-    virtual void* vm53();                        // +0x1a8
+    virtual void* GetObjectBindPolicy();                        // +0x1a8
 };
 
 extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** owner, void* handle);
@@ -1003,10 +1003,10 @@ void BSScript_Internal_BindCObject_TESClass(PayloadLink** self, void* akCObj, IO
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->sName, &id)) {
-        void* handle = akHandlePolicy->vm07(0xd, akCObj);
-        if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+        void* handle = akHandlePolicy->GetHandleForObject(0xd, akCObj);
+        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }
 
@@ -1037,13 +1037,13 @@ struct PayloadLink {
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
 struct IObjectHandlePolicy {
     virtual void vm00();
-    virtual bool vm01(int id, void* payload);   // +0x08
+    virtual bool HandleIsType(int id, void* payload);   // +0x08
     virtual void vm02();
     virtual void vm03();
     virtual void vm04();
     virtual void vm05();
-    virtual void* vm06();                        // +0x30
-    virtual void* vm07(int kind, void* key);     // +0x38
+    virtual void* EmptyHandle();                        // +0x30
+    virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
@@ -1061,7 +1061,7 @@ struct IVirtualMachine {
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
-    virtual bool vm12(void* value, int* id);     // +0x60
+    virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
     virtual void vm13();
     virtual void vm14();
     virtual void vm15();
@@ -1102,7 +1102,7 @@ struct IVirtualMachine {
     virtual void vm50();
     virtual void vm51();
     virtual void vm52();
-    virtual void* vm53();                        // +0x1a8
+    virtual void* GetObjectBindPolicy();                        // +0x1a8
 };
 
 extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** owner, void* handle);
@@ -1119,10 +1119,10 @@ void BSScript_Internal_BindCObject_BGSListForm(PayloadLink** self, void* akCObj,
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->sName, &id)) {
-        void* handle = akHandlePolicy->vm07(0x5e, akCObj);
-        if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+        void* handle = akHandlePolicy->GetHandleForObject(0x5e, akCObj);
+        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }
 
@@ -1153,13 +1153,13 @@ struct PayloadLink {
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
 struct IObjectHandlePolicy {
     virtual void vm00();
-    virtual bool vm01(int id, void* payload);   // +0x08
+    virtual bool HandleIsType(int id, void* payload);   // +0x08
     virtual void vm02();
     virtual void vm03();
     virtual void vm04();
     virtual void vm05();
-    virtual void* vm06();                        // +0x30
-    virtual void* vm07(int kind, void* key);     // +0x38
+    virtual void* EmptyHandle();                        // +0x30
+    virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
@@ -1177,7 +1177,7 @@ struct IVirtualMachine {
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
-    virtual bool vm12(void* value, int* id);     // +0x60
+    virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
     virtual void vm13();
     virtual void vm14();
     virtual void vm15();
@@ -1218,7 +1218,7 @@ struct IVirtualMachine {
     virtual void vm50();
     virtual void vm51();
     virtual void vm52();
-    virtual void* vm53();                        // +0x1a8
+    virtual void* GetObjectBindPolicy();                        // +0x1a8
 };
 
 extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** owner, void* handle);
@@ -1235,10 +1235,10 @@ void BSScript_Internal_BindCObject_TESRace_BGSTESNPCBindings(PayloadLink** self,
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->sName, &id)) {
-        void* handle = akHandlePolicy->vm07(0x11, akCObj);
-        if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+        void* handle = akHandlePolicy->GetHandleForObject(0x11, akCObj);
+        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }
 
@@ -3134,7 +3134,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -3146,7 +3146,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x2d, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x2d, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }

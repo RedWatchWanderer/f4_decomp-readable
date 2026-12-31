@@ -242,7 +242,7 @@ public:
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void unk68(uint32_t mask);
+    virtual void AddChange(uint32_t mask);
 
     uint64_t unk008; // 008
     uint64_t unk010; // 010
@@ -301,7 +301,7 @@ void IngredientItem_LearnAllIngredientEffects(UnkFlagOwner* owner)
     for (uint32_t iindex = 0; iindex < 4; ++iindex)
     {
         owner->unk180 |= (uint16_t)(1 << iindex);
-        owner->unk68(0x80000000);
+        owner->AddChange(0x80000000);
     }
 }
 
@@ -2909,7 +2909,7 @@ namespace ns_init_IngredientItem_iIngredientAlchemyUses {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2924,7 +2924,7 @@ int RegisterIIngredientAlchemyUses() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(IngredientItem_iIngredientAlchemyUses);
+    SettingT_GameSettingCollection_pCollection->Add(IngredientItem_iIngredientAlchemyUses);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_IngredientItem_iIngredientAlchemyUses);
 }
@@ -2935,7 +2935,7 @@ namespace ns_init_IngredientItem_iIngredientUseEffectThreshold {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2950,7 +2950,7 @@ int RegisterIIngredientUseEffectThreshold() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(IngredientItem_iIngredientUseEffectThreshold);
+    SettingT_GameSettingCollection_pCollection->Add(IngredientItem_iIngredientUseEffectThreshold);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_IngredientItem_iIngredientUseEffectThreshold);
 }
@@ -2961,7 +2961,7 @@ namespace ns_init_IngredientItem_iIngredientWortcraftUses {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2976,7 +2976,7 @@ int RegisterIIngredientWortcraftUses() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(IngredientItem_iIngredientWortcraftUses);
+    SettingT_GameSettingCollection_pCollection->Add(IngredientItem_iIngredientWortcraftUses);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_IngredientItem_iIngredientWortcraftUses);
 }
@@ -3031,7 +3031,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -3043,7 +3043,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -3079,7 +3079,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -3091,7 +3091,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -3127,7 +3127,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -3139,7 +3139,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

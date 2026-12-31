@@ -1562,7 +1562,7 @@ public:
     virtual void pad3() throw();
     virtual void pad4() throw();
     virtual void pad5() throw();
-    virtual unsigned __int64 GetInvalidHandle() throw();
+    virtual unsigned __int64 EmptyHandle() throw();
 };
 
 class ObjectBindPolicy;
@@ -1581,7 +1581,7 @@ public:
     virtual void pad9() throw();
     virtual void pad10() throw();
     virtual void pad11() throw();
-    virtual bool GetTypeForName(const BSFixedString &, unsigned *) throw();
+    virtual bool GetTypeIDForScriptObject(const BSFixedString &, unsigned *) throw();
     virtual void pad13() throw();
     virtual void pad14() throw();
     virtual void pad15() throw();
@@ -1620,7 +1620,7 @@ public:
     virtual void pad48() throw();
     virtual void pad49() throw();
     virtual void pad50() throw();
-    virtual IObjectHandlePolicy *GetHandlePolicy() throw();
+    virtual IObjectHandlePolicy *GetObjectHandlePolicy() throw();
     virtual void pad52() throw();
     virtual ObjectBindPolicy *GetObjectBindPolicy() throw();
 };
@@ -1639,11 +1639,11 @@ bool CreateVarFromValue(unsigned __int64 ahObjToConvert,
                         BSScript::IVirtualMachine &arVM, BSScript::Variable &arVarOut)
 {
     unsigned uinativeTypeID = 0;
-    bool bisNativeType = arVM.GetTypeForName(apTargetType->name, &uinativeTypeID);
+    bool bisNativeType = arVM.GetTypeIDForScriptObject(apTargetType->name, &uinativeTypeID);
     BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> pnewObj;
     bool bResult;
-    BSScript::IObjectHandlePolicy &rkPolicy = *arVM.GetHandlePolicy();
-    if (ahObjToConvert == rkPolicy.GetInvalidHandle()) {
+    BSScript::IObjectHandlePolicy &rkPolicy = *arVM.GetObjectHandlePolicy();
+    if (ahObjToConvert == rkPolicy.EmptyHandle()) {
         bResult = true;
     } else {
         const char *name = BSFixedString_QString(&apTargetType->name);
@@ -1652,7 +1652,7 @@ bool CreateVarFromValue(unsigned __int64 ahObjToConvert,
         } else {
             bResult = false;
             if (bisNativeType) {
-                if (arVM.GetHandlePolicy()->HandleIsLoaded(uinativeTypeID, ahObjToConvert)
+                if (arVM.GetObjectHandlePolicy()->HandleIsLoaded(uinativeTypeID, ahObjToConvert)
                     && arVM.CreateObject(apTargetType->name, pnewObj) && pnewObj.ptr) {
                     bResult = true;
                     BSScript_ObjectBindPolicy_BindObject(arVM.GetObjectBindPolicy(), pnewObj, ahObjToConvert);

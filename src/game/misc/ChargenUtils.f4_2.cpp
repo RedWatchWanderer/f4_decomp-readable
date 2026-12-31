@@ -178,8 +178,8 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void MarkChanged(uint32_t flags) throw();           // 0x68
-    virtual void MarkUnchanged(uint32_t flags) throw();         // 0x70
+    virtual void AddChange(uint32_t flags) throw();           // 0x68
+    virtual void RemoveChange(uint32_t flags) throw();         // 0x70
 
     SEX GetSex() throw();
     void ClearHeadParts() throw();
@@ -219,12 +219,12 @@ void BGSChargenUtils::ChangeSex(SEX aeSex)
         pTargetNPC->ReplaceInvalidFacePresets(false);
         bNeedsFullUpdate = true;
         Initialize(0, EDIT_MODE_1);
-        pTargetNPC->MarkChanged(0x800);
-        pTargetNPC->MarkChanged(0x4000);
+        pTargetNPC->AddChange(0x800);
+        pTargetNPC->AddChange(0x4000);
         if (pTargetNPC->formFlags & 0x1000000)
-            pTargetNPC->MarkUnchanged(0x1000000);
+            pTargetNPC->RemoveChange(0x1000000);
         else
-            pTargetNPC->MarkChanged(0x1000000);
+            pTargetNPC->AddChange(0x1000000);
     }
 }
 }   // namespace ns_BGSChargenUtils_ChangeSex

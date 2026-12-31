@@ -1386,7 +1386,7 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual bool Unk09();
+    virtual bool GetIsStatic();
 
     long refCount;
 };
@@ -1484,7 +1484,7 @@ bool ObjectTypeInfo::BSScript_ObjectTypeInfo_GetStateFunction(const BSFixedStrin
         FunctionNode* node = pendingFunctions;
         while (node && !match) {
             IFunction* candidate = node->function;
-            if (candidate && candidate->GetName() == asFunctionName && !candidate->Unk09() &&
+            if (candidate && candidate->GetName() == asFunctionName && !candidate->GetIsStatic() &&
                 candidate->GetStateName() == asStateName)
                 match = candidate;
             else
@@ -1519,7 +1519,7 @@ public:
     virtual void unused09();
     virtual void unused10();
     virtual void unused11();
-    virtual int GetFlags();
+    virtual int GetUserFlags();
 
     volatile long refs; // +8
 };
@@ -1545,7 +1545,7 @@ bool BSScript_ObjectTypeInfo_StateFunctionHasUserFlag(void* owner, void* asState
     IFunction* item = kfunc.item;
     if (item)
     {
-        int flags = item->GetFlags();
+        int flags = item->GetUserFlags();
         if (flags)
             found = (flags & BSScript_ObjectTypeInfo_GetUserFlagValue(owner, asFlagName, abCheckValid)) != 0;
         if (_InterlockedDecrement(&item->refs) == 0)
@@ -1966,9 +1966,9 @@ public:
     virtual ~IFunction();
     virtual BSFixedString const* GetName() const;
     virtual void* slot02();
-    virtual BSFixedString const* GetState() const;
+    virtual BSFixedString const* GetStateName() const;
     virtual void* slot04(); virtual void* slot05(); virtual void* slot06(); virtual void* slot07(); virtual void* slot08();
-    virtual bool IsStatic() const;
+    virtual bool GetIsStatic() const;
 };
 struct FuncNode { FuncNode* next; IFunction* func; };
 class ObjectTypeInfo {
@@ -1987,8 +1987,8 @@ IFunction* ObjectTypeInfo::FindUnlinkedFunction(bool abStatic, BSFixedString con
             if (result) break;
             IFunction* pfunc = psearch->func;
             if (pfunc && pfunc->GetName()->pData == asName.pData) {
-                bool st = pfunc->IsStatic();
-                if (abStatic ? st : (!st && pfunc->GetState()->pData == asState.pData)) {
+                bool st = pfunc->GetIsStatic();
+                if (abStatic ? st : (!st && pfunc->GetStateName()->pData == asState.pData)) {
                     result = pfunc;
                     continue;
                 }
@@ -4910,14 +4910,14 @@ namespace ns_BSScript_ObjectTypeInfo_GetItemName_BSTSmartPointer {
 class IFunction {
 public:
     virtual void Unk00();
-    virtual void* Get();  // slot 1
+    virtual void* GetName();  // slot 1
 };
 void BSFixedString_QString(void* object);
 
 // Passes what the source returns (slot 1) to BSFixedString_QString.
 void BSScript_ObjectTypeInfo_GetItemName_BSTSmartPointer(void* context, IFunction** arItem)
 {
-    BSFixedString_QString((*arItem)->Get());
+    BSFixedString_QString((*arItem)->GetName());
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_GetItemName_BSTSmartPointer
 

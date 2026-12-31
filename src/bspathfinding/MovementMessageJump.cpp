@@ -276,7 +276,7 @@ Obj* MovementMessageJump_GetPathFollowerActionInterface(Obj* self) { return self
 // returns the current float value.  src: reasoned name
 struct IMovementValue {
     virtual void Unused0();
-    virtual float GetValue();        // slot 1, offset 0x08
+    virtual float GetMaxSpeed();        // slot 1, offset 0x08
 };
 
 // The holder at message+0x20, with the value source at +0x100.
@@ -303,7 +303,7 @@ bool MovementMessageJump_Prepare(void* self, MovementMessageJumpData* msg, float
     (void)self;
 
     IMovementValue* valueSource = *(IMovementValue**)((char*)msg->pathData + 0x100);
-    float value = valueSource->GetValue();
+    float value = valueSource->GetMaxSpeed();
     *result = IMovementState_DenormalizeSpeed(msg->actor, value);
     return true;
 }

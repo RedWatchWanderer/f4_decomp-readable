@@ -17,7 +17,7 @@ struct Source
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
-    virtual void unk18(void** data, uint32_t* count);
+    virtual void getConsumableCommands(void** data, uint32_t* count);
 };
 
 struct Target
@@ -33,7 +33,7 @@ void hkCommandRouter_registerProcess(Target* target, Source* source)
 {
     void* data = 0;
     uint32_t count = 0;
-    source->unk18(&data, &count);
+    source->getConsumableCommands(&data, &count);
 
     int i = 0;
     if ((int)count > 0)
@@ -66,7 +66,7 @@ public:
     virtual void unk0() = 0;
     virtual void getProcessTag() = 0;
     virtual void getType() = 0;
-    virtual void getCommands(const unsigned char*& commands, int& numCommands) = 0;
+    virtual void getConsumableCommands(const unsigned char*& commands, int& numCommands) = 0;
 };
 
 
@@ -83,7 +83,7 @@ void hkCommandRouter::unregisterProcess(hkProcess* handler)
 {
     const unsigned char* commands = 0;
     int numCommands = 0;
-    handler->getCommands(commands, numCommands);
+    handler->getConsumableCommands(commands, numCommands);
     for (int i = 0; i < numCommands; ++i) {
         m_commandMap.remove(commands[i], reinterpret_cast<unsigned __int64>(handler));
     }

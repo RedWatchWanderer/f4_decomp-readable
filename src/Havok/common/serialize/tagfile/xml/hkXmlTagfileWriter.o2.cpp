@@ -484,11 +484,11 @@ struct ItemRef
 struct Container
 {
     virtual void unk00() = 0;
-    virtual Node* unk08() = 0;
+    virtual Node* getType() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
-    virtual int unk28() = 0;
+    virtual int getSize() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;
     virtual void unk40() = 0;
@@ -496,7 +496,7 @@ struct Container
     virtual void unk50() = 0;
     virtual void unk58() = 0;
     virtual void unk60() = 0;
-    virtual void* unk68(uint32_t index) = 0;
+    virtual void* asString(uint32_t index) = 0;
 };
 
 int calcWrapMod(Node* node);
@@ -509,10 +509,10 @@ extern const char str_empty_11[];
 
 void Context_writeArray(Context* context, Wrapper* wrapper, void* buffer)
 {
-    Node* node = wrapper->container->unk08();
+    Node* node = wrapper->container->getType();
     int interval = calcWrapMod(node);
     int countdown = 1;
-    int count = wrapper->container->unk28();
+    int count = wrapper->container->getSize();
     const char* name = nameFromType(node);
     if (node->tag - 2 <= 2)
         name = 0;
@@ -526,7 +526,7 @@ void Context_writeArray(Context* context, Wrapper* wrapper, void* buffer)
         }
         if (name)
         {
-            if (node->tag == 5 && !wrapper->container->unk68(index))
+            if (node->tag == 5 && !wrapper->container->asString(index))
             {
                 hkOstream_printf(buffer, "<null/>");
             }

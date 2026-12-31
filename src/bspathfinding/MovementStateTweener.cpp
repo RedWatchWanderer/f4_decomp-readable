@@ -545,7 +545,7 @@ struct ContainerAllocatorFunctor {
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
-    virtual void unk30();
+    virtual void DoGetAnimationSpeed();
 };
 
 struct BSTArrayHeapAllocator;
@@ -553,7 +553,7 @@ struct BSTArrayHeapAllocator;
 void MovementStateTweener_DoGetAnimationSpeed(BSTArrayHeapAllocator* allocator)
 {
     ContainerAllocatorFunctor* functor = *(ContainerAllocatorFunctor**)((uint8_t*)allocator - 8);
-    functor->unk30();
+    functor->DoGetAnimationSpeed();
 }
 
 // @f4 0x14254dfb0  bspathfinding/MovementStateTweener.cpp:214
@@ -566,14 +566,14 @@ struct VirtualOwner {
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38();
+    virtual void DoGetCurrentSpeed();
 };
 
 // MovementStateTweener_DoGetCurrentSpeed: forwards to the object whose pointer sits just before this sub-object.  src: reasoned name (placeholder kept)
 void MovementStateTweener_DoGetCurrentSpeed(char* self)
 {
     VirtualOwner* owner = *(VirtualOwner**)(self - 8);
-    owner->unk38();
+    owner->DoGetCurrentSpeed();
 }
 
 // @f4 0x14254dfd0  bspathfinding/MovementStateTweener.cpp:221
@@ -761,7 +761,7 @@ struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual void Fill(void* target);
+    virtual void DoGetLocation(void* target);
 };
 
 void IMovementState_GetCCRotation(void* source, void* record);
@@ -770,7 +770,7 @@ void IMovementState_GetCCRotation(void* source, void* record);
 // its float at +0x3C to 1.
 void MovementStateTweener_MakeActorCCXform(char* object, NiTransform* arRetXForm)
 {
-    (*reinterpret_cast<IMovementState**>(object + 0x10))->Fill(reinterpret_cast<char*>(arRetXForm) + 0x30);
+    (*reinterpret_cast<IMovementState**>(object + 0x10))->DoGetLocation(reinterpret_cast<char*>(arRetXForm) + 0x30);
     IMovementState_GetCCRotation(*reinterpret_cast<IMovementState**>(object + 0x10), arRetXForm);
     arRetXForm->m_fScale = 1.0f;
 }

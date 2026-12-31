@@ -319,7 +319,7 @@ struct SharedBlockRef {
 };
 struct CountedObject {
     virtual ~CountedObject();
-    virtual uint32_t GetTypeId();
+    virtual uint32_t GetType();
     int32_t refCount;
 };
 
@@ -335,7 +335,7 @@ bool PathBuilderHide_BuildHidePath(CountedRef* target, SharedBlockRef* source);
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestHide(Handler* handler, const CountedRef& request, SharedBlockRef source)
 {
     bool handled;
-    if (request.object != 0 && request.object->GetTypeId() == PathingRequestHide_GetClassType()) {
+    if (request.object != 0 && request.object->GetType() == PathingRequestHide_GetClassType()) {
         CountedObject* object = request.object;
         CountedRef copy = { object };
         if (object != 0)

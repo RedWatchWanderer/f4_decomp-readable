@@ -4011,7 +4011,7 @@ struct hkbBehaviorGraph
     virtual void v38();
     virtual void v40();
     virtual void v48();
-    virtual void v50(hkbContext* pStack);   // +0x50
+    virtual void deactivate(hkbContext* pStack);   // +0x50
     uint8_t m_auGap08[0x1aa - 8];
     uint8_t m_isActive;                      // +0x1aa
 };
@@ -4055,7 +4055,7 @@ bool BShkbAnimationGraph::DeactivateImpl(void* apEventQueue)
         hkbContext context;
         hkbContext_ctor_hkbCharacter(&context, m_object1c8, pObject, 0);
 
-        sphkbBehaviorGraph->v50(&context);
+        sphkbBehaviorGraph->deactivate(&context);
         BShkbAnimationGraph_UseContextEventQueue(this, &context, apEventQueue);
         hkbContext_dtor(&context);
     }

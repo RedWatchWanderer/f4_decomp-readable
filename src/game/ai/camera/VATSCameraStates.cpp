@@ -1240,7 +1240,7 @@ public:
     virtual void InitDefaultWornImpl();
     virtual void HasKeywordHelper();
     virtual void PlayPickUpSound();
-    virtual float LookPitch();
+    virtual float GetHeading();
 };
 
 struct ActorLookCameraState {
@@ -1255,7 +1255,7 @@ extern float Actor_GetLooking(Actor*);
 
 void VATSCamera_ActorLookCameraState_PreUpdate(ActorLookCameraState* state)
 {
-    state->pitch = state->actor->LookPitch();
+    state->pitch = state->actor->GetHeading();
     state->heading = Actor_GetLooking(state->actor);
 }
 }   // namespace ns_VATSCamera_ActorLookCameraState_PreUpdate
@@ -1296,12 +1296,12 @@ struct CallbackSource {
 
 // Interface invoked through the vtable's first slot.
 struct Invokable {
-    virtual void invoke(void* value) = 0;
+    virtual void Call(void* value) = 0;
 };
 
 int VATSCameraStates_lambda_0a09fba7_operator_call(CallbackSource* source, Invokable* apMod)
 {
-    apMod->invoke(source->value);
+    apMod->Call(source->value);
     return true;
 }
 

@@ -712,7 +712,7 @@ public:
     virtual void V0();
     virtual void UpdatePickRef();
     virtual void PopulateData();
-    virtual void Notify(uint32_t index);
+    virtual void OnButtonRelease(uint32_t index);
 };
 
 struct Entry
@@ -755,7 +755,7 @@ void MultiActivateManager::MultiActivateManager_OnButtonRelease(uint32_t aIndex)
     {
         Entry* entry = &GetData()[aIndex];
         if (entry->enabled && entry->listener)
-            entry->listener->Notify(aIndex);
+            entry->listener->OnButtonRelease(aIndex);
     }
 }
 }   // namespace ns_MultiActivateManager_OnButtonRelease

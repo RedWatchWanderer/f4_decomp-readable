@@ -1000,11 +1000,11 @@ public:
     virtual void hasMember();
     virtual int getIterator() const;                  // +0x28
     virtual int isValid(int it) const;                // +0x30
-    virtual int getNext(int it) const;                // +0x38
-    virtual const char* getName(int it) const;        // +0x40
+    virtual int getNextMember(int it) const;                // +0x38
+    virtual const char* getMemberName(int it) const;        // +0x40
     virtual void getValue(hkDataObject_Value& out, int it) const; // +0x48
     virtual hkDataArrayImpl* asArray(void* handle) const; // +0x50
-    virtual void* asObject(void* handle) const;       // +0x58
+    virtual void* asString(void* handle) const;       // +0x58
 };
 
 class hkDataObject {
@@ -1019,7 +1019,7 @@ public:
 
     hkTypeManager::Type* getType() const;
     hkDataArray asArray() const { return hkDataArray(m_impl->asArray(m_handle)); }
-    void* asObject() const { return m_impl->asObject(m_handle); }
+    void* asObject() const { return m_impl->asString(m_handle); }
 };
 
 extern "C" void Indenter_push(void* writer);
@@ -1050,24 +1050,24 @@ void XmlWriter::writeObjectFields(const hkDataObject& obj, hkOstream& os) {
             if (isArrayOrTuple) {
                 const char* tagName = (subType == 9) ? "tuple" : "array";
                 int size = (subType == 9) ? hkTypeManager_Type_getTupleSize(type) : value.asArray().getSize();
-                const char* fieldName = obj.m_impl->getName(it);
+                const char* fieldName = obj.m_impl->getMemberName(it);
                 os.printf("\n%s<%s name=\"%s\" size=\"%i\">", m_indent.begin(), tagName, fieldName, size);
                 Context_writeValue_hkDataObject_Value(this, &value, &os);
                 os.printf("</%s>", tagName);
             } else {
                 const char* tagName = nameFromType(type);
                 if (type->m_subType == 5 && value.asObject() == 0) {
-                    const char* fieldName = obj.m_impl->getName(it);
+                    const char* fieldName = obj.m_impl->getMemberName(it);
                     os.printf("\n%s<null name=\"%s\"/>", m_indent.begin(), fieldName);
                 } else {
-                    const char* fieldName = obj.m_impl->getName(it);
+                    const char* fieldName = obj.m_impl->getMemberName(it);
                     os.printf("\n%s<%s name=\"%s\">", m_indent.begin(), tagName, fieldName);
                     Context_writeValue_hkDataObject_Value(this, &value, &os);
                     os.printf("</%s>", tagName);
                 }
             }
         }
-        it = obj.m_impl->getNext(it);
+        it = obj.m_impl->getNextMember(it);
     }
 
     m_indent[m_indent.getSize() - m_indentStep] = 0;

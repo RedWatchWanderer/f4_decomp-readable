@@ -356,12 +356,12 @@ void BSLightingShaderPropertyUShortController::InitSDM()
 namespace ns_BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; TypeInfo* parent; };
 extern TypeInfo BSLightingShaderProperty_ms_RTTI;
-struct NiObjectNET { virtual void slot0(); virtual void DeleteThis(); virtual TypeInfo* getType(); };
+struct NiObjectNET { virtual void slot0(); virtual void DeleteThis(); virtual TypeInfo* GetRTTI(); };
 struct BSLightingShaderPropertyUShortController { bool BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
 bool BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType(NiObjectNET* pkTarget) const {
  if(pkTarget) {
-  TypeInfo* type=pkTarget->getType();
+  TypeInfo* type=pkTarget->GetRTTI();
   if(type) { do { if(type==&BSLightingShaderProperty_ms_RTTI) return true; type=type->parent; } while(type); }
  }
  return false;

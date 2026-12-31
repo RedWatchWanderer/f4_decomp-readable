@@ -71,7 +71,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t byteCount);
+    virtual size_t DoRead(void* buffer, size_t byteCount);
 
     size_t bytesRead;
 };
@@ -84,7 +84,7 @@ struct NiStream {
 
     void ReadBytes(void* buffer, size_t byteCount) {
         NiBinaryStream* source = binaryStream;
-        source->bytesRead += source->Read(buffer, byteCount);
+        source->bytesRead += source->DoRead(buffer, byteCount);
     }
 };
 

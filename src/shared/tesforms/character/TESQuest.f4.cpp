@@ -2391,7 +2391,7 @@ public:
     virtual void Unk00();
     virtual void Load();
     virtual void InitItem();
-    virtual void** GetOwner();
+    virtual void** QType();
 };
 
 extern void* BGSRefAlias_CollType;
@@ -2410,7 +2410,7 @@ void TESQuest::TESQuest_ClearRefAlias(BGSRefAlias* object) {
     if (!object) {
         return;
     }
-    if (*object->GetOwner() == BGSRefAlias_CollType) {
+    if (*object->QType() == BGSRefAlias_CollType) {
         return;
     }
     GlobalLock globalLock;
@@ -3125,7 +3125,7 @@ public:
     virtual void Unk00();
     virtual void Load();
     virtual void InitItem();
-    virtual ClassInfo* GetType() const;
+    virtual ClassInfo* QType() const;
 
     bool TestBoolFlag(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
     void UpdateLinkedAliases() const;
@@ -3180,7 +3180,7 @@ void TESQuest::ForceLocIntoAlias(unsigned int auiAliasID, BGSLocation* apLoc)
             pAlias = pAliasesA[uiIndex];
     }
     unsigned int uicount = 0;
-    if (pAlias && pAlias->GetType()->pType == BGSLocAlias_Type && apLoc) {
+    if (pAlias && pAlias->QType()->pType == BGSLocAlias_Type && apLoc) {
         BSAutoWriteLock kLock(AliasAccessLock);
         BGSLocation* pOldLoc = 0;
         pAliasedLocMap.RemoveAt(auiAliasID, pOldLoc);
@@ -6046,7 +6046,7 @@ public:
     virtual void BelongsInGroup() throw();
     virtual void CreateGroupData() throw();
     virtual void GetFormEditorIDLength() throw();
-    virtual const char* GetName() throw();
+    virtual const char* GetFormEditorID() throw();
 
     uint64_t SourceFiles_pArray;
     uint32_t flags;
@@ -6138,7 +6138,7 @@ uint32_t PrintCollectionFunctor::TESQuest_lambda_7f5663dd_operator_call(const Ob
         uint32_t formID = reference->formID;
         const char* collectionName = (*collection)->name.c_str();
         ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        ConsoleLog_PrintLine(log, "REF COLL '%s' %u -> '%s' (%08X)", collectionName, *index, reference->GetName(), formID);
+        ConsoleLog_PrintLine(log, "REF COLL '%s' %u -> '%s' (%08X)", collectionName, *index, reference->GetFormEditorID(), formID);
     } else {
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "REF COLL '%s' %u -> NONE", (*collection)->name.c_str(), *index);
     }

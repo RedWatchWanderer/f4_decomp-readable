@@ -936,7 +936,7 @@ extern float fCombatPathingAddNodeMaxCost_uValue_str; // largest cost one step m
 struct BSNavmeshInfoMap
 {
     virtual void v0();
-    virtual uint32_t GetNavmeshIndex() const; // +0x08
+    virtual uint32_t QNavmeshID() const; // +0x08
 };
 
 struct BSFastNavmeshTriHandle
@@ -974,7 +974,7 @@ struct CombatNavmeshSearchNode : BSFastNavmeshTriLocation
 
     uint32_t GetKey() const
     {
-        return (pNavmesh->GetNavmeshIndex() << 16) | usTriangle;
+        return (pNavmesh->QNavmeshID() << 16) | usTriangle;
     }
 };
 
@@ -1089,7 +1089,7 @@ namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindCover_Comba
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetID();
+    virtual uint32_t QNavmeshID();
 };
 
 struct CombatNavmeshSearchNode {
@@ -1185,7 +1185,7 @@ void CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFi
     else if (stepCost < 0.0f)
         stepCost = 0.0f;
     float cost = stepCost * afCostMult + apParentNode->cost;
-    uint32_t uikey = (arNode.pNavMesh->GetID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavMesh->QNavmeshID() << 16) | arNode.usTriangle;
     float heuristic = GetGoal()->GetHeuristic(arNode.position);
     OpenNode* pnode = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(uikey, arNode, cost, heuristic);
     if (pnode) {

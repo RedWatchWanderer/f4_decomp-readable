@@ -542,7 +542,7 @@ public:
     virtual void GetRevertFile();
     virtual void GetDescriptionOwnerFile();
     virtual void GetSavedFormType();
-    virtual void GetDisplayName(char* buffer, uint32_t size);  // 26
+    virtual void GetFormDetailedString(char* buffer, uint32_t size);  // 26
 };
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString* text, const char* value, uint32_t unk);   // sets the text
@@ -582,7 +582,7 @@ bool PackageList_GetIsValidPackage(TESPackage* apPackage, BSString* arcReason, T
     }
     if (apOwner) {
         char tempstring[512];
-        apOwner->GetDisplayName(tempstring, 0x200);
+        apOwner->GetFormDetailedString(tempstring, 0x200);
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arcReason, " on ");
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arcReason, tempstring);
     }
@@ -602,7 +602,7 @@ namespace BSContainer {
 class PackageList {
 public:
     struct IPackageVisitor {
-        virtual BSContainer::ForEachResult Visit(TESPackage* package) = 0;
+        virtual BSContainer::ForEachResult VisitPackage(TESPackage* package) = 0;
     };
 
     void VisitPackages(IPackageVisitor& visitor) const;
@@ -620,7 +620,7 @@ void PackageList::VisitPackages(IPackageVisitor& arVisitor) const
         if (!plist || !(ppack = plist->m_item))
             return;
         plist = plist->m_pkNext;
-    } while (arVisitor.Visit(ppack) == BSContainer::kContinue);
+    } while (arVisitor.VisitPackage(ppack) == BSContainer::kContinue);
 }
 }   // namespace ns_PackageList_VisitPackages
 

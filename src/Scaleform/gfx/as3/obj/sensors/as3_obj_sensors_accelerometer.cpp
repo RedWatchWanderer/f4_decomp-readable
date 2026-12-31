@@ -485,7 +485,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -495,7 +495,7 @@ void* Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_scalar_deleting_dtor(vo
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_scalar_deleting_dtor

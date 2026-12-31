@@ -1410,7 +1410,7 @@ extern "C" void CleanupQueue_CleanupNow_TempEffectQueuePolicy(void* pTarget, voi
 class IDDQueueCollection
 {
 public:
-    virtual bool Check();  // 0x00
+    virtual bool IsDeletingDefferred();  // 0x00
 };
 
 // The dispatch target: the payload slot sits at +0x880.  src: reasoned name
@@ -1425,7 +1425,7 @@ struct DispatchTarget
 // src: reasoned name
 void DispatchValue(IDDQueueCollection* pChecked, void* aObject, DispatchTarget* aQueue)
 {
-    if (pChecked->Check())
+    if (pChecked->IsDeletingDefferred())
     {
         uint32_t uiSaved = etMemContextS_global;
         etMemContextS_global = 0x56;
@@ -9053,7 +9053,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;         // 0x08
 };
 
@@ -9087,7 +9087,7 @@ bool Owner::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(NiRefO
         pallocedObj->object = incoming;
         if (old) {
             if (AtomicDecrement(&old->refCount) == 0)
-                old->Destroy();
+                old->DeleteThis();
         }
     }
     BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add(queue200, pallocedObj);

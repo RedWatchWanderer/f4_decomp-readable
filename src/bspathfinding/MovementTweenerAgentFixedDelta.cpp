@@ -149,7 +149,7 @@ class MovementTweenerAgentFixedDelta;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual uint32_t GetValue();
+    virtual uint32_t DoGetNumericID();
 };
 
 // src: RTTI (slot 6 of MovementTweenerAgentFixedDelta's vtable); the function's name is not known. Caches the value the object at +0x10
@@ -157,7 +157,7 @@ struct IMovementState {
 void MovementTweenerAgentFixedDelta_Activate(MovementTweenerAgentFixedDelta* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x34) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x34) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->DoGetNumericID();
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_Activate
 
@@ -368,35 +368,35 @@ class Arg1
 
 public:
 	virtual void V0();
-	virtual void V1(float);
+	virtual void DoWrite(float);
 };
 
 void MovementTweenerAgentFixedDelta_SaveGame(Object* apThis, Arg1* arStream)
 {
-	arStream->V1(apThis->f38);
-	arStream->V1(apThis->f3c);
-	arStream->V1(apThis->f40);
-	arStream->V1(apThis->f44);
-	arStream->V1(apThis->f48);
-	arStream->V1(apThis->f4c);
-	arStream->V1(apThis->f50);
-	arStream->V1(apThis->f54);
-	arStream->V1(apThis->f58);
-	arStream->V1(apThis->f5c);
-	arStream->V1(apThis->f60);
-	arStream->V1(apThis->f64);
-	arStream->V1(apThis->f68);
-	arStream->V1(apThis->f6c);
-	arStream->V1(apThis->f70);
-	arStream->V1(apThis->f74);
-	arStream->V1(apThis->f78);
-	arStream->V1(apThis->f7c);
-	arStream->V1(apThis->f80);
-	arStream->V1(apThis->f84);
-	arStream->V1(apThis->f30);
-	arStream->V1(apThis->f90);
-	arStream->V1(apThis->f88);
-	arStream->V1(apThis->f8c);
+	arStream->DoWrite(apThis->f38);
+	arStream->DoWrite(apThis->f3c);
+	arStream->DoWrite(apThis->f40);
+	arStream->DoWrite(apThis->f44);
+	arStream->DoWrite(apThis->f48);
+	arStream->DoWrite(apThis->f4c);
+	arStream->DoWrite(apThis->f50);
+	arStream->DoWrite(apThis->f54);
+	arStream->DoWrite(apThis->f58);
+	arStream->DoWrite(apThis->f5c);
+	arStream->DoWrite(apThis->f60);
+	arStream->DoWrite(apThis->f64);
+	arStream->DoWrite(apThis->f68);
+	arStream->DoWrite(apThis->f6c);
+	arStream->DoWrite(apThis->f70);
+	arStream->DoWrite(apThis->f74);
+	arStream->DoWrite(apThis->f78);
+	arStream->DoWrite(apThis->f7c);
+	arStream->DoWrite(apThis->f80);
+	arStream->DoWrite(apThis->f84);
+	arStream->DoWrite(apThis->f30);
+	arStream->DoWrite(apThis->f90);
+	arStream->DoWrite(apThis->f88);
+	arStream->DoWrite(apThis->f8c);
 }
 
 // @f4 0x1424f8840  bspathfinding/MovementTweenerAgentFixedDelta.cpp:413

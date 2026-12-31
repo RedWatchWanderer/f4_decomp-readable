@@ -5423,7 +5423,7 @@ struct CompilerStateInterface
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(const char* message, ErrorInfo* info);
+    virtual void signalError(const char* message, ErrorInfo* info);
 };
 
 struct CompilerLexer
@@ -5460,7 +5460,7 @@ bool CompilerLexer::advanceAndSave()
     {
         ErrorInfo info;
         info.status = status;
-        unk88->unk10(str_lexical_element_too_long, &info);
+        unk88->signalError(str_lexical_element_too_long, &info);
     }
     return flag;
 }
@@ -6326,8 +6326,8 @@ public:
   virtual void VSlot125();
   virtual void VSlot126();
   virtual void VSlot127();
-  virtual void BeginStatement();
-  virtual void EndStatement();
+  virtual void onStatementStart();
+  virtual void onStatementEnd();
 };
 struct Parser {
   char pad[8]; void* m_state; void* m_compilerState; void* m_lexer; CompilerParseAcceptor* m_acceptor;
@@ -6344,10 +6344,10 @@ void Parser::parseChunk()
   int last = 0;
   while (!last) {
     if (hkbInternal_hks_Parser_isFollowBlock(this)) break;
-    m_acceptor->BeginStatement();
+    m_acceptor->onStatementStart();
     last = hkbInternal_hks_Parser_parseStatement(this);
     hkbInternal_hks_Parser_skipOptionalToken(this, 0x3b);
-    m_acceptor->EndStatement();
+    m_acceptor->onStatementEnd();
   }
   hkbInternal_hks_Parser_leaveLevel(this);
 }
@@ -6500,17 +6500,17 @@ struct CompilerParseAcceptor
     virtual void vf130();
     virtual void vf131();
     virtual void vf132();
-    virtual void vf133();
-    virtual void vf134();
+    virtual void onConditionalStart();
+    virtual void onConditionalEnd();
 };
 
 void hkbInternal_hks_Parser_parseExpression(void*);
 
 void Parser::parseConditional()
 {
-    m20->vf133();
+    m20->onConditionalStart();
     hkbInternal_hks_Parser_parseExpression(this);
-    m20->vf134();
+    m20->onConditionalEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseConditional
 
@@ -6531,17 +6531,17 @@ struct CompilerParseAcceptor
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3(int);
-    virtual void vf4();
+    virtual void onEnterBlock(int);
+    virtual void onLeaveBlock();
 };
 
 void hkbInternal_hks_Parser_parseChunk(void*);
 
 void Parser::parseBlock()
 {
-    m20->vf3(0);
+    m20->onEnterBlock(0);
     hkbInternal_hks_Parser_parseChunk(this);
-    m20->vf4();
+    m20->onLeaveBlock();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseBlock
 
@@ -6554,9 +6554,9 @@ struct Node
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
+    virtual void onIfBranch();
+    virtual void onIfThenStart();
+    virtual void onIfThenEnd();
 };
 
 struct Parser
@@ -6576,13 +6576,13 @@ void hkbInternal_hks_Parser_parseBlock(void* self);
 
 void Parser::parseIfTestThen()
 {
-    node->unk28();
+    node->onIfBranch();
     hkbInternal_hks_CompilerLexer_readToken(unk18);
     hkbInternal_hks_Parser_parseConditional(this);
     hkbInternal_hks_Parser_checkExpectedToken(this, 0x400012);
-    node->unk30();
+    node->onIfThenStart();
     hkbInternal_hks_Parser_parseBlock(this);
-    node->unk38();
+    node->onIfThenEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseIfTestThen
 
@@ -6609,11 +6609,11 @@ public:
     virtual void v5();
     virtual void v6();
     virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void onIfStart();
+    virtual void onElseifStart();
+    virtual void onElseStart();
+    virtual void onElseEnd();
+    virtual void onIfEnd();
 };
 
 class CompilerStateInterface;
@@ -6640,23 +6640,23 @@ hkbInternal::hks::CompilerToken* hkbInternal_hks_CompilerLexer_getCurrentToken(h
 // src: PC_PDB_2019 0x141a201a0
 void hkbInternal::hks::Parser::parseIf(unsigned int firstLine)
 {
-    m_acceptor->v8();
+    m_acceptor->onIfStart();
     parseIfTestThen();
     while (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->type == 0x400005)
     {
-        m_acceptor->v9();
+        m_acceptor->onElseifStart();
         parseIfTestThen();
     }
     if (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->type == 0x400004)
     {
-        m_acceptor->v10();
+        m_acceptor->onElseStart();
         m_lexer->readToken();
         parseBlock();
-        m_acceptor->v11();
+        m_acceptor->onElseEnd();
     }
     else
     {
-        m_acceptor->v12();
+        m_acceptor->onIfEnd();
     }
     checkExectedClosing(0x40000a, 0x400006, firstLine);
 }
@@ -6691,11 +6691,11 @@ struct CompilerParseAcceptor
     virtual void vf11();
     virtual void vf12();
     virtual void vf13(int);
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
+    virtual void onWhileEnd();
+    virtual void onWhileConditionStart();
+    virtual void onWhileConditionEnd();
+    virtual void onWhileBodyStart();
+    virtual void onWhileBodyEnd();
 };
 
 void hkbInternal_hks_CompilerLexer_readToken(void*);
@@ -6708,15 +6708,15 @@ void Parser::parseWhile(unsigned int firstLine)
 {
     m_acceptor->vf13(firstLine);
     hkbInternal_hks_CompilerLexer_readToken(m18);
-    m_acceptor->vf15();
+    m_acceptor->onWhileConditionStart();
     hkbInternal_hks_Parser_parseConditional(this);
-    m_acceptor->vf16();
-    m_acceptor->vf17();
+    m_acceptor->onWhileConditionEnd();
+    m_acceptor->onWhileBodyStart();
     hkbInternal_hks_Parser_checkExpectedToken(this, 0x400003);
     hkbInternal_hks_Parser_parseBlock(this);
-    m_acceptor->vf18();
+    m_acceptor->onWhileBodyEnd();
     hkbInternal_hks_Parser_checkExectedClosing(this, 0x400015, 0x400015 - 0xf, firstLine);
-    m_acceptor->vf14();
+    m_acceptor->onWhileEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseWhile
 
@@ -6755,9 +6755,9 @@ struct CompilerParseAcceptor
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
+    virtual void onForBody();
+    virtual void onForBodyStart();
+    virtual void onForBodyEnd();
 };
 
 void hkbInternal_hks_Parser_parseBlock(void*);
@@ -6765,11 +6765,11 @@ void hkbInternal_hks_Parser_checkExpectedToken(void*, int);
 
 void Parser::parseForBody()
 {
-    m20->vf21();
+    m20->onForBody();
     hkbInternal_hks_Parser_checkExpectedToken(this, 0x400003);
-    m20->vf22();
+    m20->onForBodyStart();
     hkbInternal_hks_Parser_parseBlock(this);
-    m20->vf23();
+    m20->onForBodyEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseForBody
 
@@ -6812,16 +6812,16 @@ public:
     virtual void v21();
     virtual void v22();
     virtual void v23();
-    virtual void s24(unsigned int line);
-    virtual void v25();
-    virtual void s26(void* it);
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
+    virtual void onForNumericStart(unsigned int line);
+    virtual void onForNumericEnd();
+    virtual void onForNumericIterator(void* it);
+    virtual void onForNumericInitValueStart();
+    virtual void onForNumericInitValueEnd();
+    virtual void onForNumericLimitValueStart();
+    virtual void onForNumericLimitValueEnd();
+    virtual void onForNumericStepValueStart();
+    virtual void onForNumericStepValueEnd();
+    virtual void onForNumericDefaultStep();
     virtual void v34();
     virtual void v35();
     virtual void v36();
@@ -6923,7 +6923,7 @@ public:
     virtual void v132();
     virtual void v133();
     virtual void v134();
-    virtual void s135(void* it, void* ty);
+    virtual void onForNumericIteratorTyped(void* it, void* ty);
 };
 class lua_State;
 class CompilerStateInterface;
@@ -6944,28 +6944,28 @@ private:
 };
 void Parser::parseForNumeric(InternString* firstIterator, InternString* firstIteratorType, unsigned int firstLine)
 {
-    m_acceptor->s24(firstLine);
-    if (firstIteratorType) m_acceptor->s135(firstIterator, firstIteratorType);
-    else m_acceptor->s26(firstIterator);
+    m_acceptor->onForNumericStart(firstLine);
+    if (firstIteratorType) m_acceptor->onForNumericIteratorTyped(firstIterator, firstIteratorType);
+    else m_acceptor->onForNumericIterator(firstIterator);
     checkExpectedToken(0x3d);
-    m_acceptor->v27();
+    m_acceptor->onForNumericInitValueStart();
     parseSingleExpression();
-    m_acceptor->v28();
+    m_acceptor->onForNumericInitValueEnd();
     checkExpectedToken(0x2c);
-    m_acceptor->v29();
+    m_acceptor->onForNumericLimitValueStart();
     parseSingleExpression();
-    m_acceptor->v30();
+    m_acceptor->onForNumericLimitValueEnd();
     CompilerLexer* lx = m_lexer;
     if (hkbInternal_hks_CompilerLexer_getCurrentToken(lx)->type == 0x2c) {
         lx->readToken();
-        m_acceptor->v31();
+        m_acceptor->onForNumericStepValueStart();
         parseSingleExpression();
-        m_acceptor->v32();
+        m_acceptor->onForNumericStepValueEnd();
     } else {
-        m_acceptor->v33();
+        m_acceptor->onForNumericDefaultStep();
     }
     parseForBody();
-    m_acceptor->v25();
+    m_acceptor->onForNumericEnd();
 }
 }
 }
@@ -7097,8 +7097,8 @@ public:
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void s19();
-    virtual void s20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void onForStart();
+    virtual void onForEnd(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void s24(unsigned int line); virtual void v25(); virtual void s26(void* it);
     virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
     virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
@@ -7156,7 +7156,7 @@ struct Wlx { CompilerLexer* p; };
 void Parser::parseFor(unsigned int firstLine)
 {
     unsigned int line = this->m_lexer->getLineNumber();
-    this->m_acceptor->s19();
+    this->m_acceptor->onForStart();
     this->m_lexer->readToken();
     checkCurrentToken(0x400022);
     InternString* it = (InternString*)hkbInternal_hks_CompilerLexer_getCurrentToken(this->m_lexer)->value;
@@ -7185,7 +7185,7 @@ void Parser::parseFor(unsigned int firstLine)
     hkbInternal_hks_Parser_parseForList(this, it, ty);
 done:
     checkExectedClosing(0x400008, 0x400006, firstLine);
-    this->m_acceptor->s20();
+    this->m_acceptor->onForEnd();
 }
 }
 }
@@ -7248,11 +7248,11 @@ struct CompilerParseAcceptor
     virtual void vf39();
     virtual void vf40();
     virtual void vf41(int);
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
+    virtual void onRepeatEnd();
+    virtual void onRepeatBodyStart();
+    virtual void onRepeatBodyEnd();
+    virtual void onRepeatConditionalStart();
+    virtual void onRepeatConditionalEnd();
 };
 
 void hkbInternal_hks_CompilerLexer_readToken(void*);
@@ -7264,14 +7264,14 @@ void Parser::parseRepeat(unsigned int lineNumber)
 {
     m20->vf41(lineNumber);
     hkbInternal_hks_CompilerLexer_readToken(m18);
-    m20->vf43();
+    m20->onRepeatBodyStart();
     hkbInternal_hks_Parser_parseChunk(this);
-    m20->vf44();
+    m20->onRepeatBodyEnd();
     hkbInternal_hks_Parser_checkExectedClosing(this, 0x400010, 0x400010 + 4, lineNumber);
-    m20->vf45();
+    m20->onRepeatConditionalStart();
     hkbInternal_hks_Parser_parseConditional(this);
-    m20->vf46();
-    m20->vf42();
+    m20->onRepeatConditionalEnd();
+    m20->onRepeatEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseRepeat
 
@@ -7788,7 +7788,7 @@ public:
   virtual void VSlot105();
   virtual void VSlot106();
   virtual void VSlot107();
-  virtual void OnComma();
+  virtual void onExpressionListNext();
 };
 struct Parser {
   char pad[8]; void* m_state; void* m_compilerState; void* m_lexer; CompilerParseAcceptor* m_acceptor;
@@ -7804,7 +7804,7 @@ unsigned int Parser::parseExpressionList()
   void* lexer = m_lexer;
   while (hkbInternal_hks_CompilerLexer_getCurrentToken(lexer)->type == 0x2c) {
     hkbInternal_hks_CompilerLexer_readToken(lexer);
-    m_acceptor->OnComma();
+    m_acceptor->onExpressionListNext();
     hkbInternal_hks_Parser_parseExpression(this);
     lexer = m_lexer;
     count++;
@@ -8102,9 +8102,9 @@ public:
   virtual void VSlot66();
   virtual void VSlot67();
   virtual void VSlot68();
-  virtual void ReturnEmpty();
-  virtual void BeginReturn();
-  virtual void EndReturn(int n);
+  virtual void onReturnEmpty();
+  virtual void onReturnListStart();
+  virtual void onReturnListEnd(int n);
 };
 struct Parser {
   char pad[8]; void* m_state; void* m_compilerState; void* m_lexer; CompilerParseAcceptor* m_acceptor;
@@ -8118,11 +8118,11 @@ void Parser::parseReturn()
 {
   hkbInternal_hks_CompilerLexer_readToken(m_lexer);
   if (hkbInternal_hks_Parser_isFollowBlock(this) || hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->type == 0x3b) {
-    m_acceptor->ReturnEmpty();
+    m_acceptor->onReturnEmpty();
   } else {
-    m_acceptor->BeginReturn();
+    m_acceptor->onReturnListStart();
     int n = hkbInternal_hks_Parser_parseExpressionList(this);
-    m_acceptor->EndReturn(n);
+    m_acceptor->onReturnListEnd(n);
   }
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseReturn
@@ -8635,9 +8635,9 @@ struct CompilerParseAcceptor
     virtual void vf70();
     virtual void vf71();
     virtual void vf72();
-    virtual void vf73();
-    virtual void vf74();
-    virtual void vf75(void*);
+    virtual void onPrefixSubExpressionStart();
+    virtual void onPrefixSubExpressionEnd();
+    virtual void onPrefixIdent(void*);
 };
 
 void hkbInternal_hks_CompilerLexer_readToken(void*);
@@ -8657,15 +8657,15 @@ void Parser::parsePrefixExpression()
             hkbInternal_hks_Parser_signalError(this, "unexpected symbol");
             return;
         }
-        m20->vf75(result->m8);
+        m20->onPrefixIdent(result->m8);
         hkbInternal_hks_CompilerLexer_readToken(m18);
         return;
     }
     int result3 = hkbInternal_hks_CompilerLexer_getLineNumber(m18, result);
     hkbInternal_hks_CompilerLexer_readToken(m18);
-    m20->vf73();
+    m20->onPrefixSubExpressionStart();
     hkbInternal_hks_Parser_parseExpression(this);
-    m20->vf74();
+    m20->onPrefixSubExpressionEnd();
     hkbInternal_hks_Parser_checkExectedClosing(this, 0x28, 0x28 + 1, result3);
 }
 }   // namespace ns_hkbInternal_hks_Parser_parsePrefixExpression
@@ -8802,8 +8802,8 @@ struct CompilerParseAcceptor
     virtual void vf75();
     virtual void vf76();
     virtual void vf77();
-    virtual void vf78();
-    virtual void vf79();
+    virtual void onIndexStart();
+    virtual void onIndexEnd();
 };
 
 extern "C" int hkbInternal_hks_CompilerLexer_getLineNumber(void*);
@@ -8816,9 +8816,9 @@ void Parser::parseIndex()
     Parser* __restrict parser = this;
     unsigned int lineNumber = hkbInternal_hks_CompilerLexer_getLineNumber((&parser->m18)[0]);
     hkbInternal_hks_CompilerLexer_readToken(parser->m18);
-    parser->m_acceptor->vf78();
+    parser->m_acceptor->onIndexStart();
     hkbInternal_hks_Parser_parseExpression(parser);
-    parser->m_acceptor->vf79();
+    parser->m_acceptor->onIndexEnd();
     hkbInternal_hks_Parser_checkExectedClosing(parser, 0x5b, 0x5d, lineNumber);
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseIndex
@@ -8918,13 +8918,13 @@ public:
     virtual void v77();
     virtual void v78();
     virtual void v79();
-    virtual void s80();
-    virtual void s81(unsigned int line);
-    virtual void s82();
-    virtual void s83();
-    virtual void s84(void* name);
-    virtual void s85();
-    virtual void s86();
+    virtual void onFunctionArgumentsStart();
+    virtual void onFunctionArgumentsEnd(unsigned int line);
+    virtual void onFunctionArgumentsEmpty();
+    virtual void onFunctionArgumentsTable();
+    virtual void onFunctionArgumentsLiteral(void* name);
+    virtual void onFunctionArgumentsListStart();
+    virtual void onFunctionArgumentsListEnd();
 };
 class lua_State;
 class CompilerStateInterface;
@@ -8948,7 +8948,7 @@ private:
 void Parser::parseFunctionArguments()
 {
     unsigned int line = m_lexer->getLineNumber();
-    m_acceptor->s80();
+    m_acceptor->onFunctionArgumentsStart();
     CompilerLexer* lx = m_lexer;
     Token* t = hkbInternal_hks_CompilerLexer_getCurrentToken(lx);
     int type = t->type;
@@ -8958,27 +8958,27 @@ void Parser::parseFunctionArguments()
             signalError("ambiguous syntax (function call x new statement)");
         m_lexer->readToken();
         if (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->type == 0x29) {
-            m_acceptor->s82();
+            m_acceptor->onFunctionArgumentsEmpty();
         } else {
-            m_acceptor->s85();
+            m_acceptor->onFunctionArgumentsListStart();
             parseExpressionList();
-            m_acceptor->s86();
+            m_acceptor->onFunctionArgumentsListEnd();
         }
         checkExectedClosing(0x28, 0x29, line);
         break;
     case 0x7b:
-        m_acceptor->s83();
+        m_acceptor->onFunctionArgumentsTable();
         parseConstructor();
         break;
     case 0x400023:
-        m_acceptor->s84(t->value);
+        m_acceptor->onFunctionArgumentsLiteral(t->value);
         m_lexer->readToken();
         break;
     default:
         signalError("function arguments expected");
         break;
     }
-    m_acceptor->s81(line);
+    m_acceptor->onFunctionArgumentsEnd(line);
 }
 }
 }
@@ -9817,17 +9817,17 @@ struct CompilerParseAcceptor
     virtual void vf90();
     virtual void vf91();
     virtual void vf92();
-    virtual void vf93();
-    virtual void vf94();
+    virtual void onConstructorListFieldStart();
+    virtual void onConstructorListFieldEnd();
 };
 
 void hkbInternal_hks_Parser_parseExpression(void*);
 
 void Parser::parseListField()
 {
-    m20->vf93();
+    m20->onConstructorListFieldStart();
     hkbInternal_hks_Parser_parseExpression(this);
-    m20->vf94();
+    m20->onConstructorListFieldEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseListField
 
@@ -9929,10 +9929,10 @@ struct CompilerParseAcceptor {
     virtual void unk2e0();
     virtual void unk2e8();
     virtual void unk2f0();
-    virtual void unk2f8();
-    virtual void unk300();
-    virtual void HandleMessage(void* message);
-    virtual void unk308();
+    virtual void onRecordFieldStart();
+    virtual void onRecordFieldEnd();
+    virtual void onRecordFieldIdent(void* message);
+    virtual void onRecordFieldAssignment();
     virtual void unk318();
 };
 
@@ -9959,20 +9959,20 @@ void hkbInternal_hks_Parser_parseExpression(Parser* context);
 
 void Parser::parseRecordField()
 {
-    interface->unk2f8();
+    interface->onRecordFieldStart();
 
     Message* message = (Message*)hkbInternal_hks_CompilerLexer_getCurrentToken(other);
     if (message->type == 0x400022) {
-        interface->HandleMessage(message->data);
+        interface->onRecordFieldIdent(message->data);
         hkbInternal_hks_CompilerLexer_readToken(other);
     } else {
         hkbInternal_hks_Parser_parseIndex(this);
     }
 
     hkbInternal_hks_Parser_checkExpectedToken(this, 0x3d);
-    interface->unk308();
+    interface->onRecordFieldAssignment();
     hkbInternal_hks_Parser_parseExpression(this);
-    interface->unk300();
+    interface->onRecordFieldEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseRecordField
 
@@ -10015,9 +10015,9 @@ public:
     virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
     virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
     virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
-    virtual void beginConstructor();      // +0x2d0 (90)
-    virtual void endConstructor();        // +0x2d8 (91)
-    virtual void beginConstructorField(); // +0x2e0 (92)
+    virtual void onConstructorStart();      // +0x2d0 (90)
+    virtual void onConstructorEnd();        // +0x2d8 (91)
+    virtual void onConstructorNextField(); // +0x2e0 (92)
 };
 
 class Parser {
@@ -10042,11 +10042,11 @@ extern const hkbInternal::hks::CompilerToken& hkbInternal_hks_CompilerLexer_getC
 void hkbInternal::hks::Parser::parseConstructor()
 {
     uint32_t line = m_lexer->getLineNumber();
-    m_acceptor->beginConstructor();
+    m_acceptor->onConstructorStart();
     checkExpectedToken('{');
     if (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer).m_type != '}') {
         do {
-            m_acceptor->beginConstructorField();
+            m_acceptor->onConstructorNextField();
             CompilerLexer* lexer = m_lexer;
             int tok = hkbInternal_hks_CompilerLexer_getCurrentToken(lexer).m_type;
             switch (tok) {
@@ -10073,7 +10073,7 @@ void hkbInternal::hks::Parser::parseConstructor()
         } while (hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer).m_type != '}');
     }
     checkExectedClosing('{', '}', line);
-    m_acceptor->endConstructor();
+    m_acceptor->onConstructorEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseConstructor
 
@@ -10260,12 +10260,12 @@ public:
     virtual void v108();
     virtual void v109();
     virtual void v110();
-    virtual void sl0();
-    virtual void sl1(unsigned int op);
-    virtual void sl2(unsigned int op);
-    virtual void sl3(unsigned int op);
-    virtual void sl4(unsigned int op);
-    virtual void sl5();
+    virtual void onSubexpressionStart();
+    virtual void onUnaryOperatorStart(unsigned int op);
+    virtual void onUnaryOperatorEnd(unsigned int op);
+    virtual void onInfixOperatorStart(unsigned int op);
+    virtual void onInfixOperatorEnd(unsigned int op);
+    virtual void onSubexpressionEnd();
 };
 class lua_State;
 class CompilerStateInterface;
@@ -10289,25 +10289,25 @@ private:
 unsigned int Parser::parseSubexpression(int limit)
 {
     enterLevel();
-    m_acceptor->sl0();
+    m_acceptor->onSubexpressionStart();
     unsigned int op = resolveUnOperator(*hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer));
     if (op != 3) {
-        m_acceptor->sl1(op);
+        m_acceptor->onUnaryOperatorStart(op);
         m_lexer->readToken();
         parseSubexpression(8);
-        m_acceptor->sl2(op);
+        m_acceptor->onUnaryOperatorEnd(op);
     } else {
         parseSimpleExpression();
     }
     unsigned int bin = resolveBinOperator(*hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer));
     while (bin != 0xf && (int)hkbInternal_hks_Parser_c_opPriority[(unsigned __int64)bin * 2] > limit) {
         m_lexer->readToken();
-        m_acceptor->sl3(bin);
+        m_acceptor->onInfixOperatorStart(bin);
         unsigned int next = parseSubexpression(hkbInternal_hks_Parser_c_opPriority[(unsigned __int64)bin * 2 + 1]);
-        m_acceptor->sl4(bin);
+        m_acceptor->onInfixOperatorEnd(bin);
         bin = next;
     }
-    m_acceptor->sl5();
+    m_acceptor->onSubexpressionEnd();
     leaveLevel();
     return bin;
 }
@@ -10428,17 +10428,17 @@ struct CompilerParseAcceptor
     virtual void vf96();
     virtual void vf97();
     virtual void vf98();
-    virtual void vf99();
-    virtual void vf100();
+    virtual void onExpressionStart();
+    virtual void onExpressionEnd();
 };
 
 void hkbInternal_hks_Parser_parseSubexpression(void*, int);
 
 void Parser::parseExpression()
 {
-    m20->vf99();
+    m20->onExpressionStart();
     hkbInternal_hks_Parser_parseSubexpression(this, 0);
-    m20->vf100();
+    m20->onExpressionEnd();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseExpression
 
@@ -11490,7 +11490,7 @@ struct CompilerStateInterface {
     virtual int32_t unk00();
     virtual int32_t unk08();
     virtual int32_t unk10();
-    virtual int32_t unk18();
+    virtual int32_t getCurrentLine();
 };
 
 struct CodeGenerator {
@@ -11505,7 +11505,7 @@ void hkbInternal_hks_CodeGenerator_onWhileConditionStart(CodeGenerator* self)
     Stats* stats = reinterpret_cast<GlobalState*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(self)))->stats;
     stats->value8 = hkbInternal_hks_CodeGenerator_emitCurrentLabel(self);
     stats = reinterpret_cast<GlobalState*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(self)))->stats;
-    stats->value4 = self->subObject->unk18();
+    stats->value4 = self->subObject->getCurrentLine();
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onWhileConditionStart
 
@@ -12272,7 +12272,7 @@ struct CompilerStateInterface
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual int vf3();
+    virtual int getCurrentLine();
 };
 
 struct Object4
@@ -12291,7 +12291,7 @@ void hkbInternal_hks_CodeGenerator_onForListIterSourceStart(CodeGenerator* apArg
 {
     Object2* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     Object4* value2 = result->m1798;
-    int result2 = apArg1->m20->vf3();
+    int result2 = apArg1->m20->getCurrentLine();
     value2->m4 = result2;
     void* result3 = hkbInternal_hks_CodeGenerator_getExpStack(apArg1);
     hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result3);
@@ -12473,7 +12473,7 @@ public:
     virtual void Slot69();
     virtual void Slot70();
     virtual void Slot71();
-    virtual void Slot72();
+    virtual void onBreak();
 };
 
 extern void* hkbInternal_hks_CodeGenerator_getTopFun(void* self);
@@ -12495,7 +12495,7 @@ void hkbInternal_hks_CodeGenerator_onRepeatEnd(void* self) {
         hkbInternal_hks_CodeGenerator_patchJumpList(self, *reinterpret_cast<int*>(loopB + 0x14),
             *reinterpret_cast<int*>(loopA + 4));
     } else {
-        reinterpret_cast<CodeGenerator*>(self)->Slot72();
+        reinterpret_cast<CodeGenerator*>(self)->onBreak();
         char* functionC = static_cast<char*>(hkbInternal_hks_CodeGenerator_getTopFun(self));
         char* loopC = *reinterpret_cast<char**>(functionC + 0x1798);
         hkbInternal_hks_CodeGenerator_patchJumpsToHere(self, *reinterpret_cast<int*>(loopC + 0x14));
@@ -13007,7 +13007,7 @@ struct CompilerStateInterface
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual int vf3();
+    virtual int getCurrentLine();
 };
 
 struct Object3
@@ -13020,7 +13020,7 @@ Object3* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 
 Object3* hkbInternal_hks_CodeGenerator_onFunctionBodyEnd(CodeGenerator* apArg1)
 {
-    int result = apArg1->m20->vf3();
+    int result = apArg1->m20->getCurrentLine();
     Object3* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     result2->mf64 = result;
     return result2;

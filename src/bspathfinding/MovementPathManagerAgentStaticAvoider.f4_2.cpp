@@ -8,7 +8,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -24,7 +24,7 @@ int init_fTotalTimeThresholdC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fTotalTimeThresholdC);
+	SettingT_INISettingCollection_pCollection->Add(&fTotalTimeThresholdC);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fTotalTimeThreshold_Pathfinding);
 }

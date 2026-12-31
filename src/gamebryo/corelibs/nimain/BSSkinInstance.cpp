@@ -921,7 +921,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* buffer, uint64_t size);
+    virtual uint64_t DoWrite(const void* buffer, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -941,7 +941,7 @@ public:
     virtual void RegisterSaveObject();
     virtual void ChangeObject();
     virtual void GetLinkIDFromObject();
-    virtual void WriteObject(SaveObject* object);
+    virtual void SaveLinkID(SaveObject* object);
 
     uint64_t unk008;
     uint64_t unk010;
@@ -1104,20 +1104,20 @@ struct Instance {
 void BSSkin_Instance_SaveBinary(Instance* node, NiStream& saver)
 {
     NiObject_SaveBinary(node, &saver);
-    saver.WriteObject(node->second);
-    saver.WriteObject(node->first);
+    saver.SaveLinkID(node->second);
+    saver.SaveLinkID(node->first);
 
     uint32_t count = node->entryCount;
     NiBinaryStream* stream = saver.m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Write(&count, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&count, 4);
 
     for (SaveObject* object : node->children)
-        saver.WriteObject(object);
+        saver.SaveLinkID(object);
 
     Entry* list = node->entries;
     uint32_t written = list ? count : 0;
     stream = saver.m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Write(&written, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&written, 4);
     if (written) {
         for (uint32_t i = 0; i < written; ++i)
             NiPoint3_SaveBinary(&list[i], &saver);
@@ -2278,7 +2278,7 @@ public:
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual void Apply(void* value); // 0xe8
+    virtual void RegisterStreamables(void* value); // 0xe8
 };
 
 // Reasoned: functor; applies the value to the target if any; continues.
@@ -2291,7 +2291,7 @@ struct BSSkinInstance_lambda_9ad5cb3a_operator_call_Functor
 int32_t BSSkinInstance_lambda_9ad5cb3a_operator_call_Functor::BSSkinInstance_lambda_9ad5cb3a_operator_call(NiAVObject** arObject)
 {
     if (*arObject)
-        (*arObject)->Apply(value);
+        (*arObject)->RegisterStreamables(value);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSSkinInstance_lambda_9ad5cb3a_operator_call
@@ -2395,7 +2395,7 @@ public:
     virtual void RegisterSaveObject();
     virtual void ChangeObject();
     virtual void GetLinkIDFromObject();
-    virtual void Visit(void* item);
+    virtual void SaveLinkID(void* item);
 };
 
 struct ItemList
@@ -2414,7 +2414,7 @@ int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05(ItemList* 
     void** it = list->begin();
     void** last = list->end();
     for (; it != last; ++it)
-        (*functor)->Visit(*it);
+        (*functor)->SaveLinkID(*it);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05

@@ -211,7 +211,7 @@ public:
     virtual void* IsTriShape();
     virtual void* IsSegmentedTriShape();
     virtual void* IsBSTriShape();
-    virtual BSDynamicTriShape* IsBSDynamicTriShape();
+    virtual BSDynamicTriShape* IsDynamicTriShape();
 };
 
 class BSGeometry : public NiObjectNET
@@ -247,7 +247,7 @@ public:
 // src: PC_PDB_2019 0x140678e40
 void BSFaceGenManager::RefreshMeshFromBaseMorphExtraData(BSTriShape* apGeom)
 {
-    BSDynamicTriShape* pdynamicGeom = apGeom->IsBSDynamicTriShape();
+    BSDynamicTriShape* pdynamicGeom = apGeom->IsDynamicTriShape();
     const BSFaceGenBaseMorphExtraData* morph =
         static_cast<const BSFaceGenBaseMorphExtraData*>(apGeom->GetExtraData(BSFaceGenBaseMorphExtraData_sTag));
     if (pdynamicGeom && morph) {

@@ -246,7 +246,7 @@ struct ReferenceEffect {
     virtual void s39();
     virtual void s40();
     virtual void s41();
-    virtual void s42();
+    virtual void Detach();
 };
 struct vc1 {
     virtual void s0();
@@ -373,7 +373,7 @@ void SummonCreatureEffect_Finish(__int64 self)
     }
     v1178 = (__int64)(*(__int64*)((char*)(v1004) + 184));
     if (v1178 != (__int64)0) {
-        ((ReferenceEffect*)(v1178))->s42();
+        ((ReferenceEffect*)(v1178))->Detach();
     }
     if (v1036 != (__int64)0) {
         v1194 = (__int64)(v1036 + (__int64)32);

@@ -830,8 +830,8 @@ public:
     virtual TESBoundObject* GetObjectA(AITargetContext&) const = 0;
     virtual int GetTargetType() const = 0;
     virtual bool IsValidTarget(AITargetContext&, const TESObjectREFR&) const = 0;
-    virtual bool HasNext() const = 0;
-    virtual void Next() = 0;
+    virtual bool GetHasFurtherTargets() const = 0;
+    virtual void AdvanceToNextTarget() = 0;
 };
 
 class BGSProcedureActivateExecState : public IProcedureTreeExecState
@@ -858,10 +858,10 @@ void BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BG
     const bool bneedFurtherTargets = remainingCount > 0;
     Actor& actor = arContext.rParams.rActor;
     AIProcess* process = actor.GetCurrentProcess();
-    if (bneedFurtherTargets && pTarget->HasNext()) {
+    if (bneedFurtherTargets && pTarget->GetHasFurtherTargets()) {
         TESQuest* quest = arContext.rParams.pQuest;
         AITargetContext targContext = { actor, quest };
-        pTarget->Next();
+        pTarget->AdvanceToNextTarget();
         pTargetObject = pTarget->GetObjectA(targContext);
         process->SetTarget(&actor, pTarget->GetRef(targContext));
         SetLocationFromTarget(arContext);

@@ -632,7 +632,7 @@ public:
     virtual void IsReadyForAttach();
     virtual void V139();
     virtual void V140();
-    virtual void* GetTarget() throw();     // 0x468
+    virtual void* GetFullyLoaded3D() throw();     // 0x468
 };
 
 void BSTObjectArenaScrapAllocBase_ctor(void* self) throw();
@@ -673,7 +673,7 @@ void BSDismember_CalculateValidDismembermentLocations_bool(Actor* apActor, bool 
     queue->tail = 0;
     queue->count = 0;
     ChunkQueue* pointer = queue;
-    BSVisit_TraverseScenegraphGeometries_lambda_7f50d6b8(apActor->GetTarget(), &pointer);
+    BSVisit_TraverseScenegraphGeometries_lambda_7f50d6b8(apActor->GetFullyLoaded3D(), &pointer);
     BSTObjectArena_ForEach_lambda_c15769e4(queue, Capture(&abRecalculate, &apActor));
     queue->ChunkQueue::~ChunkQueue();
 }
@@ -3253,7 +3253,7 @@ struct NiObject {
     virtual void IsTriShape();
     virtual void IsDynamicTriShape();
     virtual void IsSegmentedTriShape();
-    virtual Sub* GetSub();
+    virtual Sub* IsSubIndexTriShape();
 };
 struct NiAVObject {
     virtual void v0();
@@ -3275,7 +3275,7 @@ struct NiNode : public NiAVObject {
 struct Functor {
     void* arr;
     uint32_t operator()(NiObject* g) const {
-        Sub* s = g->GetSub();
+        Sub* s = g->IsSubIndexTriShape();
         if (s && s->inner->key != FixedStrings_strSkinnedDecalNode) {
             void** slot = BSTObjectArena_Reserve_BSSubIndexTriShape(arr);
             if (slot) {

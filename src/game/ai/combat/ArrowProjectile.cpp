@@ -432,7 +432,7 @@ struct ArrowProjectile {
 class NiAVObject {
 public:
     virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03();
-    virtual void* v04();
+    virtual void* IsNode();
 };
 
 extern float fArrowMinSpeedForTrails_uValue_str;  // the threshold
@@ -447,7 +447,7 @@ void ArrowProjectile_PostLoad3D(ArrowProjectile* arrow, NiAVObject* ap3D)
 {
     Projectile_PostLoad3D(arrow, ap3D);
     if (ap3D) {
-        TESObjectREFR_CullAddonNodes(ap3D->v04(), true);
+        TESObjectREFR_CullAddonNodes(ap3D->IsNode(), true);
         if (!arrow->TestFlag(22)) {
             float threshold = fArrowMinSpeedForTrails_uValue_str;
             if (Projectile_GetSpeed(arrow) >= threshold) {

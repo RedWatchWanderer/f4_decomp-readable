@@ -103,8 +103,8 @@ class OpenEffectTarget {
 public:
     virtual void v00();
     virtual void v01();
-    virtual OpenEffectReference* v02();
-    virtual bool v03();
+    virtual OpenEffectReference* GetTargetStatsObject();
+    virtual bool MagicTargetIsActor();
 };
 
 // src: RTTI (.?AVOpenEffect@@, an ActiveEffect); fields from this function
@@ -123,8 +123,8 @@ void TESObjectREFR_UnLock(OpenEffectReference* reference);        // unlocks the
 // is locked and the effect's magnitude ranks at least as high as the lock.
 void OpenEffect_Start(OpenEffectView* effect)
 {
-    OpenEffectReference* ptarget = effect->target->v02();
-    if (ptarget && !effect->target->v03()) {
+    OpenEffectReference* ptarget = effect->target->GetTargetStatsObject();
+    if (ptarget && !effect->target->MagicTargetIsActor()) {
         void* plock = TESObjectREFR_GetLock(ptarget);
         int32_t espellLevel = REFR_LOCK_NumericValueToEnum(static_cast<int32_t>(ActiveEffect_GetMagnitude(effect)));
         int32_t elockLevel = REFR_LOCK_NumericValueToEnum(TESObjectREFR_GetLockLevel(ptarget));
@@ -142,8 +142,8 @@ struct MagicTarget
 {
     virtual void Reserved0();
     virtual void AddTarget();
-    virtual MagicTarget* GetActive();   // vtable +0x10
-    virtual bool IsBlocked();       // vtable +0x18
+    virtual MagicTarget* GetTargetStatsObject();   // vtable +0x10
+    virtual bool MagicTargetIsActor();       // vtable +0x18
 };
 
 struct Owner
@@ -159,8 +159,8 @@ extern "C" bool TESObjectREFR_IsReferenceFormType(int code);
 extern "C" bool CheckOpenEffectTarget(Owner* arArgs)
 {
     return arArgs->service
-        && arArgs->service->GetActive()
-        && !arArgs->service->IsBlocked()
+        && arArgs->service->GetTargetStatsObject()
+        && !arArgs->service->MagicTargetIsActor()
         && (TESObjectREFR_IsReferenceFormType(DOOR_ID) || TESObjectREFR_IsReferenceFormType(CONT_ID));
 }
 }   // namespace ns_CheckOpenEffectTarget

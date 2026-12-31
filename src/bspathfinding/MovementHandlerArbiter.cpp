@@ -246,7 +246,7 @@ class MovementHandlerArbiter;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual uint32_t GetValue();
+    virtual uint32_t DoGetNumericID();
 };
 
 // src: RTTI (slot 6 of MovementHandlerArbiter's vtable); the function's name is not known. Caches the value the object at +0x10
@@ -254,7 +254,7 @@ struct IMovementState {
 void MovementHandlerArbiter_Activate(MovementHandlerArbiter* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x44) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x44) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->DoGetNumericID();
 }
 }   // namespace ns_MovementHandlerArbiter_Activate
 
@@ -463,12 +463,12 @@ struct MovementAgent {
     virtual void V0();
     virtual void GetAgentType();
     virtual void GetAgentSaveType();
-    virtual void* GetKey(void* id);
+    virtual void* GetPipelineStageInterface(void* id);
 };
 
 struct MovementHandlerArbiter {
     virtual void V0();
-    virtual void* GetId();
+    virtual void* GetPipelineStage();
     uint8_t unk08[0x40];
     void** pAgentsA_pBuffer;
     uint32_t pAgentsA_iAllocSize;
@@ -480,7 +480,7 @@ bool MovementHandlerArbiter_RemoveAgent(MovementHandlerArbiter* obj, MovementAge
     bool ok = false;
     MovementAgent* p = *aspAgent;
     if (p) {
-        void* key = p->GetKey(obj->GetId());
+        void* key = p->GetPipelineStageInterface(obj->GetPipelineStage());
         ok = (key != 0);
         if (ok) {
             uint32_t size = obj->base.size;
@@ -830,12 +830,12 @@ void DestroyMovementHandlerAgent(MovementHandlerAgent* agent)
 struct Virtual2
 {
 	virtual void F0();
-	virtual void F1();
+	virtual void GetAgentType();
 };
 
 void MovementHandlerAgent_GetHandlerAgentType(char* apThis)
 {
-	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
+	reinterpret_cast<Virtual2*>(apThis - 0x18)->GetAgentType();
 }
 
 // @f4 0x1424e8520  bspathfinding/MovementHandlerArbiter.cpp:61
@@ -871,14 +871,14 @@ class IMovementHandlerAgent
 {
 public:
     virtual ~IMovementHandlerAgent();
-    virtual const FixedString* GetName();
+    virtual const FixedString* GetHandlerAgentType();
 };
 
 // True when the object exists and carries the given name.
 bool FindAgentByType(IMovementHandlerAgent* apAgent, const FixedString* arType)
 {
     if (apAgent)
-        return *apAgent->GetName() == *arType;
+        return *apAgent->GetHandlerAgentType() == *arType;
     return false;
 }
 }   // namespace ns_FindAgentByType

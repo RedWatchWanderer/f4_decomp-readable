@@ -171,7 +171,7 @@ struct CharacterControllerListener
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void OnUpdate(CharacterController* controller);
+    virtual void CalculatePitchAndRollImpl(CharacterController* controller);
 };
 
 bool CharacterController::bhkCharacterController_CalculatePitchAndRoll()
@@ -179,7 +179,7 @@ bool CharacterController::bhkCharacterController_CalculatePitchAndRoll()
     if ((timer > 0.0f && active) || IsForced()) {
         if ((flags & 0x6000000) || velocityX != 0.0f || velocityY != 0.0f) {
             speed = speed < real_3f800000 ? speed : real_3f800000;
-            listener->OnUpdate(this);
+            listener->CalculatePitchAndRollImpl(this);
             return true;
         }
     }

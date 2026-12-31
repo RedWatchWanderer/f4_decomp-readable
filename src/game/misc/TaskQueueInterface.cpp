@@ -416,7 +416,7 @@ struct BSPackedTask {
 class BSPackedTaskQueue {
 public:
   virtual ~BSPackedTaskQueue();
-  virtual bool QueueTask(const BSPackedTask &arTask);
+  virtual bool Push(const BSPackedTask &arTask);
 };
 
 class TaskQueueInterface {
@@ -479,7 +479,7 @@ void TaskQueueInterface::QueueScriptFunctionCall(unsigned int aeFunc, TESObjectR
       ActiveQueueLock.owningThread = thread;
       _mm_mfence();
     }
-    bool bQueued = pActiveQueue->QueueTask(task);
+    bool bQueued = pActiveQueue->Push(task);
     ActiveQueueLock.Unlock();
     if (bQueued)
       return;
@@ -6351,7 +6351,7 @@ public:
     virtual void IsParticlesGeom();
     virtual void IsParticleSystem();
     virtual void IsLinesGeom();
-    virtual void* GetTarget();
+    virtual void* IsLight();
     virtual void IsBhkNiCollisionObject();
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
@@ -6376,13 +6376,13 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void Apply(bool flag);
+    virtual void SetAppCulled(bool flag);
 };
 
 int TaskQueueInterface_lambda_49578dbc_operator_call(void* unused, NiAVObject* apObj)
 {
-    if (apObj->GetTarget())
-        apObj->Apply(true);
+    if (apObj->IsLight())
+        apObj->SetAppCulled(true);
     return BSVisit::Continue;
 }
 }   // namespace ns_TaskQueueInterface_lambda_49578dbc_operator_call

@@ -764,12 +764,12 @@ class CachedRaycastData
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+	virtual void castRay(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 };
 
 unsigned __int64 CachedRaycastData_castRay(CachedRaycastData* apThis, unsigned __int64 auiArg1, unsigned __int64 arFromWS, unsigned __int64 arToWS, void*, unsigned __int64 arHitFractionOut, unsigned __int64 arNormalWSOut)
 {
-	apThis->V2(auiArg1, arFromWS, arToWS, arHitFractionOut, arNormalWSOut);
+	apThis->castRay(auiArg1, arFromWS, arToWS, arHitFractionOut, arNormalWSOut);
 	return auiArg1;
 }
 }   // namespace ns_CachedRaycastData_castRay_uint
@@ -2235,7 +2235,7 @@ public:
     virtual void V90();
     virtual void V98();
     virtual void VA0();
-    virtual bool GetGraphVariableImplBool(const BSFixedString& arVariable, bool& arbValue) const;  // a8
+    virtual bool GetGraphVariableImpl(const BSFixedString& arVariable, bool& arbValue) const;  // a8
 };
 
 class TESObjectREFR
@@ -2314,10 +2314,10 @@ BSContainer::ForEachResult ExtractFootIKGraphVarFunctor::operator()(BShkbAnimati
         bool bfootIKEnabledInGraph = false;
         bool blegCastResults = false;
         bool bisSynced = false;
-        pRef->AnimGraphHolder.GetGraphVariableImplBool(IsSyncedNameSC, bfootIKEnabledInGraph);
+        pRef->AnimGraphHolder.GetGraphVariableImpl(IsSyncedNameSC, bfootIKEnabledInGraph);
         if (arhkbGraph.bFootIKEnabled)
-            pRef->AnimGraphHolder.GetGraphVariableImplBool(FootIKEnabledNameSC, blegCastResults);
-        pRef->AnimGraphHolder.GetGraphVariableImplBool(LegCastResultsSC, bisSynced);
+            pRef->AnimGraphHolder.GetGraphVariableImpl(FootIKEnabledNameSC, blegCastResults);
+        pRef->AnimGraphHolder.GetGraphVariableImpl(LegCastResultsSC, bisSynced);
         (*pCastInterfaces)[refrAndCastInterfIdx.second].SetGraphVars(bfootIKEnabledInGraph, blegCastResults, bisSynced);
     }
     return BSContainer::kContinue;

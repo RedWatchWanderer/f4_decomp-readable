@@ -112,7 +112,7 @@ public:
   virtual void Unk04();
   virtual void Unk05();
   virtual void Unk06();
-  virtual void ReleaseTriShape(BSGraphics::TriShape *apShape) throw();
+  virtual void DecRefTriShape(BSGraphics::TriShape *apShape) throw();
 };
 extern TriShapeOwner *IRendererResourceManager_pInstance;
 
@@ -163,7 +163,7 @@ BSPackedCombinedGeomDataExtra::~BSPackedCombinedGeomDataExtra() {
   SrcDataMap.table.Clear(
       [this](ScatterTable<BSGraphics::TriShape *>::Entry &arEntry) {
         if (bOwnShapeData)
-          IRendererResourceManager_pInstance->ReleaseTriShape(arEntry.key);
+          IRendererResourceManager_pInstance->DecRefTriShape(arEntry.key);
       });
 }
 

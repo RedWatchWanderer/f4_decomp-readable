@@ -398,7 +398,7 @@ class Refd
 {
 public:
     virtual void Dummy() {}
-    virtual void Destroy() {}
+    virtual void DeleteThis() {}
 
     volatile long refCount;
 };
@@ -424,7 +424,7 @@ void Holder::NiBSplinePoint3Interpolator_SetPoseValue(const Vec3* rkPoseValue)
         index = 0xffff;
         object = 0;
         if (_InterlockedDecrement((long*)&o->refCount) == 0)
-            o->Destroy();
+            o->DeleteThis();
     }
 }
 
@@ -531,14 +531,14 @@ struct NiBSplinePoint3Interpolator
     virtual void unknown1d0();
     virtual void unknown1d8();
     virtual void unknown1e0();
-    virtual int unknown1e8(uint32_t value);
+    virtual int GetControlPointCount(uint32_t value);
 };
 
 bool NiBSplinePoint3Interpolator_GetChannelPosed(NiBSplinePoint3Interpolator* object, uint16_t usChannel)
 {
     uint16_t expectedIndex = 0;
     if (expectedIndex == usChannel)
-        return object->unknown1e8(expectedIndex) == expectedIndex;
+        return object->GetControlPointCount(expectedIndex) == expectedIndex;
     return false;
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_GetChannelPosed

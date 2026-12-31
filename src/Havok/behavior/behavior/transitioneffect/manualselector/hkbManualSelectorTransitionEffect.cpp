@@ -678,13 +678,13 @@ struct hkMemoryAllocator {
     virtual void unk00();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* allocate(uint32_t* size);
+    virtual void* bufAlloc(uint32_t* size);
 };
 
 void* hkMemoryAllocator_bufAlloc_hkbTransitionEffect(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
     uint32_t bytes = *reqNumInOut << 3;
-    void* result = allocator->allocate(&bytes);
+    void* result = allocator->bufAlloc(&bytes);
     *reqNumInOut = (int)bytes / 8;
     return result;
 }
@@ -850,7 +850,7 @@ class hkMemoryRouter
 public:
     virtual ~hkMemoryRouter();
     virtual void* Allocate(int numBytes);
-    virtual void Deallocate(void* p, int numBytes);
+    virtual void blockFree(void* p, int numBytes);
 };
 
 // Header every reference-counted Havok object carries.
@@ -885,7 +885,7 @@ void* hkbManualSelectorTransitionEffect_scalar_deleting_dtor(hkbManualSelectorTr
 
         void* pThreadState = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryRouter* pRouter = *(hkMemoryRouter**)((char*)pThreadState + 0x58);
-        pRouter->Deallocate(pThis, size);
+        pRouter->blockFree(pThis, size);
     }
     return pThis;
 }
@@ -902,7 +902,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbTransitionEffect_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -912,7 +912,7 @@ void hkArrayBase_hkbTransitionEffect_clearAndDeallocate(ValueBuffer* buffer, hkM
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -981,7 +981,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void* bufAlloc(int32_t& reqNumBytesInOut);
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -995,7 +995,7 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
     int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
     if (cap < a.m_size) {
         if (static_cast<int32_t>(capFlags) >= 0) {
-            alloc.blockFree(self->m_data, cap * 8);
+            alloc.bufFree(self->m_data, cap * 8);
         }
         int32_t req = a.m_size * 8;
         self->m_data = static_cast<void**>(alloc.bufAlloc(req));

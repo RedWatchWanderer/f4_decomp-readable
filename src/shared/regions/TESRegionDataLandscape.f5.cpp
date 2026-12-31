@@ -46,7 +46,7 @@ public:
     // Unidentified base virtuals in vtable order.
     virtual void UnknownVirtual08();
     virtual void InitItem(TESForm*);
-    virtual REGION_DATA_ID GetDataType() const = 0; // name inferred
+    virtual REGION_DATA_ID GetID() const = 0; // name inferred
     virtual void UnknownVirtual20() = 0;
     virtual void UnknownVirtual28() = 0;
     virtual void BlendInto(const TESRegionData*, unsigned) = 0;
@@ -73,7 +73,7 @@ void TESRegionDataLandscape::BlendInto(const TESRegionData* apRegionData, unsign
         return;
 
     BSString strtemp;
-    if (apRegionData->GetDataType() != kLandscape || !aiTotalBlending)
+    if (apRegionData->GetID() != kLandscape || !aiTotalBlending)
         return;
 
     const TESRegionDataLandscape* landscape = static_cast<const TESRegionDataLandscape*>(apRegionData);

@@ -54,7 +54,7 @@ class IDEvent
 public:
     virtual ~IDEvent();
     virtual bool unresolved_vfunc_008();
-    virtual const BSFixedString* GetUserEvent() const;   // 0x10, src: PC_PDB_2019 0x140b45630
+    virtual const BSFixedString* QUserEvent() const;   // 0x10, src: PC_PDB_2019 0x140b45630
 
     void* unk008;   // 0x008
     void* unk010;   // 0x010
@@ -172,7 +172,7 @@ void Inventory3DManager::HandleEvent(const ThumbstickEvent* apEvent)
         atexit(atexit_UserEvents_QRightStick_RightStickStr);
     }
 
-    if (apEvent->GetUserEvent()->pData == UserEvents_QRightStick_RightStickStr.pData)
+    if (apEvent->QUserEvent()->pData == UserEvents_QRightStick_RightStickStr.pData)
     {
         NiPoint2 stick(apEvent->fX, apEvent->fY);
         if (!(stick == NiPoint2_ZERO) && lastStick == NiPoint2_ZERO)

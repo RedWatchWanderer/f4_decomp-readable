@@ -268,7 +268,7 @@ struct IVirtualMachine {
     virtual void Pad16() = 0; virtual void Pad17() = 0; virtual void Pad18() = 0; virtual void Pad19() = 0;
     virtual void Pad20() = 0; virtual void Pad21() = 0; virtual void Pad22() = 0; virtual void Pad23() = 0;
     virtual void Pad24() = 0; virtual void Pad25() = 0; virtual void Pad26() = 0;
-    virtual void RegisterFunction(NativeFn* fn) = 0;
+    virtual void BindNativeMethod(NativeFn* fn) = 0;
     virtual void Pad28() = 0;
     virtual void SetFunctionFlag(const char* clsName, const char* fnName, bool flag) = 0;
 };
@@ -290,7 +290,7 @@ void BindBGSEncounterZoneToScript(VMHolder* holder) {
     } else {
         obj0 = 0;
     }
-    holder->vm->RegisterFunction(obj0);
+    holder->vm->BindNativeMethod(obj0);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -300,7 +300,7 @@ void BindBGSEncounterZoneToScript(VMHolder* holder) {
     } else {
         obj1 = 0;
     }
-    holder->vm->RegisterFunction(obj1);
+    holder->vm->BindNativeMethod(obj1);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -318,7 +318,7 @@ void BindBGSEncounterZoneToScript(VMHolder* holder) {
     } else {
         obj2 = 0;
     }
-    holder->vm->RegisterFunction(obj2);
+    holder->vm->BindNativeMethod(obj2);
 }
 }   // namespace ns_GameScript_BindBGSEncounterZoneToScript
 

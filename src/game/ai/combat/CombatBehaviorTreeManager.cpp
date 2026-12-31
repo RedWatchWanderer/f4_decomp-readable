@@ -519,7 +519,7 @@ class CombatBehaviorTree
 {
 public:
     // src: reasoned name (the first virtual)
-    virtual void InitializeTree();
+    virtual void Initialize();
     bool ValidateTree() const;
 };
 
@@ -545,7 +545,7 @@ void CombatBehaviorTreeManager::InitializeTrees()
         CombatBehaviorTree* pTree = 0;
         if (it.operator->())
             pTree = it->kValue;
-        pTree->InitializeTree();
+        pTree->Initialize();
     }
 }
 }   // namespace ns_CombatBehaviorTreeManager_InitializeTrees

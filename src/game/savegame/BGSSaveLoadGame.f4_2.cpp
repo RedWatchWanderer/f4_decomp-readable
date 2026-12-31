@@ -260,7 +260,7 @@ public:
     virtual void AddChange();
     virtual void RemoveChange();
     virtual void Unk0F();
-    virtual bool FindInFileFast(BGSSaveFormBuffer* apBuffer);
+    virtual bool CheckSaveGame(BGSSaveFormBuffer* apBuffer);
     virtual void SaveGame(BGSSaveFormBuffer* apBuffer);
 
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
@@ -458,7 +458,7 @@ void BGSSaveLoadGame::SaveGame(BGSSaveLoadFile* apFile, bool aCompress)
                 ENUM_FORM_ID eFormType = (ENUM_FORM_ID)pform->cFormType;
                 saveFormBuffer.SetHeader(uiFormID, changes.ChangeFlags, eFormType, pSaveLoadManager->GetMinorVersion());
                 saveFormBuffer.pForm = pform;
-                if (!pform->FindInFileFast(&saveFormBuffer)) {
+                if (!pform->CheckSaveGame(&saveFormBuffer)) {
                     pChangesMap->RemoveChanges(uiFormID);
                 } else {
                     uint32_t uiAdded = saveFormBuffer.Header.ChangeFlags.uiFlags & ~changes.ChangeFlags.uiFlags;

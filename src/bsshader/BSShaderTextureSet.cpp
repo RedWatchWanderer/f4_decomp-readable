@@ -469,7 +469,7 @@ class NiBinaryStream {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual size_t Write(const void* buffer, size_t bytes);   // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);   // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -485,7 +485,7 @@ template <class T>
 inline void TextureSetSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSShaderTextureSet@@); the fields this function saves

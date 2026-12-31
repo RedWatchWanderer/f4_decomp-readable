@@ -36,28 +36,28 @@ extern "C" void BSPathingSearchAreaRestrictions_Write(const BSPathingSearchAreaR
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_26 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_33 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_4a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 
 uint64_t BSPathingSearchAreaRestrictions_Read(uint64_t self, uint64_t arStream)
 {
-    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(self);
-    reinterpret_cast<DispatchInterface_26*>(arStream)->Invoke(self + 0x4);
-    reinterpret_cast<DispatchInterface_33*>(arStream)->Invoke(self + 0x8);
-    return reinterpret_cast<DispatchInterface_4a*>(arStream)->Invoke(self + 0xc);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self);
+    reinterpret_cast<DispatchInterface_26*>(arStream)->DoRead(self + 0x4);
+    reinterpret_cast<DispatchInterface_33*>(arStream)->DoRead(self + 0x8);
+    return reinterpret_cast<DispatchInterface_4a*>(arStream)->DoRead(self + 0xc);
 }

@@ -562,7 +562,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface141c407e0_d9 {
 public:
@@ -577,7 +577,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 
 uint64_t NiPathController_SaveBinary(uint64_t self, uint64_t kStream)
@@ -599,9 +599,9 @@ uint64_t NiPathController_SaveBinary(uint64_t self, uint64_t kStream)
     const uint64_t callResult6 = reinterpret_cast<DispatchInterface141c407e0_ac*>(value18)->Invoke(self + 0x7c, 2);
     *reinterpret_cast<uint64_t*>(value18 + 0x8) = (*reinterpret_cast<const uint64_t*>(value18 + 0x8) + callResult6);
     const uint64_t value23 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->Invoke(value23);
+    reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->SaveLinkID(value23);
     const uint64_t value26 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    return reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->Invoke(value26);
+    return reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->SaveLinkID(value26);
 }
 
 // @f4 0x141c40b60  gamebryo/corelibs/nianimation/NiPathController.cpp:49
@@ -1068,7 +1068,7 @@ void NiPathController::GetLoc(float fTime, unsigned int& uiI1, unsigned int& uiI
 namespace ns_NiPathController_ReplacePctData {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char NiFloatData_vftable[];
@@ -1153,7 +1153,7 @@ void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, unsigned int 
                 t19 = (int)_InterlockedDecrement((long*)(t17));
                 if (t19 == (int)0) {
                     (*(__int64*)((char*)(v1060)));
-                    ((NiRefObject*)(v1060))->s1();
+                    ((NiRefObject*)(v1060))->DeleteThis();
                 }
             }
         }
@@ -1448,13 +1448,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController
 

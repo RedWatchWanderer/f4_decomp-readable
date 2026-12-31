@@ -171,7 +171,7 @@ struct MultiTargetCtlr {
     virtual void w8() = 0;
     virtual void w9() = 0;
     virtual void w10() = 0;
-    virtual void w11(void* a) = 0;
+    virtual void SaveLinkID(void* a) = 0;
     char pad[0x398];
     EmitterNode* field_3a0;
 };
@@ -182,7 +182,7 @@ void BSPSysMultiTargetEmitterCtlr_SaveBinary(TgtCtlrArg* self, MultiTargetCtlr* 
     EmitterNode* node = kStream->field_3a0;
     __int64 r = node->v6(&self->field_88, 2);
     node->field_8 += r;
-    kStream->w11(self->field_80);
+    kStream->SaveLinkID(self->field_80);
 }
 
 // @f4 0x141ce5340  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:380

@@ -3005,12 +3005,12 @@ public:
     virtual void ReservedSlot23() = 0;
     virtual void ReservedSlot24() = 0;
     virtual void ReservedSlot25() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsForceGreet() = 0;
 };
 
 uint64_t CustomUtils_HasForceGreetVisitor_VisitProcedure(uint64_t self, uint64_t apProcedure)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apProcedure)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apProcedure)->IsForceGreet();
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }

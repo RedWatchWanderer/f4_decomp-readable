@@ -7192,10 +7192,10 @@ public:
     virtual void IsRefAt() const;
     virtual void GetOrientation() const;
     virtual void GetLocationCoord() const;
-    virtual TESForm* GetLocationObject() const;
+    virtual TESForm* GetParentCell() const;
     virtual void GetWorldSpace() const;
     virtual void GetOuterBoundRadius() const;
-    virtual float GetLocationRadius() const;
+    virtual float GetRadius() const;
     virtual void IsMobile() const;
     virtual void GetPathingShouldOrientAtEnd() const;
     virtual void GetPreferSoftPathing() const;
@@ -7598,10 +7598,10 @@ void Actor::InitiateImmediateWarningGuardPackage(BSPointerHandle<Actor> ahActorT
         if (splocRef)
             loc.SetLocReference(splocRef);
         else
-            loc.SetLocObject(apWarnAndAttackLocation->GetLocationObject());
-        loc.SetRadius((uint32_t)apWarnAndAttackLocation->GetLocationRadius());
+            loc.SetLocObject(apWarnAndAttackLocation->GetParentCell());
+        loc.SetRadius((uint32_t)apWarnAndAttackLocation->GetRadius());
         PackageTarget* pPackTarg = pPackage->pPackTarg;
-        pPackTarg->SetTargValue((uint32_t)apWarnAndAttackLocation->GetLocationRadius());
+        pPackTarg->SetTargValue((uint32_t)apWarnAndAttackLocation->GetRadius());
     } else {
         loc.SetLocReference(this);
     }
@@ -11983,7 +11983,7 @@ struct Actor {
     virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData();
     virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void vfn68(uint32_t flags);
+    virtual void AddChange(uint32_t flags);
     virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
     virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
@@ -12003,7 +12003,7 @@ struct Actor {
     virtual void SetObjectReference(); virtual void MoveHavok(); virtual void GetLinearVelocity(); virtual void ApplyMovementDelta(); virtual void SetActionComplete(); virtual void SetMovementComplete(); virtual void Disable(); virtual void ResetInventory(); virtual void GetCurrent3D(); virtual void v179();
     virtual void v180(); virtual void v181(); virtual void v182(); virtual void OnAddCellPerformQueueReference(); virtual void DoMoveToHigh(); virtual void TryMoveToMiddleLow(); virtual void TryChangeSkyCellActorsProcessLevel(); virtual void SetDisplayGeometry(); virtual void TryUpdateActorLastSeenTime(); virtual void SaveGameTest();
     virtual void GetSaveParentCell(); virtual void SetParentCell();
-    virtual bool vfn600(uint32_t a);
+    virtual bool IsDead(uint32_t a);
     uint8_t unk08[0xf8];
     ExtraDataList* spExtraList;
 };
@@ -12014,7 +12014,7 @@ extern ExtraDismemberedLimbs* ExtraDataList_GetDismembermentExtra(ExtraDataList*
 
 // src: PC_PDB_2019 0x140d87950
 void LocalFn(Actor* self, uint8_t abFlag) {
-    if (!self->vfn600(0)) {
+    if (!self->IsDead(0)) {
         return;
     }
     ExtraDataList* inner = self->spExtraList;
@@ -12026,7 +12026,7 @@ void LocalFn(Actor* self, uint8_t abFlag) {
     ExtraDismemberedLimbs* e;
     if (!b) {
         e = (ExtraDismemberedLimbs*)ExtraDataList_AddDismembermentExtra(self->spExtraList);
-        self->vfn68(0x20000);
+        self->AddChange(0x20000);
     } else {
         e = ExtraDataList_GetDismembermentExtra(self->spExtraList);
     }
@@ -14379,7 +14379,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Unk_032();
-    virtual TESObjectREFR* AsReference();
+    virtual TESObjectREFR* IsReference();
 
     char pad08[0x18];
 };
@@ -14558,7 +14558,7 @@ void Actor::DropDogItems()
         return;
     TESBoundObject* pBound = pretrieveTarget->IsBoundObject() ? (TESBoundObject*)pretrieveTarget : 0;
 
-    if (pretrieveTarget->AsReference())
+    if (pretrieveTarget->IsReference())
         pBound = ((TESObjectREFR*)pretrieveTarget)->pObjectReference;
     if (pBound) {
         const BGSInventoryItem* pitem = GetInventoryItem(pBound);
@@ -28786,7 +28786,7 @@ public:
 class BSPathingCell {
 public:
     virtual ~BSPathingCell();
-    virtual int QType() const;
+    virtual int GetType() const;
     long iRefCount;
 };
 
@@ -28915,7 +28915,7 @@ BSContainer::ForEachResult Actor::OnWarpActor(const MovementMessageWarpToLocatio
 
     BSPathingLocation dest(arWarpToLocation.Location);
     BSTSmartPointer<BSPathingCell> spCell(dest.GetCell());
-    if (spCell && spCell->QType() == PathingCell::PathingCell_GetClassType()) {
+    if (spCell && spCell->GetType() == PathingCell::PathingCell_GetClassType()) {
         PathingCell* ppathingCell = static_cast<PathingCell*>(spCell.pPtr);
         WarpTo(dest.Location, arWarpToLocation.EulerAngles.z, arWarpToLocation.EulerAngles.x, ppathingCell->GetCell(), ppathingCell->GetWorldSpace(), false, false, false);
         if (IsBeingRidden()) {
@@ -29051,7 +29051,7 @@ class IMovementSetWarp
 public:
     virtual void Unk00();
     virtual void OnPathFailed();
-    virtual void OnPathRequest(BSTSmartPointer<BSPathingRequest>& arRequest);
+    virtual void OnNewPath(BSTSmartPointer<BSPathingRequest>& arRequest);
 };
 
 class MovementControllerNPC
@@ -29333,7 +29333,7 @@ BSContainer::ForEachResult Actor::OnNewPath(const MovementMessageNewPath& arNewP
         if (spMovementController) {
             IMovementSetWarp* pfailSafeWarp = spMovementController->QueryInterface(&IMovementSetWarp_TypeString);
             if (pfailSafeWarp)
-                pfailSafeWarp->OnPathRequest(sprequest);
+                pfailSafeWarp->OnNewPath(sprequest);
         }
 
         if (pCurrentProcess && pCurrentProcess->cProcessLevel && (uiFormFlags & 0xc0000) == 0x80000 && sprequest->bFlag139
@@ -35362,7 +35362,7 @@ public:
     virtual void v0();
     virtual void GetCurrentRequest();
     virtual void GetCurrentPath();
-    virtual int GetPathingStatus(const BSTSmartPointer<BSPathingRequest> &aspRequest);
+    virtual int DidRequestComplete(const BSTSmartPointer<BSPathingRequest> &aspRequest);
 };
 class MovementControllerNPC {
 public:
@@ -35449,7 +35449,7 @@ void Actor::Repath(bool aSkipIfComplete) {
             bool bcomplete = aSkipIfComplete;
             IMovementQueryPathingState *pqueryPathingState = spMovementController->QueryInterface(IMovementQueryPathingState_TypeString);
             if (pqueryPathingState)
-                bcomplete = pqueryPathingState->GetPathingStatus(sprequest) == 0;
+                bcomplete = pqueryPathingState->DidRequestComplete(sprequest) == 0;
             if (bcomplete != aSkipIfComplete)
                 return;
         }

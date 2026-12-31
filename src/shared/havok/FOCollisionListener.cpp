@@ -312,7 +312,7 @@ public:
     virtual void Slot98();
     virtual void Slot99();
     virtual void Slot100();
-    virtual void SetLastHitCause(ActorCause* apCause) throw();
+    virtual void SetActorCause(ActorCause* apCause) throw();
 };
 struct TESObjectREFRPtr {
     TESObjectREFR* p;
@@ -360,7 +360,7 @@ void FOCollisionListener::DealObjectDamage() throw()
             TESObjectREFR* found = TESObjectREFR::FindReferenceFor3D((NiAVObject*)it->spObject->m_pkParent);
             if (found) {
                 TESObjectREFRPtr refr(found);
-                refr.p->SetLastHitCause(it->pCause);
+                refr.p->SetActorCause(it->pCause);
                 TaskQueueInterface_pInstance->QueueUpdateDestructibleObject(refr.p, it->fDamage, 0, false);
                 if (((uint8_t)(refr.p->flags >> 23) & 1)) {
                     if (it->pCause && it->pCause->actorHandle == hPlayer_2)
@@ -651,7 +651,7 @@ public:
     virtual void Unk179();
     virtual void Unk180();
     virtual void Unk181();
-    virtual void* GetProcess();  // slot 182
+    virtual void* IsProjectile();  // slot 182
     virtual void OnAddCellPerformQueueReference();
     virtual void DoMoveToHigh();
     virtual void TryMoveToMiddleLow();
@@ -682,7 +682,7 @@ struct Owner
 // Passes the request on for an actor that has a process and is ready.
 void Owner::FOCollisionListener_ReportProjectileImpact(Actor* actor, void* a, void* b, void* c)
 {
-    if (actor && actor->GetProcess() && actor->IsReady())
+    if (actor && actor->IsProjectile() && actor->IsReady())
         GrenadeProjectile_ReportCollision(actor, a, b, c);
 }
 

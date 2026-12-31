@@ -4169,7 +4169,7 @@ public:
     virtual void SetActionComplete();
     virtual void SetMovementComplete();
     virtual void Disable();
-    virtual void SetNoRespawn(bool abNoRespawn);
+    virtual void ResetInventory(bool abNoRespawn);
     void SetTemporary();
     uint8_t unk08[0x12];
     uint8_t cFormType;
@@ -4281,7 +4281,7 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateBarterContainer(TESObjectRE
                 if (pmerchant)
                 {
                     if (bReset && pmerchant != pFaction->pVendorContainer)
-                        pmerchant->SetNoRespawn(!pmerchant->GetRefRespawns());
+                        pmerchant->ResetInventory(!pmerchant->GetRefRespawns());
                     pmerchant->CopyInventoryList(TESDataHandler_spBarterContainer, false, true);
                     TESDataHandler_spBarterContainer->SetItemOriginalReference(pmerchant->GetHandle(), false, 0);
                 }

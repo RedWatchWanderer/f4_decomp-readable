@@ -320,7 +320,7 @@ public:
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual uint32_t Read(void* buffer, uint64_t size, uint64_t* bytesRead);   // 0x30
+    virtual uint32_t DoRead(void* buffer, uint64_t size, uint64_t* bytesRead);   // 0x30
 
     char pad08[4];
     uint32_t flags;     // 0x0c
@@ -372,7 +372,7 @@ BSResourceNiBinaryStream::BSResourceNiBinaryStream_DoRead(void* apBuffer, uint64
         if (source->flags & 1)
             result = 8;
         else
-            result = source->Read(apBuffer, auiBytes, &uiread);
+            result = source->DoRead(apBuffer, auiBytes, &uiread);
         uiStreamPos += uiread;
         eLastError = result;
     }

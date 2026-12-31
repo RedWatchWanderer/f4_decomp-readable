@@ -124,7 +124,7 @@ public:
     virtual void Reserved57();
     virtual void Reserved58();
     virtual void Reserved59();
-    virtual void PostError(const ICachedErrorMessage& arMessage, unsigned int auiStackID, int aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, unsigned int auiStackID, int aeSeverity);
 };
 
 }
@@ -140,7 +140,7 @@ void mem_LocationAlias_ForceLocationTo(BSScript::IVirtualMachine* apVM, unsigned
             pQuest->ForceLocIntoAlias(apSelf->uiAliasID, arg1);
         }
     } else {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_force_the_alias_s_location_to_a_N), auiStackID, 2);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_force_the_alias_s_location_to_a_N), auiStackID, 2);
     }
 }
 

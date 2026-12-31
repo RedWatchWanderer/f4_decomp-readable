@@ -21297,7 +21297,7 @@ public:
     virtual void pad8();
     virtual void pad9();
     virtual void pad10();
-    virtual bool CoerceValue(const Value& value, Value& result) const;
+    virtual bool Coerce(const Value& value, Value& result) const;
 };
 }
 class VM {
@@ -21353,7 +21353,7 @@ void Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode
     }
     for (unsigned i = 0; i < argc; ++i) {
         Value r;
-        if (!tr.CoerceValue(argv[i], r)) {
+        if (!tr.Coerce(argv[i], r)) {
             VM& vm = *pVM;
             vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
             return;
@@ -21414,7 +21414,7 @@ public:
     virtual void pad8();
     virtual void pad9();
     virtual void pad10();
-    virtual bool CoerceValue(const Value& value, Value& result) const;
+    virtual bool Coerce(const Value& value, Value& result) const;
 };
 }
 class VM {
@@ -21472,7 +21472,7 @@ void Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::PushBack(
     }
     for (unsigned i = 0; i < argc; ++i) {
         Value r;
-        if (!tr.CoerceValue(argv[i], r)) {
+        if (!tr.Coerce(argv[i], r)) {
             VM& vm = *pVM;
             vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
             return;

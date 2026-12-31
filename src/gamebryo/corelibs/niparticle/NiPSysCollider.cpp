@@ -60,7 +60,7 @@ public:
     virtual void ReservedSlot23() = 0;
     virtual void ReservedSlot24() = 0;
     virtual void ReservedSlot25() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t CreateClone(uint64_t) = 0;
 };
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -69,7 +69,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
@@ -84,7 +84,7 @@ void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
     const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (!(value491 == 0)) {
         const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value491);
-        const uint64_t callResult641 = reinterpret_cast<NiObject*>(value491)->Invoke(kCloning);
+        const uint64_t callResult641 = reinterpret_cast<NiObject*>(value491)->CreateClone(kCloning);
         const uint64_t value701 = *reinterpret_cast<const uint64_t*>(pkDest + 0x38);
         if (!(value701 == callResult641)) {
             if (!(callResult641 == 0)) {
@@ -95,7 +95,7 @@ void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
                 const uint32_t atomicValue971 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));
                 if (!(atomicValue971 != 0)) {
                     const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(value701);
-                    reinterpret_cast<NiRefObject*>(value701)->Invoke();
+                    reinterpret_cast<NiRefObject*>(value701)->DeleteThis();
                 }
             }
         }
@@ -172,7 +172,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
@@ -199,7 +199,7 @@ uint64_t NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
                 return callResult481;
             } else {
                 const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value531);
-                const uint64_t callResult891 = reinterpret_cast<NiRefObject*>(value531)->Invoke();
+                const uint64_t callResult891 = reinterpret_cast<NiRefObject*>(value531)->DeleteThis();
                 return callResult891;
             }
         }
@@ -251,7 +251,7 @@ struct ColSink {
     virtual void unused3() = 0;
     virtual void unused4() = 0;
     virtual void unused5() = 0;
-    virtual size_t Write(const void* data, size_t size) = 0;
+    virtual size_t DoWrite(const void* data, size_t size) = 0;
 
     size_t count; // +0x08
 };
@@ -269,7 +269,7 @@ struct ColContext {
     virtual void unused8() = 0;
     virtual void unused9() = 0;
     virtual void unused10() = 0;
-    virtual void WriteObject(void* object) = 0;
+    virtual void SaveLinkID(void* object) = 0;
 
     char pad08[0x398];
     ColSink* sink; // +0x3a0
@@ -292,7 +292,7 @@ extern "C" void NiObject_SaveBinary(void* a, void* b);
 
 inline void WriteByte(ColSink* sink, unsigned char value)
 {
-    sink->count += sink->Write(&value, 1);
+    sink->count += sink->DoWrite(&value, 1);
 }
 
 void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
@@ -302,14 +302,14 @@ void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
     NiObject_SaveBinary(self, ctx);
 
     sink = ctx->sink;
-    sink->count += sink->Write(&self->f10, 4);
+    sink->count += sink->DoWrite(&self->f10, 4);
 
     WriteByte(ctx->sink, self->b14);
     WriteByte(ctx->sink, self->b15);
 
-    ctx->WriteObject(self->p18);
-    ctx->WriteObject(self->p30);
-    ctx->WriteObject(self->p38);
+    ctx->SaveLinkID(self->p18);
+    ctx->SaveLinkID(self->p30);
+    ctx->SaveLinkID(self->p38);
 }
 
 // @f4 0x141c81020  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:46
@@ -475,7 +475,7 @@ struct NiPSysData {
     virtual void d39();
     virtual void d40();
     virtual void d41();
-    virtual void Finish(uint16_t idx);
+    virtual void RemoveParticle(uint16_t idx);
 };
 
 struct NiPSysCollider {
@@ -499,7 +499,7 @@ void NiPSysCollider::Update(void* fTime, NiPSysData* pkData, uint16_t usCurParti
     if (notifyListener && listener)
         listener->Notify(body, radius, usCurParticle, body->shapeKey, apVerts, apColors);
     if (notifyHandler)
-        pkData->Finish(usCurParticle);
+        pkData->RemoveParticle(usCurParticle);
 }
 }   // namespace ns_NiPSysCollider_Update
 

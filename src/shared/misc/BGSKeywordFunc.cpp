@@ -1777,7 +1777,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_3f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint8_t aWeak)
@@ -1794,7 +1794,7 @@ void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value431)->value));
             if (!(atomicValue541 != 0)) {
                 const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value431);
-                reinterpret_cast<DispatchInterface_3f*>(value431)->Invoke();
+                reinterpret_cast<DispatchInterface_3f*>(value431)->DeleteThis();
             }
         }
     }

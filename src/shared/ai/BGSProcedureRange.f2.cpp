@@ -835,7 +835,7 @@ class MovementParameterStream
 {
 public:
     virtual ~MovementParameterStream();
-    virtual void Serialize(float& parameter);
+    virtual void DoRead(float& parameter);
 };
 
 struct RefCountedHeader
@@ -868,17 +868,17 @@ inline void ClampBlendWeight(float& weight)
 
 void MovementParameters::Read(MovementParameterStream& stream)
 {
-    stream.Serialize(movementRates[0]);
-    stream.Serialize(movementRates[1]);
-    stream.Serialize(movementRates[2]);
-    stream.Serialize(blendWeights[0]);
-    stream.Serialize(blendWeights[1]);
-    stream.Serialize(blendWeights[2]);
+    stream.DoRead(movementRates[0]);
+    stream.DoRead(movementRates[1]);
+    stream.DoRead(movementRates[2]);
+    stream.DoRead(blendWeights[0]);
+    stream.DoRead(blendWeights[1]);
+    stream.DoRead(blendWeights[2]);
 
     ClampBlendWeight(blendWeights[0]);
     ClampBlendWeight(blendWeights[1]);
     ClampBlendWeight(blendWeights[2]);
-    return stream.Serialize(turnRate);
+    return stream.DoRead(turnRate);
 }
 
 // @f4 0x1400269b0  gamebryo/corelibs/nimain/NiPoint3.h:515

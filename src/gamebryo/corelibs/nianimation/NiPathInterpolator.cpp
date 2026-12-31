@@ -557,7 +557,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface141c21600_d6 {
 public:
@@ -572,7 +572,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 
 uint64_t NiPathInterpolator_SaveBinary(uint64_t self, uint64_t kStream)
@@ -594,9 +594,9 @@ uint64_t NiPathInterpolator_SaveBinary(uint64_t self, uint64_t kStream)
     const uint64_t callResult6 = reinterpret_cast<DispatchInterface141c21600_a9*>(value18)->Invoke(self + 0x4c, 2);
     *reinterpret_cast<uint64_t*>(value18 + 0x8) = (*reinterpret_cast<const uint64_t*>(value18 + 0x8) + callResult6);
     const uint64_t value23 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    reinterpret_cast<DispatchInterface141c21600_ba*>(kStream)->Invoke(value23);
+    reinterpret_cast<DispatchInterface141c21600_ba*>(kStream)->SaveLinkID(value23);
     const uint64_t value26 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    return reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->Invoke(value26);
+    return reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->SaveLinkID(value26);
 }
 
 // @f4 0x141c218b0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:832
@@ -794,7 +794,7 @@ namespace ns_NiPathInterpolator_dtor {
 // src: reasoned name (count at +0x08, release hook at vtable slot 1).
 struct NiRefObject {
     virtual void UnusedSlot() = 0;   // vtable slot 0
-    virtual void Destroy() = 0;      // vtable slot 1
+    virtual void DeleteThis() = 0;      // vtable slot 1
     volatile long count;             // +0x08
 };
 
@@ -829,7 +829,7 @@ void NiPathInterpolator_Destroy(NiPathInterpolator* self)
         self->path = nullptr;
         long remaining = _InterlockedDecrement(&old->count);
         if (remaining == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
     old = self->keys;
     if (old)
@@ -837,7 +837,7 @@ void NiPathInterpolator_Destroy(NiPathInterpolator* self)
         self->keys = nullptr;
         long remaining = _InterlockedDecrement(&old->count);
         if (remaining == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
     NiFree_NiMemoryDefines(self->buffer);
 
@@ -846,14 +846,14 @@ void NiPathInterpolator_Destroy(NiPathInterpolator* self)
     {
         long remaining = _InterlockedDecrement(&old->count);
         if (remaining == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
     old = self->path;
     if (old)
     {
         long remaining = _InterlockedDecrement(&old->count);
         if (remaining == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
 
     NiKeyBasedInterpolator_dtor(self);
@@ -1517,13 +1517,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_short(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_short
 
@@ -1536,13 +1536,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathInterpolator(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathInterpolator
 

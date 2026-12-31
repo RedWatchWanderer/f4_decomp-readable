@@ -9884,7 +9884,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* owner);
+    virtual void Free(void* owner);
 };
 
 struct ListOwner
@@ -9912,7 +9912,7 @@ void Scaleform_ArrayBase_dtor_ASStringNode(ListOwner* owner)
         --cursor;
         --remaining;
     }
-    Scaleform_Memory_pGlobalHeap->unk60(owner->data);
+    Scaleform_Memory_pGlobalHeap->Free(owner->data);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_ASStringNode
 
@@ -9954,7 +9954,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -9979,7 +9979,7 @@ void Scaleform_ArrayDH_dtor_ASStringNode(Object* apArg1)
         cur = (Object2*)((uint8_t*)cur - 0x8);
         cur2 = cur2 - 1;
     }
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m0);
 }
 }   // namespace ns_Scaleform_ArrayDH_dtor_ASStringNode
 
@@ -10066,7 +10066,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* owner);
+    virtual void Free(void* owner);
 };
 
 struct ListOwner
@@ -10093,7 +10093,7 @@ void Scaleform_ArrayDataBase_dtor_ASStringNode_AllocatorDH(ListOwner* owner)
         --cursor;
         --remaining;
     }
-    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->data);
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(owner->data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_ASStringNode_AllocatorDH
 
@@ -19434,7 +19434,7 @@ struct Array
     virtual uint32_t unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual void unk20(Value* value) = 0;
+    virtual void PushBackValueUnsafe(Value* value) = 0;
 
     bool fixed;
     VM* vm;
@@ -19443,9 +19443,9 @@ struct Array
 struct ArrayBase
 {
     virtual void unk00() = 0;
-    virtual uint32_t unk08() = 0;
+    virtual uint32_t GetArraySize() = 0;
     virtual void unk10() = 0;
-    virtual void unk18(uint32_t index, Value* value) = 0;
+    virtual void GetValueUnsafe(uint32_t index, Value* value) = 0;
 };
 
 struct Traits
@@ -19461,7 +19461,7 @@ struct Traits
     virtual void unk40() = 0;
     virtual void unk48() = 0;
     virtual void unk50() = 0;
-    virtual bool unk58(const Value* input, Value* output) = 0;
+    virtual bool Coerce(const Value* input, Value* output) = 0;
 };
 
 // src: PC_PDB_2019 0x1422bf600
@@ -19478,7 +19478,7 @@ void Scaleform_GFx_AS3_ArrayBase_AppendCoerce_AS3_Obj_Vec_All(Array* arr, ArrayB
     }
     if (!arr->fixed)
     {
-        uint32_t count = tr->unk08();
+        uint32_t count = tr->GetArraySize();
         uint32_t index = 0;
         while (index < count)
         {
@@ -19488,8 +19488,8 @@ void Scaleform_GFx_AS3_ArrayBase_AppendCoerce_AS3_Obj_Vec_All(Array* arr, ArrayB
             r.data = 0;
             v.flags = 0;
             v.data = 0;
-            tr->unk18(index, &v);
-            if (!coercer->unk58(&v, &r))
+            tr->GetValueUnsafe(index, &v);
+            if (!coercer->Coerce(&v, &r))
             {
                 VM* vm = arr->vm;
                 Error error;
@@ -19501,7 +19501,7 @@ void Scaleform_GFx_AS3_ArrayBase_AppendCoerce_AS3_Obj_Vec_All(Array* arr, ArrayB
                 ReleaseValue(&r);
                 return;
             }
-            arr->unk20(&r);
+            arr->PushBackValueUnsafe(&r);
             ReleaseValue(&v);
             ReleaseValue(&r);
             ++index;

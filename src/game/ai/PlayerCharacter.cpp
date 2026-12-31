@@ -5222,7 +5222,7 @@ public:
 	virtual void AttachChild();
 	virtual void InsertChildAt();
 	virtual void Unk03C();
-	virtual void DetachChildFromScene(NiAVObject* apChild);
+	virtual void DetachChild(NiAVObject* apChild);
 
 	bool IsFadeNodeFlagSet() const { return ((m_uFlags >> 14) & 1) != 0; }
 
@@ -5583,7 +5583,7 @@ void PlayerCharacter::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 				if (parentCell && parentCell->cCellState == 8 && abQueue3DTasks)
 					TaskQueueInterface_pInstance->QueueNodeDetach(sp1stPerson3D);
 				else
-					sp1stPerson3D->m_pkParent->DetachChildFromScene(sp1stPerson3D);
+					sp1stPerson3D->m_pkParent->DetachChild(sp1stPerson3D);
 			}
 			sp1stPerson3D = 0;
 			p1stPersonTorso = 0;
@@ -8214,7 +8214,7 @@ public:
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool Query600(int flag);
+    virtual bool IsDead(int flag);
     char pad[0x10 - 8];
     uint32_t iFormFlags;
     char pad14[0x130 - 0x14];
@@ -8241,7 +8241,7 @@ struct PlayerCharacter
 bool PlayerCharacter::PlayerCharacter_IsActorFollowingPlayer(Actor* apActor)
 {
     bool bflag = false;
-    if (!Actor_IsWaiting(apActor) && !apActor->Query600(0)
+    if (!Actor_IsWaiting(apActor) && !apActor->IsDead(0)
         && !apActor->IsFlag10()
         && !apActor->IsFlag2d0()
         && (apActor->flags130 & 0x1e0000) != 0xc0000) {
@@ -13647,8 +13647,8 @@ class NiTMapBase
 {
 public:
     virtual void slot0();
-    virtual uint32_t getBucket(uint32_t key) const;
-    virtual bool compare(uint32_t key, uint32_t nodeKey) const;
+    virtual uint32_t KeyToHashIndex(uint32_t key) const;
+    virtual bool IsKeysEqual(uint32_t key, uint32_t nodeKey) const;
     uint64_t unk08;
     RandomDoorSpaceNode** buckets;
 };
@@ -13670,12 +13670,12 @@ unsigned char PlayerCharacter::GetLastSpaceForDoor(TESObjectDOOR* apDoor)
     {
         uint32_t key = apDoor->formID;
         NiTMapBase* map = &this->RandomDoorSpaceMap;
-        uint32_t bucket = map->getBucket(key);
+        uint32_t bucket = map->KeyToHashIndex(key);
         RandomDoorSpaceNode* node = map->buckets[bucket];
 
         while (node != nullptr)
         {
-            if (map->compare(key, node->key))
+            if (map->IsKeysEqual(key, node->key))
             {
                 result = node->value;
                 break;
@@ -14514,7 +14514,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual NiAVObject* v140();
+    virtual NiAVObject* Get3D();
 
     uint8_t unk008[0xa28];
     uint32_t iJailSentence;   // A30 (0 lets the sound play)
@@ -14529,7 +14529,7 @@ void PlayerCharacter_PlayPickUpSound(PlayerCharacter* player, void* argument)
         if (psoundData) {
             PlayerSoundHandle handle;
             BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &handle, psoundData->descriptor, 0.0f, 0x10, 0);
-            BSSoundHandle_SetObjectToFollow(&handle, player->v140());
+            BSSoundHandle_SetObjectToFollow(&handle, player->Get3D());
             BSSoundHandle_Play(&handle);
         }
     }

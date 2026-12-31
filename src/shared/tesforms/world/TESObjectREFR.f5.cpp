@@ -105,7 +105,7 @@ public:
     virtual void SetDelete(bool abDelete);
     V1(41) V1(42) V1(43) V1(44) V1(45) V1(46) V1(47) V1(48) V1(49)
     V10(5) V10(6) V10(7)
-    virtual bool GetIgnoresDestructible();
+    virtual bool IsMarker();
     V1(81) V1(82) V1(83) V1(84) V1(85) V1(86) V1(87) V1(88) V1(89)
     V10(9) V10(10) V10(11) V10(12) V10(13)
     V1(140) V1(141) V1(142) V1(143) V1(144)
@@ -504,7 +504,7 @@ void TESObjectREFR::InitItemImpl() {
         BGSSaveLoadGame_iThreadSpecificFlags |= 1;
     else
         BGSSaveLoadGame_iThreadSpecificFlags &= ~1u;
-    if (!data.pObjectReference || !data.pObjectReference->GetIgnoresDestructible())
+    if (!data.pObjectReference || !data.pObjectReference->IsMarker())
         SetDestructible(BGSDestructibleObjectForm::IsDestructible(data.pObjectReference));
     float fTwoPi = DEG_360_TESObjectREFR;
     float fAngle = fmodf(data.Angle.z, fTwoPi);

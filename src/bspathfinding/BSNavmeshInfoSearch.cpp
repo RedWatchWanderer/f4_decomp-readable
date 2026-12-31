@@ -2620,7 +2620,7 @@ struct BSPathingCell {
     virtual void GetSpace();
     virtual void GetBhkWorld();
     virtual void QValid();
-    virtual bool Check() = 0;  // vtable +0x48
+    virtual bool QAttached() = 0;  // vtable +0x48
 };
 
 // An object with an optional part at +0x50.  src: reasoned name
@@ -2634,7 +2634,7 @@ struct BSNavmeshInfo {
 // True when there is a part and it says yes.
 bool BSNavmeshInfo::BSNavmeshInfo_IsAttached() const
 {
-    return part && part->Check();
+    return part && part->QAttached();
 }
 }   // namespace ns_BSNavmeshInfo_IsAttached
 
@@ -2651,7 +2651,7 @@ struct BSPathingCell {
     virtual void GetSpace();
     virtual void GetBhkWorld();
     virtual void QValid();
-    virtual bool Check() = 0;  // vtable +0x48
+    virtual bool QAttached() = 0;  // vtable +0x48
 };
 
 // An object with an optional part at +0x20.  src: reasoned name
@@ -2665,7 +2665,7 @@ struct BSPathingLocation {
 // True when there is a part and it says yes.
 bool BSPathingLocation::BSPathingLocation_IsAttached() const
 {
-    return part && part->Check();
+    return part && part->QAttached();
 }
 }   // namespace ns_BSPathingLocation_IsAttached
 

@@ -237,7 +237,7 @@ struct BSNiTriShapeConstructor
 struct Obj1
 {
     virtual void vf0();
-    virtual void* vf1(int, void*, uint32_t, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, bool);
+    virtual void* CreateTriShape(int, void*, uint32_t, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, bool);
 };
 
 struct Obj2
@@ -347,7 +347,7 @@ struct Obj3
     virtual void vf55();
     virtual void vf56();
     virtual void vf57();
-    virtual void vf58(void*, bool);
+    virtual void AttachChild(void*, bool);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -376,10 +376,10 @@ void BSNiTriShapeConstructor::Flush()
         memcpy_2(colors, pColorArray, (unsigned __int64)uiVertexCount * 16);
         memcpy_2(indices, pIndicesArray, (unsigned __int64)uiIndicesCount * 2);
         void* mgr = IRendererResourceManager_pInstance;
-        void* ptriShape = ((Obj1*)mgr)->vf1((int)(uiIndicesCount / 3u), indices, uiVertexCount, positions, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
+        void* ptriShape = ((Obj1*)mgr)->CreateTriShape((int)(uiIndicesCount / 3u), indices, uiVertexCount, positions, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
         void* prop = ((Obj2*)IRendererResourceManager_pInstance)->vf42(0, 0);
         BSGeometry_AttachProperty_NiShadeProperty(ptriShape, prop);
-        ((Obj3*)spParentNode)->vf58(ptriShape, true);
+        ((Obj3*)spParentNode)->AttachChild(ptriShape, true);
         uiVertexCount = 0;
         uiIndicesCount = 0;
         ScrapHeap_Deallocate(pscrapheap, indices);

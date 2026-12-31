@@ -415,7 +415,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -442,7 +442,7 @@ unsigned int GameScript_mem_Location_GetRefTypeDeadCount(BSScript::IVirtualMachi
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_get_a_count_from_a_None_location), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_get_a_count_from_a_None_location), auiStackID, BSScript::Severity_Error);
     }
     return uiResult;
 }
@@ -1264,7 +1264,7 @@ public:
     virtual void Slot57() throw();
     virtual void Slot58() throw();
     virtual void Slot59() throw();
-    virtual void TraceStack(const BSScript::ICachedErrorMessage& message, uint32_t stackId, uint32_t severity) throw();
+    virtual void PostCachedErrorToLogger(const BSScript::ICachedErrorMessage& message, uint32_t stackId, uint32_t severity) throw();
 };
 
 // A location inside another location.
@@ -1296,7 +1296,7 @@ bool GameScript_mem_Location_IsChild(IVirtualMachine* apVM, uint32_t auiStackID,
         } while (arg1 && !result);
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Cannot_check_location_against_a_None_loc);
-        apVM->TraceStack(message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(message, auiStackID, 2);
     }
     return result;
 }

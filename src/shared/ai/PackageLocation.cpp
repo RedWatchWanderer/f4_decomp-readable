@@ -1080,7 +1080,7 @@ public:
     virtual void UnknownVirtual54();
     virtual void UnknownVirtual55();
     virtual void UnknownVirtual56();
-    virtual void ReportUnresolvedReference(); // src: reasoned name from failed form resolution
+    virtual void GetFormEditorIDLength(); // src: reasoned name from failed form resolution
 
     TESFile* GetFile(int index);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
@@ -1169,7 +1169,7 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
             }
             else
             {
-                apOwner->ReportUnresolvedReference();
+                apOwner->GetFormEditorIDLength();
                 const ObjectRefHandle invalidReference = BSUntypedPointerHandle_21_5_hNull;
                 type = kNearReference;
                 location.reference = invalidReference;
@@ -1186,7 +1186,7 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
             }
             else
             {
-                apOwner->ReportUnresolvedReference();
+                apOwner->GetFormEditorIDLength();
                 type = kInCell;
                 location.form = nullptr;
             }
@@ -1202,7 +1202,7 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
             }
             else
             {
-                apOwner->ReportUnresolvedReference();
+                apOwner->GetFormEditorIDLength();
                 type = kObjectID;
                 location.form = nullptr;
             }
@@ -2052,14 +2052,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int PackageLocation_lambda_00f37fc2_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -2073,14 +2073,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int PackageLocation_lambda_00f37fc2_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

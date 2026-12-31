@@ -415,13 +415,13 @@ struct MemoryHeap {
   virtual void Unknown48();
   virtual void Unknown50();
   virtual void Unknown58();
-  virtual void Release(uint32_t *count);
+  virtual void Free(uint32_t *count);
 };
 
 extern MemoryHeap *Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_dtor_TextNotifier(void *object) {
-  Scaleform_Memory_pGlobalHeap->Release(*reinterpret_cast<uint32_t **>(object));
+  Scaleform_Memory_pGlobalHeap->Free(*reinterpret_cast<uint32_t **>(object));
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_TextNotifier
 
@@ -450,7 +450,7 @@ struct MemoryHeap
 	virtual void F9();
 	virtual void F10();
 	virtual void F11();
-	virtual void F12(void* apArg);
+	virtual void Free(void* apArg);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -459,7 +459,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(void*
 void Scaleform_ArrayBase_dtor_TextMeshLayer(void** apThis)
 {
 	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
+	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_TextMeshLayer
 
@@ -479,7 +479,7 @@ struct MemoryHeap
 	virtual void F9();
 	virtual void F10();
 	virtual void F11();
-	virtual void F12(void* apArg);
+	virtual void Free(void* apArg);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -488,7 +488,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(void*
 void Scaleform_ArrayDH_dtor_TextMeshLayer(void** apThis)
 {
 	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
+	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
 }
 }   // namespace ns_Scaleform_ArrayDH_dtor_TextMeshLayer
 
@@ -596,7 +596,7 @@ struct MemoryHeap
 	virtual void F9();
 	virtual void F10();
 	virtual void F11();
-	virtual void F12(void* apArg);
+	virtual void Free(void* apArg);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -605,7 +605,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(void*
 void Scaleform_ArrayDataBase_dtor_TextMeshLayer(void** apThis)
 {
 	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
+	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_TextMeshLayer
 
@@ -625,7 +625,7 @@ struct MemoryHeap
 	virtual void F9();
 	virtual void F10();
 	virtual void F11();
-	virtual void F12(void* apArg);
+	virtual void Free(void* apArg);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -634,7 +634,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(void*
 void Scaleform_ArrayDataDH_dtor_TextMeshLayer(void** apThis)
 {
 	Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
+	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
 }
 }   // namespace ns_Scaleform_ArrayDataDH_dtor_TextMeshLayer
 
@@ -663,7 +663,7 @@ struct PoolAllocator
     virtual void entry_48();
     virtual void entry_50();
     virtual void entry_58();
-    virtual void Release(void* block);    // +0x60
+    virtual void Free(void* block);    // +0x60
 };
 
 extern "C" {
@@ -687,7 +687,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_long_16_2_dtor(InlineBufferedObject* 
 {
     if (self->data != self->storage)
     {
-        Scaleform_Memory_pGlobalHeap->Release(self->data);
+        Scaleform_Memory_pGlobalHeap->Free(self->data);
     }
     self->data = self->storage;
     self->count = 0;
@@ -1151,7 +1151,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1185,7 +1185,7 @@ void TextMeshProvider::Clear()
     Scaleform_Render_TextMeshProvider_ClearEntries(this);
     Scaleform_ArrayDataBase_ClearAndRelease_TextMeshEntry(&m48);
     Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(m68, m70);
-    Scaleform_Memory_pGlobalHeap->vf12(m68);
+    Scaleform_Memory_pGlobalHeap->Free(m68);
     m68 = 0;
     m70 = 0;
     m78 = 0;
@@ -1208,7 +1208,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* data);
+    virtual void Free(void* data);
 };
 
 struct Object
@@ -1222,7 +1222,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_ClearAndRelease_TextNotifier(Object* object)
 {
-    Scaleform_Memory_pGlobalHeap->unknown060(object->unknown000);
+    Scaleform_Memory_pGlobalHeap->Free(object->unknown000);
     object->unknown000 = nullptr;
     object->unknown008 = nullptr;
     object->unknown010 = nullptr;
@@ -1252,7 +1252,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* resource);
+    virtual void Free(void* resource);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1263,7 +1263,7 @@ void Scaleform_ArrayBase_ClearAndRelease_TextMeshLayer(Object* object)
 {
     Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(object->unknown000, object->unknown008);
     void* resource = object->unknown000;
-    Scaleform_Memory_pGlobalHeap->unknown060(resource);
+    Scaleform_Memory_pGlobalHeap->Free(resource);
     object->unknown000 = nullptr;
     object->unknown008 = nullptr;
     object->unknown010 = nullptr;
@@ -1286,7 +1286,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* data);
+    virtual void Free(void* data);
 };
 
 struct Object
@@ -1300,7 +1300,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_ClearAndRelease_TextNotifier(Object* object)
 {
-    Scaleform_Memory_pGlobalHeap->unknown060(object->unknown000);
+    Scaleform_Memory_pGlobalHeap->Free(object->unknown000);
     object->unknown000 = nullptr;
     object->unknown008 = nullptr;
     object->unknown010 = nullptr;
@@ -1401,7 +1401,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* resource);
+    virtual void Free(void* resource);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1412,7 +1412,7 @@ void Scaleform_ArrayDataBase_ClearAndRelease_TextMeshLayer(Object* object)
 {
     Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(object->unknown000, object->unknown008);
     void* resource = object->unknown000;
-    Scaleform_Memory_pGlobalHeap->unknown060(resource);
+    Scaleform_Memory_pGlobalHeap->Free(resource);
     object->unknown000 = nullptr;
     object->unknown008 = nullptr;
     object->unknown010 = nullptr;

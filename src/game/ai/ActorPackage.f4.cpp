@@ -40,7 +40,7 @@ public:
     virtual void GetPackageType();
     virtual void GetProcedureExecState();
     virtual void SetProcedureExecState();
-    virtual void FUN_Slot4();
+    virtual void ClearProcedureExecState();
 };
 
 struct ActorPackage
@@ -64,6 +64,6 @@ void ActorPackage::ActorPackage_dtor()
         }
     }
     if (child)
-        child->FUN_Slot4();
+        child->ClearProcedureExecState();
 }
 }   // namespace ns_ActorPackage_dtor

@@ -177,7 +177,7 @@ public:
     virtual void* BlockAlloc(int size);
     virtual void BlockFree(void* block, int size);
     virtual void* BufAlloc(int& size);
-    virtual void BufFree(void* buffer, int size);
+    virtual void bufFree(void* buffer, int size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -221,7 +221,7 @@ void hclTransformSetUsageTracker::hclTransformSetUsageTracker_dtor()
     if (pairs.capacityAndFlags >= 0)
     {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->BufFree(pairs.data, (pairs.capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(ComponentTransformTrackers)));
+        allocator->bufFree(pairs.data, (pairs.capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(ComponentTransformTrackers)));
     }
     pairs.data = 0;
     pairs.capacityAndFlags = 0x80000000;

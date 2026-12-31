@@ -2256,12 +2256,12 @@ struct Interface
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual uint32_t unknown010();
+    virtual uint32_t GetObjectType();
 };
 
 bool CombatState_lambda_2306ea0c_operator_call(void* context, Interface* apThreat, uint32_t auiThreatType)
 {
-    return apThreat->unknown010() == auiThreatType;
+    return apThreat->GetObjectType() == auiThreatType;
 }
 
 // @f4 0x14108f720  game/ai/combat/CombatState.cpp:851

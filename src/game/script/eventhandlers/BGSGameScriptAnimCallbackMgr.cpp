@@ -1270,7 +1270,7 @@ struct IVirtualMachine
     virtual void slot_48();
     virtual void slot_50();
     virtual void slot_58();
-    virtual bool slot_60(void* key, uint32_t* result);
+    virtual bool GetTypeIDForScriptObject(void* key, uint32_t* result);
     virtual void slot_68();
     virtual void slot_70();
     virtual void slot_78();
@@ -1311,7 +1311,7 @@ struct IVirtualMachine
     virtual void slot_190();
     virtual void slot_198();
     virtual void slot_1a0();
-    virtual Registry* slot_1a8();
+    virtual Registry* GetObjectBindPolicy();
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
@@ -1323,10 +1323,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(Wr
         shared = wrapper->node->shared;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (arVM->slot_60(&shared->field_10, &value)) {
+    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
         }
     }
     if (shared) {
@@ -3244,7 +3244,7 @@ struct IVMSaveLoadInterface {
     virtual void CleanupSave();
     virtual void CleanupLoad();
     virtual void DropAllRunningData();
-    virtual uint64_t Map(uint64_t id);
+    virtual uint64_t GetSaveHandleForObject(uint64_t id);
 };
 
 struct ValObj {
@@ -3275,7 +3275,7 @@ struct Table {
 };
 
 static __forceinline bool WriteMapped(BSStorage* s, IVMSaveLoadInterface* m, ValObj* v) {
-    uint64_t mapped = m->Map(v->id);
+    uint64_t mapped = m->GetSaveHandleForObject(v->id);
     return s->WriteU64(mapped);
 }
 

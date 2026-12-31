@@ -514,7 +514,7 @@ namespace ns_BSAttachRefController_dtor {
 // A reference-counted engine object: vtable pointer at offset 0, count at offset 8.
 struct NiRefObject {
     virtual void deconstruct() = 0;   // vtable slot 0
-    virtual void release() = 0;       // vtable slot 1
+    virtual void DeleteThis() = 0;       // vtable slot 1
     long m_uiRefCount;                    // offset 8
 };
 
@@ -543,13 +543,13 @@ void BSAttachRefController_dtor(BSAttachRefController* self) {
     NiRefObject* strong = self->spParentNode;
     if (strong) {
         if (decRefCount(&strong->m_uiRefCount) == 0)
-            strong->release();
+            strong->DeleteThis();
     }
     NiRefObject* weak = self->spParentRef;
     if (weak) {
         NiRefObject* object = (NiRefObject*)((char*)weak + 0x20);
         if (((addRefCount(&object->m_uiRefCount, adjustment) - 1) & 0x3ff) == 0)
-            object->release();
+            object->DeleteThis();
     }
     NiTimeController_dtor(self);
 }

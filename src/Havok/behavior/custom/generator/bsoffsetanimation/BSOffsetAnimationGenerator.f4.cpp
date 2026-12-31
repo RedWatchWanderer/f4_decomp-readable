@@ -134,7 +134,7 @@ public:
 class IAnimationClipLoaderSingleton {
 public:
     virtual ~IAnimationClipLoaderSingleton();
-    virtual hkbAnimationBindingWithTriggers* getBindingForClip(const hkbContext& context, hkbClipGenerator* clip);
+    virtual hkbAnimationBindingWithTriggers* GetBindingForClipGeneratorImpl(const hkbContext& context, hkbClipGenerator* clip);
 };
 extern IAnimationClipLoaderSingleton* IAnimationClipLoaderSingleton_pInstance;
 
@@ -173,7 +173,7 @@ void BSOffsetAnimationGenerator::SetupOffset(const hkbContext& arContext)
         hkbAnimationBindingWithTriggers* pBindingWithTriggers = 0;
         if (pClip->m_userData == 4) {
             if (IAnimationClipLoaderSingleton_pInstance)
-                pBindingWithTriggers = IAnimationClipLoaderSingleton_pInstance->getBindingForClip(arContext, pClip);
+                pBindingWithTriggers = IAnimationClipLoaderSingleton_pInstance->GetBindingForClipGeneratorImpl(arContext, pClip);
         } else {
             const hkUint16 index = pClip->m_animationBindingIndex;
             const hkbAnimationBindingSet* pBindingSet = arContext.m_character ? arContext.m_character->getAnimationBindingSet() : 0;

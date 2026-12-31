@@ -1434,7 +1434,7 @@ struct Ref {
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk_8B();
-    virtual void* Unk_8C();
+    virtual void* Get3D();
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
@@ -1643,14 +1643,14 @@ void ProcessLists::ProcessLists_Update3DAfterResting() {
                 if (ref->TryChangeSkyCellActorsProcessLevel()) {
                     i = 0;
                 }
-            } else if (ref->Unk_8C() && (!base || !TES_IsCellLoaded(tes_2, base, false))) {
+            } else if (ref->Get3D() && (!base || !TES_IsCellLoaded(tes_2, base, false))) {
                 ref->Set3D(nullptr, true);
-            } else if (!ref->Unk_8C() && !IsStateByteOne(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(ref)) && base &&
+            } else if (!ref->Get3D() && !IsStateByteOne(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(ref)) && base &&
                        TES_IsCellLoaded(tes_2, base, true) && TESObjectCELL_CheckRefWants3D(base, ref)) {
                 TESObjectCELL_AddReference_TESObjectCELL_Reference(base, ref, false);
                 Actor_InitializeChairBedQuickPosition(ref);
                 i = 0;
-            } else if (ref->Unk_8C() && TESObjectREFR_IsCellAttached(ref) && !IsStateByteOne(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(ref)) &&
+            } else if (ref->Get3D() && TESObjectREFR_IsCellAttached(ref) && !IsStateByteOne(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(ref)) &&
                        ref->pCurrentProcess && ref->component.GetState() == 0) {
                 AIProcess_InitActorAnimPose(ref->pCurrentProcess, ref);
             }
@@ -4611,7 +4611,7 @@ class TESFaction;
 struct NiRefObject
 {
     virtual void Dummy0();
-    virtual void Destroy() throw();
+    virtual void DeleteThis() throw();
     volatile long refCount;
 };
 
@@ -4761,7 +4761,7 @@ void ProcessLists::ProcessLists_AlertGuardsToPlayerResistingArrest(TESFaction* a
             }
             NiRefObject* h = &refr->holder;
             if (((_InterlockedExchangeAdd(&h->refCount, -1) - 1) & 0x3ff) == 0)
-                h->Destroy();
+                h->DeleteThis();
         }
     }
 }
@@ -5870,11 +5870,11 @@ public:
     virtual void Slot44();
     virtual void Slot45();
     virtual void Slot46();
-    virtual int GetKind();      // slot 47
+    virtual int GetType();      // slot 47
     virtual void Slot48();
     virtual void Slot49();
     virtual void Slot50();
-    virtual bool IsPrimary();   // slot 51
+    virtual bool IsInterfaceEffect();   // slot 51
 };
 
 // Locked list of references.
@@ -5911,10 +5911,10 @@ void ProcessLists::ProcessLists_AddTempEffectNow(BSTempEffect* reference)
 {
     if (!reference)
         return;
-    int kind = reference->GetKind();
+    int kind = reference->GetType();
     if (kind >= 8 && kind <= 11)
     {
-        if (reference->IsPrimary())
+        if (reference->IsInterfaceEffect())
         {
             SpinLockGuard guard(&primaryLock);
             if (primary.size)
@@ -6330,7 +6330,7 @@ public:
     virtual void Unk_28();
 
     // The object this one belongs to, or null for the root of the scene.
-    virtual NiAVObject* GetOwner();
+    virtual NiAVObject* IsFadeNode();
 
     unsigned __int64 m_reserved[4];       // 0x08, the name and property block
     NiNode* m_pkParent;                   // 0x28
@@ -6349,7 +6349,7 @@ bool TestVisibility(NiAVObject* apObject)
         bool isSwitchedOn = ((apObject->m_uFlags >> 14) & 1) == 1;
         if (isSwitchedOn)
         {
-            NiAVObject* pfn = apObject->GetOwner();
+            NiAVObject* pfn = apObject->IsFadeNode();
             if (pfn)
             {
                 bool ownerIsFadingIn = ((pfn->m_uFlags >> 15) & 1) == 1;
@@ -7258,7 +7258,7 @@ uint32_t AliveCheckFunctor::ProcessLists_lambda_2cd66446_operator_call(const uin
 struct StateObject
 {
     virtual void unk00();
-    virtual int unk08();
+    virtual int QueuedSync();
 };
 
 int32_t ProcessLists_lambda_060480bd_operator_call(void* context, StateObject** arObj, uint8_t* abRemove)
@@ -7266,7 +7266,7 @@ int32_t ProcessLists_lambda_060480bd_operator_call(void* context, StateObject** 
     StateObject* state = *arObj;
     if (state != 0)
     {
-        if (state->unk08() == 1)
+        if (state->QueuedSync() == 1)
         {
             *abRemove = 0;
             return 1;
@@ -7496,7 +7496,7 @@ struct Actor
     virtual void PreModelLoaderQueueing();
     virtual void Slot4C();
     virtual void Slot4D();
-    virtual bool CheckA();
+    virtual bool IsTalking();
     virtual void ForceEditorLocation();
     virtual void Update3DPosition();
     virtual void UpdateSoundCallBack();
@@ -7610,7 +7610,7 @@ struct Actor
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool CheckB(uint32_t flags);
+    virtual bool IsDead(uint32_t flags);
     virtual void ProcessInWater();
     virtual void ApplyCurrent();
     virtual void GetDecalGroup();
@@ -7672,7 +7672,7 @@ struct Actor
     virtual void UpdateAlpha();
     virtual void SetAlpha();
     virtual void GetAlpha();
-    virtual bool CheckC();
+    virtual bool IsInCombat();
     // offset 0x08 .. 0x20
     uint64_t SourceFiles;
     uint64_t unk010;
@@ -7825,9 +7825,9 @@ bool CheckCanComment(void* ahHandle)
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahHandle, &spact);
     Actor* object = spact;
     bool result;
-    if (object && object->pCurrentProcess && !object->CheckB(0) && !object->CheckC() && !Actor_GetCommandState(object)
+    if (object && object->pCurrentProcess && !object->IsDead(0) && !object->IsInCombat() && !Actor_GetCommandState(object)
         && object->kind.GetKind() != 7 && Actor_RequestDetectionLevel(object, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0
-        && !(bool)((object->m_uFlags >> 26) & 1) && !object->CheckA() && !HasOptionalByteAt10Offset570(object->pCurrentProcess)
+        && !(bool)((object->m_uFlags >> 26) & 1) && !object->IsTalking() && !HasOptionalByteAt10Offset570(object->pCurrentProcess)
         && !Actor_ShouldSkipFallOutBehavior(object, FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS) && (bool)((object->uiFlags >> 13) & 1))
         result = true;
     else
@@ -8053,7 +8053,7 @@ struct BSTempEffect
     virtual void Update();
     virtual void Get3D();
     virtual void GetManagerHandlesSaveLoad();
-    virtual bool Release();  // 0x170
+    virtual bool GetClearWhenCellIsUnloaded();  // 0x170
 
     uint8_t m_auPad08[0x10];  // 0x08
     void* pCell;         // 0x18
@@ -8078,7 +8078,7 @@ int ProcessLists_lambda_d8d3e44b_operator_call(ReferralContext* context, BSTempE
         if (handle->pCell == context->m_pOwnerId->m_pId)
         {
             handle->pCell = 0;
-            result = handle->Release();
+            result = handle->GetClearWhenCellIsUnloaded();
         }
         else
         {
@@ -9347,7 +9347,7 @@ struct BSTempEffect {
     virtual void IsNiControllerManager();
     virtual void Initialize();
     virtual void Attach();
-    virtual void Update();  // +0x150
+    virtual void Detach();  // +0x150
 };
 
 extern void* TaskQueueInterface_pInstance;
@@ -9375,7 +9375,7 @@ uint32_t BSTArray_ForEach_DetachTempEffectFunctor(ItemArray_BSTArray_ForEach_Det
         BSTempEffect* item = *it;
         if (item) {
             if (*functor) {
-                item->Update();
+                item->Detach();
             } else {
                 TaskQueueInterface_QueueDetachTempEffect(TaskQueueInterface_pInstance, item);
             }
@@ -14613,7 +14613,7 @@ Actor*ActorProcessData::Process(unsigned int auiArg1)
 namespace ns_ProcessListJobs_MFJobData_Process {
 struct NiRefObject {
     virtual void s0();
-    virtual __int64 s1();
+    virtual __int64 DeleteThis();
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(__int64, __int64);
@@ -14675,7 +14675,7 @@ __int64 ProcessListJobs_MFJobData_Process(__int64 self)
         t11 = (unsigned int)((int)(v1029) & (unsigned int)1023);
         if (t11 == (unsigned int)0) {
             v1054 = (__int64)(*(__int64*)((char*)(v1051)));
-            v1029 = (__int64)((NiRefObject*)(v1051))->s1();
+            v1029 = (__int64)((NiRefObject*)(v1051))->DeleteThis();
         }
     }
     return (__int64)(v1029);
@@ -16373,7 +16373,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -16385,7 +16385,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -16421,7 +16421,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -16433,7 +16433,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -16469,7 +16469,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -16481,7 +16481,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

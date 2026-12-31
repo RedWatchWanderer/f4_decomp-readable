@@ -398,7 +398,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThis();  // 03 (reasoned name)
+    virtual void deleteThisReferencedObject();  // 03 (reasoned name)
 
     union {
         volatile long countWord;  // 08
@@ -428,7 +428,7 @@ void BGSGamebryoSequenceTrigger_dtor(BGSGamebryoSequenceTrigger* holder)
             updated = (old & 0xffff0000) | ((old - 1) & 0xffff);
         } while (_InterlockedCompareExchange(&object->countWord, updated, old) != old);
         if ((updated & 0xffff) == 0) {
-            object->DeleteThis();
+            object->deleteThisReferencedObject();
         }
     }
     holder->m_Event_m_payload = 0;
@@ -444,7 +444,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThis();  // 03 (reasoned name)
+    virtual void deleteThisReferencedObject();  // 03 (reasoned name)
 
     union {
         volatile long countWord;  // 08
@@ -474,7 +474,7 @@ void hkbEventProperty_dtor(hkbEventProperty* holder)
             updated = (old & 0xffff0000) | ((old - 1) & 0xffff);
         } while (_InterlockedCompareExchange(&object->countWord, updated, old) != old);
         if ((updated & 0xffff) == 0) {
-            object->DeleteThis();
+            object->deleteThisReferencedObject();
         }
     }
     holder->m_payload = 0;

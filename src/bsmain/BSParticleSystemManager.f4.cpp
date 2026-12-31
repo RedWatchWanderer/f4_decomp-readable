@@ -159,7 +159,7 @@ public:
     virtual void PreAttachUpdate();
     virtual void PostAttachUpdate();
     virtual void OnVisible();
-    virtual void AttachEmitter(NiNode* apBaseNode, bool abFlag);
+    virtual void AttachChild(NiNode* apBaseNode, bool abFlag);
 
     static void* operator new(size_t auiSize)
     {
@@ -192,7 +192,7 @@ BSMasterParticleSystem* BSParticleSystemManager::MakeMasterParticleSystem(NiNode
     {
         pMaster = new BSMasterParticleSystem();
         BSParticleSystemManager_ReplaceEmitterRecurse(apBaseNode, pMaster);
-        pMaster->AttachEmitter(apBaseNode, true);
+        pMaster->AttachChild(apBaseNode, true);
         pMaster->UpdateParticleSystemList();
     }
 

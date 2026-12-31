@@ -43,15 +43,15 @@ public:
     virtual void UnmuteAudio();
     virtual void PauseMusic();
     virtual void UnPauseMusic();
-    virtual void Lock();
-    virtual void Unlock();
+    virtual void SuspendAudioThread();
+    virtual void ResumeAudioThread();
     virtual void LockRenderer();
     virtual void UnlockRenderer();
     virtual void GetScreenWidth();
     virtual void GetScreenHeight();
     virtual void IsRendererInsideFrame();
     virtual void QueueResourceDeletion();
-    virtual DWORD GetThreadID();
+    virtual DWORD GetMainThreadID();
 
     bool IsRunning() const
     {
@@ -177,12 +177,12 @@ bool Movie::OpenBink(const PlaybackSettings& arSettings)
         SelectSoundTrack(audioTrackToUse, uibinkOpenFlags);
         // Off the player's own thread, Bink must not start its background reader.
         DWORD currentThread = GetCurrentThreadId();
-        if (currentThread != pMoviePlayer->GetThreadID())
+        if (currentThread != pMoviePlayer->GetMainThreadID())
         {
             uibinkOpenFlags |= BINKNOTHREADEDIO;
         }
 
-        pMoviePlayer->Lock();
+        pMoviePlayer->SuspendAudioThread();
         pBink = BinkOpen(pvideoPath, uibinkOpenFlags);
         if (!pBink)
         {
@@ -196,7 +196,7 @@ bool Movie::OpenBink(const PlaybackSettings& arSettings)
         {
             pMoviePlayer->Wake();
         }
-        pMoviePlayer->Unlock();
+        pMoviePlayer->ResumeAudioThread();
     }
 
     return pBink != NULL;
@@ -329,7 +329,7 @@ public:
     virtual void UnlockRenderer();
     virtual void GetScreenWidth();
     virtual void GetScreenHeight();
-    virtual bool IsRenderTargetBound();
+    virtual bool IsRendererInsideFrame();
 
     char pad08[0x41 - 0x08];
     bool quitting;              // 0x41
@@ -371,7 +371,7 @@ bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, BSGraphics::SRTM_CLEAR, 0, false);
             BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(&BSGraphics_gRenderTargetManager);
             BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
-            bool bnewFrame = pMoviePlayer->IsRenderTargetBound() == false;
+            bool bnewFrame = pMoviePlayer->IsRendererInsideFrame() == false;
             if (bnewFrame)
                 BSGraphics_Renderer_Begin(&BSGraphics_gRenderer, 0);
             Blit_RAD_3D_image_pow2(texture);

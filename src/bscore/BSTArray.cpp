@@ -41,14 +41,14 @@ class Arg1
 {
 
 public:
-	virtual unsigned char V0(unsigned int, unsigned int);
+	virtual unsigned char Allocate(unsigned int, unsigned int);
 };
 
 unsigned char BSTArrayBase_InitialReserve(void*, Arg1* arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize)
 {
 	if ((unsigned int)auiReserveSize)
 	{
-	return arFunctor->V0((unsigned int)auiReserveSize, (unsigned int)auiElemSize);
+	return arFunctor->Allocate((unsigned int)auiReserveSize, (unsigned int)auiElemSize);
 
 	}
 	return 1;
@@ -58,12 +58,12 @@ unsigned char BSTArrayBase_InitialReserve(void*, Arg1* arFunctor, unsigned int a
 class DispatchInterface_60 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
+    virtual uint64_t Reallocate(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
 };
 class DispatchInterface_38 {
 public:
 
-    virtual uint64_t Invoke(uint32_t, uint32_t) = 0;
+    virtual uint64_t Allocate(uint32_t, uint32_t) = 0;
 };
 
 uint32_t BSTArrayBase_AddUninitialized(uint64_t self, uint64_t arFunctor, uint32_t auiAllocSize, uint32_t auiElemSize)
@@ -75,7 +75,7 @@ uint32_t BSTArrayBase_AddUninitialized(uint64_t self, uint64_t arFunctor, uint32
     } else {
         const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arFunctor);
         if (!(auiAllocSize != 0)) {
-            const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arFunctor)->Invoke(1, auiElemSize);
+            const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arFunctor)->Allocate(1, auiElemSize);
             if (!(static_cast<uint8_t>(callResult561) == 0)) {
                 *reinterpret_cast<uint32_t*>(self) = 1;
                 return 0;
@@ -83,7 +83,7 @@ uint32_t BSTArrayBase_AddUninitialized(uint64_t self, uint64_t arFunctor, uint32
                 return (static_cast<uint32_t>(callResult561) | 0xffffffffu);
             }
         } else {
-            const uint64_t callResult961 = reinterpret_cast<DispatchInterface_60*>(arFunctor)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(value91) + 0x1), value91, 0, 0, auiElemSize);
+            const uint64_t callResult961 = reinterpret_cast<DispatchInterface_60*>(arFunctor)->Reallocate(static_cast<uint32_t>(static_cast<uint64_t>(value91) + 0x1), value91, 0, 0, auiElemSize);
             if (!(static_cast<uint8_t>(callResult961) == 0)) {
                 *reinterpret_cast<uint32_t*>(self) = (*reinterpret_cast<const uint32_t*>(self) + 1);
                 const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(self);

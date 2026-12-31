@@ -1678,8 +1678,8 @@ namespace ns_BSResourceEntryDB_lambda_11bd7638_operator_call {
 struct PostFlushNotify
 {
     virtual void Unknown00();
-    virtual bool Accept();              // 0x08
-    virtual void Release();             // 0x10
+    virtual bool DoOnNotify();              // 0x08
+    virtual void DoOnFinalize();             // 0x10
     volatile long state;                // 0x08
     char pad0c[4];
     void* next;                         // 0x10
@@ -1705,7 +1705,7 @@ void Collector::BSResourceEntryDB_lambda_11bd7638_operator_call(PostFlushNotify*
     if (previous == 0)
     {
         _mm_mfence();
-        if (apNotify->Accept())
+        if (apNotify->DoOnNotify())
         {
             *list->tail = apNotify;
             list->tail = &apNotify->next;
@@ -1716,12 +1716,12 @@ void Collector::BSResourceEntryDB_lambda_11bd7638_operator_call(PostFlushNotify*
         else
         {
             apNotify->state = 0;
-            apNotify->Release();
+            apNotify->DoOnFinalize();
         }
     }
     else if (previous == 2)
     {
-        apNotify->Release();
+        apNotify->DoOnFinalize();
     }
 }
 }   // namespace ns_BSResourceEntryDB_lambda_11bd7638_operator_call

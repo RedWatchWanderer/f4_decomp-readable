@@ -213,7 +213,7 @@ struct hkMemoryAllocator
     virtual void* Allocate(uint32_t bytes);
     virtual void Reset();
     virtual void Trim();
-    virtual void Release(void* memory, uint32_t bytes);
+    virtual void bufFree(void* memory, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -230,7 +230,7 @@ struct ScratchArray
 inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
 {
     hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-    allocator->Release(buffer, bytes);
+    allocator->bufFree(buffer, bytes);
 }
 
 void ScratchArray::hkArray_dtor_hclSimClothData()
@@ -426,7 +426,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -438,7 +438,7 @@ struct Array {
 void Array::hkArrayBase_hclConstraintSet_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -454,7 +454,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -468,7 +468,7 @@ void Array::hkArrayBase_hclSimClothPose_clearAndDeallocate(hkMemoryAllocator& al
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -482,7 +482,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -494,7 +494,7 @@ struct Array {
 void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -508,7 +508,7 @@ public:
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
-    virtual void BufferFree(void* memory, int32_t bytes);
+    virtual void bufFree(void* memory, int32_t bytes);
 };
 
 struct ArrayStorage
@@ -523,7 +523,7 @@ void hkArrayBase_hclSimClothData_ParticleData_clearAndDeallocate(ArrayStorage* a
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->count = 0;
     if (capacityAndFlags >= 0)
-        allocator->BufferFree(array->entries, (capacityAndFlags & 0x3fffffff) * 16);
+        allocator->bufFree(array->entries, (capacityAndFlags & 0x3fffffff) * 16);
 
     array->entries = 0;
     array->capacityAndFlags = INT32_MIN;

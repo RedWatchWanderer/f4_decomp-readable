@@ -1760,7 +1760,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 struct StandIn
@@ -1788,7 +1788,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 		pData[i].~T();
 	m_size = 0;
 	if (m_capacityAndFlags >= 0)
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
 }
@@ -1807,7 +1807,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -1817,7 +1817,7 @@ void hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate(ValueBuffer* buf
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1833,7 +1833,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -1845,7 +1845,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;

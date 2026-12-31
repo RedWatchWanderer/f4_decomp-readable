@@ -630,7 +630,7 @@ public:
     virtual void TESObjectREFRSlot0f8();
     virtual void TESObjectREFRSlot0f9();
     virtual void TESObjectREFRSlot0fa();
-    virtual void Reset3D();
+    virtual void UpdateAlpha();
 
     char pad08[0x10 - 0x08];
     uint32_t iFormFlags;
@@ -790,7 +790,7 @@ void TES::AttachModel(TESObjectREFR* apRef, TESObjectCELL* apCell, QueuedReferen
         }
         Actor* pactor = apRef->GetFormType() == 0x41 ? (Actor*)apRef : 0;
         if (pactor) {
-            pactor->Reset3D();
+            pactor->UpdateAlpha();
             pactor->ClearCached3DData();
             BSTSingletonSDMBase_pinstanceS_ProcessLists->NotifyActorLoaded(pactor);
         }
@@ -871,7 +871,7 @@ struct NiNode {
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void v60();
-    virtual void Notify(NiNode* n);
+    virtual void DetachChild(NiNode* n);
 };
 
 struct Loaded3D {
@@ -1021,7 +1021,7 @@ public:
     virtual void d137();
     virtual void d138();
     virtual void d139();
-    virtual Loaded3D* GetLoadedData();
+    virtual Loaded3D* Get3D();
     bool HasTemp3D();
 };
 
@@ -1031,11 +1031,11 @@ void TESObjectREFR_SetHasTemp3D(TESObjectREFR* ref, int a);
 
 void TES_CleanTemp3D(TES* self, TESObjectREFR* apRef)
 {
-    if (TESObjectREFR_GetVisibleDistant(apRef) && apRef->GetLoadedData() && apRef->HasTemp3D()) {
-        Loaded3D* data = apRef->GetLoadedData();
+    if (TESObjectREFR_GetVisibleDistant(apRef) && apRef->Get3D() && apRef->HasTemp3D()) {
+        Loaded3D* data = apRef->Get3D();
         NiNode* pparent = data->node;
         if (pparent) {
-            pparent->Notify((NiNode*)apRef->GetLoadedData());
+            pparent->DetachChild((NiNode*)apRef->Get3D());
         }
         TESObjectREFR_Set3DSimple(apRef, 0, true);
         TESObjectREFR_SetHasTemp3D(apRef, 0);

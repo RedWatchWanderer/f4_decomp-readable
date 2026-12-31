@@ -97,7 +97,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, uint32_t size) throw();
+    virtual void bufFree(void* block, uint32_t size) throw();
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -125,7 +125,7 @@ struct hkArray
         if (capacity >= 0)
         {
             hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-            allocator->Free(data, (capacity & 0x3fffffff) * sizeof(T));
+            allocator->bufFree(data, (capacity & 0x3fffffff) * sizeof(T));
         }
         data = 0;
         capacityAndFlags = INT32_MIN;

@@ -980,8 +980,8 @@ struct hkMemoryAllocator
     virtual void* BlockAlloc(int bytes);
     virtual void BlockFree(void* memory, int bytes);
     virtual void* BufRealloc(void* memory, int oldBytes, int& bytes);
-    virtual void* BufAlloc(int& bytes);
-    virtual void BufFree(void* memory, int bytes);
+    virtual void* bufAlloc(int& bytes);
+    virtual void bufFree(void* memory, int bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1002,10 +1002,10 @@ VectorArray& VectorArray::hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_o
     if (capacity < a.size)
     {
         if (capacityAndFlags >= 0)
-            allocator->BufFree(data, capacity * static_cast<int>(sizeof(*data)));
+            allocator->bufFree(data, capacity * static_cast<int>(sizeof(*data)));
 
         int bytes = a.size * static_cast<int>(sizeof(*data));
-        data = static_cast<__m128*>(allocator->BufAlloc(bytes));
+        data = static_cast<__m128*>(allocator->bufAlloc(bytes));
         capacityAndFlags = bytes / static_cast<int>(sizeof(*data));
     }
 

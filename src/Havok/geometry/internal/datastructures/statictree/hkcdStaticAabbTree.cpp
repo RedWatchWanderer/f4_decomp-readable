@@ -3114,7 +3114,7 @@ namespace hkcdStaticTree {
 
 struct RaycastCollector {
     virtual ~RaycastCollector();
-    virtual int castRay(unsigned int primitiveKey, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& context, __m128& hitFraction) = 0;
+    virtual int processLeaf(unsigned int primitiveKey, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& context, __m128& hitFraction) = 0;
 };
 
 namespace hkcdTreeQueriesStacks {
@@ -3133,7 +3133,7 @@ struct WrappedRaycastQuery {
         __m128 fraction = _mm_shuffle_ps(ray.m_direction, ray.m_direction, 0xff);
         const Codec3Axis6* node = context.m_node;
         unsigned int primitiveKey = ((unsigned int)node->m_keyHi << 16) | node->m_keyLo;
-        m_result |= m_castQuery->castRay(primitiveKey, context, fraction);
+        m_result |= m_castQuery->processLeaf(primitiveKey, context, fraction);
         __m128 unpck = _mm_unpackhi_ps(ray.m_direction, fraction);
         ray.m_direction = _mm_shuffle_ps(ray.m_direction, unpck, 0xc4);
     }
@@ -7903,7 +7903,7 @@ class RaycastCollector
 public:
     virtual void Unused();
 
-    virtual unsigned int Raycast(unsigned int aPacked, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext const& aLeaf,
+    virtual unsigned int processLeaf(unsigned int aPacked, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext const& aLeaf,
                                  __m128& arDirectionW);
 };
 
@@ -7927,7 +7927,7 @@ void WrappedRaycastQuery<TStorage>::processLeaf(hkcdStaticTree::Tree<hkcdStaticT
 
     unsigned int const packed = (static_cast<unsigned int>(pNode->m_axisCode) << 16) | pNode->m_axisWord;
 
-    m_hasHit |= m_collector->Raycast(packed, leaf, hitFraction);
+    m_hasHit |= m_collector->processLeaf(packed, leaf, hitFraction);
 
     ray.m_direction.m_quad = _mm_shuffle_ps(ray.m_direction.m_quad,
                                             _mm_unpackhi_ps(ray.m_direction.m_quad, hitFraction), 0xC4);

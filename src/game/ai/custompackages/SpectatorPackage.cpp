@@ -198,7 +198,7 @@ struct NiNode
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void vf60();
-    virtual void vf61(void*);
+    virtual void DetachChild(void*);
 };
 
 void SpectatorThreatInfo_dtor(SpectatorThreatInfo* apArg1)
@@ -207,7 +207,7 @@ void SpectatorThreatInfo_dtor(SpectatorThreatInfo* apArg1)
     {
         if (apArg1->spDebugGeometry->m_pkParent != 0)
         {
-            apArg1->spDebugGeometry->m_pkParent->vf61(apArg1->spDebugGeometry);
+            apArg1->spDebugGeometry->m_pkParent->DetachChild(apArg1->spDebugGeometry);
         }
         if (apArg1->spDebugGeometry != 0)
         {
@@ -951,7 +951,7 @@ struct NiNode
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void vf60();
-    virtual void vf61(NiAVObject*);
+    virtual void DetachChild(NiAVObject*);
 };
 
 extern unsigned char SpectatorPackage_vftable[];
@@ -968,7 +968,7 @@ void SpectatorPackage_dtor(SpectatorPackage* apArg1)
     {
         if (spDebugGeometry->m_pkParent != 0)
         {
-            spDebugGeometry->m_pkParent->vf61(spDebugGeometry);
+            spDebugGeometry->m_pkParent->DetachChild(spDebugGeometry);
         }
         if (apArg1->spDebugGeometry != 0)
         {
@@ -1896,7 +1896,7 @@ void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_dtor(void* apArg1)
 // @f4 0x140f5b3d0
 struct SpectatorThreatInfo_operator_assign_RefObject {
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -1943,7 +1943,7 @@ SpectatorThreatInfo_operator_assign_Record* SpectatorThreatInfo_operator_assign(
         }
         record->object = incoming;
         if (previous && _InterlockedDecrement(&previous->refCount) == 0) {
-            previous->Destroy();
+            previous->DeleteThis();
         }
     }
     return record;

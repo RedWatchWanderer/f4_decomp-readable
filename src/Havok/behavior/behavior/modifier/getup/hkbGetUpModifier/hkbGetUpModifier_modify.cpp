@@ -166,7 +166,7 @@ public:
 class BSIRagdollDriverSingleton {
 public:
     virtual ~BSIRagdollDriverSingleton();
-    virtual void fixupPose(const hkbContext& context, hkQsTransformf* pose, int numBones);
+    virtual void TransformWorldSpacePoseToCharacterWorldSpaceImpl(const hkbContext& context, hkQsTransformf* pose, int numBones);
     virtual void unused10();
     virtual hkInt16 remapBone(const hkbContext& context, hkInt16 boneIndex);
 };
@@ -247,7 +247,7 @@ void hkbGetUpModifier::modify(const hkbContext& context, hkbGeneratorOutput& inO
             hkLocalBuffer<hkQsTransformf> scaledRagdollPose(numRagdollBones);
             hkbRagdollDriver::scalePose(false, numRagdollBones, ragdollPose.begin(), scaledRagdollPose.begin(), 1.0f);
             if (BSIRagdollDriverSingleton_pInstanceS) {
-                BSIRagdollDriverSingleton_pInstanceS->fixupPose(context, scaledRagdollPose.begin(), numRagdollBones);
+                BSIRagdollDriverSingleton_pInstanceS->TransformWorldSpacePoseToCharacterWorldSpaceImpl(context, scaledRagdollPose.begin(), numRagdollBones);
             }
 
             hkaPoseMatchingUtility poseMatchingUtility(m_rootBoneIndex, m_otherBoneIndex, m_anotherBoneIndex,

@@ -169,7 +169,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -195,14 +195,14 @@ void Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor(MatrixPool* apArg1)
             --apArg1->m20;
             if (value6 != 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value6);
+                Scaleform_Memory_pGlobalHeap->Free(value6);
             }
             apArg1->m80 = value2;
         } while (sub->m8 != sub);
     }
     if (apArg1->m80 != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m80);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1->m80);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -314,7 +314,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -324,7 +324,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MatrixPoolImpl(void* apThis, u
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MatrixPoolImpl
@@ -346,7 +346,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -356,7 +356,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_73(void* 
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_73
@@ -378,7 +378,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -388,7 +388,7 @@ void* Scaleform_Render_MatrixPoolImpl_MatrixPool_scalar_deleting_dtor(void* apTh
 {
 	Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_scalar_deleting_dtor

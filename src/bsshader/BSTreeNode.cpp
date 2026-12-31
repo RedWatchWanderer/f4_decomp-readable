@@ -584,7 +584,7 @@ public:
     virtual void Unk003();
     virtual void Unk004();
     virtual void Unk005();
-    virtual void Unk006();    virtual void* Get(); // 0x38
+    virtual void Unk006();    virtual void* IsMultiBoundNode(); // 0x38
 };
 
 // Reasoned: Get of the object behind the handle at 0x128, or NULL.
@@ -599,7 +599,7 @@ struct BSTreeNode_GetMultiBoundNode_Owner
 void* BSTreeNode_GetMultiBoundNode_Owner::BSTreeNode_GetMultiBoundNode()
 {
     if (BSTreeNode_GetMultiBoundNode_Object* ptreeChild = *handle)
-        return ptreeChild->Get();
+        return ptreeChild->IsMultiBoundNode();
     return NULL;
 }
 
@@ -933,7 +933,7 @@ struct NiAVObject
     virtual void* AsGeometry();
     virtual void* AsLight();
     virtual void* AsCamera();
-    virtual NiNode* AsNode();
+    virtual NiNode* IsNode();
 };
 
 class NiCollisionObject;
@@ -973,7 +973,7 @@ VisitResult BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(NiAVObject* 
     VisitResult econtrol = ContinueVisit;
     if (ap3D)
     {
-        NiNode* pnode = ap3D->AsNode();
+        NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
             econtrol = visitor.Visit(pnode);
@@ -1028,7 +1028,7 @@ class NiAVObject
 {
 public:
     virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03();
-    virtual void* GetObject();      // 0x20
+    virtual void* IsNode();      // 0x20
 
     char pad08[8];
     BSFixedString m_kName;        // 0x10
@@ -1049,7 +1049,7 @@ public:
 int Owner::DoFindBones_operator_call(NiAVObject* apAVObject)
 {
     NiAVObject* n = apAVObject;
-    if (n && n->GetObject())
+    if (n && n->IsNode())
     {
         void* pname = n->m_kName.BSFixedString_QString();
         bool btrunk = BSstristr_BGSModelMaterialSwap(pname, "trunk") != 0;

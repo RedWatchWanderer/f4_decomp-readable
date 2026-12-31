@@ -275,7 +275,7 @@ public:
     virtual void InitiateFlee();
     virtual void InitiateGetUpPackage();
     virtual void PutCreatedPackage();
-    virtual void UpdateRefraction();
+    virtual void UpdateAlpha();
 
     uint8_t unk008[0x58 - 0x08];
     ActorValueOwner ValueOwner;
@@ -335,6 +335,6 @@ void InvisibilityEffect::Finish()
         ptargetActor->SetRefraction(true, (1.0f - fInvisibility * 0.01f) * (fMax - fMin) + fMin);
     } else {
         ptargetActor->SetRefraction(true, 0.0f);
-        ptargetActor->UpdateRefraction();
+        ptargetActor->UpdateAlpha();
     }
 }

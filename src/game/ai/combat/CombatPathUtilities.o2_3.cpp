@@ -4754,7 +4754,7 @@ struct Handler
     virtual bool unk38();
     virtual bool unk40();
     virtual bool unk48();
-    virtual bool Check(void* owner);
+    virtual bool FinishSearch(void* owner);
 };
 
 struct State
@@ -4767,7 +4767,7 @@ struct State
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(State* self)
 {
-    if (!self->handler->Check(self))
+    if (!self->handler->FinishSearch(self))
         self->status = 2;
 }
 
@@ -4784,12 +4784,12 @@ struct Virtual11
 	virtual void F7();
 	virtual void F8();
 	virtual void F9();
-	virtual bool F10(void* apArg);
+	virtual bool FinishSearch(void* apArg);
 };
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(char* apThis)
 {
-	if (!(*reinterpret_cast<Virtual11**>(apThis + 0x170))->F10(apThis))
+	if (!(*reinterpret_cast<Virtual11**>(apThis + 0x170))->FinishSearch(apThis))
 		*reinterpret_cast<int*>(apThis + 0x1c8) = 2;
 }
 

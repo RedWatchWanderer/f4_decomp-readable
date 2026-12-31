@@ -102,7 +102,7 @@ struct NameHolder {
 // The object that supplies the name.  src: reasoned name
 struct ICachedErrorMessage {
     virtual void Unknown00();                 // +0x00
-    virtual void GetName(NameHolder* pName);  // +0x08
+    virtual void GetErrorMsg(NameHolder* pName);  // +0x08
 };
 
 // Applies the object's name to the resource and refreshes the cache at the
@@ -115,7 +115,7 @@ void GameScript_Logger_PostErrorImpl(Logger* self, ICachedErrorMessage* aErrMsg,
     {
         NameHolder serrorMsg;
         BSFixedString_ctor(&serrorMsg);
-        aErrMsg->GetName(&serrorMsg);
+        aErrMsg->GetErrorMsg(&serrorMsg);
         BSLog_WriteEntry(pResource, BSFixedString_QString(&serrorMsg), false);
         ((BSFixedString*)&serrorMsg)->~BSFixedString();
     }
@@ -124,7 +124,7 @@ void GameScript_Logger_PostErrorImpl(Logger* self, ICachedErrorMessage* aErrMsg,
     {
         NameHolder serrorMsg;
         BSFixedString_ctor(&serrorMsg);
-        aErrMsg->GetName(&serrorMsg);
+        aErrMsg->GetErrorMsg(&serrorMsg);
         ((BSFixedString*)&serrorMsg)->~BSFixedString();
     }
 }

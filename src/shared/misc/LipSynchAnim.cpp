@@ -158,7 +158,7 @@ public:
     virtual void DoTraversePrefix();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void Prepare(const char* path);
+    virtual void DoDelete(const char* path);
 };
 
 // A file path built in place: the text buffer and the resulting path.
@@ -203,7 +203,7 @@ bool LipSynchAnim::LipSynchAnim_SaveToFile_char(const char* apFilename, uint32_t
     ctx.path = BSResource_PrepareName(ctx.text, 0x104, apFilename, "sound\\");
     Location* ploc;
     BSResource_GetLocationRoot(&ploc, 0);
-    ploc->Prepare(ctx.path);
+    ploc->DoDelete(ctx.path);
     ScopedResourceStream stream(ctx.path, ploc);
     if (stream.good)
         bresult = LipSynchAnim_SaveToFile_BSOStream(this, stream, abCompress, auiNumTargets, abFacegenDefault);
@@ -4719,7 +4719,7 @@ struct StreamBase {
     virtual void slot_0();
     virtual void DoOpen();
     virtual void DoClose();
-    virtual uint64_t Query();
+    virtual uint64_t DoGetKey();
 };
 
 // Holder of an optional provider at +0x10.
@@ -4780,7 +4780,7 @@ bool BSResource_Streamer_Request_LipSynchAnim(Registry* registry, Binding* apEnt
         BSFixedString_ctor_2(&element->name, &arArgs->name);
     }
     uint32_t serial = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&registry->counter), 1)) + 1;
-    uint64_t result = apEntry->provider != nullptr ? apEntry->provider->Query() : 0;
+    uint64_t result = apEntry->provider != nullptr ? apEntry->provider->DoGetKey() : 0;
     uint64_t key = (static_cast<uint64_t>(aPriority) << 32) | (result >> 32);
     uint64_t value = ((result & 0xffffffff) << 32) | serial;
     entry->binding = apEntry;
@@ -5593,7 +5593,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -5605,7 +5605,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -5641,7 +5641,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -5653,7 +5653,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -5690,7 +5690,7 @@ class SettingCollection
 public:
     virtual ~SettingCollection();
     virtual void AddSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 // The INI setting collection singleton.
@@ -5709,7 +5709,7 @@ template <>
 inline SettingT<INISettingCollection>::~SettingT()
 {
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+    SettingT_INISettingCollection_pCollection->Remove(this);
     Setting_dtor(this);
 }
 
@@ -5743,7 +5743,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -5755,7 +5755,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -5791,7 +5791,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -5803,7 +5803,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

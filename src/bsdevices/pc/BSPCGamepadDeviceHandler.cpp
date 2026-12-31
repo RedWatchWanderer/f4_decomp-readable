@@ -140,7 +140,7 @@ public:
     virtual void v11();
     virtual void v12();
     virtual void v13();
-    virtual void v14();
+    virtual void FindConnectedGamepadID();
 
     uint32_t unk08;
     int32_t userIndex;      // 0C
@@ -162,7 +162,7 @@ void BSPCGamepadDeviceHandler_Poll(BSPCGamepadDeviceHandlerView* handler, float 
         handler->device->userIndex = handler->userIndex;
     }
     if (!handler->enabled || handler->userIndex == -1 || !bGamepadEnable_G_uValue_str) {
-        handler->v14();
+        handler->FindConnectedGamepadID();
     }
     if (handler->device && handler->device->v03() && bGamepadEnable_G_uValue_str) {
         handler->device->v01(time);
@@ -206,7 +206,7 @@ public:
     virtual void Shutdown() {}
     virtual void IsConnected() {}
     virtual void slot4() {}
-    virtual void onDeviceChange() {}
+    virtual void ClearInputState() {}
 };
 
 // src: RTTI — BSPCGamepadDeviceHandler stand-in (only the fields this function needs).
@@ -220,7 +220,7 @@ public:
 
 void BSPCGamepadDeviceHandler::ClearInputState() {
     if (target)
-        target->onDeviceChange();
+        target->ClearInputState();
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_ClearInputState
 

@@ -217,7 +217,7 @@ namespace ns_CombatBehaviorDiveBomb_LoadGame {
 // src: reasoned — BSAutoQueuedResource-style shared-pointer assignment (lock inc/dec + virtual release slot 1)
 struct BGSLoadFormBuffer {
     virtual void slot0() {}
-    virtual void GetVersion() {}
+    virtual void DeleteThis() {}
     volatile long ref;   // +0x08
 };
 
@@ -237,7 +237,7 @@ void CombatBehaviorDiveBomb::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
-            old->GetVersion();
+            old->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorDiveBomb_LoadGame
@@ -1560,7 +1560,7 @@ namespace ns_CombatBehaviorOrbitDistant_LoadGame {
 // src: reasoned — BSAutoQueuedResource-style shared-pointer assignment (lock inc/dec + virtual release slot 1)
 struct BGSLoadFormBuffer {
     virtual void slot0() {}
-    virtual void GetVersion() {}
+    virtual void DeleteThis() {}
     volatile long ref;   // +0x08
 };
 
@@ -1580,7 +1580,7 @@ void CombatBehaviorOrbitDistant::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
-            old->GetVersion();
+            old->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorOrbitDistant_LoadGame
@@ -7975,7 +7975,7 @@ struct CombatDisableActionController
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -8001,7 +8001,7 @@ void* CombatBehaviorPerchAttack_scalar_deleting_dtor(CombatBehaviorPerchAttack* 
         CombatPath* value2 = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -11879,7 +11879,7 @@ public:
     virtual void CheckFinalPathSegment();
     virtual void CalculatePathLocation();
     virtual void Unk13();
-    virtual void SetState(uint32_t state);
+    virtual void SetSpeed(uint32_t state);
 
     uint64_t unk08;
     uint32_t actorHandle;   // 10
@@ -11917,7 +11917,7 @@ void DiveBombPathController::Update(CombatPath* path)
         float distance = CombatUtilities::CalculateDistanceSquared(actorObject, targetObject);
         if (fCombatDiveBombSlowDownDistance_uValue_str * fCombatDiveBombSlowDownDistance_uValue_str > distance)
             state = 1;
-        path->SetState(state);
+        path->SetSpeed(state);
     }
     if (targetObject)
     {

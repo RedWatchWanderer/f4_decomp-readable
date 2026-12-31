@@ -1662,7 +1662,7 @@ public:
     virtual void Slot9();
     virtual void Slot10();
     virtual void Slot11();
-    virtual void Slot12(RefCountVImpl**);
+    virtual void Free(RefCountVImpl**);
 };
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -1685,7 +1685,7 @@ void Cls::Scaleform_ArrayData_dtor_Image()
             e->Slot2();
         }
     }
-    Scaleform_Memory_pGlobalHeap->Slot12(f00);
+    Scaleform_Memory_pGlobalHeap->Free(f00);
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_Image
 
@@ -1776,7 +1776,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(MeshEntry* data);
+    virtual void Free(MeshEntry* data);
 };
 
 extern EntryHandle Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
@@ -1799,7 +1799,7 @@ void Scaleform_ArrayDataBase_dtor_Primitive(Holder* holder)
             Scaleform_Render_MatrixPoolImpl_DataHeader_Release(element->unk00->unk00);
     }
 
-    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(holder->data);
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(holder->data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_Primitive
 
@@ -1857,7 +1857,7 @@ struct MemoryHeap {
     virtual void slot09() = 0;
     virtual void slot10() = 0;
     virtual void slot11() = 0;
-    virtual void deallocate(void* block) = 0;
+    virtual void Free(void* block) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1884,7 +1884,7 @@ void Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(PointerArray* array)
         } while (--count != 0);
     }
 
-    Scaleform_Memory_pGlobalHeap->deallocate(array->data);
+    Scaleform_Memory_pGlobalHeap->Free(array->data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_MatrixPoolImpl
 
@@ -2185,7 +2185,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void Deallocate(void* data);
+    virtual void Free(void* data);
 };
 
 struct Mesh
@@ -2245,7 +2245,7 @@ void Scaleform_Render_Mesh_dtor(Mesh* obj)
     }
 
     if (self->count > 2)
-        Scaleform_Memory_pGlobalHeap->Deallocate(self->first);
+        Scaleform_Memory_pGlobalHeap->Free(self->first);
 
     if (self->unk60 != 0)
         Scaleform_RefCountImpl_Release(self->unk60);
@@ -3006,7 +3006,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3016,7 +3016,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_CacheablePrimitive(void* apThi
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_CacheablePrimitive
@@ -3038,7 +3038,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3048,7 +3048,7 @@ void* Scaleform_RefCountBase_Scaleform_Render_MeshBase_68_scalar_deleting_dtor(v
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_MeshBase_68_scalar_deleting_dtor
@@ -3070,7 +3070,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Realloc();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3080,7 +3080,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Primitive(void* apThis, unsign
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Primitive
@@ -3102,7 +3102,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3112,7 +3112,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_67(void* 
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_67
@@ -3134,7 +3134,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3144,7 +3144,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_68(void* 
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_68
@@ -3166,7 +3166,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3176,7 +3176,7 @@ void* Scaleform_Render_CacheablePrimitive_scalar_deleting_dtor(void* apThis, uns
 {
 	Scaleform_Render_CacheablePrimitive_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_CacheablePrimitive_scalar_deleting_dtor
@@ -3198,7 +3198,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3208,7 +3208,7 @@ void* Scaleform_Render_ComplexMesh_scalar_deleting_dtor(void* apThis, unsigned i
 {
 	Scaleform_Render_ComplexMesh_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_scalar_deleting_dtor
@@ -3283,7 +3283,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3293,7 +3293,7 @@ void* Scaleform_Render_Mesh_scalar_deleting_dtor(void* apThis, unsigned int auiF
 {
 	Scaleform_Render_Mesh_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_Mesh_scalar_deleting_dtor
@@ -3338,7 +3338,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(MeshBase*);
+	virtual void Free(MeshBase*);
 };
 
 extern char Scaleform_Render_MeshStagingNode_vftable[];
@@ -3362,7 +3362,7 @@ MeshBase* Scaleform_Render_MeshBase_scalar_deleting_dtor(MeshBase* apThis, unsig
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }
@@ -3428,7 +3428,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3438,7 +3438,7 @@ void* Scaleform_Render_Primitive_scalar_deleting_dtor(void* apThis, unsigned int
 {
 	Scaleform_Render_Primitive_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_Primitive_scalar_deleting_dtor
@@ -3460,7 +3460,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3470,7 +3470,7 @@ void* Scaleform_Render_PrimitiveFill_scalar_deleting_dtor(void* apThis, unsigned
 {
 	Scaleform_Render_PrimitiveFill_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFill_scalar_deleting_dtor
@@ -3631,7 +3631,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Func11();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3661,7 +3661,7 @@ void Scaleform_HashSetBase_Clear_GradientImage(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -3684,7 +3684,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Func11();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3714,7 +3714,7 @@ void Scaleform_HashSetBase_Clear_PrimitiveFill(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -4685,7 +4685,7 @@ public:
     virtual void ReservedSlot33() = 0;
     virtual void ReservedSlot34() = 0;
     virtual void ReservedSlot35() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t PushMask_BeginSubmit(uint64_t) = 0;
 };
 
 void Scaleform_Render_MaskPrimitive_EmitToHAL(uint64_t self, uint64_t arg2, uint64_t qp)
@@ -4695,7 +4695,7 @@ void Scaleform_Render_MaskPrimitive_EmitToHAL(uint64_t self, uint64_t arg2, uint
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(qp);
-    reinterpret_cast<DispatchInterface_14*>(value2)->Invoke((self + 0xfffffffffffffff0ULL));
+    reinterpret_cast<DispatchInterface_14*>(value2)->PushMask_BeginSubmit((self + 0xfffffffffffffff0ULL));
     return;
 }
 
@@ -4797,7 +4797,7 @@ public:
     virtual void Unk044();
     virtual void Unk045();
     virtual void Unk046();
-    virtual void Unk047();    virtual void Attach(void* value); // 0x240
+    virtual void Unk047();    virtual void PushUserData(void* value); // 0x240
     virtual void Detach(void* value); // 0x248
 };
 
@@ -4813,7 +4813,7 @@ struct Scaleform_Render_UserDataPrimitive_EmitToHAL_Owner
 void Scaleform_Render_UserDataPrimitive_EmitToHAL_Owner::Scaleform_Render_UserDataPrimitive_EmitToHAL(void* unused, Scaleform_Render_UserDataPrimitive_EmitToHAL_Target** target)
 {
     if (value)
-        (*target)->Attach(value);
+        (*target)->PushUserData(value);
     else
         (*target)->Detach(value);
 }
@@ -5593,7 +5593,7 @@ struct HAL {
     virtual void s59();
     virtual void s60();
     virtual void s61();
-    virtual __int64 s62();
+    virtual __int64 GetMeshCache();
 };
 struct MemoryHeap {
     virtual void s0();
@@ -5682,7 +5682,7 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     v1014 = (unsigned int)((unsigned int)(index));
     v1015 = (unsigned int)((unsigned int)0);
     v1016 = (unsigned int)((unsigned int)0);
-    v1021 = (__int64)((HAL*)(v1010))->s62();
+    v1021 = (__int64)((HAL*)(v1010))->GetMeshCache();
     v1030 = (__int64)(v1021 + (__int64)8);
     v1031 = (__int64)(*(__int64*)((char*)(v1021) + 8));
     v1036 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1031) + 16)))((__int64)(v1030));
@@ -5982,7 +5982,7 @@ class Scaleform_Render_MeshBase_OnEvictProviderNotify_Listener
 {
 public:
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
-    virtual void Notify(Scaleform_Render_MeshBase_OnEvictProviderNotify_Owner* owner); // 0x20
+    virtual void OnEvict(Scaleform_Render_MeshBase_OnEvictProviderNotify_Owner* owner); // 0x20
 };
 
 // Reasoned: notifies the listener at 0x58, if any.
@@ -5997,7 +5997,7 @@ struct Scaleform_Render_MeshBase_OnEvictProviderNotify_Owner
 void Scaleform_Render_MeshBase_OnEvictProviderNotify_Owner::Scaleform_Render_MeshBase_OnEvictProviderNotify()
 {
     if (listener)
-        listener->Notify(this);
+        listener->OnEvict(this);
 }
 
 // @f4 0x14232dc70  Scaleform/render/Render_Primitive.h:411
@@ -6012,7 +6012,7 @@ public:
     virtual void AddRef();
     virtual void Release();
     virtual void GetData();
-    virtual void OnReset(Outer* owner); // slot 4
+    virtual void OnEvict(Outer* owner); // slot 4
 };
 
 // src: reasoned (the first base of the owner)
@@ -6048,7 +6048,7 @@ void Mesh::Scaleform_Render_Mesh_OnStagingNodeEvict()
         Outer* owner = static_cast<Outer*>(this);
         MeshProvider* l = listener;
         if (l)
-            l->OnReset(owner);
+            l->OnEvict(owner);
     }
 }
 }   // namespace ns_Scaleform_Render_Mesh_OnStagingNodeEvict
@@ -6492,7 +6492,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(PrimitiveBatch* object);
+    virtual void Free(PrimitiveBatch* object);
 };
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
@@ -6515,7 +6515,7 @@ void PrimitiveBatch::RemoveAndFree()
         countB = 0;
     }
 
-    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(this);
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(this);
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_RemoveAndFree
 

@@ -722,14 +722,14 @@ struct S {
     virtual int f102();
     virtual int f103();
     virtual int f104();
-    virtual int f105();
+    virtual int GetCastingType();
     char pad[0x120 - 8];
     float value;
 };
 
 float SpellItem_GetFixedCastDuration(S* self)
 {
-    if (self->f105() == 2)
+    if (self->GetCastingType() == 2)
         return self->value;
     return 0.0f;
 }

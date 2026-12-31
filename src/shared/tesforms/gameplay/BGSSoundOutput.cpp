@@ -773,7 +773,7 @@ public:
         virtual ~BSIAttenuationCharacteristics();
         virtual void unknownVirtual008() const;
         virtual void unknown010() const;
-        virtual float unknown018(float distance) const;
+        virtual float GetVolumeFromDistance(float distance) const;
     };
 
     virtual ~BSISoundOutputModel();
@@ -802,7 +802,7 @@ bool BGSSoundOutput::DoGetAudibility(float afDistance) const
         const BSIAttenuationCharacteristics* patten = DoGetAttenuation();
         if (patten)
         {
-            if (!(patten->unknown018(afDistance) > 0.00001f))
+            if (!(patten->GetVolumeFromDistance(afDistance) > 0.00001f))
                 return false;
             return true;
         }

@@ -276,13 +276,13 @@ namespace ns_hkbBehaviorLinkingUtils_linkSequenceVariables {
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
 class hkReferencedObject{public:virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteThis();PackedReferenceCount count;void Add(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;++next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);}}void Drop(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};
 struct MapStorage{void*data;int count,capacity;};void*hkMapBase_findKey_uint64(MapStorage*,uint64_t);void hkMapBase_remove_uint64_Dummy(MapStorage*,void*);
-class hkbSymbolIdMap:public hkReferencedObject{public:virtual void getExternal();virtual int GetGlobalId(int);int*ids;void*field18;MapStorage map;};
+class hkbSymbolIdMap:public hkReferencedObject{public:virtual void getExternal();virtual int getInternal(int);int*ids;void*field18;MapStorage map;};
 class hkbSymbolLinker{public:void*names;int size,capacity;hkbSymbolIdMap*hkbSymbolLinker_link(const char**,int);};
 class hkbSequenceStringData{public:void*f0;void*f8;void*f10;void*f18;const char**names;int size;};
 template<class T>class hkRefPtr{public:T*p;void Assign(const hkRefPtr&other){if(other.p)other.p->Add();if(p)p->Drop();p=other.p;}};
 class hkbSequence{public:void*f0;void*f8;void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98; hkbSequenceStringData*stringData;hkRefPtr<hkbSymbolIdMap>variableIdMap;};
 class hkbBehaviorLinkingUtils{public:static void linkSequenceVariables(hkbSequence&,hkbSymbolLinker&);};
-void hkbBehaviorLinkingUtils::linkSequenceVariables(hkbSequence&sequence,hkbSymbolLinker&variableLinker){hkbSequenceStringData*strings=sequence.stringData;int originalSize=variableLinker.size;hkRefPtr<hkbSymbolIdMap>result;result.p=variableLinker.hkbSymbolLinker_link(strings->names,strings->size);int newSize=variableLinker.size;if(newSize>originalSize){for(int i=originalSize;i<newSize;++i){result.p->ids[result.p->GetGlobalId(originalSize)]=-1;hkMapBase_remove_uint64_Dummy(&result.p->map,hkMapBase_findKey_uint64(&result.p->map,(uint64_t)originalSize));}}sequence.variableIdMap.Assign(result);result.p->Drop();}
+void hkbBehaviorLinkingUtils::linkSequenceVariables(hkbSequence&sequence,hkbSymbolLinker&variableLinker){hkbSequenceStringData*strings=sequence.stringData;int originalSize=variableLinker.size;hkRefPtr<hkbSymbolIdMap>result;result.p=variableLinker.hkbSymbolLinker_link(strings->names,strings->size);int newSize=variableLinker.size;if(newSize>originalSize){for(int i=originalSize;i<newSize;++i){result.p->ids[result.p->getInternal(originalSize)]=-1;hkMapBase_remove_uint64_Dummy(&result.p->map,hkMapBase_findKey_uint64(&result.p->map,(uint64_t)originalSize));}}sequence.variableIdMap.Assign(result);result.p->Drop();}
 }   // namespace ns_hkbBehaviorLinkingUtils_linkSequenceVariables
 
 // @f4 0x1418b27c0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:569
@@ -558,7 +558,7 @@ struct hkMemoryAllocator
     virtual void* AllocateBuffer(int32_t& bytes);
     virtual void Free(void* address, int32_t bytes);
     virtual void Reserve(int32_t bytes);
-    virtual void FreeBuffer(void* address, int32_t bytes);
+    virtual void bufFree(void* address, int32_t bytes);
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
@@ -577,7 +577,7 @@ struct OverlapArray
         if (capacity >= 0)
         {
             hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-            allocator->FreeBuffer(entries, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(OverlapEntry)));
+            allocator->bufFree(entries, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(OverlapEntry)));
         }
     }
 };
@@ -1385,7 +1385,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -1407,7 +1407,7 @@ void BufferStub::hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_dtor()
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -1426,7 +1426,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerTempAllocator_s_alloc;
@@ -1448,7 +1448,7 @@ void BufferStub::hkArray_hkbNode_hkContainerTempAllocator_dtor()
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -1819,7 +1819,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbBehaviorGraph_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -1829,7 +1829,7 @@ void hkArrayBase_hkbBehaviorGraph_clearAndDeallocate(ValueBuffer* buffer, hkMemo
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1846,7 +1846,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 
@@ -1885,7 +1885,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 		pData[i].~T();
 	m_size = 0;
 	if (m_capacityAndFlags >= 0)
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
 }

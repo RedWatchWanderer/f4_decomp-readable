@@ -449,14 +449,14 @@ public:
     virtual void Unk17();
     virtual void Unk18();
     virtual void Unk19();
-    virtual void* Get();  // slot 20
+    virtual void* GetWritableStringTable();  // slot 20
 };
 void BSScript_Internal_WritableStringTable_AddToStringTable(void* object, void* argument);
 
 // Passes what slot 20 of the held source returns to BSScript_Internal_WritableStringTable_AddToStringTable; answers 1.
 uint32_t BSScript_Internal_EventRelay_PreSaveRelayFunctor_operator_call(IVMSaveLoadInterface** holder, void* asEventName)
 {
-    BSScript_Internal_WritableStringTable_AddToStringTable((*holder)->Get(), asEventName);
+    BSScript_Internal_WritableStringTable_AddToStringTable((*holder)->GetWritableStringTable(), asEventName);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_EventRelay_PreSaveRelayFunctor_operator_call

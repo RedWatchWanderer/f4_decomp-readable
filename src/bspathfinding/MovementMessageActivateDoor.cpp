@@ -94,7 +94,7 @@ struct DoorMessage {
     virtual void slot07() {}
     virtual void slot08() {}
     virtual void slot09() {}
-    virtual void queryFlag(bool* out) {}
+    virtual void DoRead(bool* out) {}
 };
 
 struct DoorState {
@@ -107,7 +107,7 @@ void BSTPathingFactoryManager_Read_BSPathingDoor(DoorMessage* msg, int* state);
 
 void MovementMessageDoor_Read(DoorState* state, DoorMessage* arStream) {
     bool bhasDoor;
-    arStream->queryFlag(&bhasDoor);
+    arStream->DoRead(&bhasDoor);
     if (bhasDoor) {
         BSTPathingFactoryManager_Read_BSPathingDoor(arStream, &state->unk10);
     }

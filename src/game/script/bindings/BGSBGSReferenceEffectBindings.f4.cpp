@@ -88,7 +88,7 @@ public:
     virtual void v39();
     virtual void v3a();
     virtual void v3b();
-    virtual void LogError(const ICachedErrorMessage& message, uint32_t stackID, uint32_t severity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& message, uint32_t stackID, uint32_t severity);
 };
 
 class __declspec(novtable) ICachedErrorMessage {
@@ -146,7 +146,7 @@ void GameScript_mem_VisualEffect_Stop(BSScript::IVirtualMachine* apVM, uint32_t 
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> error("Cannot stop a visual effect on a None object");
-        apVM->LogError(error, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(error, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_VisualEffect_Stop

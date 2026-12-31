@@ -1907,7 +1907,7 @@ public:
     virtual void Slot141();
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
-    virtual bool GetProjectsToLoad(const NiAVObject *ap3D, BSScrapArray<BSStaticStringT<260> > &arProjects) const;
+    virtual bool PopulateGraphProjectsToLoad(const NiAVObject *ap3D, BSScrapArray<BSStaticStringT<260> > &arProjects) const;
     char pad08[0x48 - 8];
 };
 class TESObjectREFR : public TESObjectREFRBase, public IAnimationGraphManagerHolder {
@@ -1928,7 +1928,7 @@ bool QueuedReference::PopulateProjectToLoadArray(const TESObjectREFR &arRefr, co
     if (!bResult && !arRefr.HasAnimationGraphManager()) {
         BSScrapArray<BSStaticStringT<260> > projectA;
         projectA.reserve(2);
-        bResult = arRefr.GetProjectsToLoad(ap3D, projectA);
+        bResult = arRefr.PopulateGraphProjectsToLoad(ap3D, projectA);
         uint32_t uiCount = projectA.size < 2 ? projectA.size : 2;
         for (uint32_t i = 0; i < uiCount; ++i)
             ProjectToLoadA[i].Set(projectA[i].c_str(), 0);
@@ -2307,7 +2307,7 @@ public:
   virtual void v2();
   virtual void Finish();
   virtual void Cancel();
-  virtual bool Run();
+  virtual bool Process();
   char pad[0x28];
   volatile long iRefCount;
   volatile long eState;
@@ -2376,7 +2376,7 @@ unsigned BackgroundProcessThread::ThreadProc() {
         long state = task->eState;
         if (state != 6 &&
             _InterlockedCompareExchange(&task->eState, 3, state) == state) {
-          if (task->Run())
+          if (task->Process())
             pIOManager_2->AddPostProcessTask(task);
           _InterlockedCompareExchange(&task->eState, 5, 3);
         }

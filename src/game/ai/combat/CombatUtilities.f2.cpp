@@ -2151,7 +2151,7 @@ public:
     virtual void SetRunsInLow();
     virtual void SetObjectReference();
     virtual void MoveHavok();
-    virtual void GetVelocity(NiPoint3& arVelocity);  // vtable +0x560
+    virtual void GetLinearVelocity(NiPoint3& arVelocity);  // vtable +0x560
     char pad[0xc8];
     NiPoint3 position;  // 0xd0
 };
@@ -2168,7 +2168,7 @@ float CombatUtilities::CalculateVelocityAngle(TESObjectREFR* apRef, NiPoint3 con
     if (apRef != 0) {
         NiPoint3 velocity;
         NiPoint3 locationVec;
-        apRef->GetVelocity(velocity);
+        apRef->GetLinearVelocity(velocity);
         if (velocity.y * velocity.y + velocity.x * velocity.x > 9.99999905104687e-9f) {
             locationVec.x = arLocation.x - apRef->position.x;
             locationVec.y = arLocation.y - apRef->position.y;

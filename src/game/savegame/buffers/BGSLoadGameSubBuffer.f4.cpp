@@ -71,7 +71,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Unk32();
-    virtual TESObjectREFR* AsReference();
+    virtual TESObjectREFR* IsReference();
     virtual void GetRefCount();
     virtual void GetTextForParsedSubTag();
     virtual void Copy();
@@ -144,7 +144,7 @@ void BGSLoadGameSubBuffer::LoadCharController(TESForm* apForm)
 {
     BGSLoadFormBuffer lfb;
     CreateLoadFormData(lfb, apForm);
-    TESObjectREFR* pref = apForm->AsReference();
+    TESObjectREFR* pref = apForm->IsReference();
     if (pref) {
         Actor* actor = pref->cFormType == 0x41 ? static_cast<Actor*>(pref) : 0;
         if (actor) {

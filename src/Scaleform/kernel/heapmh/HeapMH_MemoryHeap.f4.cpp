@@ -1870,9 +1870,9 @@ namespace Scaleform
         virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
         virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
         virtual void v1c();
-        virtual void Release();          // slot 0xe8
+        virtual void destroyItself();          // slot 0xe8
         virtual void v1e(); virtual void v1f();
-        virtual bool DumpMemoryLeaks();  // slot 0x100
+        virtual bool dumpMemoryLeaks();  // slot 0x100
 
         static bool ReleaseRootHeapMH();
     };
@@ -1893,8 +1893,8 @@ bool Scaleform::MemoryHeap::ReleaseRootHeapMH()
             cleanShutdown = true;
         else
         {
-            cleanShutdown = !Scaleform_Memory_pGlobalHeap->DumpMemoryLeaks();
-            Scaleform_Memory_pGlobalHeap->Release();
+            cleanShutdown = !Scaleform_Memory_pGlobalHeap->dumpMemoryLeaks();
+            Scaleform_Memory_pGlobalHeap->destroyItself();
             Scaleform_Memory_pGlobalHeap = 0;
         }
         return cleanShutdown;

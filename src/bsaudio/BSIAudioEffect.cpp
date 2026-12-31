@@ -306,7 +306,7 @@ public:
 	virtual void v3();
 	virtual void v4();
 	virtual void v5();
-	virtual void Run(BSCounterStorage* storage);
+	virtual void Serialize(BSCounterStorage* storage);
 };
 
 uint64_t BSCounterStorage_GetPosition(BSCounterStorage* storage) throw();
@@ -315,7 +315,7 @@ void BSStorage_dtor(BSCounterStorage* storage) throw();
 uint32_t BSAudioEffects_BSOverdriveParams_QSerializationSize(BSOverdriveParams* self)
 {
 	BSCounterStorage sizeCounter;
-	self->Run(&sizeCounter);
+	self->Serialize(&sizeCounter);
 	uint64_t result = BSCounterStorage_GetPosition(&sizeCounter);
 	BSStorage_dtor(&sizeCounter);
 	return (uint32_t)result;
@@ -700,7 +700,7 @@ public:
 	virtual void v3();
 	virtual void v4();
 	virtual void v5();
-	virtual void Run(BSCounterStorage* storage);
+	virtual void Serialize(BSCounterStorage* storage);
 };
 
 uint64_t BSCounterStorage_GetPosition(BSCounterStorage* storage) throw();
@@ -709,7 +709,7 @@ void BSStorage_dtor(BSCounterStorage* storage) throw();
 uint32_t BSAudioEffects_BSStateVariableFilterParams_QSerializationSize(BSStateVariableFilterParams* self)
 {
 	BSCounterStorage sizeCounter;
-	self->Run(&sizeCounter);
+	self->Serialize(&sizeCounter);
 	uint64_t result = BSCounterStorage_GetPosition(&sizeCounter);
 	BSStorage_dtor(&sizeCounter);
 	return (uint32_t)result;

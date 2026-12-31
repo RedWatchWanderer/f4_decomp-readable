@@ -16,7 +16,7 @@ uint64_t IdleResultMovementData_Write(uint64_t, uint64_t);
 class DispatchInterface142567a40_36 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface142567a40_46 {
 public:
@@ -30,7 +30,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 class DispatchInterface142567a40_60 {
 public:
@@ -44,7 +44,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 
 uint64_t PathIdleData_Write(uint64_t self, uint64_t arStream)
@@ -52,11 +52,11 @@ uint64_t PathIdleData_Write(uint64_t self, uint64_t arStream)
     MovementCorrection_Write((self + 4));
     IdleResultMovementData_Write(self + 0xa0, arStream);
     const float value4 = *reinterpret_cast<const float*>(self + 0x180);
-    reinterpret_cast<DispatchInterface142567a40_36*>(arStream)->Invoke(value4);
+    reinterpret_cast<DispatchInterface142567a40_36*>(arStream)->DoWrite(value4);
     const uint8_t value7 = *reinterpret_cast<const uint8_t*>(self + 0x184);
-    reinterpret_cast<DispatchInterface142567a40_46*>(arStream)->Invoke(static_cast<uint32_t>(value7));
+    reinterpret_cast<DispatchInterface142567a40_46*>(arStream)->DoWrite(static_cast<uint32_t>(value7));
     const uint8_t value10 = *reinterpret_cast<const uint8_t*>(self + 0x185);
-    return reinterpret_cast<DispatchInterface142567a40_60*>(arStream)->Invoke(static_cast<uint32_t>(value10));
+    return reinterpret_cast<DispatchInterface142567a40_60*>(arStream)->DoWrite(static_cast<uint32_t>(value10));
 }
 
 // @f4 0x142567ab0  bspathfinding/PathFollowerStatePlayIdle.cpp:41
@@ -192,7 +192,7 @@ public:
     virtual void Slot03();
     virtual void Slot04();
     virtual void Slot05();
-    virtual bool IsPlaying();  // slot 6
+    virtual bool IsWaitingForIdle();  // slot 6
 };
 
 extern char IMovementSelectIdle_TypeString;  // the identifier of the interface asked for
@@ -227,7 +227,7 @@ int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFo
     case 3:
         if (context->pRegisterInterface) {
             PlayIdleInterface* pselectIdle = context->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
-            if (pselectIdle && pselectIdle->IsPlaying()) {
+            if (pselectIdle && pselectIdle->IsWaitingForIdle()) {
                 return 0;
             }
         }
@@ -343,14 +343,14 @@ struct Source142567fe0 {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_PathFollowerStatePlayIdle_STATE(Source142567fe0* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

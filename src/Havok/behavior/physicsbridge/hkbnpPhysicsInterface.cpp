@@ -2676,7 +2676,7 @@ struct hkbnpPhysicsInterface
     virtual void vf23();
     virtual void vf24();
     virtual void vf25();
-    virtual Object2* vf26(void*, void*, int);
+    virtual Object2* getRigidBodyPropertyImpl(void*, void*, int);
 };
 
 struct Object2
@@ -2688,7 +2688,7 @@ struct Object2
 void* hkbnpPhysicsInterface_getRigidBodyLocalFrameImpl(hkbnpPhysicsInterface* apArg1, void* handle)
 {
     __int64 tmp;
-    return (apArg1->vf26(&tmp, handle, 0x1404))->m0;
+    return (apArg1->getRigidBodyPropertyImpl(&tmp, handle, 0x1404))->m0;
 }
 }   // namespace ns_hkbnpPhysicsInterface_getRigidBodyLocalFrameImpl
 
@@ -5501,7 +5501,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -5526,7 +5526,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -5539,7 +5539,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -5564,7 +5564,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -5577,7 +5577,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -5602,7 +5602,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -6713,14 +6713,14 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t getNumThreads() = 0;
 };
 
 void hknpStepInput_calcNumberOfThreads(uint64_t self, uint64_t threadPool)
 {
     if (!(threadPool == 0)) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(threadPool);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(threadPool)->Invoke();
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(threadPool)->getNumThreads();
         *reinterpret_cast<uint32_t*>(self + 0x14) = 0;
         *reinterpret_cast<uint32_t*>(self + 0x10) = (static_cast<uint32_t>(callResult1) + 1);
         return;
@@ -6933,7 +6933,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -6955,7 +6955,7 @@ void BufferStub::hkArray_clearAndDeallocate_hknpConstraintIdDiscriminant()
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -6974,7 +6974,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -6996,7 +6996,7 @@ void BufferStub::hkArray_clearAndDeallocate_hknpBodyId()
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -7427,7 +7427,7 @@ public:
     virtual ~hknpShape();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -7453,7 +7453,7 @@ void hkRefPtr_hknpShape_setAndDontIncrementRefCount(hknpShape** slot, hknpShape*
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }
@@ -7469,7 +7469,7 @@ public:
     virtual ~hkBlockStreamAllocator();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -7495,7 +7495,7 @@ void hkRefPtr_hkBlockStreamAllocator_setAndDontIncrementRefCount(hkBlockStreamAl
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }
@@ -7511,7 +7511,7 @@ public:
     virtual ~hknpGroupCollisionFilter();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -7537,7 +7537,7 @@ void hkRefPtr_hknpGroupCollisionFilter_setAndDontIncrementRefCount(hknpGroupColl
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }

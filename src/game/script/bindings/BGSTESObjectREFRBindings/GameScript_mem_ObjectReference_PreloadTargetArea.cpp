@@ -116,7 +116,7 @@ public:
     virtual void v57();
     virtual void v58();
     virtual void v59();
-    virtual void ReportError(const ICachedErrorMessage& message, unsigned int stackId, ErrorLogger::Severity severity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& message, unsigned int stackId, ErrorLogger::Severity severity);
 };
 
 }  // namespace BSScript
@@ -194,7 +194,7 @@ void mem_ObjectReference_PreloadTargetArea(BSScript::IVirtualMachine* apVM, unsi
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> error(str_PreloadTargetArea_called_for_exterior_wh);
-        apVM->ReportError(error, auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(error, auiStackID, BSScript::ErrorLogger::kError);
     }
 }
 }

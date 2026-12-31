@@ -1086,7 +1086,7 @@ struct Entry
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual uint32_t unknown028();
+    virtual uint32_t GetType();
 };
 
 struct Fields
@@ -1098,8 +1098,8 @@ struct Fields
 
 bool BGSCharacterTint_Entry_GetIsIdentical(Entry* left, Entry* arCompare)
 {
-    uint32_t rightType = arCompare->unknown028();
-    uint32_t leftType = left->unknown028();
+    uint32_t rightType = arCompare->GetType();
+    uint32_t leftType = left->GetType();
     bool bequal = (leftType == rightType);
     if (bequal)
     {
@@ -1140,7 +1140,7 @@ public:
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
+	virtual void GetType();
 	char pad08[0xa];
 	unsigned char u12;
 };
@@ -1148,7 +1148,7 @@ public:
 void BGSCharacterTint_Entry_CopyData(Entry* apThis, Arg1* arCopy)
 {
 	arCopy->GetType();
-	apThis->V5();
+	apThis->GetType();
 	unsigned char u122 = arCopy->u12;
 	apThis->u12 = (unsigned char)u122;
 }
@@ -1439,7 +1439,7 @@ struct PaletteEntry
     virtual void V2();
     virtual void V3();
     virtual void V4();
-    virtual int V5();
+    virtual int GetType();
     uint8_t pad08[0x12 - 0x8];
     uint8_t alpha;
     uint8_t pad13[5];
@@ -1456,7 +1456,7 @@ void BGSCharacterTint_PaletteEntry_SetFromTemplateDefault(PaletteEntry* self, Te
     if (arTemplate.type >= 7) {
         kind = (arTemplate.type >= 0x15) + 1;
     }
-    if (self->V5() != kind) return;
+    if (self->GetType() != kind) return;
 
     self->alpha = (uint8_t)(uint32_t)(arTemplate.GetDefaultValue() * real_42c80000);
 
@@ -2825,7 +2825,7 @@ struct Entry
     virtual void VFunc1();
     virtual void VFunc2();
     virtual void VFunc3();
-    virtual bool VFunc4(void* apTemplate);
+    virtual bool GetMatchesTemplateDefault(void* apTemplate);
 
     uint64_t pTemplate;
     uint16_t usIndex;
@@ -2882,7 +2882,7 @@ static inline void* FindTemplate(GroupArray* apGroups, uint16_t ausIndex)
 int TintCleanupFunctor::BGSCharacterTint_lambda_40579570_operator_call(Entry* apEntry, bool& arbRemove) const
 {
     void* pFound = FindTemplate(pHolder->pGroups, apEntry->usIndex);
-    arbRemove = !pFound || apEntry->VFunc4(pFound);
+    arbRemove = !pFound || apEntry->GetMatchesTemplateDefault(pFound);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSCharacterTint_lambda_40579570_operator_call

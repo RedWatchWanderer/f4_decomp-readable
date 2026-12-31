@@ -227,7 +227,7 @@ namespace BSScript
         virtual void Unk39();
         virtual void Unk3A();
         virtual void Unk3B();
-        virtual void PostError(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);    // 0x3c
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);    // 0x3c
     };
 }
 
@@ -320,5 +320,5 @@ void GameScript_mem_ScriptObject_CallFunctionNoWait(BSScript::IVirtualMachine* a
 {
     bool bDispatched = apVM->DispatchMethodCall(BSTSmartPointer<BSScript::Object>(apSelf), arg1, CallFunctionArgsLambda(arg2, apVM), BSTSmartPointer<BSScript::IStackCallbackFunctor>());
     if (!bDispatched)
-        apVM->PostError(BSScript::Internal::CallFunctionErrorMessage(CallFunctionErrorLambda(apSelf, arg1)), auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CallFunctionErrorMessage(CallFunctionErrorLambda(apSelf, arg1)), auiStackID, BSScript::ErrorLogger::kError);
 }

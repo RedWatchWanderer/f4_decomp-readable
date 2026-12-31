@@ -8440,7 +8440,7 @@ struct EntryObject
     virtual void unk60() = 0;
     virtual void unk68() = 0;
     virtual void unk70() = 0;
-    virtual bool unk78(const LocalString* str) = 0;
+    virtual bool DoGetName(const LocalString* str) = 0;
 
     uint32_t unk08Data;
     long refCountAndFlags;
@@ -8488,7 +8488,7 @@ uint32_t BSResource_EntryDBBase_DemandEntry_CoordData(void* context, const char*
 
         if (apNameText == 0 || *apNameText == 0)
         {
-            if (pcurr->unk78(&streamName))
+            if (pcurr->DoGetName(&streamName))
                 pName = BSFixedString_QString(&streamName);
         }
 
@@ -8528,7 +8528,7 @@ struct RefCountedObject {
     virtual void slot_12();
     virtual void slot_13();
     virtual void slot_14();
-    virtual bool Matches(BSFixedString* name);
+    virtual bool DoGetName(BSFixedString* name);
 
     uint32_t field_08;
     uint32_t refCount;
@@ -8563,7 +8563,7 @@ int BSResource_EntryDBBase_DemandEntry_TRI(void* first, const char* apNameText, 
         BSFixedString streamName;
         BSFixedString_ctor(&streamName);
         if (apNameText == nullptr || *apNameText == 0) {
-            if (pcurr->Matches(&streamName)) {
+            if (pcurr->DoGetName(&streamName)) {
                 apNameText = BSFixedString_QString(&streamName);
             }
         }

@@ -30,7 +30,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -51,7 +51,7 @@ void Scaleform_ArrayBase_Clear_BundleEntry(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -1072,7 +1072,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t UpdateBundleEntry(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t) = 0;
 };
 uint64_t Scaleform_RefCountNTSImpl_Release(uint64_t);
 uint64_t Scaleform_Render_Bundle_UpdateChain(uint64_t, uint64_t);
@@ -1081,7 +1081,7 @@ uint8_t Scaleform_Render_BundleEntry_UpdateBundleEntry(uint64_t self, uint64_t t
 {
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t value241 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    reinterpret_cast<DispatchInterface_24*>(value91)->Invoke(value241, self, tr, r, ibundles);
+    reinterpret_cast<DispatchInterface_24*>(value91)->UpdateBundleEntry(value241, self, tr, r, ibundles);
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value391 == 0)) {
         *reinterpret_cast<uint32_t*>(value391 + 0x8) = (*reinterpret_cast<const uint32_t*>(value391 + 0x8) + 1);

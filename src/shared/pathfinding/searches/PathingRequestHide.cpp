@@ -129,12 +129,12 @@ struct Virtual3
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2(void* apOut);
+	virtual void CopyTo(void* apOut);
 };
 
 void* PathingRequestHide_operator_assign(void* apOut, Virtual3* aRequest)
 {
-	aRequest->F2(apOut);
+	aRequest->CopyTo(apOut);
 	return apOut;
 }
 
@@ -227,7 +227,7 @@ class BSPathingStreamWrite
 
 public:
 	virtual void V0();
-	virtual void V1(float);
+	virtual void DoWrite(float);
 };
 
 void PathingRequest_Write();
@@ -237,7 +237,7 @@ void PathingRequestHide_Write(PathingRequestHide* apThis, BSPathingStreamWrite* 
 {
 	PathingRequest_Write();
 	BSPathingLocation_Write(&apThis->ThreatLocation, arStream);
-	arStream->V1(apThis->fMinHideDistance);
+	arStream->DoWrite(apThis->fMinHideDistance);
 }
 }   // namespace ns_PathingRequestHide_Write
 
@@ -264,7 +264,7 @@ class BSPathingStreamRead
 
 public:
 	virtual void V0();
-	virtual void V1(void*);
+	virtual void DoRead(void*);
 };
 
 void PathingRequest_Read();
@@ -274,7 +274,7 @@ void PathingRequestHide_Read(PathingRequestHide* apThis, BSPathingStreamRead& ar
 {
 	PathingRequest_Read();
 	BSPathingLocation_Read(&apThis->ThreatLocation, &arStream);
-	arStream.V1(&apThis->k170);
+	arStream.DoRead(&apThis->k170);
 }
 }   // namespace ns_PathingRequestHide_Read
 

@@ -857,7 +857,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -867,7 +867,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_SystemVertexFormat(void* apThi
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_SystemVertexFormat
@@ -969,7 +969,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -979,7 +979,7 @@ void* Scaleform_Render_SystemVertexFormat_scalar_deleting_dtor(void* apThis, uns
 {
 	Scaleform_Render_SystemVertexFormat_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_SystemVertexFormat_scalar_deleting_dtor
@@ -1295,7 +1295,7 @@ struct MemoryManager {
     virtual void reserve09() = 0;
     virtual void reserve10() = 0;
     virtual void reserve11() = 0;
-    virtual void releaseBlock(void* block) = 0;
+    virtual void Free(void* block) = 0;
 };
 
 // A singly linked node: the next link is the first member.
@@ -1318,13 +1318,13 @@ void Scaleform_Render_MultiKeyCollection_Clear(ListNodeHolder* self)
 
     while (current != NULL) {
         if (previous != NULL) {
-            ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->releaseBlock(previous);
+            ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(previous);
         }
         previous = current;
         current = current->next;
     }
     if (previous != NULL) {
-        ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->releaseBlock(previous);
+        ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(previous);
         previous = NULL;
     }
 
@@ -2244,7 +2244,7 @@ struct MemoryHeap
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void Realloc() = 0;
-    virtual void Deallocate(void* object) = 0;
+    virtual void Free(void* object) = 0;
 };
 
 struct ListNode
@@ -2349,13 +2349,13 @@ void ShaderManager::Reset()
     while (node)
     {
         if (previous)
-            Scaleform_Memory_pGlobalHeap->Deallocate(previous);
+            Scaleform_Memory_pGlobalHeap->Free(previous);
         previous = node;
         node = node->next;
     }
     if (previous)
     {
-        Scaleform_Memory_pGlobalHeap->Deallocate(previous);
+        Scaleform_Memory_pGlobalHeap->Free(previous);
         previous = 0;
     }
     ListNode** ppHead = &holder->list1Head;
@@ -2373,13 +2373,13 @@ void ShaderManager::Reset()
                 Scaleform_RefCountImpl_Release(item);
         }
         if (last)
-            Scaleform_Memory_pGlobalHeap->Deallocate(last);
+            Scaleform_Memory_pGlobalHeap->Free(last);
         last = current;
         current = current->next;
     }
     if (last)
     {
-        Scaleform_Memory_pGlobalHeap->Deallocate(last);
+        Scaleform_Memory_pGlobalHeap->Free(last);
         last = 0;
     }
     holder->list2Head = last;
@@ -2626,7 +2626,7 @@ class DispatchInterface_15 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t Release() = 0;
 };
 
 void Scaleform_Render_D3D1x_VertexShader_Shutdown(uint64_t self)
@@ -2636,7 +2636,7 @@ void Scaleform_Render_D3D1x_VertexShader_Shutdown(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
         return;
     }
-    reinterpret_cast<DispatchInterface_15*>(value1)->Invoke();
+    reinterpret_cast<DispatchInterface_15*>(value1)->Release();
     *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
     return;
 }

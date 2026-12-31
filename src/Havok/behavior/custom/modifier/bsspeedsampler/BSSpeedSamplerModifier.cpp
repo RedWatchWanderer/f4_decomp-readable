@@ -158,7 +158,7 @@ class BSISpeedSamplerDB
 {
 public:
 	virtual ~BSISpeedSamplerDB();
-	virtual float GetSpeed(const hkbContext& arContext, int aiState, float afDirection, float afGoalSpeed);
+	virtual float QuerySpeedImpl(const hkbContext& arContext, int aiState, float afDirection, float afGoalSpeed);
 };
 
 // the registered speed sampler callback
@@ -192,7 +192,7 @@ void BSSpeedSamplerModifier::update(const hkbContext& arContext, float afTimeste
 	hkMonitorStream::getInstance().timerCommand("TtBSSpeedSamplerModifier");
 	float fSpeed = m_goalSpeed;
 	if (BSISpeedSamplerDB_pInstanceS)
-		fSpeed = BSISpeedSamplerDB_pInstanceS->GetSpeed(arContext, m_state, m_direction, fSpeed);
+		fSpeed = BSISpeedSamplerDB_pInstanceS->QuerySpeedImpl(arContext, m_state, m_direction, fSpeed);
 	m_speedOut = fSpeed;
 	hkMonitorStream::getInstance().timerCommand("Et");
 }
@@ -354,7 +354,7 @@ namespace ns_BSISpeedSamplerDB_QuerySpeed {
 class BSISpeedSamplerDB {
 public:
     virtual ~BSISpeedSamplerDB();
-    virtual float GetValue(void* object, uint32_t id, float value, float defaultValue);
+    virtual float QuerySpeedImpl(void* object, uint32_t id, float value, float defaultValue);
 };
 
 extern BSISpeedSamplerDB* BSISpeedSamplerDB_pInstanceS;
@@ -363,7 +363,7 @@ extern BSISpeedSamplerDB* BSISpeedSamplerDB_pInstanceS;
 float BSISpeedSamplerDB_QuerySpeed(void* arContext, int aiState, float afDir, float afGoalSpeed)
 {
     if (BSISpeedSamplerDB_pInstanceS)
-        return BSISpeedSamplerDB_pInstanceS->GetValue(arContext, aiState, afDir, afGoalSpeed);
+        return BSISpeedSamplerDB_pInstanceS->QuerySpeedImpl(arContext, aiState, afDir, afGoalSpeed);
     return afGoalSpeed;
 }
 }   // namespace ns_BSISpeedSamplerDB_QuerySpeed

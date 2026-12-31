@@ -1210,7 +1210,7 @@ public:
     virtual void IsAirborne();
     virtual void GetHeight();
     virtual void SetRadius();
-    virtual void* GetHandlerKey();  // 23
+    virtual void* QType();  // 23
 };
 
 // A handler for such objects: virtual slot 2 releases one.
@@ -1244,7 +1244,7 @@ void CompanionWarpUtil_Initialize(void* timer, uint32_t interval, float duration
 inline void FollowExecRelease(IAIWorldLocation* object)
 {
     if (object) {
-        FollowExecHandler* handler = BSTFactoryManager_GetFactory_IAIWorldLocation(BSTSingletonImplicit_QInstance_IAIWorldLocation(), object->GetHandlerKey());
+        FollowExecHandler* handler = BSTFactoryManager_GetFactory_IAIWorldLocation(BSTSingletonImplicit_QInstance_IAIWorldLocation(), object->QType());
         if (handler) {
             handler->Release(object);
         }

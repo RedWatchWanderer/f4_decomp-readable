@@ -109,7 +109,7 @@ struct IMovementControllerRegisterInterface {
     virtual void RegisterInterface();
     virtual void v2();
     virtual void v3();
-    virtual void Unregister(const void* key);
+    virtual void UnregisterInterface(const void* key);
 };
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
@@ -150,8 +150,8 @@ struct MovementPathManagerAgentStaticAvoider : MovementPathManagerAgent, IMoveme
 MovementPathManagerAgentStaticAvoider::~MovementPathManagerAgentStaticAvoider() throw()
 {
     if (pRegisterInterface) {
-        pRegisterInterface->Unregister(IMovementQueryStaticAvoider_TypeString);
-        pRegisterInterface->Unregister(IMovementSetStaticAvoider_TypeString);
+        pRegisterInterface->UnregisterInterface(IMovementQueryStaticAvoider_TypeString);
+        pRegisterInterface->UnregisterInterface(IMovementSetStaticAvoider_TypeString);
         pRegisterInterface = 0;
     }
     BSPathingRequest* request = spRequest;
@@ -220,7 +220,7 @@ class MovementPathManagerAgentStaticAvoider;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual uint32_t GetValue();
+    virtual uint32_t DoGetNumericID();
 };
 
 // src: RTTI (slot 6 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Caches the value the object at +0x10
@@ -228,7 +228,7 @@ struct IMovementState {
 void MovementPathManagerAgentStaticAvoider_Activate(MovementPathManagerAgentStaticAvoider* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x30) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x30) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->DoGetNumericID();
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_Activate
 
@@ -263,7 +263,7 @@ extern const void* IMovementSetStaticAvoider_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
+    virtual void RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Keeps the
@@ -272,8 +272,8 @@ void MovementPathManagerAgentStaticAvoider_RegisterWithController(MovementPathMa
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38) = &arRegisterInterface;
-    arRegisterInterface.Find(&IMovementQueryStaticAvoider_TypeString, bytes + 0x20);
-    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38))->Find(&IMovementSetStaticAvoider_TypeString, bytes + 0x28);
+    arRegisterInterface.RegisterInterface(&IMovementQueryStaticAvoider_TypeString, bytes + 0x20);
+    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38))->RegisterInterface(&IMovementSetStaticAvoider_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_RegisterWithController
 
@@ -289,7 +289,7 @@ struct IMovementControllerRegisterInterface {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Remove(const void* const* id);
+    virtual void UnregisterInterface(const void* const* id);
 };
 
 // src: RTTI (slot 10 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Withdraws
@@ -298,8 +298,8 @@ void MovementPathManagerAgentStaticAvoider_UnregisterWithController(MovementPath
 {
     IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x38);
     if (registry) {
-        registry->Remove(&IMovementQueryStaticAvoider_TypeString);
-        registry->Remove(&IMovementSetStaticAvoider_TypeString);
+        registry->UnregisterInterface(&IMovementQueryStaticAvoider_TypeString);
+        registry->UnregisterInterface(&IMovementSetStaticAvoider_TypeString);
         registry = 0;
     }
 }
@@ -335,7 +335,7 @@ public:
 class IMovementParameters {
 public:
   virtual ~IMovementParameters();
-  virtual float GetDefaultSpeed() const;
+  virtual float GetMaxSpeed() const;
   virtual float GetAcceleration() const;
   virtual float GetDeceleration() const;
 };
@@ -439,7 +439,7 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
   Movement::MaxSpeeds maxSpeeds;
   pMovementController->GetMaxSpeeds(maxSpeeds);
   if (pparams) {
-    float ftargetSpeed = MovementUtils::DenormalizeSpeed(pparams->GetDefaultSpeed(), maxSpeeds, false);
+    float ftargetSpeed = MovementUtils::DenormalizeSpeed(pparams->GetMaxSpeed(), maxSpeeds, false);
     float facceleration = MovementUtils::DenormalizeAcceleration(pparams->GetAcceleration(), maxSpeeds);
     float fdeceleration = MovementUtils::DenormalizeAcceleration(pparams->GetDeceleration(), maxSpeeds);
     if (facceleration > 0.0f && fdeceleration > 0.0f) {
@@ -551,7 +551,7 @@ struct Owner {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual void GetPosition(__m128* position);
+    virtual void DoGetLocation(__m128* position);
 };
 
 void MovementErrorTracker_Reset(void* avoider, const __m128* position, float radius);
@@ -561,7 +561,7 @@ void MovementErrorTracker_Reset(void* avoider, const __m128* position, float rad
 void MovementPathManagerAgentStaticAvoider_ResetErrorTracker(char* base)
 {
     __m128 position;
-    (*reinterpret_cast<Owner**>(base - 0x18))->GetPosition(&position);
+    (*reinterpret_cast<Owner**>(base - 0x18))->DoGetLocation(&position);
     MovementErrorTracker_Reset(base + 0x18, &position, fTotalTimePaddingC_uValue_str + *reinterpret_cast<float*>(base + 0x94));
     *reinterpret_cast<uint32_t*>(base + 0x98) = 0;
 }
@@ -1331,7 +1331,7 @@ struct BSPathingStreamRead
     virtual void ReadFloat(float* value);
     virtual void ReadFlags(uint32_t* value);
     virtual void ReadIndex(uint32_t* value);
-    virtual void ReadCount(uint32_t* count);
+    virtual void DoRead(uint32_t* count);
 };
 
 struct Sample
@@ -1365,7 +1365,7 @@ void BSPathingAvoidNode_Read(Sample* sample, BSPathingStreamRead* reader);
 bool BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* reader, SampleBuffer* arRetVal)
 {
     uint32_t isize;
-    reader->ReadCount(&isize);
+    reader->DoRead(&isize);
     BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i)
         BSPathingAvoidNode_Read(&(*arRetVal)[i], reader);

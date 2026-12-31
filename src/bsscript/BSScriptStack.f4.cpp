@@ -354,7 +354,7 @@ struct Visitor
     virtual void v17();
     virtual void v18();
     virtual void v19();
-    virtual void* Get();      // 0xa0
+    virtual void* GetWritableStringTable();      // 0xa0
 };
 
 struct Node
@@ -382,7 +382,7 @@ void BSScript_Stack_PreSave(Owner* self, Visitor* v, void* c)
     if (self->inner)
     {
         Ref p(self->inner->ref);
-        BSScript_Internal_WritableStringTable_AddToStringTable(v->Get(), p.ptr->data);
+        BSScript_Internal_WritableStringTable_AddToStringTable(v->GetWritableStringTable(), p.ptr->data);
     }
     for (Node* pcurFrame = self->head; pcurFrame; pcurFrame = pcurFrame->next)
         BSScript_StackFrame_PreSave(pcurFrame, v, c);
@@ -1598,7 +1598,7 @@ public:
 	virtual void Unk38();
 	virtual bool GetIsNative();
 	virtual void Unk48();
-	virtual bool GetIsStatic();
+	virtual bool GetIsEmpty();
 	virtual void Unk58();
 	virtual void Unk60();
 	virtual void Unk68();
@@ -1729,7 +1729,7 @@ void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorL
 	{
 		uint32_t ip = akFrame->ip;
 		FormatTextBuffer(sbuffer, 0x400, str_s_IP_u, asPrefix, ip);
-		if (!function.ptr->GetIsNative() && !function.ptr->GetIsStatic())
+		if (!function.ptr->GetIsNative() && !function.ptr->GetIsEmpty())
 		{
 			uint32_t line = static_cast<ScriptFunction*>(function.ptr)->code.BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(ip);
 			uint32_t len = (uint32_t)strlen(sbuffer);

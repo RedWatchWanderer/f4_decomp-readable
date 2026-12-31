@@ -397,7 +397,7 @@ public:
     virtual void  Free(void* p);
     virtual void  Slot13() {}
     virtual void  Slot14() {}
-    virtual MemoryHeap* GetHeapByAddress(const void* p);
+    virtual MemoryHeap* GetAllocHeap(const void* p);
 };
 
 class RefCountImplCore
@@ -461,7 +461,7 @@ namespace Scaleform { namespace Render {
 FilterSet* FilterSet::Clone(bool deepCopy, MemoryHeap* heap) const
 {
     if (!heap)
-        heap = Scaleform_Memory_pGlobalHeap->GetHeapByAddress(this);
+        heap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
 
     FilterSet* newSet = (FilterSet*)heap->Alloc(sizeof(FilterSet), 0);
     if (newSet)

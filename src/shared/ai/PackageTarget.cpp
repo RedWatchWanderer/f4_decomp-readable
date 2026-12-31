@@ -1135,7 +1135,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     // src: reasoned name (slot 57, called on the owner when a target form is missing)
-    virtual void MarkMissingForm();
+    virtual void GetFormEditorIDLength();
 
     static TESForm* GetFormByNumericID(uint32_t formID);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
@@ -1249,7 +1249,7 @@ void PackageTarget::InitItem(TESForm* apOwner)
             TESObjectREFR* preference = dynamic_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(uitempint));
             if (!preference) {
                 if (apOwner)
-                    apOwner->MarkMissingForm();
+                    apOwner->GetFormEditorIDLength();
             } else {
                 // the game creates the reference's handle once here as well; the result is not used
                 BSPointerHandle<TESObjectREFR> check(preference);
@@ -1264,7 +1264,7 @@ void PackageTarget::InitItem(TESForm* apOwner)
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
             pObject = TESForm::GetFormByNumericID(uitempint);
             if (!pObject && apOwner)
-                apOwner->MarkMissingForm();
+                apOwner->GetFormEditorIDLength();
         }
         break;
     case 3:
@@ -1556,14 +1556,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int PackageTarget_lambda_2c6b63e3_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1577,14 +1577,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int PackageTarget_lambda_2c6b63e3_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

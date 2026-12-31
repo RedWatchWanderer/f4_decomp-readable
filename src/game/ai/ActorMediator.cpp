@@ -251,7 +251,7 @@ public:
     virtual void VirtualSlot02();
     virtual void VirtualSlot03();
     virtual BGSActionData* Clone() const;
-    virtual bool Process();
+    virtual bool DoIt();
 
     unsigned char unk08[0x28 - 0x8];
     ActionOutput kOutput;
@@ -312,7 +312,7 @@ bool ActorMediator::DoActionRunEvent(BGSActionData& arData)
     {
         arData.uiFlags &= ~3u;
         arData.kOutput.ClearAnimEvent();
-        return arData.Process();
+        return arData.DoIt();
     }
     return bResult;
 }

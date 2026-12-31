@@ -156,7 +156,7 @@ public:
     virtual void Unk26();
     virtual void Unk27();
     virtual void Unk28();
-    virtual bool Slot29(void* argument);
+    virtual bool RegisterStreamables(void* argument);
 };
 
 // src: RTTI (.?AVNiPSysMeshUpdateModifier@@); fields from this function
@@ -187,7 +187,7 @@ bool Slot29(NiPSysMeshUpdateModifier* modifier, void* kStream)
     }
     for (uint32_t ui = 0; ui < modifier->meshCount; ++ui) {
         if (modifier->meshes[ui]) {
-            modifier->meshes[ui]->Slot29(kStream);
+            modifier->meshes[ui]->RegisterStreamables(kStream);
         }
     }
     return true;

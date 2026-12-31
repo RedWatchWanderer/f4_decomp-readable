@@ -15,7 +15,7 @@ struct MemoryContextScope
 struct Registry
 {
     virtual void unk00();
-    virtual void Register(void* entry) throw(); // slot 1
+    virtual void Add(void* entry) throw(); // slot 1
 };
 
 extern Registry* SettingT_INISettingCollection_pCollection;
@@ -31,7 +31,7 @@ int init_Projectile_fMostCommonRadius1S()
     uint32_t previous = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&Projectile_fMostCommonRadius1S);
+    SettingT_INISettingCollection_pCollection->Add(&Projectile_fMostCommonRadius1S);
     etMemContextS = previous;
     return atexit_atonexit(atexit_Projectile_fMostCommonRadius1S);
 }

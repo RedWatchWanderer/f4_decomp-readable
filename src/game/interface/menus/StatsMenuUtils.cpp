@@ -216,7 +216,7 @@ struct Target
     virtual void OnCheckModels();
     virtual void OnCopyReference();
     virtual void OnFinishScale();
-    virtual int GetType(); // slot 103 (+0x338)
+    virtual int GetSpellType(); // slot 103 (+0x338)
     char pad08[0x1a8];
     void* p1b0; // +0x1b0
 };
@@ -245,8 +245,8 @@ BSContainer::ForEachResult Lambda::StatsMenuUtils_lambda_c70783ff_operator_call(
     if (arspEffect && (unsigned char)(arspEffect->bInactive ^ 1) & 1 && !(unsigned char)arspEffect->QEffectSetting()->bFlag15)
     {
         Target* pmagicItem = arspEffect->pTarget;
-        *pbFirst = *pbFirst || (pmagicItem->GetType() == 7 && pmagicItem->p1b0 != 0);
-        *pbSecond = *pbSecond || pmagicItem->GetType() == 10;
+        *pbFirst = *pbFirst || (pmagicItem->GetSpellType() == 7 && pmagicItem->p1b0 != 0);
+        *pbSecond = *pbSecond || pmagicItem->GetSpellType() == 10;
     }
     return (*pbFirst && *pbSecond) ? BSContainer::kStop : BSContainer::kContinue;
 }

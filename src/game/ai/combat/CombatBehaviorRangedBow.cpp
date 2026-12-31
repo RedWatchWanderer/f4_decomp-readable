@@ -1484,7 +1484,7 @@ struct QueryItem {
     virtual void fn0() {}
     virtual void GetObjectSize() {}
     virtual void fn2() {}
-    virtual void apply(void* base) {}
+    virtual void CreateObject(void* base) {}
     uint64_t Name_pData;
     uint32_t offset;
 };
@@ -1505,7 +1505,7 @@ Target* CombatStaticBlackboard_ctor_CombatBehaviorContextBow(Target* self)
         memset(&self->buffer, 0, memberArray->byteCount);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             QueryItem* pmember = static_cast<QueryItem*>(memberArray->entries[i]);
-            pmember->apply(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + pmember->offset));
+            pmember->CreateObject(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + pmember->offset));
         }
     }
     return self;

@@ -27,7 +27,7 @@ struct NiAVObject
     virtual void DeleteThis() = 0;
     virtual void GetRTTI() = 0;
     virtual void f3() = 0;
-    virtual NiAVObject* GetChildren() = 0;
+    virtual NiAVObject* IsNode() = 0;
 
     char pad8[0xb4];
     float fltBC;
@@ -47,7 +47,7 @@ extern "C" void BSUtilities_SetAlwaysDraw(NiAVObject* apObject)
     apObject->flags |= 0x800;
     apObject->fltBC = 1.0f;
     apObject->flags |= 0x2000;
-    NiAVObject* owner = apObject->GetChildren();
+    NiAVObject* owner = apObject->IsNode();
     if (!owner)
         return;
     for (unsigned int i = 0; i < owner->count; ++i)
@@ -204,7 +204,7 @@ struct NiAVObject
 	virtual void DeleteThis() = 0;
 	virtual void GetRTTI() = 0;
 	virtual void Unk_03() = 0;
-	virtual NiNode* GetAsNode() = 0; // src: CommonLibF4
+	virtual NiNode* IsNode() = 0; // src: CommonLibF4
 
 	char pad08[0x100];
 	NiTFlags_u64 m_uFlags;  // 0x108
@@ -230,7 +230,7 @@ void BSUtilities::ProcessSelectiveUpdate(NiAVObject* apObject)
 	if ( apObject != nullptr ) {
 		apObject->m_uFlags.Flags = (apObject->m_uFlags.Flags & ~0x10ui64) | 6;
 
-		NiNode* pnode = apObject->GetAsNode();
+		NiNode* pnode = apObject->IsNode();
 		if ( pnode != nullptr ) {
 			for ( unsigned int I = 0; I < pnode->m_kChildren.m_usSize; ++I ) {
 				ProcessSelectiveUpdate(pnode->m_kChildren.m_pBase[I].m_pObject);
@@ -856,7 +856,7 @@ struct NiAVObject {
     virtual void* DeleteThis();
     virtual void* GetRTTI();
     virtual void* v3();
-    virtual void* v4();
+    virtual void* IsNode();
     virtual void* IsSwitchNode();
     virtual void* IsFadeNode();
     virtual void* IsMultiBoundNode();
@@ -885,7 +885,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* apAVObject, 
         if (result == 2) {
             result = 0;
         } else {
-            void* pnode = apAVObject->v4();
+            void* pnode = apAVObject->IsNode();
             if (pnode) {
                 uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
                 if (icount != 0) {

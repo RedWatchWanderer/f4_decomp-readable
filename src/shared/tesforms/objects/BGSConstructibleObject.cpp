@@ -3703,7 +3703,7 @@ namespace ns_init_iCraftingAptitudeComponentPrimary {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -3718,7 +3718,7 @@ int RegisterICraftingAptitudeComponentPrimary() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(iCraftingAptitudeComponentPrimary);
+    SettingT_GameSettingCollection_pCollection->Add(iCraftingAptitudeComponentPrimary);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_iCraftingAptitudeComponentPrimary);
 }
@@ -3729,7 +3729,7 @@ namespace ns_init_iCraftingAptitudeComponentSecondary {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -3744,7 +3744,7 @@ int RegisterICraftingAptitudeComponentSecondary() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(iCraftingAptitudeComponentSecondary);
+    SettingT_GameSettingCollection_pCollection->Add(iCraftingAptitudeComponentSecondary);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_iCraftingAptitudeComponentSecondary);
 }
@@ -3755,7 +3755,7 @@ namespace ns_init_iCraftingAptitudeComponentTertiary {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -3770,7 +3770,7 @@ int RegisterICraftingAptitudeComponentTertiary() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(iCraftingAptitudeComponentTertiary);
+    SettingT_GameSettingCollection_pCollection->Add(iCraftingAptitudeComponentTertiary);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_iCraftingAptitudeComponentTertiary);
 }

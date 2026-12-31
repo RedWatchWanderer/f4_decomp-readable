@@ -470,11 +470,11 @@ public:
     virtual void vf18() const = 0;
     virtual void vf20() const = 0;
     virtual void vf28() const = 0;
-    virtual unsigned GetStylesCount() const = 0;
+    virtual unsigned GetStartingPos() const = 0;
     virtual void vf38() const = 0;
-    virtual int GetPathInfo(ShapePosInfo* pos, float* coord, uint32_t* point) const = 0;
+    virtual int ReadPathInfo(ShapePosInfo* pos, float* coord, uint32_t* point) const = 0;
     virtual void vf48() const = 0;
-    virtual void NextPath(ShapePosInfo* pos) const = 0;
+    virtual void SkipPathData(ShapePosInfo* pos) const = 0;
 };
 
 template <class M>
@@ -486,14 +486,14 @@ void ExpandBoundsToFill(const ShapeDataInterface& shape, const Matrix2x4<float>&
 {
     ShapePosInfo pos;
 
-    pos.styles = shape.GetStylesCount();
+    pos.styles = shape.GetStartingPos();
     pos.f1 = 0; pos.f2 = 0; pos.f3 = 0; pos.f4 = 0; pos.f5 = 0;
     pos.f6 = 0; pos.f7 = 0; pos.f8 = 0; pos.f9 = 0; pos.f10 = 0;
     pos.f11 = 0;
     pos.f12 = real_3f800000;
     pos.f13 = 0;
 
-    while (shape.GetPathInfo(&pos, &pos.coord, &pos.x))
+    while (shape.ReadPathInfo(&pos, &pos.coord, &pos.x))
     {
         bool expand;
         switch (edgesToCheck)
@@ -514,7 +514,7 @@ void ExpandBoundsToFill(const ShapeDataInterface& shape, const Matrix2x4<float>&
         if (expand)
             ExpandBoundsToPath(shape, trans, &pos, &pos.coord, bounds);
         else
-            shape.NextPath(&pos);
+            shape.SkipPathData(&pos);
     }
 }
 
@@ -2475,8 +2475,8 @@ class VertexOutput
 {
 public:
     virtual void unk00();
-    virtual bool addVertices(const VertexFill* apFill, unsigned int auiCount, const void* apData);
-    virtual void unk10();
+    virtual bool BeginOutput(const VertexFill* apFill, unsigned int auiCount, const void* apData);
+    virtual void EndOutput();
     virtual void addTriangles(void* apA, unsigned int auiB, void* apOut, int aiCount);
     virtual void addIndices(void* apA, unsigned int auiB, void* apOut, int aiCount);
 };
@@ -2498,11 +2498,11 @@ bool ShapeMeshProvider::createNullMesh(VertexOutput* pout, unsigned int drawLaye
     vfill.qValue = fd.qValue;
     vfill.unk10 = 0;
     vfill.unk18 = 0;
-    if (!pout->addVertices(&vfill, 1, Scaleform_Render_Matrix2x4_float_Identity))
+    if (!pout->BeginOutput(&vfill, 1, Scaleform_Render_Matrix2x4_float_Identity))
         return false;
     pout->addTriangles(0, 0, &ver, 1);
     pout->addIndices(0, 0, tri, 3);
-    pout->unk10();
+    pout->EndOutput();
     return true;
 }
 }}

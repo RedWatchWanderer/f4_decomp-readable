@@ -298,7 +298,7 @@ struct TESForm {
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void unk190();
-    virtual Inner_1413edf20* unk198();
+    virtual Inner_1413edf20* IsReference();
 };
 
 void* ExtraDataList_GetInstanceData(void* value);
@@ -308,7 +308,7 @@ void GameScript_mem_Form_GetGoldValue(void* apVM, void* auiStackID, TESForm* apS
 {
     void* pactualForm = apSelf;
     void* pdata = 0;
-    Inner_1413edf20* prefr = apSelf->unk198();
+    Inner_1413edf20* prefr = apSelf->IsReference();
     if (prefr != 0) {
         pactualForm = prefr->unkE0;
         pdata = ExtraDataList_GetInstanceData(prefr->unk100);

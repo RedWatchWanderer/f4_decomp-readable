@@ -289,7 +289,7 @@ inline long AtomicDecrement(volatile long* value)
 class NiRefObject {
 public:
     virtual void FUN_slot0();
-    virtual void FUN_Destroy();
+    virtual void DeleteThis();
     volatile long ref;
 };
 
@@ -313,28 +313,28 @@ void CombatBehaviorFlank::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spPath = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
     n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     old = spAimController;
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spAimController = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
     n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     old = spTargetLocationSearch;
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spTargetLocationSearch = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
     n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     old = spTargetLocationSearchResult;
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spTargetLocationSearchResult = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorFlank_LoadGame
@@ -578,7 +578,7 @@ class BGSLoadFormBuffer;
 
 struct NiRefObject {
     virtual void slot0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     unsigned int m_uiRefCount;                 // 0x8
 };
 
@@ -602,7 +602,7 @@ void CombatBehaviorFlankDistant::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (previous != nullptr) {
             unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
             if (newRefCount == 0) {
-                previous->Destroy();
+                previous->DeleteThis();
             }
         }
     }
@@ -616,7 +616,7 @@ void CombatBehaviorFlankDistant::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (previous != nullptr) {
             unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
             if (newRefCount == 0) {
-                previous->Destroy();
+                previous->DeleteThis();
             }
         }
     }
@@ -811,7 +811,7 @@ inline long AtomicDecrement(volatile long* value)
 class NiRefObject {
 public:
     virtual void FUN_slot0();
-    virtual void FUN_Destroy();
+    virtual void DeleteThis();
     volatile long ref;
 };
 
@@ -833,21 +833,21 @@ void CombatBehaviorDistract::CombatBehaviorDistract_LoadGame(void* apLoadGameBuf
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spPath = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
     n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     old = spAimController;
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spAimController = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
     n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     old = spSearchData;
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spSearchData = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
     AITimer_LoadGame(rest, apLoadGameBuffer);
 }
@@ -8412,7 +8412,7 @@ public:
     virtual void Unused28();
     virtual void Unused30();
     virtual void Unused38();
-    virtual bool Validate(CombatNavmeshSearch* search);
+    virtual bool SetupSearch(CombatNavmeshSearch* search);
 
     uint8_t pad8[0x08];
     NiPoint3 pos1;
@@ -8517,7 +8517,7 @@ CombatNavmeshSearchT<
         CombatPathBuilder* apBuilder,
         const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest)
     : CombatNavmeshSearch(apBuilder, arspRequest) {
-    if (!spRequest.pPtr->Validate(this)) {
+    if (!spRequest.pPtr->SetupSearch(this)) {
         eStatus = 2;
     }
     CombatPathingGoalPolicyFlankDistant::Setup(this);
@@ -12115,7 +12115,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -12148,7 +12148,7 @@ LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextFlankingMovement(L
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -14008,7 +14008,7 @@ void CombatBehaviorStalk::CombatBehaviorStalk_dtor()
 // src: reasoned — resource-holder destructor releasing two shared fields (lock dec + virtual release slot 1)
 struct Res141125c00f {
     virtual void slot0() {}
-    virtual void slot1() {}
+    virtual void DeleteThis() {}
     volatile long ref;   // +0x08
 };
 
@@ -14023,12 +14023,12 @@ void CombatPathingGoalPolicyFlank_dtor(Holder141125c00f* self)
     Res141125c00f* r = self->a30;
     if (r) {
         long v = _InterlockedDecrement(&r->ref);
-        if (v == 0) r->slot1();
+        if (v == 0) r->DeleteThis();
     }
     r = self->a28;
     if (r) {
         long v = _InterlockedDecrement(&r->ref);
-        if (v == 0) r->slot1();
+        if (v == 0) r->DeleteThis();
     }
 }
 
@@ -14186,7 +14186,7 @@ namespace ns_CombatPathingGoalPolicyDistract_operator_assign {
 // object destroys itself through its second virtual slot when the count reaches zero.
 struct NiRefObject {
     virtual void Slot0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -14220,7 +14220,7 @@ Record* CombatPathingGoalPolicyDistract_operator_assign(Record* destination, con
         }
         destination->target = next;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount)) == 0) {
-            previous->Destroy();
+            previous->DeleteThis();
         }
     }
     return destination;
@@ -21321,13 +21321,13 @@ struct Handler {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyDistract(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyDistract

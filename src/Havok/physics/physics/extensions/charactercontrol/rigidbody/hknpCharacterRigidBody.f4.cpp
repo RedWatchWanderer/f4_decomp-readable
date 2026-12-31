@@ -1230,7 +1230,7 @@ public:
     virtual ~hknpSolverData();
     virtual void vf08();
     virtual void clear();
-    virtual void addContact(hknpBodyId bodyIdA, hknpBodyId bodyIdB, const hknpPaddedManifold<0>* manifold,
+    virtual void addImmediateContactConstraint(hknpBodyId bodyIdA, hknpBodyId bodyIdB, const hknpPaddedManifold<0>* manifold,
         const hknpMaterial* materialA, const hknpMaterial* materialB, const ContactMaterial* contactMaterial,
         void* userData0, void* userData1);
 };
@@ -1302,7 +1302,7 @@ void hknpCharacterRigidBody::onPostCollideSignal(hknpWorld* world, hknpSolverDat
         manifold.init(point.m_separatingNormal, point.m_position, point.m_separatingNormal(3));
         hknpSolverData::ContactMaterial material;
         material.m_friction = (point.m_contactType == 1) ? 0.0f : 1.0f;
-        collideOut->addContact(m_bodyId, point.m_bodyId, &manifold, &blockingMaterial, &blockingMaterial,
+        collideOut->addImmediateContactConstraint(m_bodyId, point.m_bodyId, &manifold, &blockingMaterial, &blockingMaterial,
             &material, nullptr, nullptr);
     }
 
@@ -1319,7 +1319,7 @@ void hknpCharacterRigidBody::onPostCollideSignal(hknpWorld* world, hknpSolverDat
             manifold.init(point.m_separatingNormal, point.m_position, point.m_separatingNormal.getComponent<3>().getReal());
             hknpSolverData::ContactMaterial material;
             material.m_friction = (point.m_contactType == 1) ? 0.0f : 1.0f;
-            collideOut->addContact(m_bodyId, point.m_bodyId, &manifold, nullptr, nullptr, &material, nullptr, nullptr);
+            collideOut->addImmediateContactConstraint(m_bodyId, point.m_bodyId, &manifold, nullptr, nullptr, &material, nullptr, nullptr);
         }
     }
 }

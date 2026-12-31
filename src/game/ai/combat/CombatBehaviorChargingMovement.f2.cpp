@@ -2022,7 +2022,7 @@ namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyWithdraw_Combat
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetFormID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshTriHandle {
@@ -2035,7 +2035,7 @@ struct BSFastNavmeshTriHandle {
         usTriangle = arHandle.usTriangle;
         return *this;
     }
-    uint32_t GetKey() const { return (pNavmesh->GetFormID() << 16) | usTriangle; }
+    uint32_t GetKey() const { return (pNavmesh->QNavmeshID() << 16) | usTriangle; }
 };
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
@@ -5324,7 +5324,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -5460,7 +5460,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyTun
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -5586,7 +5586,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -5721,7 +5721,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCha
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;

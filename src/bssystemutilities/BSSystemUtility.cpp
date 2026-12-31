@@ -203,14 +203,14 @@ struct BSSystemUtility {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void s5();
+    virtual void DoUpdate();
 };
 
 
 void BSSystemUtility_Update(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->s5();
+    ((BSSystemUtility*)((__int64)(self)))->DoUpdate();
     return;
 }
 }   // namespace ns_BSSystemUtility_Update
@@ -224,14 +224,14 @@ struct BSSystemUtility {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void s6();
+    virtual void DoGetUserSignedIn();
 };
 
 
 void BSSystemUtility_GetUserSignedIn(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->s6();
+    ((BSSystemUtility*)((__int64)(self)))->DoGetUserSignedIn();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetUserSignedIn
@@ -389,14 +389,14 @@ struct BSSystemUtility {
     virtual void s7();
     virtual void s8();
     virtual void s9();
-    virtual void s10();
+    virtual void DoDisplayNoUserWarningDialog();
 };
 
 
 void BSSystemUtility_DisplayNoUserWarningDialog(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSSystemUtility*)((__int64)(self)))->s10();
+    ((BSSystemUtility*)((__int64)(self)))->DoDisplayNoUserWarningDialog();
     return;
 }
 }   // namespace ns_BSSystemUtility_DisplayNoUserWarningDialog

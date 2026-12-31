@@ -979,7 +979,7 @@ public:
     virtual void Actor_v0f6();
     virtual void Actor_v0f7();
     virtual void Actor_v0f8();
-    virtual void StandUp();
+    virtual void InitiateGetUpPackage();
     virtual void PutCreatedPackage(TESPackage* apPackage, bool abTempPackage, bool abCreatedPackage, bool abSomething);
 
     bool IsInSittingSleepingState(bool abCheckGetUp);
@@ -1005,7 +1005,7 @@ void AIProcess::CreateFollowforEscort(Actor* apActor, TESPackage* apEscort)
         if (pTarget != apActor && pTarget && pTarget != pPlayer_2)
         {
             if (apActor->IsInSittingSleepingState(false))
-                apActor->StandUp();
+                apActor->InitiateGetUpPackage();
             TESPackage* pPackage = TESPackage::CreatePackage(PTYPE_FOLLOW);
             pPackage->SetPackType(PTYPE_FOLLOW);
             pPackage->iPackFlags |= 6;
@@ -1116,7 +1116,7 @@ public:
     virtual void LoadPartial() = 0;
     virtual void LoadEdit() = 0;
     virtual void CreateDuplicateForm() = 0;
-    virtual void ProcessPackageUpdate(unsigned int) = 0;
+    virtual void AddChange(unsigned int) = 0;
     char pad0[0x100 - 8];
     ExtraDataList* extraDataList;
 };
@@ -1146,7 +1146,7 @@ void AIProcess::SavePackageToExtraData(Actor* apMob)
     ExtraDataList_SetPackageExtra(apMob->extraDataList, CurrentPackage.package, CurrentPackage.flags, hTarget,
                   (flags >> 1) & 1, flags & 1, (flags >> 5) & 1);
 
-    apMob->ProcessPackageUpdate(0x80000000u);
+    apMob->AddChange(0x80000000u);
 
     ActorPackageData* pinstanceData = CurrentPackage.data;
     if (pinstanceData) {
@@ -2181,7 +2181,7 @@ struct TESPackage {
     virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate();
     virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl(); virtual void GetDesirability();
-    virtual bool AtDestination(Actor*,int,float,bool);
+    virtual bool IsActorAtLocation(Actor*,int,float,bool);
     virtual bool CanUse(Reference*,Actor*,void*,float,bool);
 };
 struct TESForm {
@@ -2280,7 +2280,7 @@ extern void BSSimpleList_ObjectstoAcquire_Remove(PackageNode*,void**,void*,void*
 extern void AIProcess_SetProcedureIndexRunning(AIProcess*,int);
 
 static bool AtDestination(TESPackage* package,Actor* actor) {
-    return package->AtDestination(actor,0,-1.0f,false);
+    return package->IsActorAtLocation(actor,0,-1.0f,false);
 }
 static bool UsesHeading(Reference* target) {
     if (!target) return false;

@@ -1091,7 +1091,7 @@ public:
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void InitLoadGame();
-    virtual void* Get3D();
+    virtual void* IsLight();
     virtual void Revert();
     virtual void InitItemImpl();
     virtual void GetRevertFile();
@@ -1116,13 +1116,13 @@ public:
     virtual void SaveObjectBound();
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
-    virtual void Update3D(bool force);
+    virtual void SetAppCulled(bool force);
 };
 
 // Visitor: refreshes each reference that has 3D; always continues.
 uint32_t AnimationObjects_lambda_9220d0f5_operator_call(void* unused, TESObjectREFR* apChild) {
-    if (apChild && apChild->Get3D()) {
-        apChild->Update3D(true);
+    if (apChild && apChild->IsLight()) {
+        apChild->SetAppCulled(true);
     }
     return BSVisit::Continue;
 }

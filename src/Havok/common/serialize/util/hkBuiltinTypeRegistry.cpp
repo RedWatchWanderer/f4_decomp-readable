@@ -756,7 +756,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkClass_clearAndDeallocate_hkBuiltinTypeRegistry(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -766,7 +766,7 @@ void hkArrayBase_hkClass_clearAndDeallocate_hkBuiltinTypeRegistry(ValueBuffer* b
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1325,7 +1325,7 @@ public:
 class hkDumbRegistry {
 public:
     virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
-    virtual void addType(const hkTypeInfo* info);  // slot 4, 0x20
+    virtual void registerTypeInfo(const hkTypeInfo* info);  // slot 4, 0x20
 };
 
 extern hkTypeInfoRegistry* hkSingleton_hkDefaultClassNameRegistry_s_instance;      // src: reasoned
@@ -1350,7 +1350,7 @@ void hkDefaultBuiltinTypeRegistry::init() {
     hkSingleton_hkDefaultClassNameRegistry_s_instance->registerClassList((const hkClass* const*)hkHavokCurrentClasses_hkHavokDefaultClassRegistry);
     hkDumbRegistry* reg = hkSingleton_hkTypeInfoRegistry_s_instance;
     for (const hkTypeInfo* const* p = hkBuiltinTypeRegistry_StaticLinkedTypeInfos; *p; ++p) {
-        reg->addType(*p);
+        reg->registerTypeInfo(*p);
     }
     hkSingleton_hkVtableClassRegistry_s_instance->registerList(hkBuiltinTypeRegistry_StaticLinkedTypeInfos, hkBuiltinTypeRegistry_StaticLinkedClasses);
 }
@@ -1654,14 +1654,14 @@ struct Receiver
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* item);
+    virtual void registerTypeInfo(void* item);
 };
 
 void hkTypeInfoRegistry_registerList(Receiver* receiver, ItemLink* item)
 {
     void* value = item->value;
     while (value != 0) {
-        receiver->unk20(value);
+        receiver->registerTypeInfo(value);
         item = (ItemLink*)((char*)item + 8);
         value = *(void**)(item + 0);
     }

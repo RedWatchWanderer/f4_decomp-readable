@@ -345,7 +345,7 @@ struct TESForm
     virtual void vt1b0();
     virtual void vt1b8();
     virtual void vt1c0();
-    virtual void vt1c8();
+    virtual void GetFormEditorIDLength();
 
     TESFile* GetFile(int a_index);
     static void AddCompileIndex(unsigned int& a_id, TESFile* a_file);
@@ -383,7 +383,7 @@ void BGSQuestPerkEntry_InitItem(BGSQuestPerkEntry* a_self, TESForm* apOwner)
                                                TESForm_RTTI_Type_Descriptor,
                                                TESQuest_RTTI_Type_Descriptor, 0);
         if (a_self->Data.pQuest == nullptr) {
-            apOwner->vt1c8();
+            apOwner->GetFormEditorIDLength();
         }
     }
 }
@@ -604,7 +604,7 @@ struct TESForm
     virtual void vt1b0();
     virtual void vt1b8();
     virtual void vt1c0();
-    virtual void vt1c8();
+    virtual void GetFormEditorIDLength();
 
     TESFile* GetFile(int a_index);
     static void AddCompileIndex(unsigned int& a_id, TESFile* a_file);
@@ -642,7 +642,7 @@ void BGSAbilityPerkEntry_InitItem(BGSAbilityPerkEntry* a_self, TESForm* apOwner)
                                                TESForm_RTTI_Type_Descriptor,
                                                SpellItem_RTTI_Type_Descriptor, 0);
         if (a_self->ref.item == nullptr) {
-            apOwner->vt1c8();
+            apOwner->GetFormEditorIDLength();
         }
     }
 }
@@ -921,9 +921,9 @@ class BGSEntryPointFunctionData
 public:
     virtual void DeleteThis(uint32_t uiFlags);  // 0x00
     virtual void Unused1();                     // 0x08
-    virtual void Apply(void* pArg);             // 0x10
+    virtual void InitItem(void* pArg);             // 0x10
     virtual void Unused3();                     // 0x18
-    virtual BGSEntryPointFunctionData* Clone(bool bFlag);          // 0x20
+    virtual BGSEntryPointFunctionData* CheckConvert(bool bFlag);          // 0x20
 };
 
 // One per-entry data item.  src: reasoned name
@@ -938,7 +938,7 @@ class BGSEntryPointPerkEntry
 {
 public:
     virtual void Unused0();      // 0x00
-    virtual bool ShouldRun();    // 0x08
+    virtual bool GetFunction();    // 0x08
 
     uint8_t m_auUnk008[0x0a];    // 0x08
     uint8_t m_uiCount;           // 0x12
@@ -957,14 +957,14 @@ void BGSEntryPointPerkEntry_InitItem(BGSEntryPointPerkEntry* pThis, TESForm* apO
         TESCondition_InitItem(&pThis->m_pData[i], apOwner);
     if (pThis->m_pEffect != NULL)
     {
-        BGSEntryPointFunctionData* pconverted = pThis->m_pEffect->Clone(pThis->ShouldRun());
+        BGSEntryPointFunctionData* pconverted = pThis->m_pEffect->CheckConvert(pThis->GetFunction());
         if (pconverted != NULL)
         {
             if (pThis->m_pEffect != NULL)
                 pThis->m_pEffect->DeleteThis(1);
             pThis->m_pEffect = pconverted;
         }
-        pThis->m_pEffect->Apply(apOwner);
+        pThis->m_pEffect->InitItem(apOwner);
     }
 }
 }   // namespace ns_BGSEntryPointPerkEntry_InitItem
@@ -1093,7 +1093,7 @@ public:
     virtual void Unk00();
     virtual void GetType();
     virtual void InitItem();
-    virtual void Apply(Actor* context, void* entry);    // 0x18
+    virtual void ApplyOnAdd(Actor* context, void* entry);    // 0x18
 };
 
 struct ListItem
@@ -1135,7 +1135,7 @@ void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* apActor)
     BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(apActor->list, &item);
     BGSEntryPointFunctionData* pdata = GetEffect();
     if (pdata)
-        pdata->Apply(apActor, this);
+        pdata->ApplyOnAdd(apActor, this);
 }
 }   // namespace ns_BGSEntryPointPerkEntry_ApplyPerkEntry
 
@@ -2221,7 +2221,7 @@ struct CompareItem {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual int unk20();
+    virtual int GetType();
     uint8_t priority;
     uint8_t subPriority;
 };
@@ -2236,12 +2236,12 @@ int BGSPerk_PerkEntryRankSortFunction(CompareItem* apPerkEntry1, CompareItem* ap
         return -1;
     if (apPerkEntry1->subPriority < apPerkEntry2->subPriority)
         return 1;
-    int va = apPerkEntry1->unk20();
-    int vb = apPerkEntry2->unk20();
+    int va = apPerkEntry1->GetType();
+    int vb = apPerkEntry2->GetType();
     if (va < vb)
         return -1;
-    va = apPerkEntry1->unk20();
-    vb = apPerkEntry2->unk20();
+    va = apPerkEntry1->GetType();
+    vb = apPerkEntry2->GetType();
     return va > vb ? 1 : 0;
 }
 
@@ -2646,14 +2646,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSPerk_lambda_750c1e7b_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -2668,14 +2668,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSPerk_lambda_750c1e7b_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -4348,7 +4348,7 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0A();
-    virtual void Attach(void* value);          // 0x58
+    virtual void ApplyPerkEntry(void* value);          // 0x58
 
     uint8_t depth;              // 0x08
 };
@@ -4365,7 +4365,7 @@ struct AttachVisitor
 uint32_t AttachVisitor::ApplyPerkEntryPointsVisitor_operator_call(Node* apPerkEntry)
 {
     if (apPerkEntry && apPerkEntry->depth + 1 == depth && apPerkEntry->GetType() == 2)
-        apPerkEntry->Attach(value);
+        apPerkEntry->ApplyPerkEntry(value);
     return 1;
 }
 

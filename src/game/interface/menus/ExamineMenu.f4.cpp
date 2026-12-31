@@ -452,7 +452,7 @@ public:
     class ICallback {
     public:
         virtual ~ICallback();
-        virtual void Run();
+        virtual void OnAccept();
     };
     // src: PC_PDB_2019 (bound names)
     static bool QLastResult();
@@ -614,7 +614,7 @@ void ExamineMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
     ExamineConfirmMenu_ConfirmDebounce = false;
     if (!justOpened && ExamineConfirmMenu_pConfirmCallback && !GetUI()->GetMenuOpen(InterfaceStrings::QExamineConfirmMenu())) {
         if (ExamineConfirmMenu::QLastResult()) {
-            ExamineConfirmMenu_pConfirmCallback->Run();
+            ExamineConfirmMenu_pConfirmCallback->OnAccept();
         }
         ExamineConfirmMenu::SetConfirmCallback(0);
     }
@@ -4692,7 +4692,7 @@ struct ExamineMenu {
     virtual void GetCurrentObj(); virtual void FindWeaponMods(); virtual void BuildPossibleModList(); virtual void SwitchMod(); virtual void NextItemPart();
     virtual void PreviousItemPart(); virtual void AttachModToPreview(); virtual void GetInitialObjectInstanceExtra(); virtual void GetObjectInstanceExtra(); virtual void GetItemExtraDataList();
     virtual void HighlightWeaponPart(); virtual void ResetHighlight();
-    virtual void vfn150();
+    virtual void CreateModdedInventoryItem();
     uint8_t unk08[0x540];
     void* ModdedInventoryItem_pObject;
 };
@@ -4700,7 +4700,7 @@ struct ExamineMenu {
 // src: PC_PDB_2019 0x140b1c8c0
 void* LocalFn(ExamineMenu* self) {
     if (!self->ModdedInventoryItem_pObject) {
-        self->vfn150();
+        self->CreateModdedInventoryItem();
     }
     void** pp = self->ModdedInventoryItem_pObject ? &self->ModdedInventoryItem_pObject : 0;
     if (pp) {
@@ -8963,7 +8963,7 @@ public:
 	virtual void ShouldInitToFirstMod();
 	virtual void SetDataForConditionCheck();
 	virtual void AddLooseModToModChoiceArray();
-	virtual bool IsKeywordShown(const BGSKeyword* apKeyword);   // 228
+	virtual bool ShouldShowModSlot(const BGSKeyword* apKeyword);   // 228
 
 	char pad008[0x438];
 	BSTArray<NodeKeyword> KeywordNodesA;   // 440
@@ -9007,7 +9007,7 @@ int KeywordNodeClosure::ExamineMenu_lambda_aaf486ae_operator_call(const BGSKeywo
 		char nodeName[260] = "\0";
 		strcpy_s(nodeName, 260, "P-");
 		strcat_s(nodeName, 260, pName);
-		if (pMenu->IsKeywordShown(aKeyword))
+		if (pMenu->ShouldShowModSlot(aKeyword))
 		{
 			BSFixedString kName;
 			NiAVObject* pNode = spRoot->GetObjectByName(*BSFixedString_ctor_char(&kName, nodeName));
@@ -9152,12 +9152,12 @@ public:
     VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
     VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
     VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37)
-    virtual BGSObjectInstanceExtra* VirtualSlot38();   // +0x130: the examined item's instance data
+    virtual BGSObjectInstanceExtra* GetObjectInstanceExtra();   // +0x130: the examined item's instance data
     VSLOT(39)
     VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
     VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57) VSLOT(58) VSLOT(59)
     VSLOT(60) VSLOT(61) VSLOT(62) VSLOT(63) VSLOT(64) VSLOT(65) VSLOT(66) VSLOT(67) VSLOT(68)
-    virtual bool VirtualSlot69(BGSKeyword* apKeyword);   // +0x228
+    virtual bool ShouldShowModSlot(BGSKeyword* apKeyword);   // +0x228
 
     char cPad08[0x40 - 0x08];
     Scaleform::GFx::Movie* uiMovie;   // 40
@@ -9218,7 +9218,7 @@ BSContainer::ForEachResult ExamineSlotLambda::operator()(const BSTTuple<unsigned
     Scaleform::GFx::Value slotName(atuple.second->GetDisplayName());
     obj.SetMember(str_slotName, slotName);
     obj.SetMember(str_enabled, Scaleform::GFx::Value(true));
-    BGSObjectInstanceExtra* pmodextra = pMenu->VirtualSlot38();
+    BGSObjectInstanceExtra* pmodextra = pMenu->GetObjectInstanceExtra();
     if (pmodextra)
     {
         ExamineSlotModLambda kModFunc = { atuple, rpEntry, pMenu, obj, rslotList, bnameFound };
@@ -9229,7 +9229,7 @@ BSContainer::ForEachResult ExamineSlotLambda::operator()(const BSTTuple<unsigned
     }
     if (!pMenu->bFlag5ed && !bnameFound && atuple.second->GetDisplayName() && strlen(atuple.second->GetDisplayName()))
     {
-        obj.SetMember(str_filterFlag, Scaleform::GFx::Value(pMenu->VirtualSlot69(atuple.second) ? 1 : 2));
+        obj.SetMember(str_filterFlag, Scaleform::GFx::Value(pMenu->ShouldShowModSlot(atuple.second) ? 1 : 2));
         obj.SetMember("text", Scaleform::GFx::Value(atuple.second->GetDisplayName()));
         rslotList.PushBack(obj);
     }
@@ -11702,7 +11702,7 @@ public:
   virtual void GetIsValidInventoryItem();
   virtual void GetMenuName();
   virtual void OnSwitchBaseItem();
-  virtual void FillItemData(const uint32_t &index, const InventoryEntry &entry,
+  virtual void PopulateInventoryItemObj(const uint32_t &index, const InventoryEntry &entry,
                             Value &out);
   uint8_t unk08[0x18];
   Value itemNameObj;
@@ -11756,7 +11756,7 @@ int EntryLambda::operator()(const InventoryEntry &arEntry) const {
     Scaleform::GFx::Scaleform_GFx_Movie_CreateObject(menu->movie, &entryObj, 0, 0, 0);
     {
       uint32_t id = listIndex;
-      menu->FillItemData(id, arEntry, entryObj);
+      menu->PopulateInventoryItemObj(id, arEntry, entryObj);
     }
     entryObj.SetMember("enabled", Value(true));
     TESForm *form = apItem->object;
@@ -13291,7 +13291,7 @@ public:
 	virtual void ShouldInitToFirstMod();
 	virtual void SetDataForConditionCheck();
 	virtual void AddLooseModToModChoiceArray();
-	virtual bool IsKeywordShown(const BGSKeyword* apKeyword);   // 228
+	virtual bool ShouldShowModSlot(const BGSKeyword* apKeyword);   // 228
 
 	char pad008[0x438];
 	BSTArray<NodeKeyword> KeywordNodesA;   // 440
@@ -13351,7 +13351,7 @@ struct KeywordNodeClosure
 			char nodeName[260] = "\0";
 			strcpy_s(nodeName, 260, "P-");
 			strcat_s(nodeName, 260, pName);
-			if (pMenu->IsKeywordShown(aKeyword))
+			if (pMenu->ShouldShowModSlot(aKeyword))
 			{
 				BSFixedString kName;
 				NiAVObject* pNode = spRoot->GetObjectByName(*BSFixedString_ctor_char(&kName, nodeName));

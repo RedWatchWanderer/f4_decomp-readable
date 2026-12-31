@@ -239,7 +239,7 @@ struct MemoryHeap
 	virtual void F9();
 	virtual void F10();
 	virtual void F11();
-	virtual void F12(void* apArg);
+	virtual void Free(void* apArg);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -248,7 +248,7 @@ void Scaleform_ConstructorMov_DestructArray_Fence(void* apA, void* apB);
 void Scaleform_ArrayDataBase_dtor_Fence(void** apThis)
 {
 	Scaleform_ConstructorMov_DestructArray_Fence(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
+	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_Fence
 
@@ -268,7 +268,7 @@ struct MemoryHeap
 	virtual void F9();
 	virtual void F10();
 	virtual void F11();
-	virtual void F12(void* apArg);
+	virtual void Free(void* apArg);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -277,7 +277,7 @@ void Scaleform_ConstructorMov_DestructArray_Fence(void* apA, void* apB);
 void Scaleform_ArrayLH_dtor_Fence(void** apThis)
 {
 	Scaleform_ConstructorMov_DestructArray_Fence(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
+	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
 }
 }   // namespace ns_Scaleform_ArrayLH_dtor_Fence
 
@@ -341,7 +341,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* data);
+    virtual void Free(void* data);
 };
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
@@ -410,7 +410,7 @@ void Scaleform_Render_FenceFrame_dtor(FenceFrame* frame)
 
     Scaleform_ConstructorMov_DestructArray_Fence(fences->data, fences->count);
     MemoryHeap* recycler = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
-    return recycler->unk60(fences->data);
+    return recycler->Free(fences->data);
 }
 }   // namespace ns_Scaleform_Render_FenceFrame_dtor
 
@@ -429,7 +429,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 struct NodeA {
@@ -469,19 +469,19 @@ void Scaleform_Render_RenderSync_dtor(RenderSync* object)
     NodeA* nodeA = object->listA;
     while (nodeA != 0) {
         NodeA* next = nodeA->next;
-        Scaleform_Memory_pGlobalHeap->unk60(nodeA);
+        Scaleform_Memory_pGlobalHeap->Free(nodeA);
         nodeA = next;
     }
     NodeB* nodeB = object->listB;
     while (nodeB != 0) {
         NodeB* next = nodeB->next;
-        Scaleform_Memory_pGlobalHeap->unk60(nodeB);
+        Scaleform_Memory_pGlobalHeap->Free(nodeB);
         nodeB = next;
     }
     NodeC* nodeC = object->listC;
     while (nodeC != 0) {
         NodeC* next = nodeC->next;
-        Scaleform_Memory_pGlobalHeap->unk60(nodeC);
+        Scaleform_Memory_pGlobalHeap->Free(nodeC);
         nodeC = next;
     }
     Scaleform_RefCountImplCore_dtor(object);
@@ -541,7 +541,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -551,7 +551,7 @@ void* Scaleform_Render_FenceFrame_scalar_deleting_dtor(void* apThis, unsigned in
 {
 	Scaleform_Render_FenceFrame_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_FenceFrame_scalar_deleting_dtor

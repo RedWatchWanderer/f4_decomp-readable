@@ -1333,7 +1333,7 @@ public:
     virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
     virtual void UnknownVirtual80();  // placeholder: not used here
     // Returns the pathing request of the path (name is a guess; the derived paths return their request's pointer).
-    virtual CombatPathingRequest* GetPathingRequest() = 0;
+    virtual CombatPathingRequest* GetRequest() = 0;
 };
 
 class CombatPathUtilities
@@ -1362,7 +1362,7 @@ CombatBehaviorMoveToLocation::CombatBehaviorMoveToLocation(const NiPoint3& arLoc
 {
     spPath = CombatPathUtilities::CreatePath(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker(), arLocation,
                                              fabs(afRadius), 5);
-    CombatPathingRequest* pRequest = spPath->GetPathingRequest();
+    CombatPathingRequest* pRequest = spPath->GetRequest();
     pRequest->Goal.Location.uiClientData &= ~3;
     pRequest->Goal.Location.uiClientData |= afRadius >= 0.0f ? 1 : 2;
 }
@@ -1799,7 +1799,7 @@ public:
     virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
     virtual void UnknownVirtual80();  // placeholder: not used here
     // Returns the pathing request of the path (name is a guess; the derived paths return their request's pointer).
-    virtual CombatPathingRequest* GetPathingRequest() = 0;
+    virtual CombatPathingRequest* GetRequest() = 0;
 };
 
 class CombatPathUtilities
@@ -1828,7 +1828,7 @@ CombatBehaviorMoveToReference::CombatBehaviorMoveToReference(TESObjectREFR* apRe
 {
     spPath = CombatPathUtilities::CreatePath(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker(), apRef,
                                              fabs(afRadius), 5);
-    CombatPathingRequest* pRequest = spPath->GetPathingRequest();
+    CombatPathingRequest* pRequest = spPath->GetRequest();
     pRequest->Goal.Location.uiClientData &= ~3;
     pRequest->Goal.Location.uiClientData |= afRadius >= 0.0f ? 1 : 2;
 }

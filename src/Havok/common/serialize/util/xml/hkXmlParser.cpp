@@ -638,7 +638,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -663,7 +663,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -742,7 +742,7 @@ public:
     virtual void Method0();
     virtual void Method1();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     unsigned short m_referenceCount;
     unsigned short m_memSizeAndFlags;
@@ -771,7 +771,7 @@ void hkTree_Node_dtor(Node* self) {
                      static_cast<long>(newValue), static_cast<long>(oldValue)) !=
                  static_cast<long>(oldValue));
         if (static_cast<unsigned short>(newValue) == 0)
-            object->DeleteThis();
+            object->deleteThisReferencedObject();
     }
     self->m_value = 0;
 }
@@ -1368,7 +1368,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkXmlParser_Node_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -1378,7 +1378,7 @@ void hkArrayBase_hkXmlParser_Node_clearAndDeallocate(ValueBuffer* buffer, hkMemo
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

@@ -618,7 +618,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
 uint64_t NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
@@ -628,7 +628,7 @@ uint64_t NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
     if (value2 == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(kCloning);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value2)->ProcessClone(kCloning);
     return callResult2;
 }
 
@@ -1171,7 +1171,7 @@ struct NiInterpolator
 {
     virtual void Slot00();
     virtual void DeleteThis();
-    virtual TypeNode* GetType();  // slot 2
+    virtual TypeNode* GetRTTI();  // slot 2
     virtual void Slot03();
     virtual void Slot04();
     virtual void IsSwitchNode();
@@ -1227,7 +1227,7 @@ struct NiInterpolator
     virtual void ResolveDependencies();
     virtual void SetUpDependencies();
     virtual void AlwaysUpdate();
-    virtual void* Lookup();  // slot 58
+    virtual void* IsNiBoolInterpolator();  // slot 58
 };
 
 // src: reasoned name
@@ -1265,14 +1265,14 @@ static bool DerivesFromTable(TypeNode* type)
 
 static Table* AsTable(NiInterpolator* object)
 {
-    bool isTable = DerivesFromTable(object->GetType());
+    bool isTable = DerivesFromTable(object->GetRTTI());
     return isTable ? (Table*)object : nullptr;
 }
 
 // src: reasoned name
 void* NiPSysEmitterCtlr::GetEmitterActiveInterpolator()
 {
-    void* pkBoolInterp = m_spEmitterActiveInterpolator->Lookup();
+    void* pkBoolInterp = m_spEmitterActiveInterpolator->IsNiBoolInterpolator();
     if (pkBoolInterp)
         return pkBoolInterp;
 

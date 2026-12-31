@@ -1266,12 +1266,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_3a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 class DispatchInterface_1f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void BSFlattenedBoneSmartRef_ClearRef(uint64_t self)
@@ -1281,7 +1281,7 @@ void BSFlattenedBoneSmartRef_ClearRef(uint64_t self)
         const uint32_t atomicValue171 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value));
         if (!(atomicValue171 != 0)) {
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(pobj);
-            reinterpret_cast<DispatchInterface_1f*>(pobj)->Invoke();
+            reinterpret_cast<DispatchInterface_1f*>(pobj)->DeleteThis();
         }
         const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self);
         if (!(value341 == 0)) {
@@ -1289,7 +1289,7 @@ void BSFlattenedBoneSmartRef_ClearRef(uint64_t self)
             const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
             if (!(atomicValue491 != 0)) {
                 const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value341);
-                reinterpret_cast<DispatchInterface_3a*>(value341)->Invoke();
+                reinterpret_cast<DispatchInterface_3a*>(value341)->DeleteThis();
             }
         }
     }

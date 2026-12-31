@@ -814,7 +814,7 @@ class BSLight : public NiRefObject
 {
 public:
     virtual void SetLight(NiLight*);
-    virtual bool IsShadowLight() const;
+    virtual bool GetIsShadowLight() const;
     unsigned char prefix[168];
     NiPointer<NiLight> spLight;
     unsigned char properties[177];
@@ -862,7 +862,7 @@ BSLight* ShadowSceneNode::AddQueuedLight(BSLight* apLight)
 {
     MemoryContext context(27);
     BSTArray<NiPointer<BSLight> >* list = &lLightList;
-    if (apLight->IsShadowLight())
+    if (apLight->GetIsShadowLight())
         list = &lShadowLightList;
     else if (apLight->bAmbientLight)
         list = &lAmbientLightList;
@@ -1258,7 +1258,7 @@ public:
     virtual void VFunc60(); virtual void VFunc61(); virtual void VFunc62(); virtual void VFunc63();
     virtual void VFunc64(); virtual void VFunc65(); virtual void UpdateUpwardPass(); virtual void GetMultiBoundRoom();
     virtual void QPointWithin(); virtual void VFunc69();
-    virtual int QIntersects(const NiBound& arBound); // slot 70 (+0x230)
+    virtual int CheckBound(const NiBound& arBound); // slot 70 (+0x230)
 
     unsigned char pad08[0x190];
     BSTArray<BSLight*, BSTArrayHeapAllocator> kLights; // +0x198
@@ -1334,7 +1334,7 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apSSLight)
                 for (auto& spRoom : pPortalGraph->kRooms) {
                     BSMultiBoundRoom* pRoom = spRoom.ptr;
                     if (pRoom) {
-                        if (pRoom->QIntersects(klightbound)) {
+                        if (pRoom->CheckBound(klightbound)) {
                             if (spRoom.ptr->kLights.Find(apSSLight) == -1) {
                                 apSSLight->AddLightToRoomAndPortals(nullptr, spRoom.ptr, false);
                             }

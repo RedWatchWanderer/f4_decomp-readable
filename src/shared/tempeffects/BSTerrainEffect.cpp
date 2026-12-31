@@ -1122,11 +1122,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -1144,9 +1144,9 @@ int BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(NiAVObject* apAVObjec
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = EffectBoneFunctor_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -1172,11 +1172,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -1194,9 +1194,9 @@ int BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(NiAVObject* a
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = InstallPhysHandlerFunctor_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

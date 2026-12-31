@@ -32,7 +32,7 @@ virtual void IsNiTriShape();
 virtual void IsParticlesGeom();
 virtual void IsParticleSystem();
 virtual void IsLinesGeom();
-virtual Material* GetMaterial();};
+virtual Material* IsLight();};
 struct NiInterpolator {
 virtual void slot0();
 virtual void DeleteThis();
@@ -104,7 +104,7 @@ void NiLightColorController::NiLightColorController_Update(NiUpdateData& UpdateD
  else if(NiTimeController_DontDoUpdate(UpdateData.time)&&(!interp||!interp->AlwaysUpdate()))return;
  if(interp){Color kValue;if(interp->Update(time,target,kValue)){
  Color color; color.r=kValue.r;color.g=kValue.g;color.b=kValue.b;color.Clamp();
- if(target){Material* pLight=target->GetMaterial();if(channel&1){pLight->a=color;pLight->b=NiColor_BLACK;}else{pLight->a=NiColor_BLACK;pLight->b=color;}}
+ if(target){Material* pLight=target->IsLight();if(channel&1){pLight->a=color;pLight->b=NiColor_BLACK;}else{pLight->a=NiColor_BLACK;pLight->b=color;}}
  }}
 }
 

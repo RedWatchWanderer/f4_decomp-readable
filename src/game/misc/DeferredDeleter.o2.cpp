@@ -791,7 +791,7 @@ void Unknown::BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify(const Unkno
 namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem {
 struct KeyHandler
 {
-    virtual bool Handle(uint32_t& key, void* argument);
+    virtual bool ProcessItemImpl(uint32_t& key, void* argument);
 
     uint8_t unknown008[0x78];
     uint8_t table;
@@ -805,7 +805,7 @@ int ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem(KeyHandler* han
     uint32_t topItem = 0;
     int eretVal = 2;
     if (QueueWithOverflow_Pop_BSPointerHandle_2048(&handler->table, topItem))
-        eretVal = handler->Handle(topItem, aItem) ? 0 : 1;
+        eretVal = handler->ProcessItemImpl(topItem, aItem) ? 0 : 1;
     return eretVal;
 }
 }   // namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem
@@ -944,7 +944,7 @@ extern "C" void QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(OverflowQue
 class ReferenceHandleProcessPolicy
 {
 public:
-    virtual bool Process(const BSPointerHandle& arIn, BSPointerHandle& arOut);
+    virtual bool ProcessItemImpl(const BSPointerHandle& arIn, BSPointerHandle& arOut);
     uint8_t pad08[0x78];
 };
 
@@ -977,7 +977,7 @@ bool CleanupQueue::ProcessNextItem()
 
     if (QueueWithOverflow_Pop_BSPointerHandle_2048(&kInputQueue, kInHandle))
     {
-        eResult = rProcess.Process(kInHandle, topItem) ? kSuccess : kFailure;
+        eResult = rProcess.ProcessItemImpl(kInHandle, topItem) ? kSuccess : kFailure;
         if (eResult == kSuccess)
         {
             QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(&rPost, topItem);

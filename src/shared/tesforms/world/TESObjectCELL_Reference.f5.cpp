@@ -670,7 +670,7 @@ public:
     virtual void vslot52();
     virtual void vslot53();
     virtual void vslot54();
-    virtual bool VSlot55() const; // +0x2a8 (slot 0x55)
+    virtual bool GetFullLODRef() const; // +0x2a8 (slot 0x55)
     virtual void vslot56();
     virtual void vslot57();
     virtual void vslot58();
@@ -767,7 +767,7 @@ public:
     virtual void vslotb3();
     virtual void vslotb4();
     virtual void vslotb5();
-    virtual void* VSlotB6(); // +0x5b0 (slot 0xb6)
+    virtual void* IsProjectile(); // +0x5b0 (slot 0xb6)
 
     bool IsDecalRef() const;
     bool GetVisibleDistant() const;
@@ -1116,7 +1116,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
         {
             if (apRef->GetVisibleDistant())
                 bshow = tes->IsCoordInLoadedArea(apRef->Location);
-            if (BGSLargeRefData::IsLargeRef(apRef) && !apRef->VSlot55())
+            if (BGSLargeRefData::IsLargeRef(apRef) && !apRef->GetFullLODRef())
                 bshow = bshow && BGSLargeRefData::ShouldAttachLargeRef(apRef);
         }
 
@@ -1288,7 +1288,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
     }
     else
     {
-        if (apRef->VSlotB6())
+        if (apRef->IsProjectile())
         {
             spattach = GetChildNode(kCellNode_4);
         }
@@ -1437,7 +1437,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                 BSFadeNode* pFade = pRef3D->IsFadeNode();
                 if (pFade)
                 {
-                    if (apRef->VSlot55())
+                    if (apRef->GetFullLODRef())
                         pFade->cLodLevel = 10;
                     bool bFlag = GetFormFlag13();
                     ConfigureFadeNodeRange(*pFade, bFlag ? TESObjectCELL_fSkyCellRefProcessDistanceMult_uValue_str : static_cast<float>(uGridsToLoad_uValue_str), bFlag);

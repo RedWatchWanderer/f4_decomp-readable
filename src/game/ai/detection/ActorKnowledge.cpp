@@ -94,7 +94,7 @@ public:
     virtual void DeleteThis();                          // 0x08
     virtual void DetectionUpdated();                          // 0x10
     virtual void DetectionListenerAdded();                          // 0x18
-    virtual void OnRemoved(void* pOwner);          // 0x20
+    virtual void DetectionListenerRemoved(void* pOwner);          // 0x20
 };
 
 // The pointer array (BSTArray layout).  src: reasoned name
@@ -154,7 +154,7 @@ void ActorKnowledge::RemoveDetectionListener(DetectionListener* apListener)
         }
         if (uiIndex != 0xFFFFFFFF)
         {
-            apListener->OnRemoved(this);
+            apListener->DetectionListenerRemoved(this);
             BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint(pArray, uiIndex, 1);
         }
         if (kLock.m_pLock != NULL)
@@ -243,7 +243,7 @@ namespace ns_ActorKnowledge_SetDetectionState {
 // the reference count follows it. Releasing the last reference disposes it.
 struct DetectionState {
     virtual void Unk0() = 0;
-    virtual void Dispose() = 0;
+    virtual void DeleteThis() = 0;
 
     volatile long refCount;
 };
@@ -272,7 +272,7 @@ void ActorKnowledge::SetDetectionState(DetectionState* apState)
         spDetectionState = apState;
         if (oldValue) {
             if (_InterlockedDecrement(&oldValue->refCount) == 0) {
-                oldValue->Dispose();
+                oldValue->DeleteThis();
             }
         }
     }

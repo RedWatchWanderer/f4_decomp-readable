@@ -3253,7 +3253,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3263,7 +3263,7 @@ void* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_scalar_deleting_dtor(void* a
 {
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_scalar_deleting_dtor
@@ -3383,7 +3383,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3393,7 +3393,7 @@ void* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_scalar_deleting_
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_scalar_deleting_dtor
@@ -3528,7 +3528,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3538,7 +3538,7 @@ void* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_scalar_deletin
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_scalar_deleting_dtor
@@ -3660,7 +3660,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3670,7 +3670,7 @@ void* Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_scalar_deleting_dtor(void* apT
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_scalar_deleting_dtor
@@ -3859,7 +3859,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3869,7 +3869,7 @@ void* Scaleform_GFx_AS3_Classes_fl_ui_Mouse_scalar_deleting_dtor(void* apThis, u
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_scalar_deleting_dtor
@@ -4093,7 +4093,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4103,7 +4103,7 @@ void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_scalar_deleting_dtor(v
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_scalar_deleting_dtor

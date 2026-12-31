@@ -460,7 +460,7 @@ struct RobotModMenu {
     virtual void vtableSlot60();
     virtual void vtableSlot61();
     // vtable offset 0x1f0 (slot index 62).
-    virtual void refreshMenuState();
+    virtual void UpdateModSlotList();
 };
 
 bool BuildABot_QModPreviewQueued(RobotModMenu* menu);
@@ -475,7 +475,7 @@ void RobotModMenu_UpdateModChoiceList(RobotModMenu* menu)
     {
         if (BuildABot_bModSlotListDirty)
         {
-            menu->refreshMenuState();
+            menu->UpdateModSlotList();
             BuildABot_bModSlotListDirty = 0;
         }
         RobotModMenu_SetCurrentModTreeNode(menu);
@@ -999,7 +999,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual void* vf140();
+    virtual void* Get3D();
 };
 
 struct Object2
@@ -1144,7 +1144,7 @@ struct Object2
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual Object3* vf140();
+    virtual Object3* Get3D();
 };
 
 struct Object3
@@ -1191,16 +1191,16 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
     if (BuildABot_pCurrentModNode != 0)
     {
         Object2* value3 = (Object2*)sprobot;
-        void* result3 = sprobot->vf140();
+        void* result3 = sprobot->Get3D();
         if (result3 != 0)
         {
-            Object3* result4 = value3->vf140();
+            Object3* result4 = value3->Get3D();
             if ((((uint8_t)(result4->m108 >> 37) & 1)) != 0)
             {
                 WorkbenchMenuBase_UpdateMenu(apThis);
                 if (apThis->bBotInitialized == 0)
                 {
-                    Object3* result6 = value3->vf140();
+                    Object3* result6 = value3->Get3D();
                     result6->m118 = 0x3f800000;
                 }
             }
@@ -1508,7 +1508,7 @@ public:
     virtual void* CacheShaderFXQuadsForRenderer_Impl(); virtual void* TransferCachedShaderFXQuadsForRenderer(); virtual void* SetViewportRect(); virtual void* AppendShaderFXInfos();
     virtual void* OnHideMenu(); virtual void* UpdateMenu(); virtual void* BuildCanceled(); virtual void* BuildConfirmed();
     virtual void* GetWorkbenchHasInventory(); virtual void* QCurrentModChoiceData(); virtual void* ShowBuildFailureMessage(); virtual void* TryCreate();
-    virtual void* GetInventoryEntryEquipState(); virtual void* ShowCurrent3D(); virtual TESForm* getExtra();
+    virtual void* GetInventoryEntryEquipState(); virtual void* ShowCurrent3D(); virtual TESForm* GetCurrentObj();
 };
 
 class SecondObject {
@@ -1572,7 +1572,7 @@ struct Lambda {
 ForEachResult Lambda::operator()(BGSMod::Attachment::Mod* apForm) const
 {
     ExtraDataList* extra = this->second->object->m_extra;
-    TESForm* form = this->first->object->getExtra();
+    TESForm* form = this->first->object->GetCurrentObj();
     bool canBeUsedOnForm = apForm->CanBeUsedOnForm(form, *extra);
     TESObjectMISC* loose = apForm->GetLooseMod();
     int ok = loose == this->mod->value
@@ -1831,7 +1831,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetName();  // slot 0x3A
+    virtual const char* GetFormEditorID();  // slot 0x3A
 };
 
 class BoundObject;
@@ -2022,7 +2022,7 @@ static inline void AddEntry(BoundEntryArray* list, BoundObject* bound, BGSKeywor
 // list and hash map once, and remembers the first source used.
 uint32_t RobotModMenu_lambda_fcd8abc5_operator_call(BindContext* context, BGSKeyword* object)
 {
-    const char* name = object->GetName();
+    const char* name = object->GetFormEditorID();
     const char* suffix = name;
     const char* cursor = name;
     for (int c = *cursor++; c; c = *cursor++)
@@ -2521,7 +2521,7 @@ struct RobotModMenu {
     virtual void s66();
     virtual void s67();
     virtual void s68();
-    virtual unsigned char s69(__int64);
+    virtual unsigned char ShouldShowModSlot(__int64);
 };
 
 __int64 BGSKeyword_GetDisplayName(__int64);
@@ -2653,7 +2653,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     v1119 = (__int64)(*(__int64*)((char*)(v1006)));
     v1120 = (__int64)(v1008);
     v1121 = (__int64)(*(__int64*)((char*)(v1119)));
-    v1126 = (unsigned char)((RobotModMenu*)(v1119))->s69((__int64)(v1120));
+    v1126 = (unsigned char)((RobotModMenu*)(v1119))->ShouldShowModSlot((__int64)(v1120));
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
     *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)3);
     v1135 = (unsigned char)(-v1126);
@@ -5085,7 +5085,7 @@ struct TBO_InstanceData {
     virtual void* GetBlockBashData();
     virtual void* DeleteBlockBashData();
     virtual void* CreateBlockBashData();
-    virtual void* GetTarget();
+    virtual void* GetEnchantmentArray();
 };
 
 
@@ -5103,7 +5103,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_8dff298f(TESForm* apForm,
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* pencharray = apData->GetTarget();
+            void* pencharray = apData->GetEnchantmentArray();
             if (pencharray) {
                 BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8dff298f(pencharray, arFunc);
             }

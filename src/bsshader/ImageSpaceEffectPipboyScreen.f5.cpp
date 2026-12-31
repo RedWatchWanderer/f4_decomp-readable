@@ -14,7 +14,7 @@ class StaticObjectRegistry
 {
 public:
     virtual ~StaticObjectRegistry();
-    virtual void Register(void* object);
+    virtual void Add(void* object);
 };
 
 extern StaticObjectRegistry* SettingT_INISettingCollection_pCollection;
@@ -31,7 +31,7 @@ void InitINISetting_fPAEffectColorR_Pipboy()
     uint32_t savedContext = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(fPAEffectColorR);
+    SettingT_INISettingCollection_pCollection->Add(fPAEffectColorR);
     etMemContextS = savedContext;
     atexit_atonexit(DestroyINISetting_fPAEffectColorR_Pipboy);
 }

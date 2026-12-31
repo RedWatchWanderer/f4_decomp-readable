@@ -659,7 +659,7 @@ class IDEvent
 public:
     virtual void Slot0();
     virtual void HasIDCode();
-    virtual const BSFixedString* GetUserEvent() const;
+    virtual const BSFixedString* QUserEvent() const;
 
     unsigned int device;            // 0x08
     unsigned int _DeviceID;             // 0x0C
@@ -733,7 +733,7 @@ void ScreenshotHandler::HandleEvent(const ButtonEvent* apEvent)
             atexit(atexit_UserEvents_QScreenshot_ScreenshotStr);
         }
 
-        bScreenshotQueued = apEvent->GetUserEvent()->pData == UserEvents_QScreenshot_ScreenshotStr.pData;
+        bScreenshotQueued = apEvent->QUserEvent()->pData == UserEvents_QScreenshot_ScreenshotStr.pData;
     }
     const_cast<ButtonEvent*>(apEvent)->eHandled = 2;
 }

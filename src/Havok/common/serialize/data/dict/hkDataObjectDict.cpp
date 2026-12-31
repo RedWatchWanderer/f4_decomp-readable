@@ -2192,7 +2192,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -2214,7 +2214,7 @@ void BufferStub::hkArray_hkDataClassDict_hkContainerHeapAllocator_dtor()
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -2233,7 +2233,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -2255,7 +2255,7 @@ void BufferStub::hkArray_hkDataObjectDict_hkContainerHeapAllocator_dtor()
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -2274,7 +2274,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerTempAllocator_s_alloc;
@@ -2296,7 +2296,7 @@ void BufferStub::hkArray_hkDataObjectImpl_hkContainerTempAllocator_dtor()
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -2340,7 +2340,7 @@ struct hkMemoryAllocator
     virtual void* Allocate(uint32_t bytes);
     virtual void Reset();
     virtual void Trim();
-    virtual void Release(void* memory, uint32_t bytes);
+    virtual void bufFree(void* memory, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2357,7 +2357,7 @@ struct ScratchArray
 inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
 {
     hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-    allocator->Release(buffer, bytes);
+    allocator->bufFree(buffer, bytes);
 }
 
 void ScratchArray::hkArray_dtor_hkSerializeMultiMap_hkDataClassDict()
@@ -2766,7 +2766,7 @@ struct hkMemoryAllocator
     virtual void* Allocate(uint32_t bytes);
     virtual void Reset();
     virtual void Trim();
-    virtual void Release(void* memory, uint32_t bytes);
+    virtual void bufFree(void* memory, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2786,7 +2786,7 @@ struct Cinfo
 inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
 {
     hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-    allocator->Release(buffer, bytes);
+    allocator->bufFree(buffer, bytes);
 }
 
 void Cinfo::hkDataClass_Cinfo_dtor()
@@ -3006,7 +3006,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, uint32_t count);     // 0x20
+    virtual void bufFree(void* p, uint32_t count);     // 0x20
 };
 
 struct hkDataWorldHolder
@@ -3024,7 +3024,7 @@ struct hkArrayBase
     {
         m_size = 0;
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            alloc.Free(m_data, getCapacity() * sizeof(T));
+            alloc.bufFree(m_data, getCapacity() * sizeof(T));
         m_data = 0;
         m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
     }
@@ -3167,7 +3167,7 @@ public:
     virtual void* blockAlloc(int numBytes);
     virtual void Function02();
     virtual void Function03();
-    virtual void blockFree(void* p, int numBytes) throw();
+    virtual void bufFree(void* p, int numBytes) throw();
 };
 
 // Owner of the data objects; holds their allocator.
@@ -3189,7 +3189,7 @@ struct hkArray
     {
         m_size = 0;
         if (m_capacityAndFlags >= 0)
-            allocator->blockFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+            allocator->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
         m_data = 0;
         m_capacityAndFlags = (int)0x80000000;
     }
@@ -3238,7 +3238,7 @@ public:
     virtual void* BlockAllocate(int size);
     virtual void BlockFree(void* memory, int size);
     virtual void* BufferAllocate(int& size);
-    virtual void BufferFree(void* memory, int size);
+    virtual void bufFree(void* memory, int size);
 };
 
 struct hkDataWorldDict
@@ -3260,7 +3260,7 @@ struct HavokIndexArray
         const int32_t capacity = capacityAndFlags;
         count = 0;
         if (capacity >= 0)
-            heap->BufferFree(entries, (capacity & 0x3fffffff) * 4);
+            heap->bufFree(entries, (capacity & 0x3fffffff) * 4);
         entries = 0;
         capacityAndFlags = INT_MIN;
     }
@@ -5391,7 +5391,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -5403,7 +5403,7 @@ struct Array {
 void Array::hkArrayBase_hkDataClassDict_Enum_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5445,7 +5445,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -5457,7 +5457,7 @@ struct Array {
 void Array::hkArrayBase_hkDataClassDict_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5471,7 +5471,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -5483,7 +5483,7 @@ struct Array {
 void Array::hkArrayBase_hkDataObjectDict_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5497,7 +5497,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -5509,7 +5509,7 @@ struct Array {
 void Array::hkArrayBase_hkDataObjectImpl_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5523,7 +5523,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Item* data;
@@ -5535,7 +5535,7 @@ struct Array {
 void Array::hkArrayBase_hkDataClassDict_Enum_Item_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Item));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Item));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5565,7 +5565,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     MemberData* data;
@@ -5577,7 +5577,7 @@ struct Array {
 void Array::hkArrayBase_StructArrayImplementation_MemberData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(MemberData));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(MemberData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5591,7 +5591,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     MemberData* data;
@@ -5603,7 +5603,7 @@ struct Array {
 void Array::hkArrayBase_hkDataObjectDict_MemberData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(MemberData));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(MemberData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5617,7 +5617,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     MemberInfo* data;
@@ -5629,7 +5629,7 @@ struct Array {
 void Array::hkArrayBase_hkDataClassDict_MemberInfo_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(MemberInfo));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(MemberInfo));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5694,7 +5694,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     hkDataClass_MemberInfo* data;
@@ -5706,7 +5706,7 @@ struct Array {
 void Array::hkArrayBase_hkDataClass_MemberInfo_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkDataClass_MemberInfo));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(hkDataClass_MemberInfo));
     data = 0;
     capacity = 0x80000000;
 }
@@ -5720,7 +5720,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -5732,7 +5732,7 @@ struct Array {
 void Array::hkArrayBase_int64_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -10311,7 +10311,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerTempAllocator_s_alloc;
@@ -10333,7 +10333,7 @@ void BufferStub::hkArray_hkDataArrayImpl_hkContainerTempAllocator_clearAndDeallo
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -10352,7 +10352,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -10374,7 +10374,7 @@ void BufferStub::hkArray_hkDataClassDict_hkContainerHeapAllocator_clearAndDeallo
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -10393,7 +10393,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -10415,7 +10415,7 @@ void BufferStub::hkArray_hkDataObjectDict_hkContainerHeapAllocator_clearAndDeall
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -10434,7 +10434,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerTempAllocator_s_alloc;
@@ -10456,7 +10456,7 @@ void BufferStub::hkArray_hkDataObjectImpl_hkContainerTempAllocator_clearAndDeall
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;

@@ -412,7 +412,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* ptr);
+    virtual void Free(void* ptr);
 };
 
 struct ButtonDef {
@@ -435,7 +435,7 @@ void Scaleform_ArrayDataBase_dtor_ButtonRecord(void* obj);
 void Scaleform_GFx_ButtonDef_dtor(ButtonDef* obj)
 {
     obj->vtable = &Scaleform_GFx_ButtonDef_vftable;
-    Scaleform_Memory_pGlobalHeap->unk60(obj->pScale9Grid);
+    Scaleform_Memory_pGlobalHeap->Free(obj->pScale9Grid);
 
     uint64_t count = obj->ButtonActions_Data_Size;
     void** items = obj->ButtonActions_Data_Data;
@@ -448,7 +448,7 @@ void Scaleform_GFx_ButtonDef_dtor(ButtonDef* obj)
         end--;
     }
 
-    Scaleform_Memory_pGlobalHeap->unk60(obj->ButtonActions_Data_Data);
+    Scaleform_Memory_pGlobalHeap->Free(obj->ButtonActions_Data_Data);
     Scaleform_ArrayDataBase_dtor_ButtonRecord(&obj->unk20);
     obj->vtable = &Scaleform_GFx_Resource_vftable;
 }
@@ -487,7 +487,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -497,7 +497,7 @@ void* Scaleform_GFx_ButtonDef_scalar_deleting_dtor(void* apThis, unsigned int au
 {
 	Scaleform_GFx_ButtonDef_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_ButtonDef_scalar_deleting_dtor

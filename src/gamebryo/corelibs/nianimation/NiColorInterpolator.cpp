@@ -429,7 +429,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface141c1f260_2a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint32_t NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
@@ -440,7 +440,7 @@ uint32_t NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue331 != 0)) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface141c1f260_2a*>(value131)->Invoke();
+            reinterpret_cast<DispatchInterface141c1f260_2a*>(value131)->DeleteThis();
         }
     }
     const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
@@ -668,7 +668,7 @@ namespace ns_NiColorInterpolator_dtor {
 // A ref-counted object whose second virtual slot runs when the count hits zero.
 struct NiColorData {
     virtual void reserveSlot() {}
-    virtual void onReleased() {}
+    virtual void DeleteThis() {}
     volatile long refCount;  // offset 8: vptr(8) then refCount(8)
 };
 
@@ -684,7 +684,7 @@ void NiColorInterpolator_dtor(NiColorInterpolator* self)
 {
     NiColorData* ref = self->m_spColorData;
     if (ref != nullptr && _InterlockedDecrement(&ref->refCount) == 0) {
-        ref->onReleased();
+        ref->DeleteThis();
     }
     NiKeyBasedInterpolator_dtor(self);
 }

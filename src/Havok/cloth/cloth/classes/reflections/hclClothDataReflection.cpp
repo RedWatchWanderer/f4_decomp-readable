@@ -268,7 +268,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -282,7 +282,7 @@ void Array::hkArrayBase_hclBufferDefinition_clearAndDeallocate(hkMemoryAllocator
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -296,7 +296,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -308,7 +308,7 @@ struct Array {
 void Array::hkArrayBase_hclClothState_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -324,7 +324,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -338,7 +338,7 @@ void Array::hkArrayBase_hclOperator_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -352,7 +352,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -364,7 +364,7 @@ struct Array {
 void Array::hkArrayBase_hclSimClothData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -378,7 +378,7 @@ struct MemoryHeap
     virtual void* Allocate(size_t size, uint32_t alignment);
     virtual void* Reallocate(void* block, size_t size, uint32_t alignment);
     virtual void ContainsBlockImpl();
-    virtual void Deallocate(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 // A dynamic array of pointers whose block comes from a caller-supplied heap. The top bit of the
@@ -397,7 +397,7 @@ void HeapPointerArray::hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(
 {
     size = 0;
     if (capacity >= 0) {
-        heap->Deallocate(data, static_cast<uint32_t>(capacity & 0x3fffffff) * 8u);
+        heap->bufFree(data, static_cast<uint32_t>(capacity & 0x3fffffff) * 8u);
     }
     data = 0;
     capacity = static_cast<int32_t>(0x80000000);
@@ -437,7 +437,7 @@ public:
 	virtual void blockAlloc() = 0;
 	virtual void blockFree() = 0;
 	virtual void bufAlloc() = 0;
-	virtual void BufFree(void* a_ptr, int32_t a_numBytes) = 0;  // 0x20
+	virtual void bufFree(void* a_ptr, int32_t a_numBytes) = 0;  // 0x20
 };
 
 extern uint64_t hkContainerHeapAllocator_s_alloc;
@@ -460,7 +460,7 @@ void hkArray8::hkArray_hclClothState_hkContainerHeapAllocator_clearAndDeallocate
 {
 	size = 0;
 	if (capacityAndFlags >= 0)
-		reinterpret_cast<hkContainerHeapAllocator*>(&hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacityAndFlags & 0x3FFFFFFF) * sizeof(Element8));
+		reinterpret_cast<hkContainerHeapAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3FFFFFFF) * sizeof(Element8));
 	data = 0;
 	capacityAndFlags = 0x80000000;
 }

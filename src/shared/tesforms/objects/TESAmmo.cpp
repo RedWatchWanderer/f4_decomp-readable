@@ -207,7 +207,7 @@ struct Blk {
 struct LocalCb {
     virtual void s0() {}
     virtual void s1() {}
-    virtual void invoke() {}
+    virtual void InitializeDataComponent() {}
 };
 
 struct Self {
@@ -220,7 +220,7 @@ void TESAmmo_InitializeData(Self* self)
     self->b5.f28 = nullptr;
     self->b5.f30 = nullptr;
     BGSLocalizedString_SetString(&self->b5.f38, 0);
-    ((LocalCb*)((char*)self + 0x180))->invoke();
+    ((LocalCb*)((char*)self + 0x180))->InitializeDataComponent();
 }
 
 // @f4 0x14030ca60  shared/tesforms/objects/TESAmmo.cpp:122
@@ -590,7 +590,7 @@ public:
     virtual void v3a();
     virtual void v3b();
     virtual void v3c();
-    virtual void Detach(NiAVObject* object);
+    virtual void DetachChild(NiAVObject* object);
 };
 
 class NiAVObject {
@@ -672,7 +672,7 @@ void ModelLoader::TESAmmo_Clone3D(ActorBase* base, NiAVObject** root) {
     if ((flags & 4) && *root) {
         NiAVObject* pchild = (*root)->GetObjectByName(base && ExtraDataList_GetCount(base->race) != 1 ? FixedStrings_strAmmoSingle : FixedStrings_strAmmoMultiple);
         if (pchild && pchild != *root) {
-            pchild->controller->Detach(pchild);
+            pchild->controller->DetachChild(pchild);
             NiAVObject* object = *root;
             bhkUtilFunctions_RecalcPhysicsSystem_NiAVObject_1(&object);
         }

@@ -174,7 +174,7 @@ public:
   virtual void CalculatePathLocation();
   virtual void v13();
   virtual void v14();
-  virtual void SetSpeeds(float, float);
+  virtual void SetAccelerationDecelerationMult(float, float);
   virtual void GetPathRequest();
   virtual CombatPathData *GetData();
   static float CalculateSpeed(Actor *apActor, SPEED aeSpeed, DIRECTION aeDirection);
@@ -458,7 +458,7 @@ void CombatBehaviorEvadeThreat::Enter() {
                     NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath,
                                   reinterpret_cast<CombatTargetLocation *>(CombatPathUtilities::CreateStraightPath(
                                       attacker, evadeLocationArray[iBest], CombatPath_DEFAULT_RADIUS, 5)));
-                    spPath->SetSpeeds(fCombatEvadeAccelerationMult_uValue_str, fCombatEvadeDecelerationMult_uValue_str);
+                    spPath->SetAccelerationDecelerationMult(fCombatEvadeAccelerationMult_uValue_str, fCombatEvadeDecelerationMult_uValue_str);
                     spPath->SetSpeed(CombatPath::GetNormalizedSpeed(CombatPath::SPEED_5));
                     spPath->Start();
                   } else if (evadeAnimationArray[iBest].Execute()) {

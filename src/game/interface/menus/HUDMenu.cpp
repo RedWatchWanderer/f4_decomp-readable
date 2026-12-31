@@ -2206,7 +2206,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetVisible(bool visible);
+    virtual void SetAppCulled(bool visible);
 };
 
 struct Holder;
@@ -2243,11 +2243,11 @@ void PowerArmorGeometry::PowerArmorGeometry_HidePowerArmorGeometry()
     {
         bPrevIsFirstPerson = 0;
         if (widget110)
-            widget110->SetVisible(true);
+            widget110->SetAppCulled(true);
         if (widget118)
-            widget118->SetVisible(true);
+            widget118->SetAppCulled(true);
         if (widget168)
-            widget168->SetVisible(true);
+            widget168->SetAppCulled(true);
         ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(TESImageSpaceModifier_GetPowerArmorHudRain());
         Object* a = QPowerArmorRenderer();
         void* r = Interface3D_Renderer_GetByName(a);
@@ -15017,7 +15017,7 @@ extern __declspec(thread) int etMemContextS;
 // The INIPrefSettingCollection singleton; slot 1 adds a setting.
 struct SettingCollection {
     virtual void Slot0();
-    virtual void AddSetting(Setting* setting);
+    virtual void Add(Setting* setting);
 };
 extern SettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern Setting iHUDColorB;
@@ -15036,7 +15036,7 @@ void init_iHUDColorB()
     int savedContext = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->AddSetting(&iHUDColorB);
+    SettingT_INIPrefSettingCollection_pCollection->Add(&iHUDColorB);
     etMemContextS = savedContext;
     atexit_atonexit(atexit_iHUDColorB);
 }
@@ -15050,7 +15050,7 @@ extern __declspec(thread) int etMemContextS;
 // The INIPrefSettingCollection singleton; slot 1 adds a setting.
 struct SettingCollection {
     virtual void Slot0();
-    virtual void AddSetting(Setting* setting);
+    virtual void Add(Setting* setting);
 };
 extern SettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern Setting iHUDColorG;
@@ -15069,7 +15069,7 @@ void init_iHUDColorG()
     int savedContext = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->AddSetting(&iHUDColorG);
+    SettingT_INIPrefSettingCollection_pCollection->Add(&iHUDColorG);
     etMemContextS = savedContext;
     atexit_atonexit(atexit_iHUDColorG);
 }
@@ -15083,7 +15083,7 @@ extern __declspec(thread) int etMemContextS;
 // The INIPrefSettingCollection singleton; slot 1 adds a setting.
 struct SettingCollection {
     virtual void Slot0();
-    virtual void AddSetting(Setting* setting);
+    virtual void Add(Setting* setting);
 };
 extern SettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern Setting iHUDColorR;
@@ -15102,7 +15102,7 @@ void init_iHUDColorR()
     int savedContext = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->AddSetting(&iHUDColorR);
+    SettingT_INIPrefSettingCollection_pCollection->Add(&iHUDColorR);
     etMemContextS = savedContext;
     atexit_atonexit(atexit_iHUDColorR);
 }

@@ -826,7 +826,7 @@ public:
     virtual void RestoreTechnique();
     virtual void SetupMaterial(const BSShaderMaterial* apMaterial);
     virtual void RestoreMaterial();
-    virtual void SetupExtraData(const void* apData);
+    virtual void SetupMaterialSecondary(const void* apData);
 };
 
 class BSRenderPass
@@ -879,7 +879,7 @@ bool BSBatchRenderer::RenderPassImmediately(BSRenderPass* apRenderpass, unsigned
             if (pprop->GetExtraDataSize()) {
                 NiExtraData* pData = pprop->GetExtraDataAt(0);
                 if (pData && pData->pData) {
-                    pshader->SetupExtraData(pData->pData);
+                    pshader->SetupMaterialSecondary(pData->pData);
                 }
             }
         }
@@ -1148,7 +1148,7 @@ struct BSShader {
     virtual void v0();
     virtual void DeleteThis();
     virtual bool Accept(uint32_t id);
-    virtual void Release(uint32_t id);
+    virtual void RestoreTechnique(uint32_t id);
 };
 
 extern BSShader* BSBatchRenderer_pLastShader;
@@ -1160,7 +1160,7 @@ void BSGraphics_Renderer_PopDebugMarker(void* p) throw();
 
 void BSBatchRenderer_BeginPass(uint32_t auiPass, BSShader* apShader) {
     if (BSBatchRenderer_pLastShader)
-        BSBatchRenderer_pLastShader->Release(BSBatchRenderer_uiLastPass);
+        BSBatchRenderer_pLastShader->RestoreTechnique(BSBatchRenderer_uiLastPass);
     if (BSBatchRenderer_bPIXEventStarted)
         BSGraphics_Renderer_PopDebugMarker(BSGraphics_gRenderer);
     BSBatchRenderer_pLastShader = 0;
@@ -1489,7 +1489,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();
     virtual void SetupTechnique();
-    virtual void Finish(uint32_t result);
+    virtual void RestoreTechnique(uint32_t result);
 };
 
 extern BSShader* BSBatchRenderer_pLastShader;
@@ -1507,7 +1507,7 @@ uint32_t BSBatchRenderer_RenderPassImpl(BSBatchRenderer* unused, BSRenderPass* a
         }
     }
     if (BSBatchRenderer_pLastShader) {
-        BSBatchRenderer_pLastShader->Finish(BSBatchRenderer_uiLastPass);
+        BSBatchRenderer_pLastShader->RestoreTechnique(BSBatchRenderer_uiLastPass);
     }
     if (BSBatchRenderer_bPIXEventStarted) {
         BSGraphics_Renderer_PopDebugMarker(&BSGraphics_gRenderer);
@@ -4410,7 +4410,7 @@ public:
     virtual void SetupMaterial();
     virtual void RestoreMaterial();
     virtual void SetupMaterialSecondary();
-    virtual void Accept(BSRenderPass* owner);  // slot 7
+    virtual void SetupGeometry(BSRenderPass* owner);  // slot 7
 };
 
 struct BSRenderPass
@@ -4430,6 +4430,6 @@ void BSBatchRenderer_ShaderSetup_bool(BSRenderPass* apRenderPass, BSShader* apSh
 {
     if (apShader != BSSkyShader_pInstance && abAlphaPass)
         BSShader_SetupGeometryAlphaBlending(apShader, BSRenderPass_GetAlphaProperty(apRenderPass), apRenderPass->pShaderProperty);
-    apShader->Accept(apRenderPass);
+    apShader->SetupGeometry(apRenderPass);
 }
 }   // namespace ns_BSBatchRenderer_ShaderSetup_bool

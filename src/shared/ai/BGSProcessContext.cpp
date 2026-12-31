@@ -129,7 +129,7 @@ public:
     virtual void InitExecState();
     virtual void InitActorLocation();
     virtual void InitActorAnimPose();
-    virtual void Visit(BGSProcessContext* item);   // slot 12
+    virtual void Process(BGSProcessContext* item);   // slot 12
 };
 
 class BGSVisitProceduresProcess
@@ -145,7 +145,7 @@ void BGSVisitProceduresProcess::BGSVisitProceduresProcess_Visit(IProcedure* apPr
 {
     if (arContext.rParams->info->IsActive())
         active = true;
-    apProcedure->Visit(&arContext);
+    apProcedure->Process(&arContext);
     if (arContext.rParams->stop)
         active = false;
 }
@@ -203,7 +203,7 @@ struct IProcedure {
     virtual void ValidateExecState();
     virtual void CreateExecState();
     virtual void InitExecState();
-    virtual void Process(Ctx** ctx, BGSVisitProceduresInitActorLocation* visitor);
+    virtual void InitActorLocation(Ctx** ctx, BGSVisitProceduresInitActorLocation* visitor);
 };
 
 struct BGSVisitProceduresInitActorLocation {
@@ -215,7 +215,7 @@ struct BGSVisitProceduresInitActorLocation {
 
 void BGSVisitProceduresInitActorLocation::BGSVisitProceduresInitActorLocation_Visit(IProcedure* apProcedure, Ctx** arContext) {
     if (!bLocationFound) {
-        apProcedure->Process(arContext, this);
+        apProcedure->InitActorLocation(arContext, this);
         if (bLocationFound)
             (*arContext)->flag = 0;
     }
@@ -342,12 +342,12 @@ public:
 	virtual void V8();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11(unsigned __int64);
+	virtual void InitActorAnimPose(unsigned __int64);
 };
 
 void BGSVisitProceduresInitActorAnimPose_Visit(void*, Arg1* apProcedure, unsigned __int64 arContext)
 {
-	apProcedure->V11(arContext);
+	apProcedure->InitActorAnimPose(arContext);
 }
 
 // @f4 0x140717010  shared/ai/BGSProcessContext.cpp:162
@@ -536,12 +536,12 @@ public:
     virtual void ReservedSlot21() = 0;
     virtual void ReservedSlot22() = 0;
     virtual void ReservedSlot23() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetSandbox() = 0;
 };
 
 uint64_t BGSVisitProceduresGetSandboxExecState_Visit(uint64_t self, uint64_t apProcedure, uint64_t arContext)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apProcedure)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apProcedure)->GetSandbox();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }

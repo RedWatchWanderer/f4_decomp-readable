@@ -8,7 +8,7 @@ class Setting;
 class INISettingCollectionView {
 public:
     virtual ~INISettingCollectionView();
-    virtual void InsertSetting(Setting* setting);  // slot 1
+    virtual void Add(Setting* setting);  // slot 1
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // this thread's current allocation context
@@ -27,7 +27,7 @@ void InitINISetting_fWorkshopShaderSolidBurstAmount_Workshop()
     const uint32_t savedContext = etMemContextS;
     etMemContextS = 99;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->InsertSetting(&fWorkshopShaderSolidBurstAmount);
+    SettingT_INISettingCollection_pCollection->Add(&fWorkshopShaderSolidBurstAmount);
     etMemContextS = savedContext;
     atexit_atonexit(atexit_fWorkshopShaderSolidBurstAmount);
 }

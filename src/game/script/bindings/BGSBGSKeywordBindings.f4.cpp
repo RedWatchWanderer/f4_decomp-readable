@@ -198,7 +198,7 @@ public:
     virtual void Slot170();
     virtual void Slot178();
     virtual void Slot180();
-    virtual void ReturnLatentResult(unsigned int auiStackID, Variable& arResult);
+    virtual void ReturnFromLatent(unsigned int auiStackID, Variable& arResult);
     virtual void Slot190();
     virtual void Slot198();
     virtual void Slot1A0();
@@ -239,7 +239,7 @@ bool latentMem_Keyword_SendStoryEventAndWait(BSScript::IVirtualMachine* apVM, un
         {
             BSScript::Variable kResult((BSScript::TypeInfo(BSScript::TypeInfo::kBool)));
             kResult.SetBool(false);
-            apVM->ReturnLatentResult(auiStackID, kResult);
+            apVM->ReturnFromLatent(auiStackID, kResult);
         }
     }
     else
@@ -309,7 +309,7 @@ struct LocalVM {
     virtual void Pad16() = 0; virtual void Pad17() = 0; virtual void Pad18() = 0; virtual void Pad19() = 0;
     virtual void Pad20() = 0; virtual void Pad21() = 0; virtual void Pad22() = 0; virtual void Pad23() = 0;
     virtual void Pad24() = 0; virtual void Pad25() = 0; virtual void Pad26() = 0;
-    virtual void RegisterFunction(NativeFn* fn) = 0;
+    virtual void BindNativeMethod(NativeFn* fn) = 0;
     virtual void Pad28() = 0;
     virtual void SetFunctionFlag(const char* clsName, const char* fnName, bool flag) = 0;
 };
@@ -331,7 +331,7 @@ void BindBGSKeywordToScript(VMHolder* holder) {
     } else {
         obj0 = 0;
     }
-    holder->vm->RegisterFunction(obj0);
+    holder->vm->BindNativeMethod(obj0);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -341,7 +341,7 @@ void BindBGSKeywordToScript(VMHolder* holder) {
     } else {
         obj1 = 0;
     }
-    holder->vm->RegisterFunction(obj1);
+    holder->vm->BindNativeMethod(obj1);
 }
 
 // @f4 0x1413a8920  bsscript/bsscriptnativefunctionimpl.inl:56

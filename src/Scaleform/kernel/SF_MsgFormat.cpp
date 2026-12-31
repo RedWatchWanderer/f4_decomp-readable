@@ -3222,7 +3222,7 @@ public:
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(char* data);
+    virtual void Free(char* data);
 };
 
 struct StringBuffer
@@ -3242,7 +3242,7 @@ void Scaleform_ArrayDataBase_dtor_MsgFormat(StringBuffer* const object)
 {
     char* data = object->pData;
     if (data != 0)
-        Scaleform_Memory_pGlobalHeap->unknown060(data);
+        Scaleform_Memory_pGlobalHeap->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_MsgFormat
 
@@ -3265,7 +3265,7 @@ public:
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(char* data);
+    virtual void Free(char* data);
 };
 
 struct StringBuffer
@@ -3285,7 +3285,7 @@ void Scaleform_ArrayPOD_dtor(StringBuffer* const object)
 {
     char* data = object->pData;
     if (data != 0)
-        Scaleform_Memory_pGlobalHeap->unknown060(data);
+        Scaleform_Memory_pGlobalHeap->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayPOD_dtor
 
@@ -3318,7 +3318,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Entry* buffer) = 0;
+    virtual void Free(Entry* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3334,7 +3334,7 @@ void Scaleform_Hash_dtor_int(Object* object)
                 object->buffer[i].unknown010 = -2;
         }
         if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -3369,7 +3369,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Entry* buffer) = 0;
+    virtual void Free(Entry* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3385,7 +3385,7 @@ void Scaleform_HashSet_dtor_int(Object* object)
                 object->buffer[i].unknown010 = -2;
         }
         if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -3420,7 +3420,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Entry* buffer) = 0;
+    virtual void Free(Entry* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3436,7 +3436,7 @@ void Scaleform_HashSetBase_dtor_StringDataPtr(Object* object)
                 object->buffer[i].unknown010 = -2;
         }
         if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -3491,7 +3491,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Element* buffer) = 0;
+    virtual void Free(Element* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3508,7 +3508,7 @@ void Scaleform_SwitchFormatter_dtor(SwitchFormatter* object)
                 object->StringSet[i].unknown010 = -2;
         }
         if (object->StringSet != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->StringSet);
+            Scaleform_Memory_pGlobalHeap->Free(object->StringSet);
         object->StringSet = NULL;
         object->unknown000 = Scaleform_FmtResource_vftable;
     }
@@ -6981,7 +6981,7 @@ class ResourceProvider
 {
 public:
     virtual void v0();
-    virtual Formatter* CreateFormatter(const FormatterArgs& args);
+    virtual Formatter* MakeFormatter(const FormatterArgs& args);
 };
 
 class MsgFormat
@@ -7009,7 +7009,7 @@ void ResourceFormatter::Parse(const StringDataPtr& str)
     if (pMsgFormat->pProvider)
     {
         FormatterArgs args = { pMsgFormat, &token, &Value };
-        pf = pMsgFormat->pProvider->CreateFormatter(args);
+        pf = pMsgFormat->pProvider->MakeFormatter(args);
     }
     impl_param_str = str.GetTrimLeft(token.Size + 1);
     if (pf)

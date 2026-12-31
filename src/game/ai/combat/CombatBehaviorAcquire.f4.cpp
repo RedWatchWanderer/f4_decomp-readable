@@ -2662,7 +2662,7 @@ public:
     virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
     virtual void UnknownVirtual80();  // placeholder: not used here
     // Returns the pathing request of the path (name is a guess; the derived paths return their request's pointer).
-    virtual CombatPathingRequest* GetPathingRequest() = 0;
+    virtual CombatPathingRequest* GetRequest() = 0;
 };
 
 class CombatPathUtilities
@@ -2724,7 +2724,7 @@ void CombatBehaviorAcquireItem::Enter()
         float fMult = fCombatAcquireItemReachMult.uValue.f;
         float fRadius = spattacker.pPointer->GetRadius() + fItem + Actor_GetForwardLength(spattacker.pPointer) * fMult;
         spPath = CombatPathUtilities::CreatePath(spattacker.pPointer, spref, fRadius, 0x100005);
-        CombatPathingRequest* pRequest = spPath->GetPathingRequest();
+        CombatPathingRequest* pRequest = spPath->GetRequest();
         pRequest->Goal.Location.uiClientData &= ~1;
         pRequest->Goal.Location.uiClientData |= 2;
         spPath->Start();

@@ -466,7 +466,7 @@ struct Renderer
 struct NiRefObject
 {
     virtual void unk0();
-    virtual void unk8();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -487,7 +487,7 @@ void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D)
             _InterlockedIncrement((long*)&apRoot3D->m_uiRefCount);
         m80 = (NiRefObject*)apRoot3D;
         if (value2 != 0 && _InterlockedDecrement((long*)&value2->m_uiRefCount) == 0)
-            value2->unk8();
+            value2->DeleteThis();
     }
     Flag tmp = Flag();
     BSVisit_TraverseScenegraphNodes_lambda_e1396b87(apRoot3D, &tmp);
@@ -3809,7 +3809,7 @@ public:
     virtual void Unk2A();
     virtual void Unk2B();
     virtual void Unk2C();
-    virtual void Toggle(bool enable);  // slot 0x2d
+    virtual void SetAppCulled(bool enable);  // slot 0x2d
 };
 
 // src: reasoned name. A visitor that switches each object off and stops after the first.
@@ -3820,7 +3820,7 @@ struct DisableObjectVisitor {
 // Calls the object's slot 0x2d virtual with false and stops the walk (0).
 uint32_t DisableObjectVisitor::Interface3DRenderer_lambda_4866592b_operator_call(SlotObject45* object) const
 {
-    object->Toggle(false);
+    object->SetAppCulled(false);
     return 0;
 }
 
@@ -3873,13 +3873,13 @@ public:
     virtual void Unk2A();
     virtual void Unk2B();
     virtual void Unk2C();
-    virtual void Call(uint32_t value);  // 2D (reasoned name)
+    virtual void SetAppCulled(uint32_t value);  // 2D (reasoned name)
 };
 
 // src: reasoned name. Calls virtual slot 45 with 0 and returns 0.
 uint32_t Interface3DRenderer_lambda_4866592b_helper_func_cdecl(Slot45Target* target)
 {
-    target->Call(0);
+    target->SetAppCulled(0);
     return 0;
 }
 
@@ -5583,7 +5583,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(void*);
+	virtual void SetViewport(void*);
 };
 
 void Scaleform_GFx_Movie_SetViewport(Movie* apThis, int bufw, int bufh, int left, int top, int w, int h, unsigned int flags)
@@ -5600,7 +5600,7 @@ void Scaleform_GFx_Movie_SetViewport(Movie* apThis, int bufw, int bufh, int left
 	desc.u2c = 0x3f800000;
 	desc.u20 = 0;
 	desc.u18 = 0;
-	apThis->V12(&desc);
+	apThis->SetViewport(&desc);
 }
 }   // namespace ns_Scaleform_GFx_Movie_SetViewport
 
@@ -5705,7 +5705,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -5717,7 +5717,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

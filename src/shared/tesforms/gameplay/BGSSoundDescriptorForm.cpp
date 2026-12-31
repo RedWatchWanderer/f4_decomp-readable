@@ -120,7 +120,7 @@ public:
     virtual void DoGetMultiResolves();
     virtual void InitItem();
     virtual void Load();
-    virtual unsigned int GetType() const;
+    virtual unsigned int DoGetType() const;
 };
 
 template <class T>
@@ -192,7 +192,7 @@ void BGSSoundDescriptorForm::ClearData()
 {
     if (pImpl)
     {
-        const unsigned int uiType = pImpl->GetType();
+        const unsigned int uiType = pImpl->DoGetType();
         BGSSoundDescriptor* pObject = pImpl;
         const SoundDescriptorFactory::Entry* pEntry = BSTSingletonImplicit<SoundDescriptorFactory>::QInstance().Find(uiType);
         if (pEntry)
@@ -518,7 +518,7 @@ public:
     virtual void Unk004();
     virtual void Unk005();
     virtual void Unk006();
-    virtual void Unk007();    virtual float GetValue(); // 0x40
+    virtual void Unk007();    virtual float DoGetMaxAudibleDistance(); // 0x40
 };
 
 // Reasoned: the value of the source at 0x28, or 0.
@@ -533,7 +533,7 @@ struct BGSSoundDescriptorForm_GetMaxAudibleDistance_Owner
 float BGSSoundDescriptorForm_GetMaxAudibleDistance_Owner::BGSSoundDescriptorForm_GetMaxAudibleDistance() const
 {
     if (source)
-        return source->GetValue();
+        return source->DoGetMaxAudibleDistance();
     return 0.0f;
 }
 
@@ -550,7 +550,7 @@ struct BGSSoundDescriptor {
     virtual void Load();
     virtual void DoGetType();
     virtual void DoGetMaxAudibleDistance();
-    virtual bool Check() = 0;  // vtable +0x48
+    virtual bool DoGetIsLoop() = 0;  // vtable +0x48
 };
 
 // An object with an optional part at +0x28.  src: reasoned name
@@ -564,7 +564,7 @@ struct BGSSoundDescriptorForm {
 // True when there is a part and it says yes.
 bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_GetIsLoop() const
 {
-    return part && part->Check();
+    return part && part->DoGetIsLoop();
 }
 }   // namespace ns_BGSSoundDescriptorForm_GetIsLoop
 
@@ -710,7 +710,7 @@ struct TESFileArray {
     virtual void DoResolve();
     virtual void DoMultiResolve();
     virtual void DoAudibilityTest();
-    virtual bool Check() = 0;  // vtable +0x20
+    virtual bool DoGetMultiResolves() = 0;  // vtable +0x20
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -724,7 +724,7 @@ struct BGSSoundDescriptorForm {
 // True when there is a part and it says yes.
 bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_DoGetMultiResolves() const
 {
-    return part && part->Check();
+    return part && part->DoGetMultiResolves();
 }
 }   // namespace ns_BGSSoundDescriptorForm_DoGetMultiResolves
 
@@ -1388,14 +1388,14 @@ struct BGSSoundDescriptor {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void s9();
+    virtual void DoGetIsLoop();
 };
 
 
 void BGSSoundDescriptor_GetIsLoop(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BGSSoundDescriptor*)((__int64)(self)))->s9();
+    ((BGSSoundDescriptor*)((__int64)(self)))->DoGetIsLoop();
     return;
 }
 }   // namespace ns_BGSSoundDescriptor_GetIsLoop
@@ -1411,14 +1411,14 @@ struct BGSSoundDescriptor {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void s8();
+    virtual void DoGetMaxAudibleDistance();
 };
 
 
 void BGSSoundDescriptor_GetMaxAudibleDistance(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BGSSoundDescriptor*)((__int64)(self)))->s8();
+    ((BGSSoundDescriptor*)((__int64)(self)))->DoGetMaxAudibleDistance();
     return;
 }
 }   // namespace ns_BGSSoundDescriptor_GetMaxAudibleDistance
@@ -1430,14 +1430,14 @@ struct BSISoundDescriptor {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void s4();
+    virtual void DoGetMultiResolves();
 };
 
 
 void BSISoundDescriptor_GetMultiResolves(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundDescriptor*)((__int64)(self)))->s4();
+    ((BSISoundDescriptor*)((__int64)(self)))->DoGetMultiResolves();
     return;
 }
 }   // namespace ns_BSISoundDescriptor_GetMultiResolves
@@ -1493,14 +1493,14 @@ struct BGSSoundDescriptor {
     virtual void s4();
     virtual void s5();
     virtual void s6();
-    virtual void s7();
+    virtual void DoGetType();
 };
 
 
 void BGSSoundDescriptor_GetType(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BGSSoundDescriptor*)((__int64)(self)))->s7();
+    ((BGSSoundDescriptor*)((__int64)(self)))->DoGetType();
     return;
 }
 }   // namespace ns_BGSSoundDescriptor_GetType

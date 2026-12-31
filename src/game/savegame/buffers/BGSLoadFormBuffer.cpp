@@ -176,7 +176,7 @@ public:
     virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete();
     virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform();
     virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void V50();
-    virtual TESObjectREFR* AsReference();  // 198
+    virtual TESObjectREFR* IsReference();  // 198
 
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
@@ -214,7 +214,7 @@ public:
 TESObjectREFR* BGSLoadFormData::GetReference()
 {
     TESForm* pform = GetForm();
-    return pform ? pform->AsReference() : 0;
+    return pform ? pform->IsReference() : 0;
 }
 }   // namespace ns_BGSLoadFormData_GetReference
 
@@ -232,7 +232,7 @@ public:
     virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete(); virtual void SetAltered();
     virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
     virtual void IsMagicItem(); virtual void IsWater(); virtual void V50();
-    virtual TESForm* GetFormRef();
+    virtual TESForm* IsReference();
 
     unsigned char unk08[0x12];
     unsigned char formType;
@@ -265,7 +265,7 @@ Actor* BGSLoadFormData::GetActor()
     }
     TESForm* f = 0;
     if (pForm) {
-        f = pForm->GetFormRef();
+        f = pForm->IsReference();
     }
     if (!f) {
         return 0;

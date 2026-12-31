@@ -6200,7 +6200,7 @@ typedef BSPointerHandle<Actor> ActorPtrHandle;
 class NiRefObject {
 public:
     virtual void ReleaseRef() throw();
-    virtual void DecRef() throw();
+    virtual void DeleteThis() throw();
     volatile long m_uiRefCount;
 };
 
@@ -6220,7 +6220,7 @@ static inline void releaseActor(Actor* p) throw() {
         NiRefObject* rc = (NiRefObject*)((char*)p + 0x20);
         long old = _InterlockedExchangeAdd(&rc->m_uiRefCount, -1);
         if (((old - 1) & 0x3ff) == 0)
-            rc->DecRef();
+            rc->DeleteThis();
     }
 }
 
@@ -6331,7 +6331,7 @@ public:
     virtual void a184(); virtual void a185(); virtual void a186(); virtual void a187();
     virtual void a188(); virtual void a189(); virtual void a190(); virtual void a191();
 
-    virtual bool Check(int auiFlags) const;   // slot 0xc0
+    virtual bool IsDead(int auiFlags) const;   // slot 0xc0
 
     uint8_t m_pad008[8];
     uint32_t m_uFlags10;                       // +0x10
@@ -6350,7 +6350,7 @@ bool CombatGroup::IsTargetValid(Actor* apTarget) const
     if (apTarget && (apTarget->m_uFlags130 & 0x1e0000) != 0x60000)
     {
         uint32_t f = apTarget->m_uFlags10;
-        if (!((uint8_t)(f >> 0xb) & 1) && !((uint8_t)(f >> 5) & 1) && !apTarget->Check(0))
+        if (!((uint8_t)(f >> 0xb) & 1) && !((uint8_t)(f >> 5) & 1) && !apTarget->IsDead(0))
             return true;
     }
 

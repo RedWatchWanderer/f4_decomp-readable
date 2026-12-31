@@ -379,7 +379,7 @@ bool NiBoolInterpolator_IsBoolValueSupported(const NiBoolInterpolator*)
 class DispatchInterface_2a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void NiBoolInterpolator_SetPoseValue(uint64_t self, uint8_t bPoseValue)
@@ -395,7 +395,7 @@ void NiBoolInterpolator_SetPoseValue(uint64_t self, uint8_t bPoseValue)
         *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
         return;
     }
-    reinterpret_cast<DispatchInterface_2a*>(value1)->Invoke();
+    reinterpret_cast<DispatchInterface_2a*>(value1)->DeleteThis();
     *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
     return;
 }

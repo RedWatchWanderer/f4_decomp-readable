@@ -5,7 +5,7 @@
 namespace ns_init_fMinDistToJogC {
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -23,7 +23,7 @@ int init_fMinDistToJogC() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&fMinDistToJogC);
+    SettingT_INISettingCollection_pCollection->Add(&fMinDistToJogC);
     etMemContextS = prev;
     return atexit_atonexit(atexit_fMinDistToJogC);
 }
@@ -33,7 +33,7 @@ int init_fMinDistToJogC() {
 namespace ns_init_fRangingRetainCurrentWaypointTimeoutSC {
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -51,7 +51,7 @@ int init_fRangingRetainCurrentWaypointTimeoutSC() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(&fRangingRetainCurrentWaypointTimeoutSC);
+    SettingT_GameSettingCollection_pCollection->Add(&fRangingRetainCurrentWaypointTimeoutSC);
     etMemContextS = prev;
     return atexit_atonexit(atexit_fRangingRetainCurrentWaypointTimeoutSC);
 }

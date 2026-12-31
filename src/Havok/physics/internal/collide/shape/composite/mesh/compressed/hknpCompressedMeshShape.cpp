@@ -2198,13 +2198,13 @@ struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
-    virtual void* unk18(uint32_t* size);
+    virtual void* bufAlloc(uint32_t* size);
 };
 
 void* hkMemoryAllocator_bufAlloc_VertexMap(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
     uint32_t n = *reqNumInOut << 3;
-    void* p = allocator->unk18(&n);
+    void* p = allocator->bufAlloc(&n);
     *reqNumInOut = (int)n / 8;
     return p;
 }
@@ -11261,7 +11261,7 @@ struct hknpCompressedMeshShapeCinfo {
     virtual void F1() {}
     virtual void F2() {}
     virtual void F3() {}
-    virtual void GetTri(int idx, int* outVerts) = 0;
+    virtual void getIndices(int idx, int* outVerts) = 0;
 };
 
 struct GeometryProvider {
@@ -11279,7 +11279,7 @@ int hkcdStaticMeshTree_Quad_index(const EdgeKey* key, const MeshData* provider, 
         case 0: {
             int verts[4];
             int k = (int)(key->a.edge + 1) % 3;
-            provider->holder->m_cInfo->GetTri((int)key->a.tri, verts);
+            provider->holder->m_cInfo->getIndices((int)key->a.tri, verts);
             verts[0] = provider->vertMap[verts[0]];
             verts[1] = provider->vertMap[verts[1]];
             verts[2] = provider->vertMap[verts[2]];
@@ -11288,7 +11288,7 @@ int hkcdStaticMeshTree_Quad_index(const EdgeKey* key, const MeshData* provider, 
         case 1: {
             int verts[4];
             int k = (int)(key->a.edge + 2) % 3;
-            provider->holder->m_cInfo->GetTri((int)key->a.tri, verts);
+            provider->holder->m_cInfo->getIndices((int)key->a.tri, verts);
             verts[0] = provider->vertMap[verts[0]];
             verts[1] = provider->vertMap[verts[1]];
             verts[2] = provider->vertMap[verts[2]];
@@ -11297,7 +11297,7 @@ int hkcdStaticMeshTree_Quad_index(const EdgeKey* key, const MeshData* provider, 
         case 2: {
             int verts[4];
             int k = (int)(key->b.edge + 1) % 3;
-            provider->holder->m_cInfo->GetTri((int)key->b.tri, verts);
+            provider->holder->m_cInfo->getIndices((int)key->b.tri, verts);
             verts[0] = provider->vertMap[verts[0]];
             verts[1] = provider->vertMap[verts[1]];
             verts[2] = provider->vertMap[verts[2]];
@@ -11306,7 +11306,7 @@ int hkcdStaticMeshTree_Quad_index(const EdgeKey* key, const MeshData* provider, 
         case 3: {
             int verts[4];
             int k = (int)(key->b.edge + 2) % 3;
-            provider->holder->m_cInfo->GetTri((int)key->b.tri, verts);
+            provider->holder->m_cInfo->getIndices((int)key->b.tri, verts);
             verts[0] = provider->vertMap[verts[0]];
             verts[1] = provider->vertMap[verts[1]];
             verts[2] = provider->vertMap[verts[2]];
@@ -51008,7 +51008,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -51022,7 +51022,7 @@ void hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4_dtor(ValueBuffer* 
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -51040,7 +51040,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -51059,7 +51059,7 @@ void hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis5_dtor(Buffer* buffe
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 5;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -51115,7 +51115,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -51134,7 +51134,7 @@ void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage5_dtor(Buffer* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 5;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -51412,7 +51412,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -51431,7 +51431,7 @@ void hkArray_hkcdStaticTree_Codec3Axis5_hkContainerHeapAllocator_dtor(Buffer* bu
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 5;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -51563,7 +51563,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -51583,7 +51583,7 @@ void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_dtor(Buffer* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -51934,7 +51934,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -51953,7 +51953,7 @@ void hkArray_dtor_SubTree(RecordBuffer* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 24;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -51971,7 +51971,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -51992,7 +51992,7 @@ void hkArray_dtor_VertexMap(PointerArray* array)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -52416,7 +52416,7 @@ struct hkMemoryAllocator {
     virtual void f1() {}
     virtual void f2() {}
     virtual void f3() {}
-    virtual void Free(void* ptr, int size) {}
+    virtual void bufFree(void* ptr, int size) {}
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
@@ -52430,7 +52430,7 @@ struct hkArray {
     void clearAndDeallocate() {
         size = 0;
         if (capacityAndFlags >= 0) {
-            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
         }
         data = 0;
         capacityAndFlags = (int32_t)0x80000000;
@@ -52502,7 +52502,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -52521,7 +52521,7 @@ void hkcdStaticTree_DynamicStorage5_dtor(DynamicStorage5* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 5;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -52668,7 +52668,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -52690,7 +52690,7 @@ void hknpCompressedMeshShapeInternals_KeyMask_dtor(KeyMask* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_filter_m_data, bytes);
+        allocator->bufFree(buffer->m_filter_m_data, bytes);
     }
     buffer->m_filter_m_data = 0;
     buffer->m_filter_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -52708,7 +52708,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -52731,7 +52731,7 @@ void hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_dtor(Primi
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 16;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->Deallocate(buffer->m_vertices_m_data, bytes);
+        allocator->bufFree(buffer->m_vertices_m_data, bytes);
     }
     buffer->m_vertices_m_data = 0;
     buffer->m_vertices_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -53726,7 +53726,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -53771,7 +53771,7 @@ PrimitiveCache* hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 16;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_vertices_m_data, bytes);
+        allocator->bufFree(buffer->m_vertices_m_data, bytes);
     }
     buffer->m_vertices_m_data = 0;
     buffer->m_vertices_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -53937,7 +53937,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 
@@ -53961,7 +53961,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 		pData[i].~T();
 	m_size = 0;
 	if (m_capacityAndFlags >= 0)
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
 }
@@ -54124,7 +54124,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 struct Object2 {
@@ -54140,7 +54140,7 @@ void hkArrayBase_hkcdStaticTree_Codec3Axis5_clearAndDeallocate(Object2* buffer, 
     if (count >= 0)
     {
         uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 5;
-        alloc->unk20(buffer->data, numBytes);
+        alloc->bufFree(buffer->data, numBytes);
     }
     int32_t* countSlot = &buffer->count;
     *countSlot = static_cast<int32_t>(0x80000000u);
@@ -54187,7 +54187,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_InternalEdgeSortingStruct_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -54197,7 +54197,7 @@ void hkArrayBase_InternalEdgeSortingStruct_clearAndDeallocate(ValueBuffer* buffe
     if (count >= 0)
     {
         uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, numBytes);
+        alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -54213,7 +54213,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -54225,7 +54225,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 12u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 12u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
@@ -54240,7 +54240,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 struct Object2 {
@@ -54256,7 +54256,7 @@ void hkArrayBase_hkcdSimdTree_Node_clearAndDeallocate(Object2* buffer, hkMemoryA
     if (count >= 0)
     {
         uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
-        alloc->unk20(buffer->data, numBytes);
+        alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

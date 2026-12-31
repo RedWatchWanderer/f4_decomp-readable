@@ -61,14 +61,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int TESConditionFunctions_lambda_2fbf3144_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -83,14 +83,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1382,7 +1382,7 @@ struct TESForm {
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool Test();
+    virtual bool IsBoundObject();
 };
 
 struct CheckIfItemIsEquippedFunctor {
@@ -1411,7 +1411,7 @@ void BGSListForm::ForEachInList(CheckIfItemIsEquippedFunctor* arFunc)
     TESForm** last = end();
     for (; it != last; ++it) {
         TESForm* e = *it;
-        if (e->Test() && TESObjectREFR_WearingObject(arFunc->rRef, e, 0)) {
+        if (e->IsBoundObject() && TESObjectREFR_WearingObject(arFunc->rRef, e, 0)) {
             arFunc->fReturn = 1.0f;
             break;
         }
@@ -1806,7 +1806,7 @@ struct TESForm {
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool IsSingleForm();  // 46
+    virtual bool IsBoundObject();  // 46
     char pad08[0x12];
     uint8_t cFormType;             // 1A
 };
@@ -1833,7 +1833,7 @@ GetItemCountFunctor* GetItemCountFunctor::GetItemCountFunctor_ctor(TESForm* apFo
     uiCount = 0;
     if (apForm != NULL)
     {
-        if (apForm->IsSingleForm())
+        if (apForm->IsBoundObject())
         {
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
             uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(TESForm*));

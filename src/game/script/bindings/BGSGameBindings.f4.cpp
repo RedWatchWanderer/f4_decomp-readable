@@ -335,7 +335,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -363,7 +363,7 @@ TESObjectREFR* st_Game_FindRandomReferenceOfType(BSScript::IVirtualMachine* apVM
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_None_or_invalid_form_type_as_Base_object), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_None_or_invalid_form_type_as_Base_object), auiStackID, BSScript::Severity_Error);
     }
     return result;
 }
@@ -566,7 +566,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -594,7 +594,7 @@ TESObjectREFR* st_Game_FindRandomReferenceOfType(BSScript::IVirtualMachine* apVM
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_None_or_invalid_form_type_as_Base_object), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_None_or_invalid_form_type_as_Base_object), auiStackID, BSScript::Severity_Error);
     }
     return result;
 }

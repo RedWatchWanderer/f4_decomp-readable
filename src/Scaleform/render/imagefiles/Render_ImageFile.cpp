@@ -532,7 +532,7 @@ public:
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual Image* ReadImage(const ImageCreateArgs& args);
+    virtual Image* CreateCompatibleImage(const ImageCreateArgs& args);
 };
 
 class ImageFileHandler
@@ -565,7 +565,7 @@ Image* ImageFileReader::Read(File* file, const ImageCreateArgs& args) const
     LocalPtr<ImageSourceReader> reader = { MakeReader(file, &info) };
     if (reader.pObject)
     {
-        result = reader.pObject->ReadImage(args);
+        result = reader.pObject->CreateCompatibleImage(args);
         reader.pObject->Release();
     }
     return result;

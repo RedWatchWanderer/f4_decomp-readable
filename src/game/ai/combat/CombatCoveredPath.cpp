@@ -503,7 +503,7 @@ public:
     virtual void SetupDestination();
     virtual void SetupRequest();
     virtual void StartRequest();
-    virtual void Cancel();  // 1A (reasoned name)
+    virtual void QueueRequest();  // 1A (reasoned name)
 
     char unk08[0xc];        // 08
     uint32_t eState;         // 14
@@ -518,7 +518,7 @@ void CombatPath_SetState(CombatCoveredPath* request, uint32_t state);  // moves 
 void CombatCoveredPath_Queue(CombatCoveredPath* request)
 {
     if (request->eState - 5 > 1) {
-        request->Cancel();
+        request->QueueRequest();
     }
     CombatPath_SetState(request, 7);
     request->eInternalState = 7;
@@ -943,23 +943,23 @@ void CombatCoveredPath_SaveGame(CombatCoveredPath* apThis, unsigned __int64 apSa
 namespace ns_CombatCoveredPath_LoadGame {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc1 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc2 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc3 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc4 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc5 {
     virtual void s0();
@@ -1064,7 +1064,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
             t10 = (int)_InterlockedDecrement((long*)(t8));
             if (t10 == (int)0) {
                 v1035 = (__int64)(*(__int64*)((char*)(v1033)));
-                ((NiRefObject*)(v1033))->s1();
+                ((NiRefObject*)(v1033))->DeleteThis();
             }
         }
     }
@@ -1082,7 +1082,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
             t22 = (int)_InterlockedDecrement((long*)(t20));
             if (t22 == (int)0) {
                 v1064 = (__int64)(*(__int64*)((char*)(v1063)));
-                ((vc1*)(v1063))->s1();
+                ((vc1*)(v1063))->DeleteThis();
             }
         }
     }
@@ -1100,7 +1100,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
             t34 = (int)_InterlockedDecrement((long*)(t32));
             if (t34 == (int)0) {
                 v1093 = (__int64)(*(__int64*)((char*)(v1092)));
-                ((vc2*)(v1092))->s1();
+                ((vc2*)(v1092))->DeleteThis();
             }
         }
     }
@@ -1118,7 +1118,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
             t46 = (int)_InterlockedDecrement((long*)(t44));
             if (t46 == (int)0) {
                 v1122 = (__int64)(*(__int64*)((char*)(v1121)));
-                ((vc3*)(v1121))->s1();
+                ((vc3*)(v1121))->DeleteThis();
             }
         }
     }
@@ -1136,7 +1136,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
             t58 = (int)_InterlockedDecrement((long*)(t56));
             if (t58 == (int)0) {
                 v1151 = (__int64)(*(__int64*)((char*)(v1150)));
-                ((vc4*)(v1150))->s1();
+                ((vc4*)(v1150))->DeleteThis();
             }
         }
     }
@@ -4870,7 +4870,7 @@ public:
     virtual void AddNode();
     virtual void AddGoalNode();
     virtual void Search();
-    virtual void SetTypeId(uint32_t id);  // 08 (reasoned name)
+    virtual void GetGoalPolicy(uint32_t id);  // 08 (reasoned name)
 };
 
 // src: STRING "CombatPathingGoalPolicyCovered" (the type name looked up once and cached); reasoned name for the rest. Gives the policy the
@@ -4884,7 +4884,7 @@ void CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyCovered(CombatNavm
         BSCRC32_GenerateCRC_char_ForceCaseMode(&id, "CombatPathingGoalPolicyCovered", 0, 0);
         CombatPathingGoalPolicyCovered_GetClassType_uiclassType = id;
     }
-    policy->SetTypeId(CombatPathingGoalPolicyCovered_GetClassType_uiclassType);
+    policy->GetGoalPolicy(CombatPathingGoalPolicyCovered_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyCovered
 
@@ -5840,7 +5840,7 @@ public:
     virtual void VFunc05();
     virtual void VFunc06();
     virtual void VFunc07();
-    virtual bool VFunc08(CombatNavmeshSearch* apSearch);
+    virtual bool SetupSearch(CombatNavmeshSearch* apSearch);
 };
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -5929,7 +5929,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyTu
     CombatPathBuilder* apBuilder,
     const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest)
     : CombatNavmeshSearch(apBuilder, arspRequest) {
-    if (!spRequest.pPtr->VFunc08(this)) {
+    if (!spRequest.pPtr->SetupSearch(this)) {
         eState = 2;
     }
     CombatPathingGoalPolicyCovered::Setup(this);
@@ -9727,7 +9727,7 @@ public:
     virtual void Unk00();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void Take(const ScrapItem20* item, float weight);  // 03 (reasoned name)
+    virtual void AddStartNode(const ScrapItem20* item, float weight);  // 03 (reasoned name)
 };
 
 // src: reasoned name (one instance of a template). Hands every item of the array to the taker with weight 0.
@@ -9736,7 +9736,7 @@ void CombatNavmeshSearchT_AddStartNodes_CombatPathingSearchPolicyCovered(ScrapIt
     const ScrapItem20* it = arStartNodeArray->size == 0 ? 0 : arStartNodeArray->data;
     const ScrapItem20* end = arStartNodeArray->size == 0 ? 0 : arStartNodeArray->data + arStartNodeArray->size;
     for (; it != end; ++it) {
-        taker->Take(it, 0.0f);
+        taker->AddStartNode(it, 0.0f);
     }
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingSearchPolicyCovered
@@ -11155,7 +11155,7 @@ struct CombatPathingRequest
     virtual bool UpdateRequest();
     virtual bool SetupSearch();
     virtual bool StartSearch();
-    virtual bool Check(void* owner);
+    virtual bool FinishSearch(void* owner);
 };
 
 struct State
@@ -11168,7 +11168,7 @@ struct State
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(State* self)
 {
-    if (!self->handler->Check(self))
+    if (!self->handler->FinishSearch(self))
         self->status = 2;
 }
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel
@@ -11190,7 +11190,7 @@ public:
     virtual void UpdateRequest();
     virtual void SetupSearch();
     virtual void StartSearch();
-    virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
+    virtual bool FinishSearch(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
 // src: reasoned name. An owner with a checker at +0x170 and a state word at +0x1c8.
@@ -11205,7 +11205,7 @@ public:
 // src: reasoned name (one instance of a template). Sets the owner's state to 2 unless its checker accepts it.
 void CombatNavmeshSearchT_FinishSearch_CombatPathingSearchPolicyCovered(StateCheckOwner* owner)
 {
-    if (!owner->checker->Check(owner)) {
+    if (!owner->checker->FinishSearch(owner)) {
         owner->state = 2;
     }
 }
@@ -11228,7 +11228,7 @@ public:
     virtual void UpdateRequest();
     virtual void SetupSearch();
     virtual void StartSearch();
-    virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
+    virtual bool FinishSearch(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
 // src: reasoned name. An owner with a checker at +0x170 and a state word at +0x1c8.
@@ -11243,7 +11243,7 @@ public:
 // src: reasoned name (one instance of a template). Sets the owner's state to 2 unless its checker accepts it.
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard(StateCheckOwner* owner)
 {
-    if (!owner->checker->Check(owner)) {
+    if (!owner->checker->FinishSearch(owner)) {
         owner->state = 2;
     }
 }
@@ -11266,7 +11266,7 @@ public:
     virtual void UpdateRequest();
     virtual void SetupSearch();
     virtual void StartSearch();
-    virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
+    virtual bool FinishSearch(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
 // src: reasoned name. An owner with a checker at +0x170 and a state word at +0x1c8.
@@ -11281,7 +11281,7 @@ public:
 // src: reasoned name (one instance of a template). Sets the owner's state to 2 unless its checker accepts it.
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel(StateCheckOwner* owner)
 {
-    if (!owner->checker->Check(owner)) {
+    if (!owner->checker->FinishSearch(owner)) {
         owner->state = 2;
     }
 }
@@ -11304,7 +11304,7 @@ public:
     virtual void UpdateRequest();
     virtual void SetupSearch();
     virtual void StartSearch();
-    virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
+    virtual bool FinishSearch(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
 // src: reasoned name. An owner with a checker at +0x170 and a state word at +0x1c8.
@@ -11319,7 +11319,7 @@ public:
 // src: reasoned name (one instance of a template). Sets the owner's state to 2 unless its checker accepts it.
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard(StateCheckOwner* owner)
 {
-    if (!owner->checker->Check(owner)) {
+    if (!owner->checker->FinishSearch(owner)) {
         owner->state = 2;
     }
 }
@@ -13814,7 +13814,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -13954,7 +13954,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyTu
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -14081,7 +14081,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -14211,7 +14211,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyCo
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -14334,7 +14334,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -14464,7 +14464,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicySt
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -14577,7 +14577,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -14703,7 +14703,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyT
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -14820,7 +14820,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -14949,7 +14949,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyS
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -15583,7 +15583,7 @@ public:
     virtual void PrintDebugText();
     virtual void UpdateRequest();
     virtual void SetupSearch();
-    virtual bool Accepts(AttachOwner* owner);  // 09 (reasoned name)
+    virtual bool StartSearch(AttachOwner* owner);  // 09 (reasoned name)
 };
 
 // src: reasoned name. The owner: an attached object at +0x118, the checker at +0x170, a listener at +0x1d8.
@@ -15609,7 +15609,7 @@ inline bool HasAttached(AttachOwnerView* owner)
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(AttachOwnerView* owner)
 {
     bool has = HasAttached(owner);
-    if (!has && owner->checker->Accepts(reinterpret_cast<AttachOwner*>(owner))) {
+    if (!has && owner->checker->StartSearch(reinterpret_cast<AttachOwner*>(owner))) {
         CombatCoverSearch_StartedSearch(owner->listener);
         has = true;
     }
@@ -15633,7 +15633,7 @@ public:
     virtual void PrintDebugText();
     virtual void UpdateRequest();
     virtual void SetupSearch();
-    virtual bool Accepts(AttachOwner* owner);  // 09 (reasoned name)
+    virtual bool StartSearch(AttachOwner* owner);  // 09 (reasoned name)
 };
 
 // src: reasoned name. The owner: an attached object at +0x118, the checker at +0x170, a listener at +0x1d8.
@@ -15659,7 +15659,7 @@ inline bool HasAttached(AttachOwnerView* owner)
 bool CombatNavmeshSearchT_StartSearch_CombatPathingSearchPolicyCovered(AttachOwnerView* owner)
 {
     bool has = HasAttached(owner);
-    if (!has && owner->checker->Accepts(reinterpret_cast<AttachOwner*>(owner))) {
+    if (!has && owner->checker->StartSearch(reinterpret_cast<AttachOwner*>(owner))) {
         CombatCoverSearch_StartedSearch(owner->listener);
         has = true;
     }
@@ -15683,7 +15683,7 @@ public:
     virtual void PrintDebugText();
     virtual void UpdateRequest();
     virtual void SetupSearch();
-    virtual bool Accepts(AttachOwner* owner);  // 09 (reasoned name)
+    virtual bool StartSearch(AttachOwner* owner);  // 09 (reasoned name)
 };
 
 // src: reasoned name. The owner: an attached object at +0x118, the checker at +0x170, a listener at +0x1d8.
@@ -15709,7 +15709,7 @@ inline bool HasAttached(AttachOwnerView* owner)
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard(AttachOwnerView* owner)
 {
     bool has = HasAttached(owner);
-    if (!has && owner->checker->Accepts(reinterpret_cast<AttachOwner*>(owner))) {
+    if (!has && owner->checker->StartSearch(reinterpret_cast<AttachOwner*>(owner))) {
         CombatCoverSearch_StartedSearch(owner->listener);
         has = true;
     }
@@ -15772,7 +15772,7 @@ public:
     virtual void PrintDebugText();
     virtual void UpdateRequest();
     virtual void SetupSearch();
-    virtual bool Check(OrCheckOwner* owner);  // 09 (reasoned name)
+    virtual bool StartSearch(OrCheckOwner* owner);  // 09 (reasoned name)
 };
 
 // src: reasoned name. An owner with a target at +0x118 and a checker at +0x170.
@@ -15788,7 +15788,7 @@ public:
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard(OrCheckOwner* owner)
 {
     bool bresult = owner->target != 0;
-    if (!bresult && owner->checker->Check(owner)) {
+    if (!bresult && owner->checker->StartSearch(owner)) {
         bresult = true;
     }
     return bresult;

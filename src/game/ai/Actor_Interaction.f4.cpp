@@ -1438,7 +1438,7 @@ struct RefrInteraction {
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual bool vfn20();
+    virtual bool CanInteractionTeleport();
     volatile long refCount;
 };
 
@@ -1470,7 +1470,7 @@ bool LocalFn(ObjE0efa0* self) {
         ScopedReadLock guard(&inner->lock20);
         b = BaseExtraList_HasExtra(inner->sub8, 0xa9);
     }
-    return b && TESObjectREFR_GetInteraction(self, &ptr.p) && ptr.p->vfn20();
+    return b && TESObjectREFR_GetInteraction(self, &ptr.p) && ptr.p->CanInteractionTeleport();
 }
 }   // namespace ns_Actor_CanInteractionTeleport
 

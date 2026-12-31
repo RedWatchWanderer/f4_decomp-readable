@@ -179,14 +179,14 @@ struct LocationProvider
     virtual void* unk28();
     virtual void* unk30();
     virtual void* unk38();
-    virtual void* GetOwner();   // +0x40
-    virtual void* GetCell();    // +0x48
+    virtual void* GetParentCell();   // +0x40
+    virtual void* GetWorldSpace();    // +0x48
 };
 
 // True when either lookup finds a location.
 bool BGSAIWorldLocation_IsValid(LocationProvider* self)
 {
-    if (self->GetCell() || self->GetOwner())
+    if (self->GetWorldSpace() || self->GetParentCell())
         return true;
     return false;
 }
@@ -205,14 +205,14 @@ struct IAIWorldLocation {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual void s11();
+    virtual void GetRadius();
 };
 
 
 void BGSAIWorldLocation_GetOuterBoundRadius(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IAIWorldLocation*)((__int64)(self)))->s11();
+    ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
     return;
 }
 }   // namespace ns_BGSAIWorldLocation_GetOuterBoundRadius
@@ -238,14 +238,14 @@ struct IAIWorldLocation {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual void s11();
+    virtual void GetRadius();
 };
 
 
 void BGSAIWorldLocation_GetHeight(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IAIWorldLocation*)((__int64)(self)))->s11();
+    ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
     return;
 }
 }   // namespace ns_BGSAIWorldLocation_GetHeight

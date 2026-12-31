@@ -116,25 +116,25 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_43 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 
 uint64_t MovementMessageFreezeDirection_Read(uint64_t self, uint64_t arStream)
 {
     uint32_t uifreezeVal;
     uifreezeVal = 0;
-    reinterpret_cast<DispatchInterface_23*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&uifreezeVal));
+    reinterpret_cast<DispatchInterface_23*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&uifreezeVal));
     const uint32_t value381 = uifreezeVal;
     *reinterpret_cast<uint32_t*>(self + 0x10) = value381;
     if (!(value381 != 3)) {
         *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     }
-    const uint64_t callResult671 = reinterpret_cast<DispatchInterface_43*>(arStream)->Invoke(self + 0x14);
+    const uint64_t callResult671 = reinterpret_cast<DispatchInterface_43*>(arStream)->DoRead(self + 0x14);
     return callResult671;
 }
 

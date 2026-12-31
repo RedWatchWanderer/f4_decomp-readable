@@ -483,7 +483,7 @@ public:
     virtual void LoadPartial() = 0;
     virtual void LoadEdit() = 0;
     virtual void CreateDuplicateForm() = 0;
-    virtual void updateRefs(unsigned int) = 0;
+    virtual void AddChange(unsigned int) = 0;
 
     char pad0[0x100 - 8];
     ExtraDataList* spExtraList;
@@ -539,7 +539,7 @@ void Workshop::Workshop_HandleReferenceEvent(TESObjectREFR& arWorkshop, TESObjec
         }
     }
 
-    arWorkshop.updateRefs(0x200);
+    arWorkshop.AddChange(0x200);
 
     Workshop_RecalculateResourcesALock.LockForWrite();
     if (Workshop_RecalculateResourcesA_iSize == 0)
@@ -1067,7 +1067,7 @@ public:
     REFERENCE_VIRTUAL_TEN(9) REFERENCE_VIRTUAL_TEN(10) REFERENCE_VIRTUAL_TEN(11)
     REFERENCE_VIRTUAL_TEN(12) REFERENCE_VIRTUAL_TEN(13) REFERENCE_VIRTUAL_TEN(14)
     REFERENCE_VIRTUAL_TEN(15) REFERENCE_VIRTUAL_TEN(16) REFERENCE_VIRTUAL_TEN(17)
-    virtual const Actor* GetActorReference() const;
+    virtual const Actor* IsProjectile() const;
 
     TESBoundObject* GetOriginalObjectReference() const;
     TESBoundObject* GetWorkshopBase() const {
@@ -1114,7 +1114,7 @@ unsigned int GetStoredItemCount(const TESForm& item);
 // src: PC_PDB_2019 0x1401f4c00
 bool WorkshopCanCreateRef(const TESObjectREFR* apWorkshop, const TESObjectREFR& arRef) {
     bool bvalid = false;
-    const bool isNotActor = arRef.GetActorReference() == 0;
+    const bool isNotActor = arRef.IsProjectile() == 0;
     if (!TESContainer::ContainerCanHoldForm(arRef.data.objectReference) || !isNotActor) {
         const TESForm* base = arRef.GetWorkshopBase();
         if (base) {
@@ -3201,7 +3201,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t AddChange(uint32_t) = 0;
 };
 
 void Workshop_lambda_292d6e88_operator_call(uint64_t self, uint64_t apEndPoint)
@@ -3224,7 +3224,7 @@ void Workshop_lambda_292d6e88_operator_call(uint64_t self, uint64_t apEndPoint)
                 ExtraDataList_AddPowerLink(value631, value601, 0);
                 const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self);
                 const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value751);
-                reinterpret_cast<DispatchInterface_56*>(value751)->Invoke(0x200);
+                reinterpret_cast<DispatchInterface_56*>(value751)->AddChange(0x200);
             }
         }
     }

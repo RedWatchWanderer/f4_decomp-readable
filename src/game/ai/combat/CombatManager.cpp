@@ -1166,7 +1166,7 @@ public:
     virtual void unusedSlot239() = 0;
     virtual void unusedSlot240() = 0;
     virtual void unusedSlot241() = 0;
-    virtual TargetArray* GetHostileTargets() = 0;
+    virtual TargetArray* GetCombatGroup() = 0;
     char padToHandleRef[0x18];
     HandleRefObject ref;
     bool GetHostileToActor(Actor* other);
@@ -1211,7 +1211,7 @@ public:
 
 bool CombatManager::GetHostileToActorsTargets(Actor* apActor, Actor* apAttacker)
 {
-    TargetArray* targets = apAttacker->GetHostileTargets();
+    TargetArray* targets = apAttacker->GetCombatGroup();
     if (!targets || !apActor)
         return false;
 

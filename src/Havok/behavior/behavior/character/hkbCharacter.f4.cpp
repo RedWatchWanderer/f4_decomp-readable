@@ -549,8 +549,8 @@ public:
     virtual void v2();
     virtual void getNearbyRigidBodies(const hkVector4f &sensorPosWS, float maxDistance, unsigned collisionFilterInfo,
                                       hkArray<hkReferencedObject *> &rbsOut) const = 0;
-    virtual void markForRead() const;
-    virtual void unmarkForRead() const;
+    virtual void lock() const;
+    virtual void unlock() const;
 };
 
 class hkbPhysicsInterfaceBase {
@@ -580,9 +580,9 @@ void hkbCharacter::getNearbyRigidBodies(const hkVector4f &sensorPosWS, float max
     hkbSpatialQueryInterface *query = m_spatialQueryInterface ? m_spatialQueryInterface : physicsInterface;
     if (query) {
         hkMonitorStream::getInstance().timer("Ttget nearby bodies");
-        query->markForRead();
+        query->lock();
         query->getNearbyRigidBodies(sensorPosWS, maxDistance, collisionFilterInfo, rigidBodies);
-        query->unmarkForRead();
+        query->unlock();
         filterRigidBodyResults(physicsInterface, rigidBodies, excludeThisCharacter, inCharactersOnly);
         hkMonitorStream::getInstance().timer(str_Et);
         return;

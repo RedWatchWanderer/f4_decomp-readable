@@ -105,7 +105,7 @@ struct OBBContext
 struct OBBNode
 {
     virtual void Slot00();
-    virtual bool IsTerminalNode();
+    virtual bool IsLeaf();
     virtual bool CompareTreeRecursive(OBBNode* other, SceneData* a2, SceneData* a3, int depthA, int depthB, int idA, int idB);
 
     OBBContext context;
@@ -140,9 +140,9 @@ bool OBBNode::CompareTreeRecursive(OBBNode* pTestNode, SceneData* pkObj0, SceneD
     if (!iMaxDepth || !iTestMaxDepth)
         return true;
 
-    if (this->IsTerminalNode())
+    if (this->IsLeaf())
     {
-        if (pTestNode->IsTerminalNode())
+        if (pTestNode->IsLeaf())
             return true;
 
         if ((!pTestNode->leftChild && !pTestNode->rightChild))
@@ -152,7 +152,7 @@ bool OBBNode::CompareTreeRecursive(OBBNode* pTestNode, SceneData* pkObj0, SceneD
                this->CompareTreeRecursive(pTestNode->rightChild, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1);
     }
 
-    if (pTestNode->IsTerminalNode())
+    if (pTestNode->IsLeaf())
     {
         if (!this->leftChild || !this->rightChild)
             return true;

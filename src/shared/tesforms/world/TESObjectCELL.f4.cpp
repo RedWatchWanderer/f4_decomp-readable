@@ -4168,7 +4168,7 @@ public:
     virtual void UnknownVirtual5A8();
     virtual void UnknownVirtual5B0();
     virtual void UnknownVirtual5B8();
-    virtual void UnknownVirtual5C0();
+    virtual void DoMoveToHigh();
 
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
@@ -4330,7 +4330,7 @@ void TESObjectCELL::AttachModels(bool abSetupMopp)
                             continue;
                     }
                     if (CheckRefWants3D(this, spRef)) {
-                        spRef->UnknownVirtual5C0();
+                        spRef->DoMoveToHigh();
                         BSTSingletonSDMBase_pinstanceS_ModelLoader->QueueReference(spRef, epriority, false);
                         if (spRef->Get3D() && (!spRef->IsWater() || !TESObjectREFR_IsProceduralWater(spRef)))
                             AttachReference3D(spRef, false, false);
@@ -9553,7 +9553,7 @@ public:
     virtual void V18();
     virtual void V20();
     virtual void IsSwitchNode();
-    virtual NiNode* IsNode();
+    virtual NiNode* IsFadeNode();
     virtual void IsMultiBoundNode();
     virtual void IsGeometry();
     virtual void IsTriStrips();
@@ -9697,7 +9697,7 @@ namespace CELLJobs
         fn(fn.rData.sp3D);
         if (arData.sp3D->GetBit14())
         {
-            NiNode* pNode = arData.sp3D->IsNode();
+            NiNode* pNode = arData.sp3D->IsFadeNode();
             if (pNode && arUpdateData.GetBit19())
             {
                 pNode->uiFlags &= ~0x40000000ull;

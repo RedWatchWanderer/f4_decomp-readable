@@ -479,13 +479,13 @@ struct Stream
 	virtual void F2();
 	virtual void F3();
 	virtual void F4();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 iPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode(Stream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->iPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	is->iPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 
 // @f4 0x141bb8e90  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92

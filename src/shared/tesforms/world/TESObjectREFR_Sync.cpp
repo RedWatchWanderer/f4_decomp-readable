@@ -95,7 +95,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Dummy3();
-    virtual void* GetName();    // slot 4 (+0x20)
+    virtual void* IsNode();    // slot 4 (+0x20)
 };
 
 class Target
@@ -241,7 +241,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Dummy139();
-    virtual NiAVObject* GetNamed();
+    virtual NiAVObject* Get3D();
     char pad08[0x18];
     NiRefObject handle;
 };
@@ -264,9 +264,9 @@ void TESObjectREFR::TESObjectREFRSync_Add_BSPointerHandle(void* ahSource, NiAVOb
     Target* target = found;
     NiAVObject* source = named;
     if (!source && target)
-        source = target->GetNamed();
+        source = target->Get3D();
     if (source)
-        name = source->GetName();
+        name = source->IsNode();
     TESObjectREFRSync_Add_NiTransform(target, name, NiTransform_IDENTITY, named == 0);
     if (target)
         target->handle.release();

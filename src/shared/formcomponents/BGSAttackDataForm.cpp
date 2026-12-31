@@ -183,7 +183,7 @@ namespace ns_BGSAttackDataForm_AllocateData {
 // A reference-counted object whose second virtual slot releases it.  src: reasoned name
 struct BGSAttackDataMap {
     virtual void slot0();
-    virtual void Release();   // +0x08
+    virtual void DeleteThis();   // +0x08
     int32_t m_uiRefCount;         // +0x08
 };
 
@@ -222,7 +222,7 @@ void BGSAttackDataForm::AllocateData()
         spAttackDataMap = object;
 
         if (previous != NULL && _InterlockedDecrement((long*)&previous->m_uiRefCount) == 0)
-            previous->Release();
+            previous->DeleteThis();
     }
 }
 }   // namespace ns_BGSAttackDataForm_AllocateData

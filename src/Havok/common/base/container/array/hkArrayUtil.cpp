@@ -104,8 +104,8 @@ struct hkMemoryAllocator
     virtual void* AllocateMemoryBlock(int numBytes);
     virtual void ReleaseBlock(void* p, int numBytes);
     virtual void* AllocateBufferWithSize(int& reqNumBytesInOut);
-    virtual void ReturnMemory(void* p, int numBytes);
-    virtual void* BufRealloc(void* p, int oldNumBytes, int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+    virtual void* bufRealloc(void* p, int oldNumBytes, int& reqNumBytesInOut);
 };
 
 struct hkArrayVoid
@@ -126,14 +126,14 @@ void __cdecl hkArrayUtil_reduce(hkMemoryAllocator& mem, void* array, int sizeEle
     if (inplaceMem && arr.m_iElementCount < requestedCapacity)
     {
         memcpy(inplaceMem, arr.m_data, arr.m_iElementCount * sizeElem);
-        mem.ReturnMemory(arr.m_data, (arr.m_iCapacityState & 0x3fffffff) * sizeElem);
+        mem.bufFree(arr.m_data, (arr.m_iCapacityState & 0x3fffffff) * sizeElem);
         arr.m_iCapacityState = requestedCapacity | 0x80000000;
         arr.m_data = inplaceMem;
     }
     else
     {
         int reqNumBytes = requestedCapacity * sizeElem;
-        arr.m_data = mem.BufRealloc(arr.m_data, arr.m_iCapacityState * sizeElem, reqNumBytes);
+        arr.m_data = mem.bufRealloc(arr.m_data, arr.m_iCapacityState * sizeElem, reqNumBytes);
         arr.m_iCapacityState = reqNumBytes / sizeElem;
     }
 }

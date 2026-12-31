@@ -2035,22 +2035,22 @@ class IMovementState
 public:
     virtual void F0() const;
     virtual void DoGetNumericID() const;
-    virtual void GetLocation(BSPathingLocation& location) const;
+    virtual void DoGetPathingLocation(BSPathingLocation& location) const;
     virtual void DoGetLocation() const;
-    virtual void GetRotation(NiPoint3A& rotation) const;
+    virtual void DoGetEulerAngles(NiPoint3A& rotation) const;
     virtual void DoGetMovementSpeed() const;
     virtual void DoGetAnimationSpeed() const;
     virtual void DoGetCurrentSpeed() const;
     virtual void DoGetRotationSpeed() const;
     virtual void DoGetMovementRotation() const;
-    virtual bool GetMaxSpeeds(Movement::MaxSpeeds& maxSpeeds) const;
+    virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds& maxSpeeds) const;
 };
 
 class IMovementParameters
 {
 public:
     virtual void F0();
-    virtual float GetSpeed();
+    virtual float GetMaxSpeed();
 };
 
 class BSPathingCell
@@ -2088,12 +2088,12 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
     const IMovementState* state = *reinterpret_cast<const IMovementState* const*>(
         this + 0x10);
 
-    if (state->GetMaxSpeeds(maxSpeeds)) {
+    if (state->DoGetCurrentMaxSpeeds(maxSpeeds)) {
         BSPathingLocation curLoc;
 
         state = *reinterpret_cast<const IMovementState* const*>(
             this + 0x10);
-        state->GetLocation(curLoc);
+        state->DoGetPathingLocation(curLoc);
 
         if (*reinterpret_cast<BSPathingCell* const*>(&BSPathingLocation_GetCell(&curLoc)) != 0) {
             const uint8_t* requestBytes = reinterpret_cast<const uint8_t*>(&arRequestC);
@@ -2108,7 +2108,7 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
 
                 if (speedProvider != 0) {
                     float speed = MovementUtils_DenormalizeSpeed(
-                        speedProvider->GetSpeed(), maxSpeeds, false);
+                        speedProvider->GetMaxSpeed(), maxSpeeds, false);
 
                     NiPoint3A curEuler;
                     curEuler.x = NiPoint3_ZERO;
@@ -2117,7 +2117,7 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
 
                     state = *reinterpret_cast<const IMovementState* const*>(
                         this + 0x10);
-                    state->GetRotation(curEuler);
+                    state->DoGetEulerAngles(curEuler);
 
                     bret = MovementUtils_CanReachGoalAtCurrentSpeed(
                         curLoc.pos,

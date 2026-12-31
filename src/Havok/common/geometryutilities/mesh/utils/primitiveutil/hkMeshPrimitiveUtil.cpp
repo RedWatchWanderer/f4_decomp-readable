@@ -504,7 +504,7 @@ struct Object
     virtual void vf3();
     virtual void vf4();
     virtual void vf5(void*, unsigned char, void*);
-    virtual void vf6(void*);
+    virtual void unlockSection(void*);
 };
 
 void hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection(void*, void*);
@@ -514,7 +514,7 @@ void hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshShape(Object* apArg1, void*
     unsigned char tmp[64];
     apArg1->vf5(apArg2, 1, tmp);
     hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection(tmp, apArg3);
-    apArg1->vf6(tmp);
+    apArg1->unlockSection(tmp);
 }
 
 // @f4 0x141fff390  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:432

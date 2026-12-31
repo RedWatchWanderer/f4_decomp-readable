@@ -6,7 +6,7 @@
 namespace ns_init_f3PArrowTiltUpAngle {
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -24,7 +24,7 @@ int init_f3PArrowTiltUpAngle() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&f3PArrowTiltUpAngle);
+    SettingT_INISettingCollection_pCollection->Add(&f3PArrowTiltUpAngle);
     etMemContextS = prev;
     return atexit_atonexit(atexit_f3PArrowTiltUpAngle);
 }
@@ -44,7 +44,7 @@ SettingT<GameSettingCollection> fCombatSneakBowMult("fCombatSneakBowMult", 2.0f)
 namespace ns_init_WeaponProperties_fPropModScaleWeapcAccuracyBonus {
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -62,7 +62,7 @@ int init_WeaponProperties_fPropModScaleWeapcAccuracyBonus() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(&WeaponProperties_fPropModScaleWeapcAccuracyBonus);
+    SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapcAccuracyBonus);
     etMemContextS = prev;
     return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapcAccuracyBonus);
 }
@@ -72,7 +72,7 @@ int init_WeaponProperties_fPropModScaleWeapcAccuracyBonus() {
 namespace ns_init_WeaponProperties_fPropModScaleWeapeStaggerValue {
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -90,7 +90,7 @@ int init_WeaponProperties_fPropModScaleWeapeStaggerValue() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(&WeaponProperties_fPropModScaleWeapeStaggerValue);
+    SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapeStaggerValue);
     etMemContextS = prev;
     return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapeStaggerValue);
 }
@@ -100,7 +100,7 @@ int init_WeaponProperties_fPropModScaleWeapeStaggerValue() {
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees {
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -118,7 +118,7 @@ int init_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(&WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees);
+    SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees);
     etMemContextS = prev;
     return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees);
 }
@@ -128,7 +128,7 @@ int init_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees() {
 namespace ns_init_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult {
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -146,7 +146,7 @@ int init_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(&WeaponProperties_fPropModScaleWeapfDamageToWeaponMult);
+    SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapfDamageToWeaponMult);
     etMemContextS = prev;
     return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult);
 }
@@ -156,7 +156,7 @@ int init_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult() {
 namespace ns_init_WeaponProperties_fPropModScaleWeapfSecondaryDamage {
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -174,7 +174,7 @@ int init_WeaponProperties_fPropModScaleWeapfSecondaryDamage() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(&WeaponProperties_fPropModScaleWeapfSecondaryDamage);
+    SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapfSecondaryDamage);
     etMemContextS = prev;
     return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapfSecondaryDamage);
 }
@@ -184,7 +184,7 @@ int init_WeaponProperties_fPropModScaleWeapfSecondaryDamage() {
 namespace ns_init_WeaponProperties_fPropModScaleWeappNPCAddAmmoList {
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -202,7 +202,7 @@ int init_WeaponProperties_fPropModScaleWeappNPCAddAmmoList() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(&WeaponProperties_fPropModScaleWeappNPCAddAmmoList);
+    SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeappNPCAddAmmoList);
     etMemContextS = prev;
     return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeappNPCAddAmmoList);
 }
@@ -212,7 +212,7 @@ int init_WeaponProperties_fPropModScaleWeappNPCAddAmmoList() {
 namespace ns_init_WeaponProperties_fPropModScaleWeapuiValue {
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -230,7 +230,7 @@ int init_WeaponProperties_fPropModScaleWeapuiValue() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(&WeaponProperties_fPropModScaleWeapuiValue);
+    SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapuiValue);
     etMemContextS = prev;
     return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapuiValue);
 }

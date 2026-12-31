@@ -840,7 +840,7 @@ public:
 	virtual void BelongsInGroup();
 	virtual void CreateGroupData();
 	virtual void GetFormEditorIDLength();
-	virtual const char* GetName() const;
+	virtual const char* GetFormEditorID() const;
 	unsigned long long reserved8;
 	unsigned int iFormFlags;
 	unsigned int iFormID;
@@ -883,11 +883,11 @@ void BGSPackageDataRefOLD::GetDescription(BSStringDyn& arBuf, TESForm*) const
 		if (extra) {
 			unsigned int refID = ref->iFormID;
 			unsigned int extraID = extra->iFormID;
-			const char* extraName = extra->GetName();
-			FormatBSString((BSString*)&arBuf, "%s (%08X) in %s (%08X)", ref->GetName(), refID, extraName, extraID);
+			const char* extraName = extra->GetFormEditorID();
+			FormatBSString((BSString*)&arBuf, "%s (%08X) in %s (%08X)", ref->GetFormEditorID(), refID, extraName, extraID);
 		} else {
 			unsigned int refID = ref->iFormID;
-			FormatBSString((BSString*)&arBuf, "%s (%08X)", ref->GetName(), refID);
+			FormatBSString((BSString*)&arBuf, "%s (%08X)", ref->GetFormEditorID(), refID);
 		}
 		ref->DecRef();
 	} else {
@@ -979,7 +979,7 @@ namespace ns_BGSPackageDataLocation_GetAsPackageLocation {
 struct PackageLocation {
     virtual void Unknown00();
     virtual void AllocateLocation();
-    virtual void* Get() = 0;  // vtable +0x10
+    virtual void* GetAsPackageLocation() = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0x18.  src: reasoned name
@@ -993,7 +993,7 @@ struct BGSPackageDataLocation {
 // The part's value, or null when there is no part.
 void* BGSPackageDataLocation::BGSPackageDataLocation_GetAsPackageLocation()
 {
-    return part ? part->Get() : 0;
+    return part ? part->GetAsPackageLocation() : 0;
 }
 }   // namespace ns_BGSPackageDataLocation_GetAsPackageLocation
 
@@ -1551,7 +1551,7 @@ public:
     virtual void Unk001();
     virtual void Unk002();
     virtual void Unk003();
-    virtual void Unk004();    virtual bool Handle(void* value); // 0x28
+    virtual void Unk004();    virtual bool IsRefAt(void* value); // 0x28
 };
 
 // Reasoned: asks the handler at 0x10 (false without one; the first argument is not used).
@@ -1566,7 +1566,7 @@ struct BGSPackageDataLocationWrapper_IsRefAtLocation_Owner
 bool BGSPackageDataLocationWrapper_IsRefAtLocation_Owner::BGSPackageDataLocationWrapper_IsRefAtLocation(void* unused, void* apThatRef)
 {
     if (handler)
-        return handler->Handle(apThatRef);
+        return handler->IsRefAt(apThatRef);
     return false;
 }
 

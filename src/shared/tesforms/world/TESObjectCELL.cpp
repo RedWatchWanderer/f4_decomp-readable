@@ -5735,7 +5735,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void vf050();
-    virtual TESObjectREFR* AsReference();
+    virtual TESObjectREFR* IsReference();
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
@@ -5758,7 +5758,7 @@ TESObjectREFR* TESObjectCELL::IsCombinedObjectRef(unsigned int auiRefID)
     TESObjectREFR* pRef = nullptr;
     TESForm* pform = TESForm::GetFormByNumericID(auiRefID);
     if (pform) {
-        pRef = pform->AsReference();
+        pRef = pform->IsReference();
         if (pRef) {
             TESObjectCELL* pCell = pRef->parentCell;
             if (!pCell || !pCell->IsCombinedObjectRef(*pRef))
@@ -9230,7 +9230,7 @@ public:
     virtual void v31();
     virtual void v32();
     virtual void v33();
-    virtual bool IsObstacleCandidate();  // slot 34 at vtable+0x110
+    virtual bool GetObstacle();  // slot 34 at vtable+0x110
 
     unsigned char reserved[0x20];        // up to +0x28
     volatile long refCount;              // +0x28
@@ -9267,7 +9267,7 @@ void TESObjectCELL_AddObstaclesAndDoors(TESObjectCELL* selfRaw)
         if (!ref)
             continue;
         _InterlockedIncrement(&ref->refCount);
-        if (ref->IsObstacleCandidate())
+        if (ref->GetObstacle())
             NavMeshObstacleManager_AddObstacleForReference(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, ref);
 
         if (ref->data_pObjectReference[0x1a] == 0x20) {
@@ -9930,7 +9930,7 @@ namespace ns_TESObjectCELL_AttachLights {
 struct NiRefObject
 {
     virtual void Unk00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;      // 0x08
 };
 
@@ -9971,7 +9971,7 @@ void TESObjectCELL::TESObjectCELL_AttachLights(bool abAttach)
                 TESObjectREFR_RemoveLight(item, 0);
             NiRefObject* c = &item->counted;
             if (((_InterlockedExchangeAdd((long*)&c->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-                c->Destroy();
+                c->DeleteThis();
         }
     }
     uint32_t expected = lock.lockCount;
@@ -10764,7 +10764,7 @@ public:
     virtual void v55();
     virtual void v56();
     virtual void v57();
-    virtual const char* GetName();
+    virtual const char* GetFormEditorID();
 };
 
 class TESObjectCELL
@@ -10795,7 +10795,7 @@ void TESObjectCELL::TESObjectCELL_GetExteriorLocalMapTextureName(Out_BSStringT_c
     if (IsEmpty())
         return;
     TESObjectCELL_GetLocalMapTexturePath(aString);
-    const char* name = (!IsEmpty() && named) ? named->GetName() : str_NONE;
+    const char* name = (!IsEmpty() && named) ? named->GetFormEditorID() : str_NONE;
     char pfilename[0x104];
     FormatTextBuffer(pfilename, sizeof(pfilename), str_s_02i_02i_dds, name, GetFirst(), GetSecond());
     BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(aString, pfilename);
@@ -11208,7 +11208,7 @@ public:
 	virtual void V38();
 	virtual void V39();
 	virtual void V40();
-	virtual unsigned int V41(unsigned char);
+	virtual unsigned int SetAltered(unsigned char);
 };
 
 void TESForm_SetAltered();
@@ -11226,7 +11226,7 @@ unsigned int TESObjectCELL_SetAltered(TESObjectCELL* apThis)
 	TESWorldSpace* pWorld = apThis->pWorldSpace;
 	if (pWorld)
 	{
-	return pWorld->V41(1);
+	return pWorld->SetAltered(1);
 
 	}
 	}
@@ -14182,7 +14182,7 @@ namespace ns_TESObjectCELL_SetPortalGraph {
 struct BSPortalGraph
 {
     virtual void Unk00();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -14212,7 +14212,7 @@ void TESObjectCELL::SetPortalGraph(BSPortalGraph* apPortalGraph)
         holder->spPortalGraph = apPortalGraph;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->Release();
+            previous->DeleteThis();
     }
 }
 }   // namespace ns_TESObjectCELL_SetPortalGraph
@@ -18688,7 +18688,7 @@ public:
     virtual void Slot185();
     virtual void Slot186();
     virtual void Slot187();
-    virtual void Notify();                  // 0x5e0 (index 188)
+    virtual void TryUpdateActorLastSeenTime();                  // 0x5e0 (index 188)
     virtual void Slot189();
     virtual void Slot190();
     virtual void Detach(uint32_t flags);     // 0x5f8 (index 191)
@@ -18711,7 +18711,7 @@ extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 void RefUnloadHelper(TESObjectREFR* object, void* apCell)
 {
-    object->Notify();
+    object->TryUpdateActorLastSeenTime();
     BGSSaveLoadGame_UnloadForm(pSaveLoadGame, object, 0);
     bool handled = false;
     if (bool(pSaveLoadGame->iGlobalFlags >> 1 & 1))
@@ -19187,7 +19187,7 @@ struct SceneObject
     virtual void* AsGeometry();
     virtual void* AsNode();
     virtual void* AsSwitchNode();
-    virtual WeightedObject* AsWeightedObject();
+    virtual WeightedObject* IsFadeNode();
 
     ObjectFlagBits& Flags()
     {
@@ -19218,7 +19218,7 @@ int TESObjectCELL_lambda_bda5cc1b_operator_call(void*, SceneObject* apObject)
     const unsigned enabledBit = 14;
     if (apObject && static_cast<uint8_t>((apObject->Flags().lowFlags >> enabledBit) & 1))
     {
-        WeightedObject* pfadeNode = apObject->AsWeightedObject();
+        WeightedObject* pfadeNode = apObject->IsFadeNode();
         if (pfadeNode)
         {
             pfadeNode->Weights().blendWeight = 1.0f;
@@ -19240,7 +19240,7 @@ struct SceneNodeBase {
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
-    virtual SceneNode* GetNodeObject();
+    virtual SceneNode* IsFadeNode();
 };
 
 struct SceneNode : SceneNodeBase {
@@ -19312,7 +19312,7 @@ int TESObjectCELL_lambda_bda5cc1b_helper_func_cdecl(SceneNode* apObject)
     if ((flags & 1) == 0)
         return 1;
 
-    SceneNode* target = apObject->GetNodeObject();
+    SceneNode* target = apObject->IsFadeNode();
     if (target == 0)
         return 1;
 
@@ -20157,14 +20157,14 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsTriShape() = 0;
 };
 uint64_t BSMeshCombiner_AddTriShape(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t, uint32_t, uint64_t, uint64_t);
 uint64_t BSMeshCombiner_AddLODTriShape(uint64_t, uint64_t, uint32_t, uint64_t);
 
 uint32_t TESObjectCELL_lambda_9ff6a16c_operator_call(uint64_t self, uint64_t apGeometry)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apGeometry)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apGeometry)->IsTriShape();
     if (!(callResult1 == 0)) {
         const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x158);
         if (!(value3 != 5)) {

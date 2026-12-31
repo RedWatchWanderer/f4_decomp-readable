@@ -415,7 +415,7 @@ public:
     virtual void InitializeAnimationGraphVariables(); virtual void SetupAnimEventSinks(); virtual void DoFailedToLoadGraph(); virtual void CreateAnimationChannels();
     virtual void PostCreateAnimationGraphManager(); virtual void PostChangeAnimationManager(); virtual void ShouldUpdateAnimation(); virtual void GetGraphVariableCacheSize();
     virtual void Unk16();
-    virtual bool GetGraphVariableCacheBool(uint32_t auiIndex, bool& abValue) const;
+    virtual bool GetGraphVariableImpl(uint32_t auiIndex, bool& abValue) const;
 };
 
 class Actor {
@@ -459,7 +459,7 @@ public:
 template <>
 void PlayerControllerXSumChannel<Actor, float>::operator()(const BSFixedString&, bool arActorC, const Actor& arfVariableToSet, float& abacceptInput) {
     bool bValue = false;
-    arfVariableToSet.AnimGraphHolder.GetGraphVariableCacheBool(0xf, bValue);
+    arfVariableToSet.AnimGraphHolder.GetGraphVariableImpl(0xf, bValue);
     if (bValue) {
         float fmult = appTimer_fDelta * fControllerXSpeedSC_uValue_str;
         if (arfVariableToSet.GetSitSleepState() == 6 || arfVariableToSet.GetSitSleepState() == 8)

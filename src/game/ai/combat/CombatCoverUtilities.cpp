@@ -285,7 +285,7 @@ class BSNavmesh
 {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshIndex() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 bool BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh* apNavmesh, uint16_t ausTriangle, int32_t aiEdge, NiPoint3* apFirst, NiPoint3* apSecond);
@@ -322,7 +322,7 @@ CombatNavmeshCoverEdge::CombatNavmeshCoverEdge(const BSFastNavmeshEdgeHandle& ar
     BSNavmesh_GetEdgeVertices_NiPoint3(hEdge.pNavmesh, hEdge.usTriangle, hEdge.iEdgeIndex, &VertexArray[1], &VertexArray[0]);
     uint16_t coverIndex = BSNavmesh_GetCoverIndexForEdge(hEdge.pNavmesh, hEdge.usTriangle, hEdge.iEdgeIndex);
     usCoverEdgeIndex = coverIndex;
-    uiCoverKey = (hEdge.pNavmesh->GetNavmeshIndex() << 16) | coverIndex;
+    uiCoverKey = (hEdge.pNavmesh->QNavmeshID() << 16) | coverIndex;
 }
 }   // namespace ns_CombatNavmeshCoverEdge_ctor_BSFastNavmeshEdgeHandle
 
@@ -466,7 +466,7 @@ struct BSFastNavmeshEdgeHandle {
 class BSNavmesh {
 public:
     virtual unsigned int GetNavMesh() const;
-    virtual unsigned int GetNavMeshIndex() const;
+    virtual unsigned int QNavmeshID() const;
 };
 
 
@@ -501,7 +501,7 @@ CombatCoverEdge::CombatCoverEdge(const BSFastNavmeshEdgeHandle& arEdge,
 {
     BSNavmeshEdgeHandle_ctor(&hEdge, arEdge);
 
-    uiCoverKey = (static_cast<BSNavmesh*>(arEdge.pTri)->GetNavMeshIndex() << 16)
+    uiCoverKey = (static_cast<BSNavmesh*>(arEdge.pTri)->QNavmeshID() << 16)
         | ausCoverEdgeStartIndex;
     usCoverEdgeIndexArray[0] = ausCoverEdgeStartIndex;
     usCoverEdgeIndexArray[1] = ausCoverEdgeEndIndex;
@@ -3425,7 +3425,7 @@ struct CombatAimController {
   virtual void query4();
   virtual void query5();
   virtual void query6();
-  virtual bool accepts(CoverRequest &, const NiPoint3 &);
+  virtual bool CheckAim(CoverRequest &, const NiPoint3 &);
   char state[0x2c];
   unsigned Flags;
 };
@@ -3480,7 +3480,7 @@ void CombatCoverUtilities_UpdateCoverLocation(CombatActor *arActor, CombatCoverL
                             threatLocation) >
           0))
       return;
-    if (!arActor->context->query->accepts(request, sample.second))
+    if (!arActor->context->query->CheckAim(request, sample.second))
       return;
   } else {
     if ((sample.edges & 3) != 3)
@@ -3497,7 +3497,7 @@ void CombatCoverUtilities_UpdateCoverLocation(CombatActor *arActor, CombatCoverL
     NiPoint3 coverLocation;
     float fcoverOffset = 0, fattackOffset = 0;
     CombatCoverUtilities_CalculateCoverLocations(arActor, &sample, request, threatLocation, fcoverOffset, fattackOffset, coverLocation, point);
-    if (!arActor->context->query->accepts(request, point))
+    if (!arActor->context->query->CheckAim(request, point))
       return;
     sample.first = coverLocation;
     sample.firstDistance = fcoverOffset;
@@ -4724,7 +4724,7 @@ public:
     virtual void v14();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual CombatPathController* GetPathController();   // slot 17
+    virtual CombatPathController* GetRequest();   // slot 17
     ActorHandle hActor;   // 0x10
 };
 
@@ -4770,7 +4770,7 @@ void CombatEnterCoverPathController::Start(CombatPath* apPath)
         default: break;
         }
         if (!bEntered)
-            apPath->GetPathController()->bFailed = true;
+            apPath->GetRequest()->bFailed = true;
         pActor->RefObj.DecRefCount();
     }
 }
@@ -9304,12 +9304,12 @@ public:
     virtual void Slot03() throw();
     virtual void Slot04() throw();
     virtual void Slot05() throw();
-    virtual void WriteWord(uint16_t value) throw();
+    virtual void DoWrite(uint16_t value) throw();
     virtual void Slot07() throw();
     virtual void Slot08() throw();
     virtual void Slot09() throw();
     virtual void Slot10() throw();
-    virtual void WriteDword(uint32_t value) throw();
+    virtual void DoWriteNumericID(uint32_t value) throw();
 };
 
 
@@ -9321,8 +9321,8 @@ bool BSPathingStreamWrite_Write_BSNavmeshTriHandle(BSPathingStreamWrite* writer,
     if (target) {
         id = target->NavMeshID;
     }
-    writer->WriteDword(id);
-    writer->WriteWord(arVal->usTriangle);
+    writer->DoWriteNumericID(id);
+    writer->DoWrite(arVal->usTriangle);
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSNavmeshTriHandle
@@ -19647,7 +19647,7 @@ struct OperationResult {
     virtual void slot7() = 0;
     virtual void slot8() = 0;
     virtual void slot9() = 0;
-    virtual bool tryOperation(void* owner) = 0;
+    virtual bool FinishSearch(void* owner) = 0;
 };
 
 struct OperationOwner {
@@ -19659,7 +19659,7 @@ struct OperationOwner {
 
 // Runs the owner's operation and records a failed result as state 2.
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard(OperationOwner* owner) {
-    if (!owner->operation->tryOperation(owner)) {
+    if (!owner->operation->FinishSearch(owner)) {
         owner->state = 2;
     }
 }

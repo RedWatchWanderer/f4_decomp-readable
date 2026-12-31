@@ -601,7 +601,7 @@ public:
     virtual void AddWornItem();
     virtual void vf112();
     virtual void vf113();
-    virtual void RemoveEquipmentEffects(TESBoundObject* apObj, bool abFlag); // slot 114 (+0x390)
+    virtual void SetEquipStateLocked(TESBoundObject* apObj, bool abFlag); // slot 114 (+0x390)
     virtual void SendContainerChangedEvent();
     virtual void UnequipArmorFromSlot();
     virtual void RemoveAllObjectsWorn();
@@ -855,7 +855,7 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
             if (bWearing)
             {
                 if (apContainer)
-                    apContainer->RemoveEquipmentEffects(pItem, false);
+                    apContainer->SetEquipStateLocked(pItem, false);
                 pActor->Dispel(pItem, true);
             }
             if (uiToRemove)

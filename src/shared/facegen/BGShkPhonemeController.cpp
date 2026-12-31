@@ -826,7 +826,7 @@ extern "C" char BShkNonTransformController_vftable[];  // ??_7BShkNonTransformCo
 class NiRefObject {
 public:
     virtual void Slot0();
-    virtual void Release();  // vtable slot 1
+    virtual void DeleteThis();  // vtable slot 1
 
     long m_uiRefCount;  // +0x08
 };
@@ -848,7 +848,7 @@ void* DestroyPhonemeController(BGShkPhonemeController* self, unsigned int flags)
 
     NiRefObject* ref = self->m_ref;
     if (ref != NULL && _InterlockedDecrement(&ref->m_uiRefCount) == 0)
-        ref->Release();
+        ref->DeleteThis();
 
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)

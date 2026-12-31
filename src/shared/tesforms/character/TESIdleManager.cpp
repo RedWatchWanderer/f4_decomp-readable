@@ -781,7 +781,7 @@ public:
     virtual void vg147() throw();
     virtual void vg148() throw();
     virtual void vg149() throw();
-    virtual void SetBehaviorGraphName(const BSFixedString& arName) throw();  // 0x4b0
+    virtual void GetBehaviorRootNameReplacement(const BSFixedString& arName) throw();  // 0x4b0
 
     char pad_1b[0xc0 - 0x1b - 0x8 + 0x8 - 0x8 + 0x0];
     OBJ_REFR data;                // 0xc0
@@ -816,7 +816,7 @@ IDLE_ANIM_ROOT* TESIdleManager::GetIdleAnimRoot(const TESObjectREFR& arObjectToF
         GetBehaviorGraphNameFromModelAnd3D(TESModel::GetModel(pBase), p3D, rootname);
         break;
     }
-    ref.SetBehaviorGraphName(rootname);
+    ref.GetBehaviorRootNameReplacement(rootname);
     return GetIdleAnimRoot(rootname.QString());
 }
 }   // namespace ns_TESIdleManager_GetIdleAnimRoot_TESObjectREFR

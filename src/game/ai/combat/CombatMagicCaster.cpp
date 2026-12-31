@@ -1484,7 +1484,7 @@ class MagicItem {
   virtual void SetCastingType();
   virtual void GetCastingType();
   virtual void SetDelivery();
-  virtual int GetMagicTargetType();  // reasoned name; slot at 0x358
+  virtual int GetDelivery();  // reasoned name; slot at 0x358
 };
 
 struct CombatArray {
@@ -1535,7 +1535,7 @@ class CombatMagicCaster {
 // src: PC_PDB_2019 0x141054a30
 CombatHandlePtrProxy<Actor> CombatMagicCaster::GetMagicTarget(
     const CombatController* apCombatController, const MagicItem* apMagic) {
-  return const_cast<MagicItem*>(apMagic)->GetMagicTargetType() == 0
+  return const_cast<MagicItem*>(apMagic)->GetDelivery() == 0
              ? CombatHandlePtrProxy<Actor>(apCombatController->spCachedAttacker,
                                            apCombatController->hAttacker)
              : CombatHandlePtrProxy<Actor>(apCombatController->spCachedTarget,
@@ -2812,7 +2812,7 @@ struct Actor
     virtual void GetActorCause();
     virtual void GetActorWidthOrRefDiameter();
     virtual void GetActorHeightOrRefBound();
-    virtual int GetState();
+    virtual int GetCastingType();
 };
 
 struct CombatInventoryItemMagic
@@ -2840,7 +2840,7 @@ void CombatMagicCasterRestore::CombatMagicCasterRestore_NotifyStartCast(void* ap
     union { float f; uint32_t u; } start;
     start.f = AITimer_fTimer;
     timer = start.u;
-    if (actor->GetState() != 2)
+    if (actor->GetCastingType() != 2)
     {
         elapsed = config->fMagnitude + elapsed;
         CombatMagicCasterRestore_CheckTotalMagnitude(this, apCombatController, 0.0f);
@@ -4358,7 +4358,7 @@ public:
 class CombatInventoryItemMagic : public CombatInventoryItem {
 public:
     virtual void UnidentifiedMagicSlot();
-    virtual const MagicItem* GetMagicItem() const;
+    virtual const MagicItem* GetMagic() const;
 
     EffectItem* pEffect;
 };
@@ -4398,7 +4398,7 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(
     if (!apCombatController->IsFleeing() && CheckCost(apCombatController, apMagicItem)) {
         CombatTargetPtr spattacker(apCombatController->GetAttackerHandle());
         Actor* attacker = spattacker.get();
-        if (!CheckAlreadyCast(attacker, apMagicItem->GetMagicItem())
+        if (!CheckAlreadyCast(attacker, apMagicItem->GetMagic())
             && CheckTargetValid(apCombatController, attacker, apMagicItem)) {
             TESForm* form = apMagicItem->pEffect->effectSetting->associatedForm;
             if (form) {

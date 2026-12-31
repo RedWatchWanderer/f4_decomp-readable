@@ -65,7 +65,7 @@ public:
     virtual void Unused08();
     virtual void Unused09();
     virtual void Unused10();
-    virtual void OnActiveStatusChanged(DisguiseEffect* apEffect);   // 11
+    virtual void EffectActiveStatusChanged(DisguiseEffect* apEffect);   // 11
 };
 
 struct EFFECT_STATUS
@@ -116,7 +116,7 @@ void DisguiseEffect::EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate)
 
     bool bNowActive = !status.bInactive;
     if (pListener != 0 && bNowActive != bWasActive)
-        pListener->OnActiveStatusChanged(this);
+        pListener->EffectActiveStatusChanged(this);
 }
 }   // namespace ns_DisguiseEffect_EvaluateActiveStatus
 

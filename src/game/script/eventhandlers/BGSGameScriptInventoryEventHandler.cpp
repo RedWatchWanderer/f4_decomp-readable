@@ -1486,7 +1486,7 @@ public:
     virtual void CleanupSave() = 0;
     virtual void CleanupLoad() = 0;
     virtual void DropAllRunningData() = 0;
-    virtual uint64_t GetHandle(const void* apObject) const = 0;
+    virtual uint64_t GetSaveHandleForObject(const void* apObject) const = 0;
 };
 
 struct lambda_131d4fd078bb4d82eb8320ba562fe43d {
@@ -1500,7 +1500,7 @@ struct lambda_131d4fd078bb4d82eb8320ba562fe43d {
 // src: PC_PDB_2019 0x141329aa0
 BSContainer::ForEachResult lambda_131d4fd078bb4d82eb8320ba562fe43d::operator()(void* const& apObject, const GameScript::Internal::InventoryFilter* const& apFilter) const
 {
-    rbSuccess = rbSuccess && (rStorage.WriteValue(pHandlePolicy->GetHandle(apObject)) == BSStorageDefs::kNone);
+    rbSuccess = rbSuccess && (rStorage.WriteValue(pHandlePolicy->GetSaveHandleForObject(apObject)) == BSStorageDefs::kNone);
     if (apFilter) {
         rbSuccess = rbSuccess && apFilter->Save(rStorage);
     } else {
@@ -2451,7 +2451,7 @@ struct IVirtualMachine
     virtual void GetErrorLogger();
     virtual void slot_198();
     virtual void slot_1a0();
-    virtual Registry* slot_1a8();
+    virtual Registry* GetObjectBindPolicy();
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
@@ -2466,7 +2466,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHand
     if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
         }
     }
     if (shared) {
@@ -2500,12 +2500,12 @@ struct Owner {
 
 struct IObjectHandlePolicy {
     virtual void Unk00();
-    virtual bool IsValidIndex(uint32_t index, void* item);  // 08
+    virtual bool HandleIsType(uint32_t index, void* item);  // 08
     virtual void GetHandleType();
     virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
-    virtual void* GetEnd();                       // 30
+    virtual void* EmptyHandle();                       // 30
     virtual void* Find(void* key, void* value);   // 38
 };
 
@@ -2522,7 +2522,7 @@ struct Registry {
     virtual void Unk48();
     virtual void Unk50();
     virtual void Unk58();
-    virtual bool Lookup(BSFixedString* name, uint32_t* index);  // 60
+    virtual bool GetTypeIDForScriptObject(BSFixedString* name, uint32_t* index);  // 60
 };
 
 struct IVirtualMachine : Registry {
@@ -2536,7 +2536,7 @@ struct IVirtualMachine : Registry {
     virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall();
     virtual void Unk168(); virtual void Unk170(); virtual void DispatchUnboundMethodCall(); virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent(); virtual void GetErrorLogger(); virtual void Unk198(); virtual void Unk1A0();
-    virtual void* GetManager();  // 1A8
+    virtual void* GetObjectBindPolicy();  // 1A8
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
@@ -2549,10 +2549,10 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler(Ow
         object = owner->data->pType;
         _InterlockedIncrement(&object->refCount);
     }
-    if (arVM->Lookup(&object->name, &index)) {
+    if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
         void* item = akHandlePolicy->Find(0, akCObj);
-        if (akHandlePolicy->IsValidIndex(index, item) || item == akHandlePolicy->GetEnd()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetManager(), owner, item);
+        if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
         }
     }
     if (object) {

@@ -161,14 +161,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -182,14 +182,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -377,7 +377,7 @@ public:
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
-    virtual bool unk30();
+    virtual bool QIsLooping();
 
     uint8_t field08[0x0C];
     uint8_t flags;
@@ -385,7 +385,7 @@ public:
 
 void BGSSceneAction_SetActionComplete(FlaggedObject* object, bool abDone)
 {
-    if (abDone && object->unk30())
+    if (abDone && object->QIsLooping())
         return;
 
     object->flags &= 0xFD;

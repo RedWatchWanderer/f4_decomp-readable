@@ -388,7 +388,7 @@ public:
     virtual void v46();
     virtual void v47();
     virtual void v48();
-    virtual void SetReturn(unsigned int stackId, const Variable& value);
+    virtual void ReturnFromLatent(unsigned int stackId, const Variable& value);
     virtual void v50();
     virtual void v51();
     virtual void v52();
@@ -449,7 +449,7 @@ bool latentMem_Sound_PlayAndWait(BSScript::IVirtualMachine* apVM, unsigned int a
         if (result.type.GetRawType() == BSScript::TypeInfo::kBool) {
             result.data = 0;
         }
-        apVM->SetReturn(auiStackID, result);
+        apVM->ReturnFromLatent(auiStackID, result);
     }
     return true;
 }

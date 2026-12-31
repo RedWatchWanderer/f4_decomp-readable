@@ -175,7 +175,7 @@ public:
     virtual void Slot05();
     virtual void Slot06();
     virtual void Slot07();
-    virtual CulledObject* Slot08();  // slot 8
+    virtual CulledObject* IsGeometry();  // slot 8
 };
 
 // src: modding community (BSTArray<NiAVObject*>: heap block, then the count; PushBack inlined)
@@ -233,7 +233,7 @@ public:
 // answer slot 8 go to slot 27 with that answer; the rest are appended to the list at +0x1A0.
 void GeometryListCullingView::BSGeometryListCullingProcess_AppendNonAccum(CulledObject* object)
 {
-    CulledObject* pgeom = object->Slot08();
+    CulledObject* pgeom = object->IsGeometry();
     if (pgeom) {
         Slot27(pgeom);
         return;
@@ -323,9 +323,9 @@ public:
     virtual void Unknown40();
     virtual void Unknown41();
     virtual void Unknown42();
-    virtual void BeginGroup(void* group, uint8_t flags);
-    virtual void EndGroup();
-    virtual void VisitItem(void* item);
+    virtual void StartGroupingAlphas(void* group, uint8_t flags);
+    virtual void StopGroupingAlphas();
+    virtual void RegisterObject(void* item);
 };
 
 // Items with groups laid over them: group g spans items groupBegin[g] to groupEnd[g]. Each list is a BSTArray.
@@ -348,11 +348,11 @@ void BSGeometryListCullingProcess_RegisterCollectedGeometry(GroupedItemList* lis
     uint32_t group = 0;
     for (uint32_t i = 0; i < list->itemCount.size; ++i) {
         if (group < list->groupCount.size && i == static_cast<uint32_t*>(list->groupBegin.data)[group]) {
-            visitor->BeginGroup(static_cast<void**>(list->groups.data)[group], static_cast<uint8_t*>(list->groupFlags.data)[group]);
+            visitor->StartGroupingAlphas(static_cast<void**>(list->groups.data)[group], static_cast<uint8_t*>(list->groupFlags.data)[group]);
         }
-        visitor->VisitItem(static_cast<void**>(list->items.data)[i]);
+        visitor->RegisterObject(static_cast<void**>(list->items.data)[i]);
         if (group < list->groupCount.size && i == static_cast<uint32_t*>(list->groupEnd.data)[group]) {
-            visitor->EndGroup();
+            visitor->StopGroupingAlphas();
             ++group;
         }
     }

@@ -1014,7 +1014,7 @@ public:
     virtual void CombatPath_v0e();
     virtual void CombatPath_v0f();
     virtual void CombatPath_v10();
-    virtual const CombatPathDestination* GetDestination() const;   // 88
+    virtual const CombatPathDestination* GetRequest() const;   // 88
 
     CombatPathController* GetPathController(unsigned int auiClassType) const;
     void Stop();
@@ -1165,7 +1165,7 @@ void CombatBehaviorChase::Update()
     {
         if (pData->eState != 2)
         {
-            BGSWorldLocation location(pPath->GetDestination()->GetPathingLocation());
+            BGSWorldLocation location(pPath->GetRequest()->GetPathingLocation());
             CombatBehaviorController_pCurrentThread->pCombatController->pCombatGroup->pCombatState->ModifyUnreachableTargetDistance(0, location, pData->fDistance, true);
         }
         CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
@@ -3866,7 +3866,7 @@ public:
     virtual void unknown02();
     virtual void unknown03();
     virtual void unknown04();
-    virtual void GetLoadedNavmeshes(NavmeshArena& arNavmeshArray);
+    virtual void GetAllLoadedNavmeshes(NavmeshArena& arNavmeshArray);
 };
 
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4102,7 +4102,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank>::GetNodeCon
             if (!(pRequest->QUseRadius() && pRequest->QExcludeTunnels()))
             {
                 NavmeshArena navmeshArray;
-                BSTSingletonSDMBase_pinstanceS_Pathing->GetLoadedNavmeshes(navmeshArray);
+                BSTSingletonSDMBase_pinstanceS_Pathing->GetAllLoadedNavmeshes(navmeshArray);
                 for (NavmeshArena::Iterator it = navmeshArray.begin(), itEnd = navmeshArray.end(); it != itEnd; ++it)
                 {
                     IdxBox idx;
@@ -4607,7 +4607,7 @@ public:
   virtual void Slot11();
   virtual void Slot12();
   virtual void DoReadPathingRequest();
-  virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
+  virtual void DoReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
 class PathingStreamLoadGame : public BSPathingStreamRead {
@@ -4716,7 +4716,7 @@ void CombatPathT<CombatSharedPathT<CombatCoveredPath>,
     PathingStreamLoadGame stream(apLoadGameBuffer);
     BSTSmartPointer<BSPathingSolution> sppath;
     BSPathingStreamRead &rStream = stream;
-    rStream.ReadPathingSolution(sppath);
+    rStream.DoReadPathingSolution(sppath);
     BSTSingletonSDMBase_pinstanceS_CombatPathManager->SetPath(this, GetPathingRequest(), sppath);
   } else if (eInternalState == 7) {
     BSTSingletonSDMBase_pinstanceS_CombatPathManager->QueueRequest(this, GetPathingRequest());
@@ -5124,7 +5124,7 @@ public:
   virtual void Slot11();
   virtual void Slot12();
   virtual void DoReadPathingRequest();
-  virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
+  virtual void DoReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
 class PathingStreamLoadGame : public BSPathingStreamRead {
@@ -5227,7 +5227,7 @@ void CombatPathT<CombatPath,
     PathingStreamLoadGame stream(apLoadGameBuffer);
     BSTSmartPointer<BSPathingSolution> sppath;
     BSPathingStreamRead &rStream = stream;
-    rStream.ReadPathingSolution(sppath);
+    rStream.DoReadPathingSolution(sppath);
     BSTSingletonSDMBase_pinstanceS_CombatPathManager->SetPath(this, GetPathingRequest(), sppath);
   } else if (eInternalState == 7) {
     BSTSingletonSDMBase_pinstanceS_CombatPathManager->QueueRequest(this, GetPathingRequest());

@@ -1809,7 +1809,7 @@ struct RegisteredItem;
 struct Registry
 {
     virtual void Unk00();
-    virtual void Register(RegisteredItem* item);
+    virtual void Add(RegisteredItem* item);
 };
 
 extern Registry*      SettingT_INISettingCollection_pCollection;
@@ -1825,7 +1825,7 @@ void init_bQueueCellAttachDetach()
     uint32_t previous = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&bQueueCellAttachDetach);
+    SettingT_INISettingCollection_pCollection->Add(&bQueueCellAttachDetach);
     etMemContextS = previous;
     atexit_atonexit(atexit_bQueueCellAttachDetach);
 }
@@ -1930,7 +1930,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1942,7 +1942,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

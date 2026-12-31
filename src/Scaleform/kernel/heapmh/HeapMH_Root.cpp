@@ -784,7 +784,7 @@ public:
     virtual void Slot00();
     virtual void initHeapEngine();
     virtual void shutdownHeapEngine();
-    virtual void* Allocate(size_t size, size_t alignment);  // slot 3
+    virtual void* Alloc(size_t size, size_t alignment);  // slot 3
 };
 
 // Pool that grows by blocks of 128 << (block / 16) nodes.
@@ -813,7 +813,7 @@ bool RootMH::Scaleform_HeapMH_RootMH_allocPagePool()
         return false;
     }
     size_t count = 128 << (blockCount >> 4);
-    PoolNode* nodes = static_cast<PoolNode*>(allocator->Allocate(count * sizeof(PoolNode), 8));
+    PoolNode* nodes = static_cast<PoolNode*>(allocator->Alloc(count * sizeof(PoolNode), 8));
     if (!nodes)
         return false;
     Scaleform_HeapMH_GlobalPageTableMH[blockCount].nodes = nodes;

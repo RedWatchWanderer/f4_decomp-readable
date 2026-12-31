@@ -371,12 +371,12 @@ struct Provider {
     virtual void Vfunc1();
     virtual void Vfunc2();
     virtual void Vfunc3();
-    virtual bool Run(Query* query);
+    virtual bool Save(Query* query);
 };
 
 bool NiStream_Save_uint64(Provider* provider, void** result, uint64_t* value) {
     Guard g;
-    bool ok = provider->Run(&g.q);
+    bool ok = provider->Save(&g.q);
     *value = g.q.value;
     *result = NiMemStream_Str(&g.q);
     return ok;
@@ -1455,8 +1455,8 @@ public:
     virtual void P25(); virtual void P26(); virtual void P27(); virtual void P28();
     virtual void P29(); virtual void P30(); virtual void P31(); virtual void P32();
     virtual void P33();
-    virtual bool IsStreamedAsPointer() const;
-    virtual const NiRTTI* GetRTTI() const;
+    virtual bool StreamCanSkip() const;
+    virtual const NiRTTI* GetStreamableRTTI() const;
 };
 
 class NiBinaryStream
@@ -1501,7 +1501,7 @@ void NiStream::SaveRTTI()
     unsigned short usVal;
     for (i = 0; i < m_uiObjectsSize; i++)
     {
-        const char* pcRTTI = m_pObjects[i]->GetRTTI()->m_pcName;
+        const char* pcRTTI = m_pObjects[i]->GetStreamableRTTI()->m_pcName;
         unsigned short usRTTI;
         if (!kRTTIMap.GetAt(pcRTTI, usRTTI))
             kRTTIMap.SetAt(pcRTTI, (unsigned short)kRTTIMap.GetCount());
@@ -1531,8 +1531,8 @@ void NiStream::SaveRTTI()
     {
         NiObject* pkObject = m_pObjects[i];
         unsigned short usRTTI;
-        kRTTIMap.GetAt(pkObject->GetRTTI()->m_pcName, usRTTI);
-        if (pkObject->IsStreamedAsPointer())
+        kRTTIMap.GetAt(pkObject->GetStreamableRTTI()->m_pcName, usRTTI);
+        if (pkObject->StreamCanSkip())
             usRTTI |= 0x8000;
         NiStreamSaveBinary(*m_pkOstr, usRTTI);
     }

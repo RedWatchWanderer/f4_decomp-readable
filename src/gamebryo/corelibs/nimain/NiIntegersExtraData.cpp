@@ -50,7 +50,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t bytes);         // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
@@ -68,7 +68,7 @@ template <class T>
 inline void PairLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
 }
 
 template <class T>
@@ -101,7 +101,7 @@ void LoadBinary(NiIntegersExtraData* data, NiStream& kStream)
     if (data->m_uiSize) {
         data->m_piValue = static_cast<int32_t*>(NiMalloc_uint64(data->m_uiSize * sizeof(int32_t)));
         NiBinaryStream* input = kStream.m_pkIstr;
-        input->m_uiAbsoluteCurrentPos += input->Read(data->m_piValue, data->m_uiSize * sizeof(int32_t));
+        input->m_uiAbsoluteCurrentPos += input->DoRead(data->m_piValue, data->m_uiSize * sizeof(int32_t));
     } else {
         data->m_piValue = 0;
     }
@@ -137,7 +137,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -161,7 +161,7 @@ template <class T>
 inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: modding community (NiStreamSaveBinary for an array, inlined: one Write of the whole block)
@@ -169,7 +169,7 @@ template <class T>
 inline void PairSaveBinaryArray(NiStream& stream, const T* values, uint32_t count)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(values, static_cast<uint32_t>(sizeof(T)) * count);
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(values, static_cast<uint32_t>(sizeof(T)) * count);
 }
 
 // src: RTTI (.?AVNiIntegersExtraData@@); the array this function saves (count and data)

@@ -2084,7 +2084,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
-    virtual void Slot06();  // slot 6
+    virtual void UpdateFromExternalAlias();  // slot 6
 };
 
 // src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
@@ -2096,7 +2096,7 @@ struct SlotSixVisitor {
 uint32_t SlotSixVisitor::DialogueCameraState_lambda_d4b35411_operator_call(SlotSixObject* apAlias) const
 {
     if (apAlias) {
-        apAlias->Slot06();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

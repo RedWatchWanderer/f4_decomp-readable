@@ -207,7 +207,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     ApplyData* data;
@@ -219,7 +219,7 @@ struct Array {
 void Array::hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ApplyData));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(ApplyData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -235,7 +235,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -249,7 +249,7 @@ void Array::hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(hkMemor
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(FrameData));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(FrameData));
     data = 0;
     capacity = 0x80000000;
 }

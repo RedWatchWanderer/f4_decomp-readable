@@ -1010,7 +1010,7 @@ struct IAIWorldLocation {
     virtual void IsAirborne();
     virtual void GetHeight();
     virtual void SetRadius();
-    virtual void* GetName();
+    virtual void* QType();
 };
 
 // The manager's table entry: removal is interface slot 2 (+0x10).
@@ -1041,7 +1041,7 @@ void BGSProcedureEscortExecState::ClearTarget()
     IAIWorldLocation* t = target;
     if (t)
     {
-        void* name = t->GetName();
+        void* name = t->QType();
         void* mgr = BSTSingletonImplicit_QInstance_IAIWorldLocation();
         TargetEntry* entry = static_cast<TargetEntry*>(BSTFactoryManager_GetFactory_IAIWorldLocation(mgr, name));
         if (entry)

@@ -48,7 +48,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -64,7 +64,7 @@ int init_fMaxAcceptablePercentStartSpeedS()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fMaxAcceptablePercentStartSpeedS);
+	SettingT_INISettingCollection_pCollection->Add(&fMaxAcceptablePercentStartSpeedS);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fMaxAcceptablePercentStartSpeed_Pathfinding);
 }
@@ -181,7 +181,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -197,7 +197,7 @@ int init_fWeightOfSpeedPercentageToTiesS()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fWeightOfSpeedPercentageToTiesS);
+	SettingT_INISettingCollection_pCollection->Add(&fWeightOfSpeedPercentageToTiesS);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fWeightOfSpeedPercentageToTies_Pathfinding);
 }
@@ -211,7 +211,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -227,7 +227,7 @@ int init_fWrongRotationalDirectionAdditiveToTiesS()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fWrongRotationalDirectionAdditiveToTiesS);
+	SettingT_INISettingCollection_pCollection->Add(&fWrongRotationalDirectionAdditiveToTiesS);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fWrongRotationalDirectionAdditiveToTies_Pathfinding);
 }

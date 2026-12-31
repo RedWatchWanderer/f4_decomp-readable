@@ -41,7 +41,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void Unk04(uint32_t& value);
+    virtual void DoRead(uint32_t& value);
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019
@@ -135,7 +135,7 @@ public:
 void BSPathingRestrictions::Read(BSPathingStreamRead& arStream)
 {
     uint32_t icount = 0;
-    arStream.Unk04(icount);
+    arStream.DoRead(icount);
     if (icount) {
         avoidNodes = new (MemoryManager::Instance().Allocate(sizeof(BSPathingAvoidNodeArray), 0, false)) BSPathingAvoidNodeArray();
         avoidNodes->SetSize(icount);

@@ -830,7 +830,7 @@ public:
     virtual void QType();
     virtual void QExternalQuest();
     virtual void ClearExternalQuest();
-    virtual void Update();      // 0x30
+    virtual void UpdateFromExternalAlias();      // 0x30
 };
 
 struct Visitor
@@ -842,7 +842,7 @@ struct Visitor
 uint32_t Visitor::HolotapeMenu_lambda_1992e45b_operator_call(BGSBaseAlias* apAlias)
 {
     if (apAlias)
-        apAlias->Update();
+        apAlias->UpdateFromExternalAlias();
     return BSContainer::Continue;
 }
 }   // namespace ns_HolotapeMenu_lambda_1992e45b_operator_call
@@ -856,14 +856,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

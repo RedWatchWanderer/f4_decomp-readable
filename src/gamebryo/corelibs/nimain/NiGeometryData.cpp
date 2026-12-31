@@ -28,7 +28,7 @@ struct NiBinaryStream
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void*, uint64_t);
+    virtual uint64_t DoRead(void*, uint64_t);
 
     uint64_t m_uiRead;
 };
@@ -101,24 +101,24 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
     NiObject_LoadBinary(this, &kStream);
 
     NiBinaryStream* stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-    uint64_t read = stream->Read(&uiID, 4);
+    uint64_t read = stream->DoRead(&uiID, 4);
     stream->m_uiRead += read;
     NiStream_GetGroupFromID(&kStream, uiID);
 
     stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-    read = stream->Read((uint8_t*)this + 0x10, 2);
+    read = stream->DoRead((uint8_t*)this + 0x10, 2);
     stream->m_uiRead += read;
 
     stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-    read = stream->Read((uint8_t*)this + 0x68, 1);
+    read = stream->DoRead((uint8_t*)this + 0x68, 1);
     stream->m_uiRead += read;
 
     stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-    read = stream->Read((uint8_t*)this + 0x69, 1);
+    read = stream->DoRead((uint8_t*)this + 0x69, 1);
     stream->m_uiRead += read;
 
     stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-    read = stream->Read(&bHasVertex, 1);
+    read = stream->DoRead(&bHasVertex, 1);
     stream->m_uiRead += read;
 
     if (bHasVertex != 0)
@@ -128,7 +128,7 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
         if (this->m_bSaveVertexData)
         {
             stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-            read = stream->Read(this->VertexA, ((uint64_t)((unsigned int)this->m_usVertices * 3)) << 2);
+            read = stream->DoRead(this->VertexA, ((uint64_t)((unsigned int)this->m_usVertices * 3)) << 2);
             stream->m_uiRead += read;
         }
         else
@@ -139,18 +139,18 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
 
     stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
     unsigned int uiNumberOfNormals = this->m_usVertices;
-    read = stream->Read((uint8_t*)this + 0x16, 2);
+    read = stream->DoRead((uint8_t*)this + 0x16, 2);
     stream->m_uiRead += read;
 
     if ((this->m_usDataFlags & 0xf000) != 0)
         uiNumberOfNormals *= 3;
 
     stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-    read = stream->Read((uint8_t*)this + 0x58, 4);
+    read = stream->DoRead((uint8_t*)this + 0x58, 4);
     stream->m_uiRead += read;
 
     stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-    read = stream->Read(&bHasNormal, 1);
+    read = stream->DoRead(&bHasNormal, 1);
     stream->m_uiRead += read;
 
     if (bHasNormal != 0)
@@ -162,7 +162,7 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
         if (this->m_bSaveVertexData)
         {
             stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-            read = stream->Read(this->NormalA, ((uint64_t)(uiNumberOfNormals * 3)) << 2);
+            read = stream->DoRead(this->NormalA, ((uint64_t)(uiNumberOfNormals * 3)) << 2);
             stream->m_uiRead += read;
         }
     }
@@ -170,7 +170,7 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
     NiBound_LoadBinary(&this->m_kBound, &kStream);
 
     stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-    read = stream->Read(&bHasColor, 1);
+    read = stream->DoRead(&bHasColor, 1);
     stream->m_uiRead += read;
 
     if (bHasColor != 0)
@@ -193,13 +193,13 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
         if (this->m_bSaveVertexData)
         {
             stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-            read = stream->Read(this->TextureA, ((uint64_t)((unsigned int)this->m_usVertices * 2)) << 2);
+            read = stream->DoRead(this->TextureA, ((uint64_t)((unsigned int)this->m_usVertices * 2)) << 2);
             stream->m_uiRead += read;
         }
     }
 
     stream = *(NiBinaryStream**)((uint8_t*)&kStream + 0x398);
-    read = stream->Read((uint8_t*)this + 0x14, 2);
+    read = stream->DoRead((uint8_t*)this + 0x14, 2);
     stream->m_uiRead += read;
     NiStream_ReadLinkID(&kStream);
 }
@@ -215,7 +215,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_41 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
@@ -238,7 +238,7 @@ uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
                 return callResult241;
             } else {
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(value291)->Invoke();
+                const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(value291)->DeleteThis();
                 return callResult651;
             }
         }
@@ -2062,14 +2062,14 @@ public:
     virtual void GetPosition() = 0;
     virtual void GetBufferInfo() = 0;
     virtual void DoRead() = 0;
-    virtual uint64_t Write(uint64_t, uint64_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint64_t) = 0;
     uint64_t bytesWritten;
 };
 
 void NiPoint2_SaveBinary_uint(int64_t argument1, uint64_t pkValues, uint32_t uiNumValues)
 {
     NiBinaryStream* stream = *(NiBinaryStream**)(argument1 + 0x3a0);
-    uint64_t written = stream->Write(pkValues, (uint64_t)(uiNumValues * 8));
+    uint64_t written = stream->DoWrite(pkValues, (uint64_t)(uiNumValues * 8));
     stream->bytesWritten = stream->bytesWritten + written;
 }
 }   // namespace ns_NiPoint2_SaveBinary_uint

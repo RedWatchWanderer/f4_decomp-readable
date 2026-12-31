@@ -291,7 +291,7 @@ struct EntryObject
 struct RefCounted
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DeleteThis() = 0;
     long refCount;
 };
 
@@ -347,7 +347,7 @@ void VatsEffectControl::KillSDM()
         spAccumulator = nullptr;
         if (_InterlockedDecrement(&first->refCount) == 0)
         {
-            first->unk08();
+            first->DeleteThis();
         }
     }
 
@@ -357,7 +357,7 @@ void VatsEffectControl::KillSDM()
         spCustomCamera = nullptr;
         if (_InterlockedDecrement(&second->refCount) == 0)
         {
-            return second->unk08();
+            return second->DeleteThis();
         }
     }
 }
@@ -691,7 +691,7 @@ namespace ns_VatsEffectControl_SetCustomCamera {
 struct NiCamera
 {
     virtual void Unk00();
-    virtual void Release();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -710,7 +710,7 @@ void VatsEffectControl_SetCustomCamera(NiCamera* apCamera)
     spCustomCamera = apCamera;
 
     if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-        previous->Release();
+        previous->DeleteThis();
 }
 }   // namespace ns_VatsEffectControl_SetCustomCamera
 
@@ -1329,9 +1329,9 @@ struct SceneOperationContext;
 struct NiAVObject {
     virtual void DeleteThis();
     virtual void Dispose();
-    virtual const ObjectType* GetType() const;
+    virtual const ObjectType* GetRTTI() const;
     virtual void* AsObject();
-    virtual SceneNode* AsNode();
+    virtual SceneNode* IsNode();
 };
 
 struct SceneNode : NiAVObject {
@@ -1350,7 +1350,7 @@ void AccumulateSceneWithoutSkinnedDecals(SceneOperation* apCamera, NiAVObject* p
     if (!pCurrentTarget)
         return;
 
-    SceneNode* pnode = pCurrentTarget->AsNode();
+    SceneNode* pnode = pCurrentTarget->IsNode();
     if (pnode)
     {
         const uint32_t childCount = pnode->childSlots;
@@ -1361,7 +1361,7 @@ void AccumulateSceneWithoutSkinnedDecals(SceneOperation* apCamera, NiAVObject* p
             do
             {
                 pCurrentTarget = *reinterpret_cast<NiAVObject**>(reinterpret_cast<unsigned char*>(pnode->children) + index);
-                if (!pCurrentTarget || pCurrentTarget->GetType() != &BGSDecalNode_ms_RTTI)
+                if (!pCurrentTarget || pCurrentTarget->GetRTTI() != &BGSDecalNode_ms_RTTI)
                     BSShaderUtil_AccumulateScene(apCamera, pCurrentTarget, arCuller, false);
                 index += sizeof(NiAVObject*);
             } while (--remaining);
@@ -1797,11 +1797,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Slot3();
-    virtual NiNode* AsNode();
+    virtual NiNode* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSGeometry* AsGeometry();
+    virtual BSGeometry* IsGeometry();
     virtual ~NiAVObject();
 };
 
@@ -1914,9 +1914,9 @@ unsigned int GetMaxSubSegmentCount(VatsEffectTarget& arTarget, unsigned int auiS
         if (pobject) {
             SubSegmentCounter counter = { &uiSegment, &uiLocalMax };
             VisitControl bDone = kContinue;
-            if (BSGeometry* pGeometry = pobject->AsGeometry()) {
+            if (BSGeometry* pGeometry = pobject->IsGeometry()) {
                 bDone = counter(pGeometry);
-            } else if (NiNode* pNode = pobject->AsNode()) {
+            } else if (NiNode* pNode = pobject->IsNode()) {
                 const unsigned int uiChildren = pNode->usChildCount;
                 for (unsigned int j = 0; j < uiChildren && bDone != kStop; ++j)
                     bDone = BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(pNode->GetAt(j), counter);
@@ -3014,11 +3014,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v03();
-    virtual NiNode* GetAsNiNode();
+    virtual NiNode* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual NiGeometry* GetAsNiGeometry();
+    virtual NiGeometry* IsGeometry();
 };
 
 class NiGeometry : public NiAVObject
@@ -3074,7 +3074,7 @@ public:
     virtual void g38();
     virtual void g39();
     virtual void g3a();
-    virtual Prop* GetProp();
+    virtual Prop* GetSegmentData();
 };
 
 class NiNode : public NiAVObject
@@ -3104,7 +3104,7 @@ struct VatsLambda
 
     BSVisit::BSVisitControl operator()(NiGeometry* apGeom) const
     {
-        Prop* pProp = apGeom->GetProp();
+        Prop* pProp = apGeom->GetSegmentData();
         if (pProp)
         {
             unsigned int uiValue = 1;
@@ -3125,14 +3125,14 @@ BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<VatsLambda>(NiAVOb
     BSVisit::BSVisitControl econtrol = BSVisit::CONTINUE;
     if (apAVObject)
     {
-        NiGeometry* pGeom = apAVObject->GetAsNiGeometry();
+        NiGeometry* pGeom = apAVObject->IsGeometry();
         if (pGeom)
         {
             econtrol = visitor(pGeom);
         }
         else
         {
-            NiNode* pNode = apAVObject->GetAsNiNode();
+            NiNode* pNode = apAVObject->IsNode();
             if (pNode)
             {
                 unsigned int icount = pNode->usChildCount;
@@ -3296,11 +3296,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -3318,9 +3318,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = VatsEffectControl_lambda_ae99e279_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -3346,11 +3346,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -3368,9 +3368,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = VatsEffectControl_lambda_9371c7c0_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

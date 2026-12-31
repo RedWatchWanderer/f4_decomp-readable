@@ -2196,7 +2196,7 @@ struct VTableBase
 
 struct NiNode : VTableBase
 {
-    virtual void setData(ExtraData* extra, bool flag) = 0;
+    virtual void AttachChild(ExtraData* extra, bool flag) = 0;
 };
 
 struct TESObjectACTI : VTableBase
@@ -2276,7 +2276,7 @@ void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, 
         TESWaterSystem_AddWater(output, apLODWater, result, fheight, zero, (uint8_t)zero, (uint8_t)zero);
     }
 
-    apWaterLODRoot->setData(apBound, true);
+    apWaterLODRoot->AttachChild(apBound, true);
     BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, apBound);
     TESWaterSystem_EnableWaterSystem(output);
 }
@@ -2367,12 +2367,12 @@ struct NiNode {
     virtual void slot58() {}
     virtual void slot59() {}
     virtual void slot60() {}
-    virtual void dispatch(void* item) {}
+    virtual void DetachChild(void* item) {}
 };
 
 void TESWaterSystem_RemoveLODWater(TESWaterSystem* a, NiAVObject* apLODWater, NiNode* apWaterLODRoot, BSMultiBoundNode* apBound) {
     TESWaterSystem_RemoveWater(a, apLODWater, apWaterLODRoot, apBound);
-    apWaterLODRoot->dispatch(apLODWater->m_pkParent);
+    apWaterLODRoot->DetachChild(apLODWater->m_pkParent);
     BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, apBound);
 }
 }   // namespace ns_TESWaterSystem_RemoveLODWater
@@ -4129,7 +4129,7 @@ class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRTTI() = 0;
 };
 
 extern unsigned char BSWaterShaderProperty_ms_RTTI[];
@@ -4139,7 +4139,7 @@ uint8_t MovePlane(uint64_t apGeometry, uint64_t arPos)
     const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
     if (!(pprop == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pprop);
-        const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->Invoke();
+        const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->GetRTTI();
         if (!(callResult1 != reinterpret_cast<uintptr_t>(BSWaterShaderProperty_ms_RTTI))) {
             const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
             *reinterpret_cast<uint32_t*>(pprop + 0x84) = value4;
@@ -4161,7 +4161,7 @@ struct ObjectExtension
 {
     virtual void Destroy();
     virtual void Update();
-    virtual const RuntimeType* GetType();
+    virtual const RuntimeType* GetRTTI();
     uintptr_t unknown8;
     uintptr_t unknown10;
     uintptr_t unknown18;
@@ -4279,7 +4279,7 @@ uint32_t DoMoveWater(SceneObject* apGeometry)
     {
         ObjectExtension* extension = apGeometry->extension;
         const Position& position = apGeometry->position;
-        if (extension && extension->GetType() == &BSWaterShaderProperty_ms_RTTI)
+        if (extension && extension->GetRTTI() == &BSWaterShaderProperty_ms_RTTI)
         {
             extension->height = position.height;
             Binding* binding = BSTSingletonSDMBase_pinstanceS_TESWaterSystem->Find(apGeometry);
@@ -5490,7 +5490,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsTriShape() = 0;
 };
 class NiObject {
 public:
@@ -5498,7 +5498,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsNode() = 0;
 };
 uint64_t BGSWaterAudio_IsSoundNode(uint64_t, uint64_t);
 uint64_t BGSWaterAudio_UnRegisterWaterAudioEmitter(uint64_t, uint64_t);
@@ -5509,14 +5509,14 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 
 uint32_t DoRemoveWater_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apAVObject)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apAVObject)->IsTriShape();
     if (!(callResult1 == 0)) {
         const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
         const uint64_t callResult2 = TESWaterSystem_RemoveWater(value3, callResult1);
         return BSVisit::Continue;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apAVObject);
-    const uint64_t callResult2 = reinterpret_cast<NiObject*>(apAVObject)->Invoke();
+    const uint64_t callResult2 = reinterpret_cast<NiObject*>(apAVObject)->IsNode();
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
     const uint64_t callResult3 = BGSWaterAudio_IsSoundNode(value5, callResult2);
     if (!(static_cast<uint8_t>(callResult3) == 0)) {
@@ -6764,7 +6764,7 @@ struct TreeNode {
 
 struct FreeNodeList {
     virtual void unk00();
-    virtual void* unk08(uint32_t* key);
+    virtual void* KeyToHashIndex(uint32_t* key);
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
@@ -6792,7 +6792,7 @@ void NiTMapBase_GetNext_NiTPointerAllocator(FreeNodeList* list, TreeNode** pos, 
     }
 
     uint32_t key = node->key;
-    uint32_t index = (uint32_t)list->unk08(&key) + 1;
+    uint32_t index = (uint32_t)list->KeyToHashIndex(&key) + 1;
     uint32_t capacity = list->capacity;
 
     for (; index < capacity; ++index)
@@ -7830,7 +7830,7 @@ namespace ns_NiPointer_BSCubeMapCamera_Release {
 class BSCubeMapCamera {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -7844,7 +7844,7 @@ struct Object {
 void Object::NiPointer_BSCubeMapCamera_Release(BSCubeMapCamera* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BSCubeMapCamera_Release
@@ -7857,7 +7857,7 @@ namespace ns_NiPointer_TESWaterDisplacement_Release {
 class TESWaterDisplacement {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -7871,7 +7871,7 @@ struct Object {
 void Object::NiPointer_TESWaterDisplacement_Release(TESWaterDisplacement* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_TESWaterDisplacement_Release
@@ -7884,7 +7884,7 @@ namespace ns_NiPointer_TESWaterNormals_Release {
 class TESWaterNormals {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -7898,7 +7898,7 @@ struct Object {
 void Object::NiPointer_TESWaterNormals_Release(TESWaterNormals* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_TESWaterNormals_Release
@@ -7911,7 +7911,7 @@ namespace ns_NiPointer_TESWaterObject_Release {
 class TESWaterObject {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -7925,7 +7925,7 @@ struct Object {
 void Object::NiPointer_TESWaterObject_Release(TESWaterObject* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_TESWaterObject_Release
@@ -7938,7 +7938,7 @@ namespace ns_NiPointer_TESWaterReflections_Release {
 class TESWaterReflections {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -7952,7 +7952,7 @@ struct Object {
 void Object::NiPointer_TESWaterReflections_Release(TESWaterReflections* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_TESWaterReflections_Release
@@ -8444,7 +8444,7 @@ struct RegistryEntry;
 struct Registry
 {
     virtual void Reset() = 0;
-    virtual void Register(RegistryEntry* entry) = 0;
+    virtual void Add(RegistryEntry* entry) = 0;
 };
 
 extern Registry* SettingT_INISettingCollection_pCollection;
@@ -8461,7 +8461,7 @@ int init_TESWaterSystem_bAutoWaterSilhouetteReflections()
     const int32_t previousContext = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&TESWaterSystem_bAutoWaterSilhouetteReflections);
+    SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_bAutoWaterSilhouetteReflections);
     *context = previousContext;
     return atexit_atonexit(atexit_TESWaterSystem_bAutoWaterSilhouetteReflections);
 }
@@ -8553,7 +8553,7 @@ class Setting;
 class INISettingCollection {
 public:
     virtual ~INISettingCollection();
-    virtual void AddSetting(Setting* setting);
+    virtual void Add(Setting* setting);
 };
 
 void SettingT_INISettingCollection_InitCollection();
@@ -8568,7 +8568,7 @@ void init_TESWaterSystem_bReflectLODLand()
     int savedContext = etMemContextS;
     etMemContextS = 99;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->AddSetting(&TESWaterSystem_bReflectLODLand);
+    SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_bReflectLODLand);
     etMemContextS = savedContext;
     atexit_atonexit(atexit_TESWaterSystem_bReflectLODLand);
 }
@@ -9336,7 +9336,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9348,7 +9348,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9384,7 +9384,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9396,7 +9396,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9432,7 +9432,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9444,7 +9444,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9480,7 +9480,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9492,7 +9492,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9528,7 +9528,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9540,7 +9540,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9576,7 +9576,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9588,7 +9588,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9624,7 +9624,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9636,7 +9636,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9672,7 +9672,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9684,7 +9684,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9720,7 +9720,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9732,7 +9732,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9768,7 +9768,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9780,7 +9780,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9816,7 +9816,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9828,7 +9828,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9864,7 +9864,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9876,7 +9876,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9970,7 +9970,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9982,7 +9982,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10018,7 +10018,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10030,7 +10030,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10066,7 +10066,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10078,7 +10078,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10114,7 +10114,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10126,7 +10126,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10220,7 +10220,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10232,7 +10232,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10268,7 +10268,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10280,7 +10280,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10316,7 +10316,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10328,7 +10328,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10364,7 +10364,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10376,7 +10376,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10412,7 +10412,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10424,7 +10424,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10460,7 +10460,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10472,7 +10472,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10508,7 +10508,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10520,7 +10520,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10556,7 +10556,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10568,7 +10568,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10604,7 +10604,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10616,7 +10616,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10652,7 +10652,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10664,7 +10664,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10700,7 +10700,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10712,7 +10712,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10748,7 +10748,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10760,7 +10760,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10796,7 +10796,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10808,7 +10808,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

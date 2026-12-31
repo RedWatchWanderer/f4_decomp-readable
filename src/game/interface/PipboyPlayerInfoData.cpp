@@ -1605,7 +1605,7 @@ extern TESObjectREFR* pPlayer_2;
 struct PipboyValue {
     virtual ~PipboyValue();
     virtual void ClearDirtyToGame(); virtual void Serialize(); virtual void SerializeChanges(); virtual void GetType();
-    virtual void SetDirty();
+    virtual void OnValueChanged();
     char pad[0x10];
     unsigned int value;
 };
@@ -1659,7 +1659,7 @@ void PipboyPlayerInfoData::UpdateGoldData()
     const unsigned int gold = player->GetGoldAmount();
     if (v->value != gold) {
         v->value = gold;
-        v->SetDirty();
+        v->OnValueChanged();
     }
     PipboyDataGroup_UnlockDataGroup();
 }

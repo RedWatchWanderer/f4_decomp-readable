@@ -2002,7 +2002,7 @@ class Stream
 public:
     virtual void DeleteThis(uint32_t free); // slot 0 (a deleting destructor)
     virtual void DoOpen();
-    virtual void OnDetach();            // slot 2
+    virtual void DoClose();            // slot 2
 
     uint32_t      uiTotalSize;
     volatile long flags; // 0x0C
@@ -2043,7 +2043,7 @@ void StringFileInfo::StringFileInfo_dtor()
         {
             old = detached->flags;
         } while (_InterlockedCompareExchange(&detached->flags, old & ~0xE, old) != old);
-        detached->OnDetach();
+        detached->DoClose();
     }
     FreeBlock(pEntryArray);
     FreeBlock(pStringBlock);
@@ -3645,7 +3645,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -3657,7 +3657,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -3693,7 +3693,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -3705,7 +3705,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -3741,7 +3741,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -3753,7 +3753,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

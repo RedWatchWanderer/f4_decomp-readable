@@ -104,12 +104,12 @@ struct Virtual3
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2(void* apOut);
+	virtual void CopyTo(void* apOut);
 };
 
 void* PathingRequestFlyOrbit_operator_assign(void* apOut, Virtual3* aRequest)
 {
-	aRequest->F2(apOut);
+	aRequest->CopyTo(apOut);
 	return apOut;
 }
 
@@ -207,7 +207,7 @@ uint64_t PathingRequestFly_Read();
 class DispatchInterface_22 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_38 {
 public:
@@ -215,16 +215,16 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 
 uint32_t PathingRequestFlyOrbit_Read(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
     PathingRequestFly_Read();
-    reinterpret_cast<DispatchInterface_22*>(arStream)->Invoke(self + 0x160);
+    reinterpret_cast<DispatchInterface_22*>(arStream)->DoRead(self + 0x160);
     outputValue1 = 0;
-    reinterpret_cast<DispatchInterface_38*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_38*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value7 = outputValue1;
     *reinterpret_cast<uint32_t*>(self + 0x164) = value7;
     return value7;

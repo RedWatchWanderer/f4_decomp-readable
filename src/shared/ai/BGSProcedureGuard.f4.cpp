@@ -233,7 +233,7 @@ public:
     virtual ~IAIWorldLocation();
     virtual void UnmappedLocationFunction01();
     virtual void UnmappedLocationFunction02();
-    virtual bool IsRefAt(TESObjectREFR* reference) const;
+    virtual bool IsInSameSpaceAs(TESObjectREFR* reference) const;
     virtual void UnmappedLocationFunction04();
     virtual void UnmappedLocationFunction05();
     virtual void UnmappedLocationFunction06();
@@ -308,7 +308,7 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
 {
     Actor* guard = &arContext.rParams.rActor;
     AIProcess* pproc = guard->currentProcess;
-    if (!pproc || Actor_GetProcessLevel(guard) != 0 || !pWarnAndAttackArea->IsRefAt(guard))
+    if (!pproc || Actor_GetProcessLevel(guard) != 0 || !pWarnAndAttackArea->IsInSameSpaceAs(guard))
         return;
 
     PackageTarget* pmodifiedSuspicion = pSuspiciousOf;

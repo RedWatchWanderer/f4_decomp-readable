@@ -3212,7 +3212,7 @@ public:
     virtual void* BlockAlloc(int numBytes);
     virtual void BlockFree(void* p, int numBytes);
     virtual void* BufAlloc(int& numBytes);
-    virtual void BufFree(void* p, int numBytes);
+    virtual void bufFree(void* p, int numBytes);
 };
 
 // Heap allocator used by containers.
@@ -3233,7 +3233,7 @@ struct UInt16Array
         if (capacityAndFlags >= 0)
         {
             hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-            allocator->BufFree(data, (capacityAndFlags & 0x3fffffff) * 2);
+            allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * 2);
         }
     }
 };
@@ -3494,7 +3494,7 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void Free(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -3510,7 +3510,7 @@ struct hkArrayUtil_destruct_DynamicStorage16_SAHTask_Element {
         unknown8 = 0;
         if ((int)capacity >= 0) {
             hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-            allocator->Free(data, (capacity & 0x3fffffff) * 2);
+            allocator->bufFree(data, (capacity & 0x3fffffff) * 2);
         }
         data = 0;
         capacity = 0x80000000;
@@ -23973,7 +23973,7 @@ struct hkMemoryAllocator
     virtual void slot1();
     virtual void slot2();
     virtual void slot3();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -23987,7 +23987,7 @@ void Array::hkArrayBase_hkcdDynamicTree_Codec32_clearAndDeallocate(hkMemoryAlloc
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Codec32));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Codec32));
     data = 0;
     capacity = 0x80000000;
 }

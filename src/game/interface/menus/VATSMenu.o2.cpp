@@ -595,7 +595,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -607,7 +607,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -643,7 +643,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -655,7 +655,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

@@ -59,7 +59,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -75,7 +75,7 @@ int init_fMaxAngleToCrossBlendS()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fMaxAngleToCrossBlendS);
+	SettingT_INISettingCollection_pCollection->Add(&fMaxAngleToCrossBlendS);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fMaxAngleToCrossBlend_Pathfinding);
 }

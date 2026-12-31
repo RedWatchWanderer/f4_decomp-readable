@@ -166,7 +166,7 @@ public:
     virtual void* SaveGame();
     virtual void* LoadGame();
     virtual void* Validate();
-    virtual const uint64_t* GetKey();      // 0x48
+    virtual const uint64_t* GetType();      // 0x48
 };
 
 class Owner
@@ -184,7 +184,7 @@ bool Owner::ChildSelectorBase_ValidateChildren(const uint64_t* arChildType)
     bool result = true;
     for (uint32_t i = 0; i < size; ++i)
     {
-        const uint64_t* p = data[i]->GetKey();
+        const uint64_t* p = data[i]->GetType();
         if (*p != *arChildType)
             result = false;
     }
@@ -226,7 +226,7 @@ public:
     virtual int Pad7() = 0;
     virtual int Pad8() = 0;
     virtual int Pad9() = 0;
-    virtual unsigned int GetScore() = 0;
+    virtual unsigned int GetValue() = 0;
 };
 
 struct CandidateList
@@ -243,7 +243,7 @@ int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigne
     for (unsigned int i = start + 1; i < list->count; ++i)
     {
         Candidate* pchild = list->items[i];
-        unsigned int uichildValue = pchild->GetScore();
+        unsigned int uichildValue = pchild->GetValue();
         if (uichildValue > (unsigned int)best)
         {
             best = (int)uichildValue;

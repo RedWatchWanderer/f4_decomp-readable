@@ -17787,7 +17787,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* owner);
+    virtual void Free(void* owner);
 };
 
 struct ScrapEntry
@@ -17818,7 +17818,7 @@ void Scaleform_ArrayDataBase_dtor_Triple(ScrapListOwner* owner)
         --cursor;
         --remaining;
     }
-    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->data);
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(owner->data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_Triple
 
@@ -18750,7 +18750,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -18766,7 +18766,7 @@ void Scaleform_HashSet_dtor_Namespace(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         Buffer* buffer = object->buffer;
-        Scaleform_Memory_pGlobalHeap->unknown060(buffer);
+        Scaleform_Memory_pGlobalHeap->Free(buffer);
         object->buffer = NULL;
     }
 }
@@ -18933,7 +18933,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -18949,7 +18949,7 @@ void Scaleform_HashSetBase_dtor_NamespaceInstanceFactory(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         Buffer* buffer = object->buffer;
-        Scaleform_Memory_pGlobalHeap->unknown060(buffer);
+        Scaleform_Memory_pGlobalHeap->Free(buffer);
         object->buffer = NULL;
     }
 }

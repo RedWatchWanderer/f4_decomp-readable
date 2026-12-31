@@ -168,7 +168,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* pvBuffer, size_t uiSize);
+    virtual size_t DoRead(void* pvBuffer, size_t uiSize);
     size_t m_uiBytesRead;
 };
 
@@ -178,7 +178,7 @@ public:
     void Read(void* pvBuffer, size_t uiSize)
     {
         NiBinaryStream* pkReader = m_pkReader;
-        pkReader->m_uiBytesRead += pkReader->Read(pvBuffer, uiSize);
+        pkReader->m_uiBytesRead += pkReader->DoRead(pvBuffer, uiSize);
     }
 private:
     uint8_t m_pad[0x398];
@@ -264,7 +264,7 @@ public:
     virtual void Slot03();
     virtual void Slot04();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t bytesDone;  // 08
 };
@@ -288,7 +288,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    output->bytesDone += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSStripPSysData@@); the fields this function streams

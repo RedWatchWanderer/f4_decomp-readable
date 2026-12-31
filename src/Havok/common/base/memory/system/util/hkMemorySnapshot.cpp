@@ -232,7 +232,7 @@ struct hkMemoryAllocator {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void s4(__int64, int);
+    virtual void bufFree(__int64, int);
 };
 struct vc2 {
     virtual void s0();
@@ -301,7 +301,7 @@ void hkMemorySnapshot_clear(__int64 self)
                 v1035 = (__int64)(*(__int64*)((char*)(v1032) + 32));
                 v1036 = (unsigned int)(v1033 & (unsigned int)1073741823);
                 v1037 = (unsigned int)(v1036 * 4);
-                ((hkMemoryAllocator*)(v1031))->s4((__int64)(v1035), (int)((int)(v1037)));
+                ((hkMemoryAllocator*)(v1031))->bufFree((__int64)(v1035), (int)((int)(v1037)));
             }
             v1028 = (unsigned int)(v1028 + (unsigned int)1);
             *(__int64*)((char*)(v1032) + 32) = (__int64)(v1009);
@@ -769,7 +769,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -781,7 +781,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
@@ -797,7 +797,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -809,7 +809,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;

@@ -237,7 +237,7 @@ public:
     virtual void AttachChild() = 0;
     virtual void InsertChildAt() = 0;
     virtual void Unk60() = 0;
-    virtual void ApplyGeometry(BSGeometry* geometry) = 0;
+    virtual void DetachChild(BSGeometry* geometry) = 0;
 };
 
 // src: modding community (BSTriShape-derived render state container layout).
@@ -261,7 +261,7 @@ void UI3DSceneManager::DetachChild(BSGeometry* apDetachChild, int aeLightScheme)
 
     if (aeLightScheme >= ILS_INV_ITEMS && aeLightScheme <= ILS_LOCKPICK_MENU) {
         NiNode* object = objects[aeLightScheme];
-        object->ApplyGeometry(apDetachChild);
+        object->DetachChild(apDetachChild);
     }
 
     if (lock) {
@@ -1108,7 +1108,7 @@ struct ShadowSceneNode
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void unk1e0();
-    virtual void unk1e8(void* arg);
+    virtual void DetachChild(void* arg);
 };
 
 struct MenuLight
@@ -1153,7 +1153,7 @@ void MenuLight_ClearLights(MenuLight* object)
         else
             manager = BSTSingletonSDMBase_pinstanceS_UI3DSceneManager->unk28;
 
-        manager->unk1e8(object->spLight->spLight_m_pObject);
+        manager->DetachChild(object->spLight->spLight_m_pObject);
 
         (&object->pNode)[0] = 0;
 

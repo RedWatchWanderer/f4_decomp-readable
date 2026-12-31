@@ -4179,7 +4179,7 @@ struct XML
     virtual int unkb8();
     virtual int unkc0();
     virtual int unkc8();
-    virtual int unkd0();
+    virtual int GetKind();
 
     uint8_t field08[0x38];
     void* field40;
@@ -4190,8 +4190,8 @@ int Scaleform_GFx_AS3_Instances_fl_XML_EqualsInternal(XML* a, XML* other)
     if (a == other)
         return Scaleform::GFx::AS3::true3;
 
-    int bKind = other->unkd0();
-    int aKind = a->unkd0();
+    int bKind = other->GetKind();
+    int aKind = a->GetKind();
     if (aKind != bKind)
         return Scaleform::GFx::AS3::false3;
 
@@ -4993,7 +4993,7 @@ struct Function
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
-    virtual void* vf21(void*, int, void*, unsigned char) throw();
+    virtual void* Execute(void*, int, void*, unsigned char) throw();
     uint8_t pad8[0x18];
     int m20; // +0x20
     uint8_t pad24[0x4];
@@ -5019,7 +5019,7 @@ void* Scaleform_GFx_AS3_Instances_FunctionBase_RetrieveResult(Function*, void*);
 
 void Function::Scaleform_GFx_AS3_Instances_Function_ExecuteUnsafe(void* _this, void* result, unsigned int argc, void* argv)
 {
-    this->vf21(_this, argc, argv, 0);
+    this->Execute(_this, argc, argv, 0);
     if (this->m28->m80->ma8 == 0)
     {
         this->m20 = 0x8fbfffff & ((&this->m20)[0] + 1);
@@ -10577,13 +10577,13 @@ struct Traits
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9();
+    virtual void GetGlobalObjectScript();
 };
 
 
 void Scaleform_GFx_AS3_ClassTraits_UserDefined_GetGlobalObjectScript(UserDefined* apArg1)
 {
-    apArg1->ITraits->vf9();
+    apArg1->ITraits->GetGlobalObjectScript();
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_UserDefined_GetGlobalObjectScript
 
@@ -10622,7 +10622,7 @@ struct Object2
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
-    virtual void vf20();
+    virtual void Execute();
     uint8_t pad8[0x20];
     Object3* m28; // +0x28
     uint8_t pad30[0x10];
@@ -10648,7 +10648,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_UserDefined_GetGlobalObjectScript(UserDef
     if (apArg1->Script->m40 == 0)
     {
         Object2* value = apArg1->Script;
-        apArg1->Script->vf20();
+        apArg1->Script->Execute();
         if (value->m28->m80->ma8 == 0)
         {
             Scaleform_GFx_AS3_VM_ExecuteCode(value->m28->m80, 1);
@@ -15142,7 +15142,7 @@ struct GlobalObjectScript
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
-    virtual void vf20();
+    virtual void Execute();
     uint8_t pad8[0x20];
     Object3* m28; // +0x28
     uint8_t pad30[0x10];
@@ -15168,7 +15168,7 @@ void* UserDefined::GetScript()
     if (Script->m40 == 0)
     {
         GlobalObjectScript* value = Script;
-        Script->vf20();
+        Script->Execute();
         if (value->m28->m80->ma8 == 0)
         {
             Scaleform_GFx_AS3_VM_ExecuteCode(value->m28->m80, 1);
@@ -20789,7 +20789,7 @@ public:
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(unsigned __int64 size, const AllocInfo* info);
+    virtual void* Alloc(unsigned __int64 size, const AllocInfo* info);
 };
 
 namespace GFx {
@@ -20837,7 +20837,7 @@ namespace fl {
 // src: PC_PDB_2019 0x142197c70
 Pickable<Instances::fl::XMLElement> XML::MakeInstanceElement(Traits& t, Instances::fl::Namespace& ns, ASString& n, Instances::fl::XML* p)
 {
-    void* mem = m80->m30->vf10(0xa0, 0);
+    void* mem = m80->m30->Alloc(0xa0, 0);
     if (mem != 0)
     {
         return Pickable<Instances::fl::XMLElement>(Scaleform_GFx_AS3_Instances_fl_XMLElement_ctor(mem, &t, &ns, &n, p));

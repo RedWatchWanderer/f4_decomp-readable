@@ -31,7 +31,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -47,7 +47,7 @@ int init_BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions);
+	SettingT_INISettingCollection_pCollection->Add(&BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fGeneticBlendFactorFacialBoneRegions_Facegen);
 }
@@ -118,7 +118,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -134,7 +134,7 @@ int init_BSFaceGenUtils_fGeneticBlendFactorWeight()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&BSFaceGenUtils_fGeneticBlendFactorWeight);
+	SettingT_INISettingCollection_pCollection->Add(&BSFaceGenUtils_fGeneticBlendFactorWeight);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fGeneticBlendFactorWeight_Facegen);
 }

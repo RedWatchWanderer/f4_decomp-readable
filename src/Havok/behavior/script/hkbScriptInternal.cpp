@@ -21368,7 +21368,7 @@ public:
     virtual void vfunc_16();
     virtual void vfunc_17();
     virtual void vfunc_18();
-    virtual int IsActive();
+    virtual int isActive();
 
     uint8_t pad_08[0x08];
     int m_stepping;
@@ -21390,7 +21390,7 @@ void DebugInstance::Return(lua_State* s, bool isYield) {
     if (m_DebuggerLevel != 0) {
         return;
     }
-    if (!m_owner->IsActive()) {
+    if (!m_owner->isActive()) {
         return;
     }
     if (m_owner->m_stepping == 0) {
@@ -21681,7 +21681,7 @@ void hkbInternal_hks_DebugInstance_Tick(int64_t self,uint64_t s)
 
 // @f4 0x141a11b70  Havok/script/vm/debugger/DebugInstance.cpp:225
 struct Handler {
-    virtual void unk00(void* arg);
+    virtual void OnRegisterCallBack(void* arg);
 };
 
 struct Dispatcher {
@@ -21696,7 +21696,7 @@ void hkbInternal_hks_DebugInstance_OnRegister(Dispatcher* self, void* arg)
 {
     ++self->depth;
     self->current = arg;
-    self->handler->unk00(self);
+    self->handler->OnRegisterCallBack(self);
     --self->depth;
     self->current = 0;
 }

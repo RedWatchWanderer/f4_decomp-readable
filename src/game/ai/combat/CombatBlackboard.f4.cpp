@@ -205,13 +205,13 @@ public:
 class CombatBlackboardMemberBase {
 public:
   virtual ~CombatBlackboardMemberBase();
-  virtual unsigned GetDataSize() const;
+  virtual unsigned GetObjectSize() const;
   virtual void CopyData() const;
-  virtual void ConstructData(void *) const;
+  virtual void CreateObject(void *) const;
   virtual void DestroyData(void *) const;
   virtual void ResetData(void *) const;
   virtual void SaveGame(void *, const void *) const;
-  virtual void LoadGame(BGSLoadGameBuffer *, void *) const;
+  virtual void LoadObject(BGSLoadGameBuffer *, void *) const;
   BSFixedString Name;
 };
 
@@ -352,11 +352,11 @@ void CombatBlackboard::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     unsigned uioffset;
     if (member) {
       CombatBehaviorStack &stack = Stack;
-      unsigned memberSize = member->GetDataSize();
+      unsigned memberSize = member->GetObjectSize();
       uioffset = stack.Push(memberSize);
       void *data = Stack.pBuffer + uioffset;
-      member->ConstructData(data);
-      member->LoadGame(apLoadGameBuffer, data);
+      member->CreateObject(data);
+      member->LoadObject(apLoadGameBuffer, data);
     }
     if (apLoadGameBuffer->iBufferPosition < start + size)
       apLoadGameBuffer->iBufferPosition = start + size;

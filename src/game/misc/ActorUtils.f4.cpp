@@ -909,8 +909,8 @@ public:
     virtual void unresolved_vfunc_202();
     virtual void unresolved_vfunc_203();
     virtual void unresolved_vfunc_204();
-    virtual bool SnapToFurniture(TESObjectREFR& arFurniture, unsigned int auiMarker);   // slot 205 (+0x668)
-    virtual bool SnapToInteraction();                                                   // slot 206 (+0x670)
+    virtual bool PutActorInChairBedQuick(TESObjectREFR& arFurniture, unsigned int auiMarker);   // slot 205 (+0x668)
+    virtual bool PutActorOnMountQuick();                                                   // slot 206 (+0x670)
 
     bool IsFurniture() const;
     bool HasFreeMarker(bool abIgnoreReserved);
@@ -984,10 +984,10 @@ bool ActorUtils::SnapIntoInteraction(Actor& arActor, TESObjectREFR& arTarget)
             {
                 BSTSmartPointer<RefrInteraction> spinteraction;
                 arActor.CreateAndAssignInteraction(*pTargetActor, spinteraction);
-                bresult = arActor.SnapToInteraction();
+                bresult = arActor.PutActorOnMountQuick();
             }
             else if (arTarget.IsFurniture() && arTarget.HasFreeMarker(true))
-                bresult = arActor.SnapToFurniture(arTarget, arTarget.GetFirstFreeMarkerIndex(&arActor, true));
+                bresult = arActor.PutActorInChairBedQuick(arTarget, arTarget.GetFirstFreeMarkerIndex(&arActor, true));
         }
     }
     return bresult;

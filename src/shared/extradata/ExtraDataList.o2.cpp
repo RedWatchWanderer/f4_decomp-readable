@@ -2373,11 +2373,11 @@ void ExtraPrimitive::ExtraPrimitive_dtor()
 }   // namespace ns_ExtraPrimitive_dtor
 
 // @f4 0x1400a2160  shared/extradata/ExtraInitActions.h:136
-struct I { virtual void f0() = 0; virtual void f1(void*) = 0; };
+struct I { virtual void f0() = 0; virtual void OnInit(void*) = 0; };
 
 bool ExtraDataList_lambda_5b49e429_operator_call(void** a, I* arAction)
 {
-    arAction->f1(*a);
+    arAction->OnInit(*a);
     return true;
 }
 
@@ -2391,7 +2391,7 @@ struct InitActionI
 {
 	virtual void Unk00();
 	virtual void OnInit();
-	virtual void Visit(VisitTarget* a_target);
+	virtual void OnDetach(VisitTarget* a_target);
 };
 
 // A functor holding one target: hands it to the visitor and carries on.
@@ -2404,7 +2404,7 @@ struct VisitTargetFunctor
 
 bool VisitTargetFunctor::ExtraDataList_lambda_98f8f6a6_operator_call(InitActionI& arAction)
 {
-	arAction.Visit(m_target);
+	arAction.OnDetach(m_target);
 	return true;
 }
 }   // namespace ns_ExtraDataList_lambda_98f8f6a6_operator_call
@@ -2422,7 +2422,7 @@ struct InitActionI
 	virtual void Unk10();
 	virtual void Unk18();
 	virtual void Unk20();
-	virtual void Visit(VisitTarget* a_target);
+	virtual void OnFinishLoadGame(VisitTarget* a_target);
 };
 
 // A functor holding one target: hands it to the visitor and carries on.
@@ -2435,7 +2435,7 @@ struct VisitTargetFunctor
 
 bool VisitTargetFunctor::ExtraDataList_lambda_6300ceb8_operator_call(InitActionI& arAction)
 {
-	arAction.Visit(m_target);
+	arAction.OnFinishLoadGame(m_target);
 	return true;
 }
 }   // namespace ns_ExtraDataList_lambda_6300ceb8_operator_call
@@ -2450,14 +2450,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int ExtraDataList_lambda_cff319de_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -2473,14 +2473,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int ExtraDataList_lambda_cff319de_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -11414,7 +11414,7 @@ void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_uint_BSTSetK
 namespace ns_REFR_LIGHT_operator_assign {
 struct NiRefObject {
     virtual void Vfn0();
-    virtual void Vfn8();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -11432,7 +11432,7 @@ public:
             if (oldPtr) {
                 long count = _InterlockedDecrement(&oldPtr->m_uiRefCount);
                 if (count == 0)
-                    oldPtr->Vfn8();
+                    oldPtr->DeleteThis();
             }
         }
         return *this;

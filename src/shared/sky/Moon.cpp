@@ -46,7 +46,7 @@ extern "C" bool Moon_UpdatePhase(Cls* self)
 namespace ns_Moon_ctor {
 struct NiRefObject {
     virtual void destroy() = 0;
-    virtual void deleteThis() throw() = 0;
+    virtual void DeleteThis() throw() = 0;
     long m_uiRefCount;
 };
 struct MoonSurface {
@@ -57,7 +57,7 @@ struct MoonSurface {
         if (previous) {
             ref = 0;
             if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
-                previous->deleteThis();
+                previous->DeleteThis();
         }
     }
 };

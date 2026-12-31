@@ -218,7 +218,7 @@ struct MenuOpenHandler {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void s8(__int64);
+    virtual void HandleEvent(__int64);
 };
 
 extern "C" int atexit(void(*)());
@@ -349,7 +349,7 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
             v1129 = (__int64)(*(__int64*)((char*)(self) + 80));
             v1130 = (__int64)((__int64)&pauseEvent);
             v1131 = (__int64)(*(__int64*)((char*)(v1129)));
-            ((MenuOpenHandler*)(v1129))->s8((__int64)(v1130));
+            ((MenuOpenHandler*)(v1129))->HandleEvent((__int64)(v1130));
             v1145 = (__int64)((__int64)&pauseEvent + (__int64)40);
             BSFixedString_dtor((__int64)(v1145));
             goto LocalL;
@@ -607,14 +607,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int MenuControls_lambda_3cde0ce5_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -628,14 +628,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int MenuControls_lambda_3cde0ce5_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -2497,7 +2497,7 @@ class ThumbstickEvent {
 public:
     virtual ~ThumbstickEvent();
     virtual void HasIDCode() = 0;
-    virtual BSFixedString* GetName() const = 0;
+    virtual BSFixedString* QUserEvent() const = 0;
     unsigned char pad08[0x1c];
     mutable unsigned int handled;
     unsigned char pad28[8];
@@ -2550,7 +2550,7 @@ void GFxConvertHandler::HandleEvent(ThumbstickEvent const* apEvent)
         atexit(&atexit_UserEvents_QLeftStick_LeftStickStr);
     }
 
-    if (apEvent->GetName()->data == UserEvents_QLeftStick_LeftStickStr.data)
+    if (apEvent->QUserEvent()->data == UserEvents_QLeftStick_LeftStickStr.data)
     {
         HandleDirectionalEvent((apEvent->ePrevDir == DV_NONE || apEvent->eCurrDir != DV_NONE) ? kDirection_None : apEvent->ePrevDir, false);
         HandleDirectionalEvent((apEvent->ePrevDir != DV_NONE || apEvent->eCurrDir == DV_NONE) ? kDirection_None : apEvent->eCurrDir, true);
@@ -3648,7 +3648,7 @@ namespace ns_PipboyHandler_ShouldHandleEvent {
 struct InputEvent {
     virtual void s0();
     virtual void s1();
-    virtual __int64 s2();
+    virtual __int64 QUserEvent();
 };
 
 extern unsigned char BSTSingletonSDMBase_pinstanceS_PlayerCamera[];
@@ -3728,7 +3728,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
         if (v1014 == (unsigned char)0) {
             v1015 = (__int64)(*(__int64*)((char*)(v1003)));
             v1016 = (__int64)(v1003);
-            v1021 = (__int64)((InputEvent*)(v1016))->s2();
+            v1021 = (__int64)((InputEvent*)(v1016))->QUserEvent();
             v1030 = (__int64)(v1004);
             v1031 = (__int64)(v1021);
             validPipboyOpenEvent = (unsigned char)PipboyHandler_IsValidPipboyOpenEvent((__int64)(v1030), (__int64)(v1031));

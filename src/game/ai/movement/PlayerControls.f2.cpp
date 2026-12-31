@@ -1799,7 +1799,7 @@ namespace ns_MeleeThrowHandler_HandleEvent {
 struct ButtonEvent {
     virtual void Unk00() = 0;
     virtual void HasIDCode() = 0;
-    virtual const void* GetName() const = 0;
+    virtual const void* QUserEvent() const = 0;
     uint8_t unk08[0x1c];
     mutable uint32_t id;
     uint8_t unk28[0x10];
@@ -2019,7 +2019,7 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
             atexit((void (*)())&atexit_UserEvents_QForceRelease_ForceReleaseStr);
         }
 
-        const void* name = apEvent->GetName();
+        const void* name = apEvent->QUserEvent();
         if (*(void* const*)name != UserEvents_QForceRelease_ForceReleaseStr.data)
         {
             if (!self->bButtonHoldDebounce && self->bPressRegistered &&
@@ -3124,7 +3124,7 @@ public:
   virtual void MagicItemVirtual106();
   virtual void MagicItemVirtual107();
   virtual void MagicItemVirtual108();
-  virtual float GetChargeTime() const;
+  virtual float GetFixedCastDuration() const;
   virtual void MagicItemVirtual110();
   virtual void MagicItemVirtual111();
   virtual void MagicItemVirtual112();
@@ -3394,7 +3394,7 @@ void AttackBlockHandler::HandleMagicEvent(const ButtonEvent &arEvent,
       }
       case MagicCaster::kUnk6:
         if (arEvent.QReleased() && pcaster->currentSpell->GetCastingType() == 2 &&
-            pcaster->currentSpell->GetChargeTime() <= 0.0f)
+            pcaster->currentSpell->GetFixedCastDuration() <= 0.0f)
           MagicCaster_InterruptCast(pcaster, false);
         break;
       }

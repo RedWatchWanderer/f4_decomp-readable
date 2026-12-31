@@ -983,7 +983,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -1008,7 +1008,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -1482,7 +1482,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkResourceHandle_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -1492,7 +1492,7 @@ void hkArrayBase_hkResourceHandle_clearAndDeallocate(ValueBuffer* buffer, hkMemo
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1533,7 +1533,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -1555,7 +1555,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((short)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;
@@ -1599,7 +1599,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -1621,7 +1621,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((short)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;
@@ -1946,7 +1946,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -1968,7 +1968,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((short)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;

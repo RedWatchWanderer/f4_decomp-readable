@@ -132,7 +132,7 @@ struct IProcedureTreeExecState;
 struct BGSSaveFormBuffer
 {
     virtual void s0();
-    virtual void* s1();
+    virtual void* GetForm();
     char* Buffer;
     unsigned int iBufferSize;
     unsigned int iBufferPosition;
@@ -153,8 +153,8 @@ struct IProcedureTreeExecState
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void* s5();
-    virtual void s6(void*, void*);
+    virtual void* QType();
+    virtual void SaveGame(void*, void*);
 };
 
 struct VersionSink
@@ -174,7 +174,7 @@ void* BSFixedString_QString(void*);
 
 void CustomActorPackageData_SaveGame(char* thisPtr, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    void* form = apSaveGameBuffer->s1();
+    void* form = apSaveGameBuffer->GetForm();
     PackageData* pkg = (PackageData*)TESPackage_GetCustomPackageData(form);
     unsigned int uiversion = pkg->m38;
     VersionSink sink;
@@ -198,10 +198,10 @@ void CustomActorPackageData_SaveGame(char* thisPtr, BGSSaveFormBuffer* apSaveGam
     }
     if (*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState != 0)
     {
-        void* name = ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->s5();
+        void* name = ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->QType();
         const char* str = (const char*)BSFixedString_QString(name);
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, str, 0);
-        ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->s6(apSaveGameBuffer, thisPtr);
+        ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->SaveGame(apSaveGameBuffer, thisPtr);
     }
     else
     {

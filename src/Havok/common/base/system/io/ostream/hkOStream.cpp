@@ -811,7 +811,7 @@ struct Printer
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28(const char* text, uint32_t length);
+    virtual void write(const char* text, uint32_t length);
 };
 
 struct PrintArgs
@@ -829,7 +829,7 @@ struct Wrapper
 
 static inline void printNull(Printer* printer)
 {
-    printer->unk28("(null)", 6);
+    printer->write("(null)", 6);
 }
 
 Wrapper* hkOstream_operator_shl_hkStringBuf(Wrapper* wrapper, PrintArgs* args)
@@ -839,7 +839,7 @@ Wrapper* hkOstream_operator_shl_hkStringBuf(Wrapper* wrapper, PrintArgs* args)
 
     if (text != 0)
     {
-        printer->unk28(text, args->length - 1);
+        printer->write(text, args->length - 1);
     }
     else
     {
@@ -1054,7 +1054,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -1079,7 +1079,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;

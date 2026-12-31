@@ -104,7 +104,7 @@ public:
     virtual void unresolved_vfunc_48();   // slot 48 (+0x180)
     virtual void unresolved_vfunc_49();   // slot 49 (+0x188)
     virtual void unresolved_vfunc_50();   // slot 50 (+0x190)
-    virtual void UpdateSelectedDownwardPass();   // slot 51 (+0x198) (name assumed)
+    virtual void UpdateWorldBound();   // slot 51 (+0x198) (name assumed)
 };
 
 // src: PC_PDB_2019 (NiUpdateData)
@@ -294,7 +294,7 @@ void TESObjectREFR::LoadObjectArray(const BSTSmartPointer<BipedAnim, BSTSmartPoi
     NiAVObject* p3D = Get3D();
     if (p3D)
     {
-        p3D->UpdateSelectedDownwardPass();
+        p3D->UpdateWorldBound();
         NiUpdateData UpdateData = { 0.0f, 0, 0, 0 };
         ProcessForwardableRequest(p3D, &UpdateData);
     }

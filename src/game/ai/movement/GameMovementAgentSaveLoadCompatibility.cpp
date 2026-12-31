@@ -706,7 +706,7 @@ namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_LoadGame {
 struct BSPathingStreamRead
 {
     virtual void vf0();
-    virtual void Read(void* value);
+    virtual void DoRead(void* value);
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -717,7 +717,7 @@ struct BSPathingStreamRead
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void* value);
+    virtual void DoReadNumericID(void* value);
 };
 
 namespace
@@ -745,15 +745,15 @@ void MovementPlannerAgentKeepOffsetLoadScrapper::LoadGame(BSPathingStreamRead& a
     uint32_t scrapActorFormID;
     uint32_t scrapOffsetParams[8];
 
-    arStream.vf12(&scrapActorFormID);
-    arStream.Read(&scrapOffsetParams[0]);
-    arStream.Read(&scrapOffsetParams[1]);
-    arStream.Read(&scrapOffsetParams[2]);
-    arStream.Read(&scrapOffsetParams[3]);
-    arStream.Read(&scrapOffsetParams[4]);
-    arStream.Read(&scrapOffsetParams[5]);
-    arStream.Read(&scrapOffsetParams[6]);
-    arStream.Read(&scrapOffsetParams[7]);
+    arStream.DoReadNumericID(&scrapActorFormID);
+    arStream.DoRead(&scrapOffsetParams[0]);
+    arStream.DoRead(&scrapOffsetParams[1]);
+    arStream.DoRead(&scrapOffsetParams[2]);
+    arStream.DoRead(&scrapOffsetParams[3]);
+    arStream.DoRead(&scrapOffsetParams[4]);
+    arStream.DoRead(&scrapOffsetParams[5]);
+    arStream.DoRead(&scrapOffsetParams[6]);
+    arStream.DoRead(&scrapOffsetParams[7]);
 }
 
 }

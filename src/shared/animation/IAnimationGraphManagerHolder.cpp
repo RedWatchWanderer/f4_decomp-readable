@@ -182,7 +182,7 @@ public:
     virtual void v4();
     virtual void v5();
     virtual void v6();
-    virtual void Write(const bool& abValue);   // 0x38
+    virtual void WriteImpl(const bool& abValue);   // 0x38
 };
 
 class BSAnimationGraphManager
@@ -215,13 +215,13 @@ bool IAnimationGraphManagerHolder::SaveAnimationGraphManager(IAnimationStreamWri
     bool bResult = false;
     if (aspGraphManagerToSave)
     {
-        arWriteTo.Write(true);
+        arWriteTo.WriteImpl(true);
         aspGraphManagerToSave->Save(arWriteTo, abSaveClipInfo);
         bResult = true;
     }
     else
     {
-        arWriteTo.Write(false);
+        arWriteTo.WriteImpl(false);
     }
     return bResult;
 }
@@ -290,8 +290,8 @@ struct Holder {
     virtual void unka8() = 0;
     virtual void unkb0() = 0;
     virtual void unkb8() = 0;
-    virtual void unkc0(BSAnimationGraphManager** manager) = 0;
-    virtual void unkc8(BSAnimationGraphManager** manager) = 0;
+    virtual void PreLoadAnimationGraphManager(BSAnimationGraphManager** manager) = 0;
+    virtual void PostLoadAnimationGraphManager(BSAnimationGraphManager** manager) = 0;
 };
 
 struct IAnimationStreamRead {
@@ -303,7 +303,7 @@ struct IAnimationStreamRead {
     virtual void unk28() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;
-    virtual void unk40(bool* flag) = 0;
+    virtual void ReadImpl(bool* flag) = 0;
 };
 
 struct Functor {
@@ -333,10 +333,10 @@ bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRea
     IAnimationStreamRead* arRead = (IAnimationStreamRead*)&arReadFrom;
     BSAnimationGraphManager* spmanager = 0;
     self->GetAnimationGraphManagerImpl(&spmanager);
-    self->unkc0(&spmanager);
+    self->PreLoadAnimationGraphManager(&spmanager);
 
     bool flagOut = true;
-    arRead->unk40(&flagOut);
+    arRead->ReadImpl(&flagOut);
     bool flag = flagOut;
 
     if (flag)
@@ -355,7 +355,7 @@ bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRea
         flag = flagOut;
     }
 
-    self->unkc8(&spmanager);
+    self->PostLoadAnimationGraphManager(&spmanager);
 
     if (!flag)
     {
@@ -367,7 +367,7 @@ bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRea
             BSAnimationGraphManager_ForEachAnimationGraph_ResetVariableFunctor(spmanager, &functor);
             if (functor.changed != flag && BSAnimationGraphManager_Activate(spmanager))
             {
-                self->unkc0(&spmanager);
+                self->PreLoadAnimationGraphManager(&spmanager);
                 self->ModifyInitialAnimationStateImpl(true);
             }
         }
@@ -397,7 +397,7 @@ struct IAnimationStreamRead {
     virtual void unk28() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;
-    virtual void unk40(bool* flag) = 0;
+    virtual void ReadImpl(bool* flag) = 0;
 };
 
 struct BSAnimationGraphManager {
@@ -415,7 +415,7 @@ void BSAnimationGraphManager_dtor(BSAnimationGraphManager* target);
 bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAnimationStreamRead& object, Holder* aspGraphManagerToLoad)
 {
     bool battemptGraphManagerRead = true;
-    object.unk40(&battemptGraphManagerRead);
+    object.ReadImpl(&battemptGraphManagerRead);
     if (battemptGraphManagerRead)
     {
         BSAnimationGraphManager* target = aspGraphManagerToLoad->target;
@@ -1863,7 +1863,7 @@ public:
     virtual void PopulateGraphNodesToTarget();
     virtual void ConstructAnimationGraph();
     virtual void Begin();
-    virtual void Apply(void* arg);
+    virtual void SetupAnimEventSinks(void* arg);
 };
 
 struct Wrapper
@@ -1875,7 +1875,7 @@ int IAnimationGraphManagerHolder_lambda_181c3e48_operator_call(Wrapper* self, vo
 {
     IAnimationGraphManagerHolder* t = self->target;
     t->Begin();
-    t->Apply(arspAnimationGraph);
+    t->SetupAnimEventSinks(arspAnimationGraph);
     return BSContainer::Continue;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_lambda_181c3e48_operator_call
@@ -2479,14 +2479,14 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool Get(NiRefObject** out);
+    virtual bool GetAnimationGraphManagerImpl(NiRefObject** out);
 };
 
 bool IAnimationGraphManagerHolder_GetGraphVariableHelper_int(IAnimationGraphManagerHolder* self, void* arVariable, void* arOut)
 {
     bool result = false;
     NiRefObject* object = 0;
-    if (self->Get(&object))
+    if (self->GetAnimationGraphManagerImpl(&object))
     {
         VisitArgs getVariableFunctor = { arVariable, arOut, false };
         BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_int(object, &getVariableFunctor);
@@ -2596,14 +2596,14 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool Get(NiRefObject** out);
+    virtual bool GetAnimationGraphManagerImpl(NiRefObject** out);
 };
 
 bool IAnimationGraphManagerHolder_GetGraphVariableHelper_NiPoint3(IAnimationGraphManagerHolder* self, void* arVariable, void* arOut)
 {
     bool result = false;
     NiRefObject* object = 0;
-    if (self->Get(&object))
+    if (self->GetAnimationGraphManagerImpl(&object))
     {
         VisitArgs getVariableFunctor = { arVariable, arOut, false };
         BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor(object, &getVariableFunctor);
@@ -2651,14 +2651,14 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool Get(NiRefObject** out);
+    virtual bool GetAnimationGraphManagerImpl(NiRefObject** out);
 };
 
 bool IAnimationGraphManagerHolder_GetGraphVariableHelper_bool(IAnimationGraphManagerHolder* self, void* arVariable, void* arOut)
 {
     bool result = false;
     NiRefObject* object = 0;
-    if (self->Get(&object))
+    if (self->GetAnimationGraphManagerImpl(&object))
     {
         VisitArgs getVariableFunctor = { arVariable, arOut, false };
         BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_bool(object, &getVariableFunctor);

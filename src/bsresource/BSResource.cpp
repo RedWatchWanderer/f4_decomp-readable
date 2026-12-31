@@ -2203,7 +2203,7 @@ public:
     virtual void    Unk01();
     virtual void    Unk02();
     virtual void    Unk03();
-    virtual int32_t Handle(void* target, void* a, void* b, bool flag, void* c); // 0x20
+    virtual int32_t DoCreateAsyncStream(void* target, void* a, void* b, bool flag, void* c); // 0x20
 };
 
 // Reasoned: tries the primary handler, then the fallback; 2 means there was no target.
@@ -2227,7 +2227,7 @@ int32_t LocationTree::BSResource_LocationTree_Traverse_AsyncStream(void* apPath,
         void* a = arFunctor.a;
         if (apPath)
         {
-            result = primary->Handle(apPath, a, b, flag, c);
+            result = primary->DoCreateAsyncStream(apPath, a, b, flag, c);
             if (result == 0)
                 return BSResource::EC_NONE;
         }
@@ -2241,7 +2241,7 @@ int32_t LocationTree::BSResource_LocationTree_Traverse_AsyncStream(void* apPath,
         void* b = arFunctor.b;
         void* a = arFunctor.a;
         if (apPath)
-            return fallback->Handle(apPath, a, b, flag, c);
+            return fallback->DoCreateAsyncStream(apPath, a, b, flag, c);
         return BSResource::EC_INVALID_PATH;
     }
     return result;
@@ -2324,7 +2324,7 @@ struct Location
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
-    virtual int Handle(void* item, uint64_t a, uint64_t b, uint8_t flag, uint64_t c);
+    virtual int DoCreateStream(void* item, uint64_t a, uint64_t b, uint8_t flag, uint64_t c);
 };
 
 struct Request
@@ -2356,7 +2356,7 @@ int LocationTree::BSResource_LocationTree_Traverse_Stream(void* apPath, Request*
         uint64_t a = arFunctor->first;
         if (apPath)
         {
-            result = primary->Handle(apPath, a, b, flag, c);
+            result = primary->DoCreateStream(apPath, a, b, flag, c);
             if (!result)
                 return result;
         }
@@ -2370,7 +2370,7 @@ int LocationTree::BSResource_LocationTree_Traverse_Stream(void* apPath, Request*
         uint64_t b = arFunctor->second;
         uint64_t a = arFunctor->first;
         if (apPath)
-            return secondary->Handle(apPath, a, b, flag, c);
+            return secondary->DoCreateStream(apPath, a, b, flag, c);
         result = 2;
     }
     return result;
@@ -2416,7 +2416,7 @@ struct Location
     virtual void unused28();
     virtual void unused30();
     virtual void unused38();
-    virtual int32_t Invoke(void* arg);  // 0x40
+    virtual int32_t DoDelete(void* arg);  // 0x40
 };
 
 // One node of the handler list.  src: reasoned name
@@ -2446,7 +2446,7 @@ int32_t GlobalLocations::Traverse(void* apPath)
 
     int32_t result = 1;
     for (Entry* node = pHead; node != NULL && result != 0; node = node->pNext)
-        result = node->pLocation->Invoke(apPath);
+        result = node->pLocation->DoDelete(apPath);
 
     if (guard.lock != NULL)
         Unlock(guard.lock);
@@ -2538,7 +2538,7 @@ public:
     virtual void unknown028();
     virtual void unknown030();
     virtual void unknown038();
-    virtual int unknown040(void* target);
+    virtual int DoDelete(void* target);
 };
 
 struct LocationTree
@@ -2553,11 +2553,11 @@ int LocationTree::Traverse(void* apPath)
 {
     Location* first = this->first;
     int eresult = 0;
-    if (!first || (eresult = first->unknown040(apPath)) != 0)
+    if (!first || (eresult = first->DoDelete(apPath)) != 0)
     {
         Location* second = this->second;
         if (second)
-            eresult = second->unknown040(apPath);
+            eresult = second->DoDelete(apPath);
     }
     return eresult;
 }
@@ -2576,7 +2576,7 @@ struct Location {
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual int unk38(const char* path, void* arg3, void* arg4);
+    virtual int DoGetInfo(const char* path, void* arg3, void* arg4);
 };
 
 struct GlobalPaths {
@@ -2607,10 +2607,10 @@ void BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(GlobalPaths* sour
         BSFixedString* arr = source->elements;
         strcpy_s(cbuffer, 0x104, BSFixedString_QString(&arr[index]));
         strcat_s(cbuffer, 0x104, apPath);
-        result = source->callback->unk38(cbuffer, arFunctor->rResult, arFunctor->pTraverser);
+        result = source->callback->DoGetInfo(cbuffer, arFunctor->rResult, arFunctor->pTraverser);
     }
     if (result)
-        source->callback->unk38(apPath, arFunctor->rResult, arFunctor->pTraverser);
+        source->callback->DoGetInfo(apPath, arFunctor->rResult, arFunctor->pTraverser);
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor
 
@@ -2624,7 +2624,7 @@ struct Location {
     virtual void Unk_04();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual __int64 Unk_07(__int64, __int64, __int64);
+    virtual __int64 DoGetInfo(__int64, __int64, __int64);
 };
 struct VObject2 {
     virtual void Unk_00();
@@ -2634,7 +2634,7 @@ struct VObject2 {
     virtual void DoCreateAsyncStream();
     virtual void DoTraversePrefix();
     virtual void Unk_06();
-    virtual __int64 Unk_07(__int64, __int64, __int64);
+    virtual __int64 DoGetInfo(__int64, __int64, __int64);
 };
 
 __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, __int64 apPath, __int64 arFunctor)
@@ -2646,13 +2646,13 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, 
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((Location*)ptr)->Unk_07(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
+        result = ((Location*)ptr)->DoGetInfo(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)(obj + 0x18);
     if (ptr2 != 0) {
         value2 = *(__int64*)(arFunctor + 8);
-        result = ((VObject2*)ptr2)->Unk_07(apPath, *(__int64*)arFunctor, value2);
+        result = ((VObject2*)ptr2)->DoGetInfo(apPath, *(__int64*)arFunctor, value2);
     }
     return result;
 }
@@ -2682,7 +2682,7 @@ struct Location
     virtual void Reserved3();
     virtual void Reserved4();
     virtual void Reserved5();
-    virtual uint32_t Visit(const VisitRequest* request, void* value, void* context);
+    virtual uint32_t DoGetInfo(const VisitRequest* request, void* value, void* context);
 };
 
 struct Entry
@@ -2749,7 +2749,7 @@ uint32_t GlobalLocations::BSResource_GlobalLocations_Traverse_BSResource_GetInfo
     {
         if (!result)
             break;
-        result = pcurr->pLocation->Visit(apPath, arFunctor.rResult, arFunctor.rpLocation);
+        result = pcurr->pLocation->DoGetInfo(apPath, arFunctor.rResult, arFunctor.rpLocation);
     }
     scope.Leave();
     return result;
@@ -2774,7 +2774,7 @@ struct Location
 	virtual void v18();
 	virtual void v20();
 	virtual void v28();
-	virtual int Handle(const char* path, int64_t a, int64_t b);
+	virtual int DoGetInfo(const char* path, int64_t a, int64_t b);
 };
 
 struct GetInfoLocationFunctor
@@ -2804,11 +2804,11 @@ int BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(GlobalPath
 		Str* root = self->roots;
 		strcpy_s(cbuffer, sizeof(cbuffer), BSFixedString_QString(&root[i]));
 		strcat_s(cbuffer, sizeof(cbuffer), apPath);
-		result = self->handler->Handle(cbuffer, arFunctor->rResult, arFunctor->rpLocation);
+		result = self->handler->DoGetInfo(cbuffer, arFunctor->rResult, arFunctor->rpLocation);
 		++i;
 	}
 	if (result)
-		result = self->handler->Handle(apPath, arFunctor->rResult, arFunctor->rpLocation);
+		result = self->handler->DoGetInfo(apPath, arFunctor->rResult, arFunctor->rpLocation);
 	return result;
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor
@@ -2822,7 +2822,7 @@ struct Location {
     virtual void Unk_03();
     virtual void Unk_04();
     virtual void Unk_05();
-    virtual __int64 Unk_06(__int64, __int64, __int64);
+    virtual __int64 DoGetInfo(__int64, __int64, __int64);
 };
 struct VObject2 {
     virtual void Unk_00();
@@ -2831,7 +2831,7 @@ struct VObject2 {
     virtual void DoCreateStream();
     virtual void DoCreateAsyncStream();
     virtual void DoTraversePrefix();
-    virtual __int64 Unk_06(__int64, __int64, __int64);
+    virtual __int64 DoGetInfo(__int64, __int64, __int64);
 };
 
 __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int64 obj, __int64 apPath, __int64 arFunctor)
@@ -2843,13 +2843,13 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((Location*)ptr)->Unk_06(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
+        result = ((Location*)ptr)->DoGetInfo(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)(obj + 0x18);
     if (ptr2 != 0) {
         value2 = *(__int64*)(arFunctor + 8);
-        result = ((VObject2*)ptr2)->Unk_06(apPath, *(__int64*)arFunctor, value2);
+        result = ((VObject2*)ptr2)->DoGetInfo(apPath, *(__int64*)arFunctor, value2);
     }
     return result;
 }
@@ -2867,7 +2867,7 @@ public:
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual int Handle(const char* path, void* arg);
+    virtual int DoTraversePrefix(const char* path, void* arg);
 };
 
 struct GlobalPaths
@@ -2891,10 +2891,10 @@ void GlobalPaths::BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunct
         uint64_t* base = (uint64_t*)prefixes;
         strcpy_s(cbuffer, 0x104, BSFixedString_QString(&base[i]));
         strcat_s(cbuffer, 0x104, apPath);
-        result = sink->Handle(cbuffer, *arFunctor);
+        result = sink->DoTraversePrefix(cbuffer, *arFunctor);
     }
     if (result)
-        sink->Handle(apPath, *arFunctor);
+        sink->DoTraversePrefix(apPath, *arFunctor);
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor
 
@@ -4490,7 +4490,7 @@ public:
     virtual void unknown028();
     virtual void unknown030();
     virtual void unknown038();
-    virtual int unknown040(void* target);
+    virtual int DoDelete(void* target);
 };
 
 struct LocationTree
@@ -4505,11 +4505,11 @@ int LocationTree::DoDelete(void* apPath)
 {
     Location* first = this->first;
     int result = 0;
-    if (!first || (result = first->unknown040(apPath)) != 0)
+    if (!first || (result = first->DoDelete(apPath)) != 0)
     {
         Location* second = this->second;
         if (second)
-            result = second->unknown040(apPath);
+            result = second->DoDelete(apPath);
     }
     return result;
 }
@@ -5376,7 +5376,7 @@ namespace BSResource
 class Job {
 public:
     virtual void Slot00();
-    virtual int Slot01();
+    virtual int DoMount();
     bool done;  // 08
 };
 
@@ -5384,7 +5384,7 @@ public:
 int BSResource_Location_Mount(Job* job)
 {
     if (!job->done) {
-        int errorcode = job->Slot01();
+        int errorcode = job->DoMount();
         if (errorcode == 0) {
             job->done = true;
         }

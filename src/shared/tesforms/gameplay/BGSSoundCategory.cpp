@@ -919,7 +919,7 @@ public:
     virtual void Unk036();
     virtual void Unk037();
     virtual void Unk038();
-    virtual void Unk039();    virtual void Run();
+    virtual void Unk039();    virtual void GetFormEditorID();
 };
 
 struct BGSSoundCategory_GetDebugID_Inner
@@ -929,7 +929,7 @@ struct BGSSoundCategory_GetDebugID_Inner
 
 void BGSSoundCategory_GetDebugID_Inner::BGSSoundCategory_GetDebugID()
 {
-    reinterpret_cast<BGSSoundCategory_GetDebugID_Outer*>(reinterpret_cast<char*>(this) - 0x30)->Run();
+    reinterpret_cast<BGSSoundCategory_GetDebugID_Outer*>(reinterpret_cast<char*>(this) - 0x30)->GetFormEditorID();
 }
 
 // @f4 0x1404bd8d0  shared/tesforms/gameplay/BGSSoundCategory.cpp:211

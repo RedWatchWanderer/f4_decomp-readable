@@ -186,7 +186,7 @@ public:
     virtual void RegisterSaveObject();
     virtual void ChangeObject();
     virtual void GetLinkIDFromObject();
-    virtual void WriteInterpolatorData(const void* data);
+    virtual void SaveLinkID(const void* data);
 };
 
 class NiPosData;
@@ -206,7 +206,7 @@ void NiPoint3Interpolator::SaveBinary(NiStream& kStream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, &kStream);
     NiPoint3_SaveBinary(value, &kStream);
-    kStream.WriteInterpolatorData(keyframeData);
+    kStream.SaveLinkID(keyframeData);
 }
 }   // namespace ns_NiPoint3Interpolator_SaveBinary
 

@@ -55,7 +55,7 @@ public:
     virtual void buildSurfaceGeometry();
     virtual void checkConsistency();
     virtual void getQuadInfoAt();
-    virtual void getMinMax4(int level, int x, int y, hkVector4f* minYOut, hkVector4f* maxYOut);
+    virtual void getCoarseMinMax(int level, int x, int y, hkVector4f* minYOut, hkVector4f* maxYOut);
 
     uint8_t pad08[0xd8];
     int m_minLevel;
@@ -97,7 +97,7 @@ void QuadTreeWalker<0, 0>::calcNextMinMax(int rotOffset, hkVector4f* __restrict 
     *maxYOut = maxY;
     int nextlevel = m_stack[m_stackSize - 1].m_level - 1;
     if (nextlevel >= m_shape->m_minLevel) {
-        m_shape->getMinMax4(nextlevel, m_stack[m_stackSize - 1].m_x, m_stack[m_stackSize - 1].m_y, minYOut, maxYOut);
+        m_shape->getCoarseMinMax(nextlevel, m_stack[m_stackSize - 1].m_x, m_stack[m_stackSize - 1].m_y, minYOut, maxYOut);
         hkVector4f permMin;
         hkVector4f permMax;
         switch (rotOffset) {

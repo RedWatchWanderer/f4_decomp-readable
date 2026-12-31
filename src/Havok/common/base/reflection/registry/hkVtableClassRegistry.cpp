@@ -40,7 +40,7 @@ struct Context {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* target, void* value);
+    virtual void registerVtable(void* target, void* value);
 };
 
 void hkVtableClassRegistry_registerList(Context* context, Item** items, void** values)
@@ -53,7 +53,7 @@ void hkVtableClassRegistry_registerList(Context* context, Item** items, void** v
             break;
         void* target = (*item)->target;
         if (target != 0)
-            context->unk20(target, value);
+            context->registerVtable(target, value);
         ++item;
         ++valueSlot;
     }

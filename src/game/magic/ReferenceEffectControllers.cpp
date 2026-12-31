@@ -377,7 +377,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unknown458();
-    virtual void* Slot460();   // 0x460
+    virtual void* Get3D();   // 0x460
 };
 
 // src: RTTI (ReferenceEffectController, virtual slot 15)
@@ -404,7 +404,7 @@ public:
 void* ReferenceEffectController::GetAttachRoot()
 {
     TESObjectREFR* ptargetRef = GetTargetReference();
-    return ptargetRef ? ptargetRef->Slot460() : 0;
+    return ptargetRef ? ptargetRef->Get3D() : 0;
 }
 }   // namespace ns_ReferenceEffectController_GetAttachRoot
 
@@ -1313,7 +1313,7 @@ public:
     virtual void GetActorCause();
     virtual void GetActorWidthOrRefDiameter();
     virtual void GetActorHeightOrRefBound();
-    virtual uint32_t GetState();       // 0x348
+    virtual uint32_t GetCastingType();       // 0x348
 };
 
 class ActiveEffect
@@ -1323,7 +1323,7 @@ public:
     virtual void AdjustForPerks();
     virtual void OnAdd();
     virtual void OnRemove();
-    virtual TESForm* GetBaseObject();   // 0x20
+    virtual TESForm* GetVisualsTarget();   // 0x20
 
     bool ActiveEffect_IsCaster(TESForm* form);
 
@@ -1345,11 +1345,11 @@ public:
 // Virtual slot 6: the effect is active for its (form type 0x41) base object, its target is in state 2 and it has data.
 bool ActiveEffectReferenceEffectController::GetUseSourcePosition()
 {
-    TESForm* form = effect->GetBaseObject();
+    TESForm* form = effect->GetVisualsTarget();
     TESForm* typed = 0;
     if (form && form->formType == 0x41)
         typed = form;
-    if (effect->ActiveEffect_IsCaster(typed) && effect->target->GetState() == 2 && effect->data)
+    if (effect->ActiveEffect_IsCaster(typed) && effect->target->GetCastingType() == 2 && effect->data)
         return true;
     return false;
 }
@@ -2028,7 +2028,7 @@ public:
     virtual void v8b();
     virtual void v8c();
     virtual void GetFullyLoaded3D();
-    virtual bool IsPlayer();    // 0x470
+    virtual bool Is3rdPersonVisible();    // 0x470
 };
 
 Object* MagicItem_GetAVEffect(void* handle) throw();
@@ -2056,7 +2056,7 @@ WeaponEnchantmentController::WeaponEnchantmentController(void* apCaster, Actor* 
     Object* object = MagicItem_GetAVEffect(arSpell);
     value18 = object ? (object->inner ? object->inner->field28 : object->fieldB0) : 0;
     value20 = object ? (object->inner ? object->inner->field20 : object->field130) : 0;
-    flag38 = apTarget && apTarget == TESObjectREFR_pPlayerRefr && apTarget->IsPlayer();
+    flag38 = apTarget && apTarget == TESObjectREFR_pPlayerRefr && apTarget->Is3rdPersonVisible();
 }
 }   // namespace ns_WeaponEnchantmentController_ctor
 
@@ -2275,7 +2275,7 @@ public:
 	virtual void DeleteThis();
 	virtual void GetRTTI();
 	virtual void V3();
-	virtual Result0* V4();
+	virtual Result0* IsNode();
 };
 
 struct Result0
@@ -2289,7 +2289,7 @@ unsigned char WeaponEnchantmentController_IsReadyForAttach(const WeaponEnchantme
 	NiAVObject* p282 = apThis->pAttachRoot;
 	if (p282)
 	{
-	Result0* r0 = p282->V4();
+	Result0* r0 = p282->IsNode();
 	Result0* v1 = r0;
 	if (v1)
 	{

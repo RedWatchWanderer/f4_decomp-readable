@@ -123,7 +123,7 @@ public:
     virtual void pad6() = 0;
     virtual void pad7() = 0;
     virtual void pad8() = 0;
-    virtual void BeginFrame() = 0;
+    virtual void BeginScene() = 0;
 };
 
 
@@ -168,7 +168,7 @@ void BSScaleformRenderer::BeginScene()
         st->field_b4 = 0xffu;
     }
 
-    spRenderConfig.ptr->BeginFrame();
+    spRenderConfig.ptr->BeginScene();
 }
 }   // namespace ns_BSScaleformRenderer_BeginScene
 
@@ -769,14 +769,14 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor {
 struct DepthStencilBuffer
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void AddRef();
 };
 
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor(ObjectSlot* slot, DepthStencilBuffer* pobj)
 {
     if (pobj)
-        pobj->unknown008();
+        pobj->AddRef();
     slot->object = pobj;
     return slot;
 }
@@ -1682,7 +1682,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1693,7 +1693,7 @@ void* BSScaleformTextureManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_Render_D3D1x_TextureManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2585,7 +2585,7 @@ struct TextureManager
     virtual void getTextureFormat();
     virtual void isScanlineCompatible();
     virtual void vf20();
-    virtual void vf21(Texture*, int, int);
+    virtual void mapTexture(Texture*, int, int);
 };
 
 struct Texture
@@ -2597,7 +2597,7 @@ struct Texture
 
 void Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32(TextureManager* apArg1, Texture* p)
 {
-    apArg1->vf21(p, 0, p->MipLevels);
+    apArg1->mapTexture(p, 0, p->MipLevels);
 }
 }   // namespace ns_Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32
 

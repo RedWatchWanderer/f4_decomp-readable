@@ -210,7 +210,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 class DispatchInterface_4a {
@@ -248,7 +248,7 @@ uint64_t NiPSysDragModifier_SaveBinary(uint64_t self, uint64_t kStream)
 {
     NiPSysModifier_SaveBinary();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    reinterpret_cast<DispatchInterface_24*>(kStream)->Invoke(value3);
+    reinterpret_cast<DispatchInterface_24*>(kStream)->SaveLinkID(value3);
     NiPoint3_SaveBinary(self + 0x38, kStream);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4a*>(value6)->Invoke(self + 0x44, 4);

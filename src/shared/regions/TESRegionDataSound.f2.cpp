@@ -13,7 +13,7 @@ public:
     virtual ~TESRegionData();
     virtual bool UnknownVirtual08(const void*);
     virtual void InitItem(TESForm*);
-    virtual REGION_DATA_ID GetDataType() const; // name inferred from the sound type identifier
+    virtual REGION_DATA_ID GetID() const; // name inferred from the sound type identifier
 
     virtual TESRegionData* UnknownVirtual20() const;
     virtual TESRegionData* UnknownVirtual28(const TESRegionData*) const;
@@ -35,7 +35,7 @@ public:
 // src: PC_PDB_2019 0x14028fc50
 void TESRegionDataSound::BlendInto(const TESRegionData* apRegionData, unsigned int aiTotalBlending)
 {
-    if (!apRegionData || apRegionData->GetDataType() != kSound || !aiTotalBlending)
+    if (!apRegionData || apRegionData->GetID() != kSound || !aiTotalBlending)
         return;
 
     const TESRegionDataSound* other = static_cast<const TESRegionDataSound*>(apRegionData);

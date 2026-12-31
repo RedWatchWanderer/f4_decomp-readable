@@ -954,7 +954,7 @@ struct TESObjectREFR {
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual void* v140();
+    virtual void* Get3D();
 };
 
 struct NiObject {
@@ -983,13 +983,13 @@ void TESObjectCELL::AddAnimatedRef(TESObjectREFR* apRef)
 {
     ContextSlot context(0x67);
     if (pLoadedData && apRef) {
-        NiObject* first = (NiObject*)apRef->v140();
+        NiObject* first = (NiObject*)apRef->Get3D();
         if (first) {
             Key animatedRef;
             uint32_t handle = TESObjectREFR_GetHandle(apRef, &animatedRef)->value;
             animatedRef.extra = 0;
             animatedRef.value = handle;
-            NiObject* other = (NiObject*)apRef->v140();
+            NiObject* other = (NiObject*)apRef->Get3D();
             void* obj = other->v4();
             if (obj) {
                 AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(pLoadedData + 0xf0, &animatedRef);
@@ -1149,7 +1149,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual void* vf140();
+    virtual void* Get3D();
     uint8_t pad8[0xe8];
     LOADED_REF_DATA* pLoadedData; // +0xf0
 };
@@ -1223,7 +1223,7 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
         L_83: ;
         tmp2.m8 = value4;
         tmp2.m0 = &writeMark;
-        result4 = arRef.vf140();
+        result4 = arRef.Get3D();
         result5 = BSVisit_TraverseScenegraphNPCollision_lambda_35d78784(result4, &tmp2);
         if (writeMark.m0 != 0)
         {
@@ -1453,7 +1453,7 @@ extern "C" __declspec(thread) unsigned int etMemContextS;
 struct NiRefObject {
     volatile long m_refCount;
     virtual void ReleaseRef();
-    virtual void DecRef();
+    virtual void DeleteThis();
 };
 
 class TESObjectREFR {
@@ -1491,7 +1491,7 @@ static inline void releaseRefr(TESObjectREFR* p) throw() {
     NiRefObject* rc = (NiRefObject*)((char*)p + 0x20);
     long old = _InterlockedExchangeAdd(&rc->m_refCount, -1);
     if (((old - 1) & 0x3ff) == 0)
-        rc->DecRef();
+        rc->DeleteThis();
 }
 
 template <class T, class M = HandleManager>
@@ -3776,7 +3776,7 @@ public:
 	virtual void ShouldBackgroundClone();
 	virtual void IsReadyForAttach();
 	virtual void V139();
-	virtual unsigned __int64 V140();
+	virtual unsigned __int64 Get3D();
 };
 
 unsigned char IsValidAnimRef(unsigned __int64 apData, TESObjectREFR* apRef)
@@ -3785,7 +3785,7 @@ unsigned char IsValidAnimRef(unsigned __int64 apData, TESObjectREFR* apRef)
 	{
 	if (apRef)
 	{
-	unsigned __int64 r0 = apRef->V140();
+	unsigned __int64 r0 = apRef->Get3D();
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
@@ -7921,7 +7921,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual NiNode* GetNiNode();     // 0x460
+    virtual NiNode* Get3D();     // 0x460
 
     char pad08[0x18];
     class Handle {
@@ -7964,7 +7964,7 @@ void QueuedAttachData::QueuedAttachData_PerformAttach(const NiPointer<NiNode>& a
     TESObjectREFR* childRef = spchildRef;
     if (childRef)
     {
-        if (childRef->GetNiNode())
+        if (childRef->Get3D())
             apPerformAttachFunc(*childRef, aspParent.m_pObject, flag);
         childRef->handle.DecRefHandle();
     }

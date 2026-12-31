@@ -335,7 +335,7 @@ public:
     virtual void Unk004();
     virtual void Unk005();
     virtual void Unk006();
-    virtual void Unk007();    virtual bool Check(); // 0x40
+    virtual void Unk007();    virtual bool IsActive(); // 0x40
 };
 
 // Reasoned: the check of item i (array at 0x18), false for an empty slot.
@@ -350,7 +350,7 @@ struct ImageSpaceManager_IsEffectActive_List
 bool ImageSpaceManager_IsEffectActive_List::ImageSpaceManager_IsEffectActive(uint32_t aiEffect)
 {
     if (ImageSpaceManager_IsEffectActive_Item* peffect = items[aiEffect])
-        return peffect->Check();
+        return peffect->IsActive();
     return false;
 }
 
@@ -2227,7 +2227,7 @@ struct BSFixedString {
 
 struct NiTexture {
     virtual void LocalUnk00() = 0;
-    virtual void LocalUnk08() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
     uint32_t unk0c;
     uint64_t m_kName;
@@ -2296,7 +2296,7 @@ void ImageSpaceManager_lambda_f7114b51_operator_call(Lambda* self, NiTexture** a
         if (previous) {
             long count0 = _InterlockedDecrement(&previous->m_uiRefCount);
             if (count0 == 0)
-                previous->LocalUnk08();
+                previous->DeleteThis();
         }
     }
 

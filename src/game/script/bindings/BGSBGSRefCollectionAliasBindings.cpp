@@ -21,14 +21,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSBGSRefCollectionAliasBindings_lambda_dd5f5dcd_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -42,14 +42,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSBGSRefCollectionAliasBindings_lambda_dd5f5dcd_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -566,13 +566,13 @@ struct Wrapper
 struct Allocator
 {
     virtual void slot_00();
-    virtual bool slot_08(uint32_t value, void* item);
+    virtual bool HandleIsType(uint32_t value, void* item);
     virtual void slot_10();
     virtual void slot_18();
     virtual void slot_20();
     virtual void slot_28();
-    virtual void* slot_30();
-    virtual void* slot_38(uint32_t size, void* owner);
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t size, void* owner);
 };
 
 struct Registry;
@@ -592,7 +592,7 @@ struct Query
     virtual void slot_48();
     virtual void slot_50();
     virtual void slot_58();
-    virtual bool slot_60(void* key, uint32_t* result);
+    virtual bool GetTypeIDForScriptObject(void* key, uint32_t* result);
     virtual void slot_68();
     virtual void slot_70();
     virtual void slot_78();
@@ -633,7 +633,7 @@ struct Query
     virtual void slot_190();
     virtual void slot_198();
     virtual void slot_1a0();
-    virtual Registry* slot_1a8();
+    virtual Registry* GetObjectBindPolicy();
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
@@ -645,10 +645,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefCollectionAliasBinding
         shared = wrapper->node->shared;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
     }
-    if (query->slot_60(&shared->field_10, &value)) {
-        void* item = allocator->slot_38(0x40, owner);
-        if (allocator->slot_08(value, item) || item == allocator->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(query->slot_1a8(), wrapper, item);
+    if (query->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+        void* item = allocator->GetHandleForObject(0x40, owner);
+        if (allocator->HandleIsType(value, item) || item == allocator->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(query->GetObjectBindPolicy(), wrapper, item);
         }
     }
     if (shared) {
@@ -1410,7 +1410,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -1422,7 +1422,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0xa5, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0xa5, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }

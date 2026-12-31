@@ -55,7 +55,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -64,7 +64,7 @@ void Scaleform_NewOverrideBase_65_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x41;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_65_operator_new
 

@@ -63,7 +63,7 @@ class StaticObjectRegistry
 {
 public:
     virtual ~StaticObjectRegistry();
-    virtual void Register(void* object);
+    virtual void Add(void* object);
 };
 
 extern StaticObjectRegistry* SettingT_INISettingCollection_pCollection;
@@ -78,7 +78,7 @@ void RegisterStaticEntry()
     uint32_t savedContext = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(bUseUnsupportedCastS);
+    SettingT_INISettingCollection_pCollection->Add(bUseUnsupportedCastS);
     etMemContextS = savedContext;
     atexit_atonexit(atexit_bUseUnsupportedCastS);
 }

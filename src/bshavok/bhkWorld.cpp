@@ -2644,7 +2644,7 @@ struct hkError {
   virtual void end();
   virtual void enter();
   virtual void leave();
-  virtual void enable(unsigned, bool);
+  virtual void setEnabled(unsigned, bool);
 };
 extern hkError *hkSingleton_hkError_s_instance;
 struct MemoryContext {
@@ -2704,7 +2704,7 @@ void bhkWorld::Init(const hknpWorldCinfo &arhknpWInfo) throw() {
   spBehaviorInterface.setAndDontIncrementRefCount(
       new hkbnpPhysicsInterface(pnpworld, spTaskQueue, pool, pStepLocalAlloc));
 
-  hkSingleton_hkError_s_instance->enable(0x49d11cab, false);
+  hkSingleton_hkError_s_instance->setEnabled(0x49d11cab, false);
   hknpMotionProperties newKeyframe =
       pnpworld->getMotionPropertiesLibrary()->m_entries[hknpMotionPropertiesId(2)];
   newKeyframe.m_flags.orWith(2);
@@ -2715,7 +2715,7 @@ void bhkWorld::Init(const hknpWorldCinfo &arhknpWInfo) throw() {
   newStatic.m_flags.orWith(2);
   hknpMotionPropertiesLibrary_updateEntry(pnpworld->accessMotionPropertiesLibrary(), hknpMotionPropertiesId(0),
                 newStatic);
-  hkSingleton_hkError_s_instance->enable(0x49d11cab, true);
+  hkSingleton_hkError_s_instance->setEnabled(0x49d11cab, true);
   bhkVisualDebugger_AddWorld(*this);
 }
 }   // namespace ns_bhkWorld_Init
@@ -4526,7 +4526,7 @@ public:
 	virtual void Function1();
 	virtual void Function2();
 	virtual void Function3();
-	virtual void Kill(void* pJobData, unsigned int uiCount);
+	virtual void bufFree(void* pJobData, unsigned int uiCount);
 };
 
 extern char         hkContainerHeapAllocator_s_alloc;
@@ -4550,7 +4550,7 @@ void BSClothJobs::KillSDM()
 	int iFlags = BSClothJobs_ClothJobA_m_capacityAndFlags;
 	BSClothJobs_ClothJobA_m_size = 0;
 	if (iFlags >= 0) {
-		((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Kill(BSClothJobs_ClothJobA, (iFlags & 0x3fffffff) * 64);
+		((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(BSClothJobs_ClothJobA, (iFlags & 0x3fffffff) * 64);
 	}
 	BSClothJobs_ClothJobA = 0;
 	BSClothJobs_ClothJobA_m_capacityAndFlags = (int)0x80000000;
@@ -6429,7 +6429,7 @@ struct NiCollisionObject : NiRefObject
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void SetOwner(NiAVObject* owner);
+    virtual void SetSceneGraphObject(NiAVObject* owner);
 
     NiAVObject* m_pkSceneObject;
 };
@@ -6438,7 +6438,7 @@ struct NiAVObject : NiRefObject
 {
     virtual void GetRTTI();
     virtual void Slot18();
-    virtual SceneNode* AsNode();
+    virtual SceneNode* IsNode();
 
     void ClearAttached()
     {
@@ -6449,7 +6449,7 @@ struct NiAVObject : NiRefObject
             old->DecRefCount();
         }
         if (attached != NULL && attached->m_pkSceneObject != this)
-            attached->SetOwner(this);
+            attached->SetSceneGraphObject(this);
     }
 
     uint8_t unknown010[0xF0];
@@ -6471,7 +6471,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(NiAVObject* apAVObject, 
     {
         apAVObject->ClearAttached();
 
-        SceneNode* pnode = apAVObject->AsNode();
+        SceneNode* pnode = apAVObject->IsNode();
         if (pnode != NULL)
         {
             unsigned int icount = pnode->childCount;
@@ -9304,7 +9304,7 @@ public:
     virtual void Fn0();
     virtual void Fn1();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union {
         volatile long m_refCountWord;
@@ -9334,7 +9334,7 @@ void RefCountedHandle::hkRefPtr_hclBSWorld_dtor()
             newValue = (oldValue & 0xFFFF0000) | ((oldValue - 1) & 0xFFFF);
         } while (_InterlockedCompareExchange(&old->m_refCountWord, newValue, oldValue) != oldValue);
         if ((uint16_t)newValue == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     m_ptr = 0;
 }
@@ -14245,7 +14245,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -14260,7 +14260,7 @@ void Array::hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ObjectInteraction));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(ObjectInteraction));
     data = 0;
     capacity = 0x80000000;
 }
@@ -14276,7 +14276,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -14290,7 +14290,7 @@ void Array::hkArrayBase_hclFullClothJob_clearAndDeallocate(hkMemoryAllocator& al
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hclFullClothJob));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(hclFullClothJob));
     data = 0;
     capacity = 0x80000000;
 }

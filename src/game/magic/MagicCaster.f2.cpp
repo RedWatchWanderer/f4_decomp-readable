@@ -141,7 +141,7 @@ public:
     virtual void VUnk106();
     virtual MagicSystem::Delivery GetDelivery() const;
     virtual void VUnk108();
-    virtual float GetMaxConcentrationTime() const;
+    virtual float GetFixedCastDuration() const;
 };
 
 class MagicCaster {
@@ -205,7 +205,7 @@ void MagicCaster::Update(float afDelta) {
                         SendCastingDetectionEvent(pcurrentSpell);
                     }
                 }
-                float fMaxTime = pcurrentSpell->GetMaxConcentrationTime();
+                float fMaxTime = pcurrentSpell->GetFixedCastDuration();
                 if (fMaxTime > 0.0f && fMaxTime < fCastingTimer) {
                     InterruptCast(false);
                 } else if (fCastingTimer >= fNextTargetUpdate) {
@@ -738,7 +738,7 @@ struct ActiveEffect {
     virtual void EvaluateActiveStatus();
     virtual void IsCausingHealthDamage();
     virtual void IsCausingRadDamage();
-    virtual void SetTarget(void* target);
+    virtual void SetLocation(void* target);
     uint8_t unknown_08[0x38];
     NiNode* spSourceNode;
     uint8_t unknown_48[0x38];
@@ -762,7 +762,7 @@ struct CasterSource {
     virtual void GetCasterStatsObject();
     virtual void GetCasterAsActor();
     virtual void GetCasterObjectReference();
-    virtual NiNode* GetSharedData();
+    virtual NiNode* GetMagicNode();
     virtual void ClearMagicNode();
     virtual void SetCurrentSpellImpl();
     virtual void SelectSpellImpl();
@@ -770,13 +770,13 @@ struct CasterSource {
     virtual void SetSkipCheckCast();
     virtual void SetCastingTimerForCharge();
     virtual void GetCastingSource();
-    virtual bool GetFlag();
+    virtual bool GetIsDualCasting();
     virtual void SetDualCasting();
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void FinishLoadGame();
     virtual void PrepareSound();
-    virtual void Apply(ActiveEffect* placed, float amount, bool flag);
+    virtual void AdjustActiveEffect(ActiveEffect* placed, float amount, bool flag);
     uint8_t unknown_08[0x34];
     float scale;
 };
@@ -813,7 +813,7 @@ void MagicCaster::PostCreationCallback::Run(ActiveEffect* apActiveEffect)
         return;
     }
     if (!state) {
-        if (caster->GetFlag()) {
+        if (caster->GetIsDualCasting()) {
             apActiveEffect->uiFlags |= 0x1000;
         } else {
             apActiveEffect->uiFlags &= ~0x1000u;
@@ -822,7 +822,7 @@ void MagicCaster::PostCreationCallback::Run(ActiveEffect* apActiveEffect)
         if (scale != 0.0f) {
             apActiveEffect->fMagnitude = scale;
         }
-        NiNode* newData = caster->GetSharedData();
+        NiNode* newData = caster->GetMagicNode();
         NiNode* oldData = apActiveEffect->spSourceNode;
         if (oldData != newData) {
             if (newData) {
@@ -843,9 +843,9 @@ void MagicCaster::PostCreationCallback::Run(ActiveEffect* apActiveEffect)
     if (option) {
         ActiveEffect_SetLoadCasting(apActiveEffect, true);
     }
-    caster->Apply(apActiveEffect, amount, flag);
+    caster->AdjustActiveEffect(apActiveEffect, amount, flag);
     if (setTarget && target && target == TESObjectREFR_pPlayerRefr) {
-        apActiveEffect->SetTarget(data);
+        apActiveEffect->SetLocation(data);
     }
 }
 }   // namespace ns_MagicCaster_PostCreationCallback_ModifyActiveEffect

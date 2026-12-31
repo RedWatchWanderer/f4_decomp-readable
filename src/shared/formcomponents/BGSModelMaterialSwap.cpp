@@ -251,7 +251,7 @@ struct IRendererResourceManager
     virtual void IncRefDynamicTriShape();
     virtual void DecRefDynamicTriShape();
     virtual void ConvertBSTriShapeToBSDynamicTriShape();
-    virtual void RestoreDefaultMaterials(NiAVObject* ap3D);
+    virtual void ApplyMaterials(NiAVObject* ap3D);
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
@@ -299,7 +299,7 @@ void BGSModelMaterialSwap::SwapMaterials(
         pbaseswap = apBaseSwap->pSwapForm;
 
     if (!pbaseswap && !ap3D->GetAppCulledOrFlag() && ap3D->IsNode() && !apRequestOnlyTask)
-        IRendererResourceManager_pInstance->RestoreDefaultMaterials(ap3D);
+        IRendererResourceManager_pInstance->ApplyMaterials(ap3D);
 
     BGSModelMaterialSwap::Apply(ap3D, pbaseswap, fbaseColorRemappingIndex, fOverrideColorRemap, apRequestOnlyTask);
 
@@ -617,11 +617,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -639,9 +639,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BGSModelMaterialSwap_lambda_1124bcae_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -968,12 +968,12 @@ class Iface {
 public:
     virtual void a() {}
     virtual void b() {}
-    virtual Node* getParent() { return 0; }
+    virtual Node* GetRTTI() { return 0; }
 };
 
 bool NiObject_IsKindOf_BGSModelMaterialSwap(Iface* self, Iface* pkRTTI)
 {
-    Node* pkTmp = self->getParent();
+    Node* pkTmp = self->GetRTTI();
     while (pkTmp) {
         if ((Iface*)pkTmp == pkRTTI)
             return true;

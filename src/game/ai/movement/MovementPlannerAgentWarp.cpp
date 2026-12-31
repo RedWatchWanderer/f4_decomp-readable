@@ -181,7 +181,7 @@ extern const void* IMovementSetWarp_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
+    virtual void RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0xa8 and
@@ -190,7 +190,7 @@ void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* obj
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xa8) = &arRegisterInterface;
-    arRegisterInterface.Find(&IMovementSetWarp_TypeString, bytes + 0x20);
+    arRegisterInterface.RegisterInterface(&IMovementSetWarp_TypeString, bytes + 0x20);
 }
 }   // namespace ns_MovementPlannerAgentWarp_RegisterWithController
 
@@ -205,7 +205,7 @@ struct IMovementControllerRegisterInterface {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Remove(const void* const* id);
+    virtual void UnregisterInterface(const void* const* id);
 };
 
 // src: RTTI (slot 12 of MovementPlannerArbiter's vtable); the function's name is not known. Withdraws the interface IMovementSetWarp_TypeString from the
@@ -214,7 +214,7 @@ void MovementPlannerAgentWarp_UnregisterWithController(MovementPlannerArbiter* o
 {
     IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0xa8);
     if (registry) {
-        registry->Remove(&IMovementSetWarp_TypeString);
+        registry->UnregisterInterface(&IMovementSetWarp_TypeString);
         registry = 0;
     }
 }
@@ -241,7 +241,7 @@ class MovementAgent
 {
 public:
     virtual void Unk_00();
-    virtual uint32_t GetFormID();
+    virtual uint32_t DoGetNumericID();
 };
 
 class MovementPlannerAgentWarp
@@ -261,7 +261,7 @@ public:
 
 void MovementPlannerAgentWarp::Init()
 {
-    TESForm* pactorForm = TESForm_GetFormByNumericID(agent->GetFormID());
+    TESForm* pactorForm = TESForm_GetFormByNumericID(agent->DoGetNumericID());
     if (pactorForm) {
         Actor* found = pactorForm->formType == 0x41 ? reinterpret_cast<Actor*>(pactorForm) : 0;
         actor = found;
@@ -445,7 +445,7 @@ public:
     virtual void GetPipelineStageInterface();
     virtual void RegisterWithController();
     virtual void GetDebugRenderingInterface();
-    virtual void Activate();
+    virtual void ResetStateToIdle();
 
     uint8_t unk08[0x90];
     BSSpinLock lock;   // 98
@@ -464,7 +464,7 @@ void MovementPlannerAgentWarp_OnPathComplete(MovementPlannerAgentWarp* agent, Wa
     holder.lock = &agent->lock;
     BSSpinLock_Lock(holder.lock, 0);
     if (aspRequest->source->GetKind() != PathingRequestStopMoving_GetClassType()) {
-        agent->Activate();
+        agent->ResetStateToIdle();
     }
     ReleaseWarpLock(holder.lock);
 }
@@ -997,14 +997,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementPlannerAgentWarp_STATE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

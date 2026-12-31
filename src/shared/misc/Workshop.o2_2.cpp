@@ -10119,7 +10119,7 @@ public:
     virtual void Unk_01();
     virtual void Unk_02();
     virtual void Unk_03();
-    virtual void Deallocate(void* a_block, unsigned int a_bytes);
+    virtual void bufFree(void* a_block, unsigned int a_bytes);
 };
 
 struct Entry32
@@ -10138,7 +10138,7 @@ void hkArrayBase_hkAabb_clearAndDeallocate(Entry32Array* a_array, ScrapAllocator
 {
     a_array->size = 0;
     if (a_array->capacity >= 0) {
-        alloc->Deallocate(a_array->data, (a_array->capacity & 0x3fffffff) * sizeof(Entry32));
+        alloc->bufFree(a_array->data, (a_array->capacity & 0x3fffffff) * sizeof(Entry32));
     }
     a_array->data = 0;
     a_array->capacity = 0x80000000;
@@ -14315,7 +14315,7 @@ public:
     virtual ~hknpPhysicsSystemData();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -14341,7 +14341,7 @@ void hkRefPtr_hknpPhysicsSystemData_setAndDontIncrementRefCount(hknpPhysicsSyste
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -14356,7 +14356,7 @@ public:
     virtual ~hknpTriangleShape();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -14382,7 +14382,7 @@ void hkRefPtr_hknpTriangleShape_setAndDontIncrementRefCount(hknpTriangleShape** 
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }

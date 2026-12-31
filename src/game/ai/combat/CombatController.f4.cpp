@@ -5175,7 +5175,7 @@ public:
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void Unknown28();
-    virtual bool CanReachLocation(const BGSWorldLocation& arLocation, float afRadius);   // slot 6
+    virtual bool CheckLocation(const BGSWorldLocation& arLocation, float afRadius);   // slot 6
 };
 
 // src: PC_PDB_2019 (CombatController, 400 bytes: pCombatState at 0x48, hAttacker 0x68, hTarget 0x6c, pActiveCombatArea 0xf8,
@@ -5192,7 +5192,7 @@ public:
     bool CanReachLocation(const BGSWorldLocation& arLocation, float afRadius) const
     {
         if (pActiveCombatArea)
-            return pActiveCombatArea->CanReachLocation(arLocation, afRadius);
+            return pActiveCombatArea->CheckLocation(arLocation, afRadius);
         return true;
     }
 

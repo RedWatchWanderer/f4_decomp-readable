@@ -101,8 +101,8 @@ public:
     virtual void GetUseRootWorldRotate();
     virtual void GetIsRootActor();
     virtual void GetClearWhenCellIsUnloaded();
-    virtual bool GetUseAimAtTarget();   // b8
-    virtual TESObjectREFR* GetAimAtTarget();   // c0
+    virtual bool EffectShouldFaceTarget();   // b8
+    virtual TESObjectREFR* GetFacingTarget();   // c0
 };
 class BSTempEffect {
 public:
@@ -133,8 +133,8 @@ ReferenceEffect::ReferenceEffect(ReferenceEffectController& arController)
     hTarget = RefrHandleMgr::GetHandle(ptarget);
     if (ptarget)
         pCell = ptarget->parentCell;
-    if (arController.GetUseAimAtTarget())
-        hAimAtTarget = RefrHandleMgr::GetHandle(arController.GetAimAtTarget());
+    if (arController.EffectShouldFaceTarget())
+        hAimAtTarget = RefrHandleMgr::GetHandle(arController.GetFacingTarget());
     fLifetime = 3.402823466e+38f;
 }
 }   // namespace ns_ReferenceEffect_ctor_ReferenceEffectController

@@ -969,7 +969,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void unk190();
-    virtual TESObjectREFR* unk198();   // the form as a reference, or none
+    virtual TESObjectREFR* IsReference();   // the form as a reference, or none
 
     bool GetTemporary() const { return (sInGameFormFlags & 2) != 0; }
 
@@ -1016,7 +1016,7 @@ public:
 void BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* apCell, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags)
 {
     if (bExteriors && apForm) {
-        TESObjectREFR* reference = apForm->unk198();
+        TESObjectREFR* reference = apForm->IsReference();
         if (reference && reference->GetPermanentlyPersistent() && !reference->GetTemporary()) {
             if (!pPersistentCell)
                 pPersistentCell = new BGSConstructFormsMap;
@@ -1288,7 +1288,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void unk190();
-    virtual TESObjectREFR* unk198();   // the form as a reference, or none
+    virtual TESObjectREFR* IsReference();   // the form as a reference, or none
 
     bool GetTemporary() const { return (sInGameFormFlags & 2) != 0; }
 
@@ -1336,7 +1336,7 @@ public:
 void BGSConstructCellBlocksMap::AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags)
 {
     if (apForm) {
-        TESObjectREFR* reference = apForm->unk198();
+        TESObjectREFR* reference = apForm->IsReference();
         if (reference && reference->GetPermanentlyPersistent() && !reference->GetTemporary()) {
             if (!pPersistentCell)
                 pPersistentCell = new BGSConstructFormsMap;
@@ -2073,7 +2073,7 @@ public:
     virtual void InitItemImpl();
     virtual void GetRevertFile();
     virtual void GetDescriptionOwnerFile();
-    virtual int GetFormType() const;
+    virtual int GetSavedFormType() const;
     virtual void GetFormDetailedString();
     virtual void GetKnown();
     virtual void GetRandomAnim();
@@ -2099,7 +2099,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void unk190();
-    virtual TESObjectREFR* unk198();   // the form as a reference, or none
+    virtual TESObjectREFR* IsReference();   // the form as a reference, or none
 
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
@@ -2207,8 +2207,8 @@ inline int Floor(float value)
 // src: PC_PDB_2019 0x140177890
 void BGSConstructFormsInFileMap::AddForm(TESForm* apForm, unsigned int aiFlags)
 {
-    int formType = apForm->GetFormType();
-    TESObjectREFR* pref = apForm->unk198();
+    int formType = apForm->GetSavedFormType();
+    TESObjectREFR* pref = apForm->IsReference();
     if (pref) {
         NiPoint3 loc;
         NiPoint3 angle;
@@ -2245,7 +2245,7 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* apForm, unsigned int aiFlags)
     } else if (formType == 0x3F) {
         AddCellForm(static_cast<TESObjectCELL*>(apForm), apForm, 0, aiFlags);
     } else if (formType != 0x4A) {
-        unsigned int iformString = formEnumString_0_iFormString[apForm->GetFormType()].iformString;
+        unsigned int iformString = formEnumString_0_iFormString[apForm->GetSavedFormType()].iformString;
         BGSConstructFormsMap* pformsMap;
         if (!GetAt(iformString, pformsMap)) {
             pformsMap = new BGSConstructFormsMap;
@@ -2950,7 +2950,7 @@ public:
     virtual void unkA0();
     virtual void unkA8();
     virtual void unkB0();
-    virtual TESFile* unkB8();   // the file the form comes from
+    virtual TESFile* GetRevertFile();   // the file the form comes from
 };
 
 class BGSConstructFormsMap;
@@ -2981,7 +2981,7 @@ public:
 void BGSConstructFormsInAllFilesMap::AddForm(TESForm* apForm, unsigned int aiFlags)
 {
     if (apForm) {
-        TESFile* pfile = apForm->unkB8();
+        TESFile* pfile = apForm->GetRevertFile();
         if (pfile) {
             BGSConstructFormsInFileMap* pformsInFileMap;
             if (!GetAt(pfile, pformsInFileMap)) {

@@ -307,7 +307,7 @@ struct IGamebryoSequenceGeneratorHolderSingleton
 {
 	virtual void Unk00();
 	virtual void ActivateSequenceImpl();
-	virtual void OnReset(void* a_generator);  // 10
+	virtual void DeactivateSequenceImpl(void* a_generator);  // 10
 };
 
 extern IGamebryoSequenceGeneratorHolderSingleton* IGamebryoSequenceGeneratorHolderSingleton_pInstance;
@@ -344,7 +344,7 @@ void BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator_deactivate()
 		data[i].~BGSGamebryoSequenceTrigger();
 	m_events_m_size = 0;
 	if (IGamebryoSequenceGeneratorHolderSingleton_pInstance)
-		IGamebryoSequenceGeneratorHolderSingleton_pInstance->OnReset(this);
+		IGamebryoSequenceGeneratorHolderSingleton_pInstance->DeactivateSequenceImpl(this);
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_deactivate
 

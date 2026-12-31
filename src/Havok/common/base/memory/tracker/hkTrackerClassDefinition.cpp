@@ -20,7 +20,7 @@ struct hkMemoryTracker {
     virtual void onDeleteObject();
     virtual void onNewRaw();
     virtual void onDeleteRaw();
-    virtual void Visit(void* item);
+    virtual void addTypeDefinition(void* item);
 };
 
 // Call `visitor` for every item of the global list.
@@ -28,6 +28,6 @@ void hkTrackerTypeInit_registerTypes(hkMemoryTracker* tracker)
 {
     for (ListNode* node = hkTrackerTypeInit_s_initLinkedList; node != NULL; node = node->next)
     {
-        tracker->Visit(node->item);
+        tracker->addTypeDefinition(node->item);
     }
 }

@@ -3078,14 +3078,14 @@ struct BSISoundOutputModel {
     virtual void s7();
     virtual void s8();
     virtual void s9();
-    virtual void s10();
+    virtual void DoGetReverbSendLevel();
 };
 
 
 void BSISoundOutputModel_GetReverbSendLevel(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->s10();
+    ((BSISoundOutputModel*)((__int64)(self)))->DoGetReverbSendLevel();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetReverbSendLevel
@@ -3142,14 +3142,14 @@ struct BSISoundOutputModel {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void s5();
+    virtual void DoGetUseDoppler();
 };
 
 
 void BSISoundOutputModel_GetUseDoppler(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->s5();
+    ((BSISoundOutputModel*)((__int64)(self)))->DoGetUseDoppler();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetUseDoppler

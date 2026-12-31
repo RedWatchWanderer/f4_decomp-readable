@@ -1382,7 +1382,7 @@ struct BSShaderAccumulator
     virtual void RegisterObjectArray();
     virtual void StartGroupingAlphas();
     virtual void StopGroupingAlphas();
-    virtual void Run(void* task);
+    virtual void RegisterObject(void* task);
 };
 
 extern BSShaderAccumulator* BSMTAManager_pAccumulator;
@@ -1409,7 +1409,7 @@ void RegisterObjectTask::BSMTAManager_RegisterObjectTask_Execute()
     uint8_t* flagSlot = &BSBatchRenderer_bAlphaGroupZPrePass;
     uint8_t savedFlag = *flagSlot;
     *flagSlot = AlphaGroupZPrePass;
-    BSMTAManager_pAccumulator->Run(pGeometry);
+    BSMTAManager_pAccumulator->RegisterObject(pGeometry);
     *idSlot = savedId;
     *contextSlot = savedContext;
     *flagSlot = savedFlag;

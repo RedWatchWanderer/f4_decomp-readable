@@ -98,7 +98,7 @@ public:
     virtual void Function20();
     virtual void Function21();
     virtual void Function22();
-    virtual Stream* GetStream();
+    virtual Stream* GetWritableTypeTable();
 };
 
 // Type description: the number of value slots at 0x30.
@@ -131,7 +131,7 @@ void BSScript_Variable_PreSave(Variable* slot, IVMSaveLoadInterface* serializer)
 // Serializes the type, then every value slot when the object has them.
 void TypedObject::BSScript_Struct_PreSave(IVMSaveLoadInterface* arSaveLoadInterface)
 {
-    BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(arSaveLoadInterface->GetStream(), &type, arSaveLoadInterface);
+    BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(arSaveLoadInterface->GetWritableTypeTable(), &type, arSaveLoadInterface);
     if (hasSlots)
     {
         uint32_t count = type->slotCount;

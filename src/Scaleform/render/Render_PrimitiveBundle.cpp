@@ -1326,7 +1326,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1344,7 +1344,7 @@ void Scaleform_Render_ComplexPrimitiveBundle_dtor(ComplexPrimitiveBundle* apArg1
     Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle(&apArg1->m40);
     apArg1->m38 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     apArg1->m0 = Scaleform_Render_Bundle_vftable;
-    Scaleform_Memory_pGlobalHeap->vf12((&apArg1->m10)[0]);
+    Scaleform_Memory_pGlobalHeap->Free((&apArg1->m10)[0]);
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_Render_ComplexPrimitiveBundle_dtor
@@ -1661,7 +1661,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1678,7 +1678,7 @@ void Scaleform_Render_ProjectionMatrix3DBundle_dtor(ProjectionMatrix3DBundle* ap
     sub->m10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     Scaleform_RefCountImplCore_dtor(sub);
     apThis->m0 = Scaleform_Render_Bundle_vftable;
-    Scaleform_Memory_pGlobalHeap->vf12((&apThis->Entries_Data_Data)[0]);
+    Scaleform_Memory_pGlobalHeap->Free((&apThis->Entries_Data_Data)[0]);
     Scaleform_RefCountNTSImplCore_dtor(apThis);
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DBundle_dtor
@@ -1757,7 +1757,7 @@ struct MemoryHeap
     virtual void unknown058();
     virtual void unknown060();
     virtual void unknown068();
-    virtual void unknown070(uint64_t source, uint64_t object, uint32_t* code);
+    virtual void AllocAutoHeap(uint64_t source, uint64_t object, uint32_t* code);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1765,7 +1765,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountNTSImpl_67_operator_new(uint64_t sz, uint64_t adr)
 {
     uint32_t code = 0x43;
-    Scaleform_Memory_pGlobalHeap->unknown070(adr, sz, &code);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &code);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountNTSImpl_67_operator_new
 
@@ -1847,7 +1847,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1857,7 +1857,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MaskPrimitive(void* apThis, un
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MaskPrimitive
@@ -1879,7 +1879,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1889,7 +1889,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_ProjectionMatrix3DPrimitive(vo
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ProjectionMatrix3DPrimitive
@@ -1911,7 +1911,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1921,7 +1921,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_UserDataPrimitive(void* apThis
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_UserDataPrimitive
@@ -1943,7 +1943,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1953,7 +1953,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_ViewMatrix3DPrimitive(void* ap
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ViewMatrix3DPrimitive
@@ -1975,7 +1975,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1985,7 +1985,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Bundle(void* apThis, unsign
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Bundle
@@ -2007,7 +2007,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2017,7 +2017,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_67(voi
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_67
@@ -2070,7 +2070,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2080,7 +2080,7 @@ void* Scaleform_Render_BlendPrimitive_scalar_deleting_dtor(void* apThis, unsigne
 {
 	Scaleform_Render_CacheablePrimitive_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_BlendPrimitive_scalar_deleting_dtor
@@ -2282,7 +2282,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2299,11 +2299,11 @@ void* Scaleform_Render_MaskBundle_scalar_deleting_dtor(MaskBundle* apArg1, int a
     apArg1->m48 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     Scaleform_RefCountImplCore_dtor(sub);
     apArg1->m0 = Scaleform_Render_Bundle_vftable;
-    Scaleform_Memory_pGlobalHeap->vf12((&apArg1->Entries_Data_Data)[0]);
+    Scaleform_Memory_pGlobalHeap->Free((&apArg1->Entries_Data_Data)[0]);
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2441,7 +2441,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2458,11 +2458,11 @@ void* Scaleform_Render_ProjectionMatrix3DBundle_scalar_deleting_dtor(ProjectionM
     sub->m10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     Scaleform_RefCountImplCore_dtor(sub, apArg2);
     apArg1->m0 = Scaleform_Render_Bundle_vftable;
-    Scaleform_Memory_pGlobalHeap->vf12((&apArg1->Entries_Data_Data)[0]);
+    Scaleform_Memory_pGlobalHeap->Free((&apArg1->Entries_Data_Data)[0]);
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2723,7 +2723,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(UserDataPrimitive*);
+	virtual void Free(UserDataPrimitive*);
 };
 
 extern char Scaleform_Render_UserDataPrimitive_vftable_RefCountBase[];
@@ -2746,7 +2746,7 @@ UserDataPrimitive* Scaleform_Render_UserDataPrimitive_scalar_deleting_dtor(UserD
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }
@@ -2865,7 +2865,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(ViewMatrix3DPrimitive*);
+	virtual void Free(ViewMatrix3DPrimitive*);
 };
 
 extern char Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase[];
@@ -2880,7 +2880,7 @@ ViewMatrix3DPrimitive* Scaleform_Render_ViewMatrix3DPrimitive_scalar_deleting_dt
 	Scaleform_RefCountImplCore_dtor();
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }
@@ -3109,7 +3109,7 @@ public:
     virtual void V30();
     virtual void V31();
     virtual void V32();
-    virtual void Visit(Context* context);     // slot 33 (+0x108)
+    virtual void Draw(Context* context);     // slot 33 (+0x108)
 };
 
 struct BlendPrimitive { uint8_t bytes[0x10]; };
@@ -3132,7 +3132,7 @@ void BlendModeBundle::Scaleform_Render_BlendModeBundle_Draw(HAL* hal)
         p = &part48;
     context.object = p;
     context.extra = 0;
-    hal->Visit(&context);
+    hal->Draw(&context);
 }
 }   // namespace ns_Scaleform_Render_BlendModeBundle_Draw
 
@@ -3274,7 +3274,7 @@ struct HAL
     virtual void unk1E();
     virtual void unk1F();
     virtual void unk20();
-    virtual void Visit(Arguments* arguments); // slot 33
+    virtual void Draw(Arguments* arguments); // slot 33
 };
 
 struct FilterBundle
@@ -3288,7 +3288,7 @@ struct FilterBundle
 void FilterBundle::Scaleform_Render_FilterBundle_Draw(HAL* hal)
 {
     Arguments arguments(&member);
-    hal->Visit(&arguments);
+    hal->Draw(&arguments);
 }
 }   // namespace ns_Scaleform_Render_FilterBundle_Draw
 
@@ -3354,7 +3354,7 @@ struct HAL
     virtual void unk1E();
     virtual void unk1F();
     virtual void unk20();
-    virtual void Visit(Arguments* arguments); // slot 33
+    virtual void Draw(Arguments* arguments); // slot 33
 };
 
 struct MaskBundle
@@ -3368,7 +3368,7 @@ struct MaskBundle
 void MaskBundle::Scaleform_Render_MaskBundle_Draw(HAL* hal)
 {
     Arguments arguments(&Prim);
-    hal->Visit(&arguments);
+    hal->Draw(&arguments);
 }
 }   // namespace ns_Scaleform_Render_MaskBundle_Draw
 
@@ -3532,7 +3532,7 @@ struct HAL {
     virtual void SetDisplayPass();
     virtual void GetDisplayPass();
     virtual void DrawBundleEntries();
-    virtual void Visit(Pair* pair);
+    virtual void Draw(Pair* pair);
 };
 
 struct ProjectionMatrix3DBundle {
@@ -3549,7 +3549,7 @@ void ProjectionMatrix3DBundle::Scaleform_Render_ProjectionMatrix3DBundle_Draw(HA
     if (p)
         p = &part50;
     Pair pair(p);
-    hal->Visit(&pair);
+    hal->Draw(&pair);
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DBundle_Draw
 
@@ -3590,7 +3590,7 @@ struct HAL {     virtual void v0();
     virtual void v30();
     virtual void v31();
     virtual void v32();
-    virtual void Visit(Pair* p); };
+    virtual void Draw(Pair* p); };
     struct UserDataBundle { char pad[0x38]; Part part38; Part part48;
     void Draw(HAL* t);
 };
@@ -3602,7 +3602,7 @@ void UserDataBundle::Draw(HAL* hal)
     Pair pr;
     pr.a = p;
     pr.b = 0;
-    hal->Visit(&pr);
+    hal->Draw(&pr);
 }
 }   // namespace ns_Scaleform_Render_UserDataBundle_Draw
 
@@ -3668,7 +3668,7 @@ struct HAL
     virtual void unk1E();
     virtual void unk1F();
     virtual void unk20();
-    virtual void Visit(Arguments* arguments); // slot 33
+    virtual void Draw(Arguments* arguments); // slot 33
 };
 
 struct ViewMatrix3DBundle
@@ -3682,7 +3682,7 @@ struct ViewMatrix3DBundle
 void ViewMatrix3DBundle::Scaleform_Render_ViewMatrix3DBundle_Draw(HAL* hal)
 {
     Arguments arguments(&Prim);
-    hal->Visit(&arguments);
+    hal->Draw(&arguments);
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DBundle_Draw
 
@@ -3757,7 +3757,7 @@ public:
     virtual void SetDisplayPass();
     virtual void GetDisplayPass();
     virtual void DrawBundleEntries();
-    virtual void Receive(const ViewArg& arg);  // vtable +0x108
+    virtual void Draw(const ViewArg& arg);  // vtable +0x108
 };
 
 // src: reasoned name
@@ -3772,7 +3772,7 @@ void Scaleform_Render_SKI_BlendMode_DrawBundleEntry(void* unused1, void* unused2
     Owner* owner = p->owner;
     if (owner) {
         HAL* receiver = r2d->pHal;
-        receiver->Receive(ViewArg(&owner->member));
+        receiver->Draw(ViewArg(&owner->member));
     }
 }
 }   // namespace ns_Scaleform_Render_SKI_BlendMode_DrawBundleEntry
@@ -3870,7 +3870,7 @@ public:
     virtual void Unknown1e();
     virtual void Unknown1f();
     virtual void Unknown20();
-    virtual void Receive(const ViewArg& arg);  // vtable +0x108
+    virtual void Draw(const ViewArg& arg);  // vtable +0x108
 };
 
 // src: reasoned name
@@ -3885,7 +3885,7 @@ void Scaleform_Render_SKI_Filter_DrawBundleEntry(void* unused1, void* unused2, B
     Owner* owner = p->pBundle;
     if (owner) {
         HAL* receiver = r2d->pHal;
-        receiver->Receive(ViewArg(&owner->member));
+        receiver->Draw(ViewArg(&owner->member));
     }
 }
 }   // namespace ns_Scaleform_Render_SKI_Filter_DrawBundleEntry
@@ -3927,7 +3927,7 @@ public:
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
     virtual void ReservedSlot32() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Draw(uint64_t) = 0;
 };
 
 extern unsigned char Scaleform_Render_SKI_MaskEnd_RQII_Instance[];
@@ -3942,7 +3942,7 @@ uint64_t Scaleform_Render_SKI_MaskEnd_DrawBundleEntry(uint64_t self, uint64_t da
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(r2d + 0x50);
     rqi.value2 = data;
     rqi.value1 = reinterpret_cast<uintptr_t>(Scaleform_Render_SKI_MaskEnd_RQII_Instance);
-    const uint64_t callResult1 = reinterpret_cast<HAL*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&rqi));
+    const uint64_t callResult1 = reinterpret_cast<HAL*>(value1)->Draw(reinterpret_cast<uintptr_t>(&rqi));
     return callResult1;
 }
 }   // namespace ns_Scaleform_Render_SKI_MaskEnd_DrawBundleEntry
@@ -4018,7 +4018,7 @@ public:
     virtual void SetDisplayPass();
     virtual void GetDisplayPass();
     virtual void DrawBundleEntries();
-    virtual void Receive(const ViewArg& arg);  // vtable +0x108
+    virtual void Draw(const ViewArg& arg);  // vtable +0x108
 };
 
 // src: reasoned name
@@ -4033,7 +4033,7 @@ void Scaleform_Render_SKI_MaskStart_DrawBundleEntry(void* unused1, void* unused2
     Owner* owner = p->pBundle;
     if (owner) {
         HAL* receiver = r->pHal;
-        receiver->Receive(ViewArg(&owner->member));
+        receiver->Draw(ViewArg(&owner->member));
     }
 }
 }   // namespace ns_Scaleform_Render_SKI_MaskStart_DrawBundleEntry
@@ -4207,7 +4207,7 @@ public:
     virtual void Unk1E();
     virtual void Unk1F();
     virtual void Unk20();
-    virtual void Post(const HandlerMessage& message);
+    virtual void Draw(const HandlerMessage& message);
 };
 
 struct SinkHolder {
@@ -4220,7 +4220,7 @@ void Scaleform_Render_SKI_ProjectionMatrix3D_DrawBundleEntry(void* unused0, void
     ListenerOwner* owner = holder->owner;
     if (owner) {
         MessageSink* sink = sinks->sink;
-        sink->Post(HandlerMessage(&owner->entry));
+        sink->Draw(HandlerMessage(&owner->entry));
     }
 }
 
@@ -4295,7 +4295,7 @@ public:
     virtual void SetDisplayPass();
     virtual void GetDisplayPass();
     virtual void DrawBundleEntries();
-    virtual void Receive(const ViewArg& arg);  // vtable +0x108
+    virtual void Draw(const ViewArg& arg);  // vtable +0x108
 };
 
 // src: reasoned name
@@ -4310,7 +4310,7 @@ void Scaleform_Render_SKI_UserData_DrawBundleEntry(void* unused1, void* unused2,
     Owner* owner = p->owner;
     if (owner) {
         HAL* receiver = r2d->pHal;
-        receiver->Receive(ViewArg(&owner->member));
+        receiver->Draw(ViewArg(&owner->member));
     }
 }
 }   // namespace ns_Scaleform_Render_SKI_UserData_DrawBundleEntry
@@ -4386,7 +4386,7 @@ public:
     virtual void Unknown1e();
     virtual void Unknown1f();
     virtual void Unknown20();
-    virtual void Receive(const ViewArg& arg);  // vtable +0x108
+    virtual void Draw(const ViewArg& arg);  // vtable +0x108
 };
 
 // src: reasoned name
@@ -4401,7 +4401,7 @@ void Scaleform_Render_SKI_ViewMatrix3D_DrawBundleEntry(void* unused1, void* unus
     Owner* owner = p->owner;
     if (owner) {
         HAL* receiver = r2d->pHal;
-        receiver->Receive(ViewArg(&owner->member));
+        receiver->Draw(ViewArg(&owner->member));
     }
 }
 }   // namespace ns_Scaleform_Render_SKI_ViewMatrix3D_DrawBundleEntry
@@ -4966,7 +4966,7 @@ public:
     virtual void ReservedSlot35() = 0;
     virtual void ReservedSlot36() = 0;
     virtual void ReservedSlot37() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t PopMask() = 0;
 };
 class DispatchInterface_15 {
 public:
@@ -5007,7 +5007,7 @@ public:
     virtual void ReservedSlot34() = 0;
     virtual void ReservedSlot35() = 0;
     virtual void ReservedSlot36() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t EndMaskSubmit() = 0;
 };
 
 void Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL(uint64_t self, uint64_t item, uint64_t qp)
@@ -5018,12 +5018,12 @@ void Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL(uint64_t self, uint64_t
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(qp);
         if (!(value2 != 1)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            reinterpret_cast<DispatchInterface_15*>(value3)->Invoke();
+            reinterpret_cast<DispatchInterface_15*>(value3)->EndMaskSubmit();
             return;
         }
         if (!(value2 != 2)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            reinterpret_cast<DispatchInterface_24*>(value3)->Invoke();
+            reinterpret_cast<DispatchInterface_24*>(value3)->PopMask();
             return;
         }
         return;

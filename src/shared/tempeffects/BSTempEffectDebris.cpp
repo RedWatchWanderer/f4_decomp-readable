@@ -853,12 +853,12 @@ void* BSTempEffectDebris_scalar_deleting_dtor(void* apArg1, int apArg2)
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t NewItem() = 0;
 };
 
 uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(uint64_t self, uint64_t element)
 {
-    const uint64_t pkNode = reinterpret_cast<DispatchInterface_13*>(self)->Invoke();
+    const uint64_t pkNode = reinterpret_cast<DispatchInterface_13*>(self)->NewItem();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(element);
     *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value3;
     *reinterpret_cast<uint64_t*>(pkNode + 0x8) = 0;

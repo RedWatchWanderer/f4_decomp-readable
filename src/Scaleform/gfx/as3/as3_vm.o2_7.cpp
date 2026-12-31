@@ -1555,7 +1555,7 @@ struct DisplayObjectBase {
     virtual void unk190();
     virtual void unk198();
     virtual void unk1a0();
-    virtual void unk1a8(int arg);
+    virtual void SetAcceptAnimMoves(int arg);
 
     uint32_t field08;
     uint32_t unk0c;
@@ -1606,7 +1606,7 @@ bool Scaleform_GFx_AS3_AvmDisplayObjContainer_SetChildIndex(AvmDisplayObjContain
     Scaleform_GFx_DisplayList_RemoveEntryAtIndex(base, object->container, slot);
     Scaleform_GFx_DisplayList_AddEntryAtIndex(base, object->container, index, ch);
 
-    ch->unk1a8(0);
+    ch->SetAcceptAnimMoves(0);
     ch->field30 = 0;
     ch->unk2c = 0xffffffff;
     *(uint8_t*)((uint8_t*)base + 0x2a) |= 3;
@@ -1788,7 +1788,7 @@ struct DisplayObject
     virtual void unk190();
     virtual void unk198();
     virtual void unk1a0();
-    virtual void unk1a8(uint32_t flags);
+    virtual void SetAcceptAnimMoves(uint32_t flags);
 };
 
 void Scaleform_GFx_DisplayObjectBase_SetCxform(void* worker, void* arg);
@@ -1806,7 +1806,7 @@ bool Scaleform_GFx_Value_ObjectInterface_SetCxform(void* unusedTag, Source* pdat
             void* worker = pdata->worker;
             Scaleform_GFx_DisplayObjectBase_SetCxform(worker, cx);
 
-            ((DisplayObject*)worker)->unk1a8(0);
+            ((DisplayObject*)worker)->SetAcceptAnimMoves(0);
             return true;
         }
     }
@@ -2273,7 +2273,7 @@ namespace ns_Scaleform_GFx_ImageResource_SetImage {
 struct Image
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
     virtual void unk10();
 };
 
@@ -2293,7 +2293,7 @@ void ImageResource::SetImage(Image* pimage)
         oldFirst->unk10();
 
     if (pimage != 0)
-        pimage->unk08();
+        pimage->AddRef();
 
     Image* oldSecond = Delegate_pImage;
     if (oldSecond != 0)
@@ -5173,7 +5173,7 @@ public:
     virtual void vfn78();
     virtual void vfn79();
     virtual void vfn80();
-    virtual int GetKind();
+    virtual int GetType();
 };
 class Object {
 public:
@@ -5238,7 +5238,7 @@ bool Value::ObjectInterface::SetText(void* pdata, const char* ptext, bool reqHtm
     if ((unsigned int)(traits->TraitsType - 0x11) >= 0xc || !((unsigned char)~(unsigned char)(traitsFlags >> 5) & 1))
         return false;
     AS3::DisplayNode* node = obj->pDispObj;
-    if (node->GetKind() != 4) {
+    if (node->GetType() != 4) {
         Value v(ptext);
         return SetMember(pdata, reqHtml ? str_htmlText : str_text, v, true);
     }
@@ -5364,7 +5364,7 @@ public:
     virtual void vfn78();
     virtual void vfn79();
     virtual void vfn80();
-    virtual int GetKind();
+    virtual int GetType();
 };
 class Object {
 public:
@@ -5429,7 +5429,7 @@ bool Value::ObjectInterface::SetText(void* pdata, const wchar_t* ptext, bool req
     if ((unsigned int)(traits->TraitsType - 0x11) >= 0xc || !((unsigned char)~(unsigned char)(traitsFlags >> 5) & 1))
         return false;
     AS3::DisplayNode* node = obj->pDispObj;
-    if (node->GetKind() != 4) {
+    if (node->GetType() != 4) {
         Value v(ptext);
         return SetMember(pdata, reqHtml ? str_htmlText : str_text, v, true);
     }
@@ -7722,7 +7722,7 @@ public:
     virtual bool c04() const;
     virtual bool c05() const;
     virtual bool c06() const;
-    virtual DomainHolder* domainHolder() const = 0;
+    virtual DomainHolder* GetFilePtr() const = 0;
 
     virtual bool SupportsInterface(const Traits& itraits) const;
 
@@ -7737,7 +7737,7 @@ bool CTraits::SupportsInterface(const Traits& itraits) const
 {
     VM* vm = this->vm;
     for (uint64_t i = 0; i < this->implementsInterfacesCount; ++i) {
-        DomainHolder* holder = this->domainHolder();
+        DomainHolder* holder = this->GetFilePtr();
         DomainData* data;
         if (holder)
             data = holder->data;
@@ -11567,7 +11567,7 @@ struct Image
 struct ImageUpdateSync
 {
     virtual void unknown000() = 0;
-    virtual void unknown008(ImageUpdate* update) = 0;
+    virtual void UpdateImage(ImageUpdate* update) = 0;
 };
 
 bool Scaleform_Render_Image_Update_ImageUpdate(Image* object, ImageUpdate* pupdate)
@@ -11575,7 +11575,7 @@ bool Scaleform_Render_Image_Update_ImageUpdate(Image* object, ImageUpdate* pupda
     ImageUpdateSync* pointer = (ImageUpdateSync*)object->unknown018;
     if (pointer != NULL)
     {
-        pointer->unknown008(pupdate);
+        pointer->UpdateImage(pupdate);
         return true;
     }
     return false;
@@ -11599,7 +11599,7 @@ struct ImageUpdateSync
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
-    virtual void unknown010(Image* object) = 0;
+    virtual void UpdateImage(Image* object) = 0;
 };
 
 bool Scaleform_Render_Image_Update_AS3_All(Image* const object)
@@ -11607,7 +11607,7 @@ bool Scaleform_Render_Image_Update_AS3_All(Image* const object)
     ImageUpdateSync* sync = object->pUpdateSync;
     if (sync != NULL)
     {
-        sync->unknown010(object);
+        sync->UpdateImage(object);
         return true;
     }
     return false;
@@ -12956,9 +12956,9 @@ struct MemoryHeap
     virtual void unknown038();
     virtual void unknown040();
     virtual void unknown048();
-    virtual uint64_t unknown050(uint64_t size, uint64_t alignment);
+    virtual uint64_t Alloc(uint64_t size, uint64_t alignment);
     virtual void unknown058();
-    virtual void unknown060(uint64_t oldPointer);
+    virtual void Free(uint64_t oldPointer);
 };
 
 struct PageType
@@ -12981,11 +12981,11 @@ void LinearHeap::allocPage(uint64_t size)
 {
     uint64_t oldPointer = unknown018->unknown000;
     if (oldPointer != 0)
-        unknown000->unknown060(oldPointer);
+        unknown000->Free(oldPointer);
 
     uint64_t granularity = unknown008;
     uint64_t aligned = ((size + granularity - 1) / granularity) * granularity;
-    uint64_t result = unknown000->unknown050(aligned, 0);
+    uint64_t result = unknown000->Alloc(aligned, 0);
 
     unknown018->pFree = result;
     unknown018->unknown000 = result;
@@ -15471,7 +15471,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(Object*);
+    virtual void Free(Object*);
 };
 
 struct VM
@@ -15532,7 +15532,7 @@ void VM::exec_equals()
             {
                 return;
             }
-            Scaleform_Memory_pGlobalHeap->vf12(ref);
+            Scaleform_Memory_pGlobalHeap->Free(ref);
             return;
         }
         Scaleform_GFx_AS3_Value_ReleaseInternal(&stack);
@@ -18070,7 +18070,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(Object4*);
+    virtual void Free(Object4*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -18099,7 +18099,7 @@ unsigned int VM::exec_ifeq(long v)
                 Object4* value7 = value12->m8;
                 if (--value7->m0 == 0)
                 {
-                    Scaleform_Memory_pGlobalHeap->vf12(value7);
+                    Scaleform_Memory_pGlobalHeap->Free(value7);
                 }
                 value12->m0 &= 0xfffffde0;
                 value12->m8 = 0;
@@ -18385,7 +18385,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(Object4*);
+    virtual void Free(Object4*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -18420,7 +18420,7 @@ int32_t VM::exec_ifle(long v)
                 Object4* ref = stackValue->m8;
                 if (--ref->m0 == 0)
                 {
-                    Scaleform_Memory_pGlobalHeap->vf12(ref);
+                    Scaleform_Memory_pGlobalHeap->Free(ref);
                 }
                 stackValue->m0 &= 0xfffffde0;
                 stackValue->m8 = 0;
@@ -18486,7 +18486,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(Object4*);
+    virtual void Free(Object4*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -18517,7 +18517,7 @@ int VM::exec_iflt(long v)
                 Object4* value7 = value12->m8;
                 if (--(&value7->m0)[0] == 0)
                 {
-                    Scaleform_Memory_pGlobalHeap->vf12(value7);
+                    Scaleform_Memory_pGlobalHeap->Free(value7);
                 }
                 value12->m0 &= 0xfffffde0;
                 value12->m8 = 0;
@@ -19018,7 +19018,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 struct Object2
@@ -19063,7 +19063,7 @@ int VM::exec_ifstricteq(long v)
             void* value4 = value->m8;
             if (--(*(int*)value->m8) == 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value4);
+                Scaleform_Memory_pGlobalHeap->Free(value4);
             }
             (&value->m0)[0] &= -0x220;
             (&value->m8)[0] = 0;
@@ -19085,7 +19085,7 @@ int VM::exec_ifstricteq(long v)
             void* value8 = value6->m8;
             if (--(*(int*)value6->m8) == 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value8);
+                Scaleform_Memory_pGlobalHeap->Free(value8);
             }
             (&value6->m0)[0] &= -0x220;
             (&value6->m8)[0] = 0;
@@ -19908,7 +19908,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -19930,7 +19930,7 @@ int32_t VM::exec_lookupswitch()
             value5 = m40->m8;
             if (--m40->m8->m0 == 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value5);
+                Scaleform_Memory_pGlobalHeap->Free(value5);
             }
             value->m8 = 0;
             value->m0 &= -0x220;
@@ -21924,7 +21924,7 @@ struct MemoryHeap {
     virtual void Unk_09();
     virtual void Unk_0A();
     virtual void Unk_0B();
-    virtual void Unk_0C(__int64);
+    virtual void Free(__int64);
 };
 
 extern __int64 Scaleform_Memory_pGlobalHeap;
@@ -21941,7 +21941,7 @@ __int64 Scaleform_GFx_AS3_VM_exec_pop(__int64 obj)
             ptr2 = *(__int64*)(ptr + 8);
             *(int*)ptr2 -= 1;
             if (*(int*)ptr2 == 0) {
-                ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0C(ptr2);
+                ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(ptr2);
             }
             *(int*)ptr &= -544;
             *(__int64*)(ptr + 8) = 0;

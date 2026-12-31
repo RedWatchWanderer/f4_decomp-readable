@@ -1040,7 +1040,7 @@ public:
     virtual void v3();
     virtual void v4();
     virtual void IsSwitchNode();
-    virtual void* GetObjectOwner();         // slot 6
+    virtual void* IsFadeNode();         // slot 6
 
     char pad08[0x20];
     NiNode* pParent;                        // 0x28
@@ -1082,7 +1082,7 @@ void BGSDecalManager::RemoveAllDecalsFrom3D(const BSGeometry* apGeom)
             if (pprop)
                 pprop = apGeom->pSkinProperty->pOwner;
             pnode = apGeom->pParent;
-            while (pnode && pnode->GetObjectOwner() != pprop)
+            while (pnode && pnode->IsFadeNode() != pprop)
                 pnode = pnode->pParent;
         }
         else
@@ -1454,7 +1454,7 @@ struct VObject2 {
     virtual void Unk_38();
     virtual void Unk_39();
     virtual void Unk_3A();
-    virtual __int64 Unk_3B();
+    virtual __int64 GetSegmentData();
 };
 struct VObject3 {
     virtual void Unk_00();
@@ -1516,7 +1516,7 @@ struct VObject3 {
     virtual void Unk_38();
     virtual void Unk_39();
     virtual void Unk_3A();
-    virtual __int64 Unk_3B();
+    virtual __int64 GetSegmentData();
 };
 struct VObject4 {
     virtual void Unk_00();
@@ -1559,12 +1559,12 @@ struct VObject4 {
     virtual void Unk_25();
     virtual void Unk_26();
     virtual void Unk_27();
-    virtual void Unk_28();
+    virtual void Initialize();
 };
 struct VObject5 {
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void Unk_02(__int64);
+    virtual void TryPush(__int64);
 };
 struct VObject6 {
     virtual void Unk_00();
@@ -1630,20 +1630,20 @@ void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
             if (obj3 != 0) {
                 if (*(__int64 *)&((fields::BSTriShape *)obj3)->spSkinInstance_m_pObject != 0) {
                     *(__int64*)obj3;
-                    value = ((VObject2*)obj3)->Unk_3B();
+                    value = ((VObject2*)obj3)->GetSegmentData();
                     if (value != 0) {
                         *(__int64*)obj3;
-                        ptr4 = ((VObject3*)obj3)->Unk_3B();
+                        ptr4 = ((VObject3*)obj3)->GetSegmentData();
                         triangleCount = *(int *)&((fields::BSTriShape *)obj3)->TriangleCount;
                         if ((unsigned int)*(int*)(ptr4 + 0x34) <= triangleCount) {
                             ptr5 = locals.first;
                             *(__int64*)ptr5;
-                            ((VObject4*)ptr5)->Unk_28();
+                            ((VObject4*)ptr5)->Initialize();
                             ptr6 = obj + 128;
                             value3 = (__int64)&locals;
                             *(__int64*)ptr6;
                             locals.third = 2;
-                            ((VObject5*)ptr6)->Unk_02(value3);
+                            ((VObject5*)ptr6)->TryPush(value3);
                         }
                     }
                     ptr = locals.second;
@@ -2248,12 +2248,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_3c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void BGSDecalEmitter_dtor(uint64_t self)
@@ -2264,7 +2264,7 @@ void BGSDecalEmitter_dtor(uint64_t self)
         const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue301 != 0)) {
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<NiRefObject*>(value131)->Invoke();
+            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
     const uint64_t value421 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -2272,7 +2272,7 @@ void BGSDecalEmitter_dtor(uint64_t self)
         const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
         if (!(atomicValue511 != 0)) {
             const uint64_t value571 = *reinterpret_cast<const uint64_t*>(value421);
-            reinterpret_cast<DispatchInterface_3c*>(value421)->Invoke();
+            reinterpret_cast<DispatchInterface_3c*>(value421)->DeleteThis();
         }
     }
 }
@@ -3173,11 +3173,11 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual Unknown_Node* AsNode();
+    virtual Unknown_Node* IsNode();
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual Unknown_Leaf* AsLeaf();
+    virtual Unknown_Leaf* IsGeometry();
 };
 
 typedef unsigned short ChildCount;
@@ -3236,11 +3236,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        Unknown_Leaf* pgeom = apAVObject->AsLeaf();
+        Unknown_Leaf* pgeom = apAVObject->IsGeometry();
         if (pgeom) {
             result = BGSDecalManager_lambda_09e6c714_operator_call(visitor, pgeom);
         } else {
-            Unknown_Node* node = apAVObject->AsNode();
+            Unknown_Node* node = apAVObject->IsNode();
             if (node) {
                 unsigned int icount = node->unk132;
                 for (unsigned int i = 0; i < icount && result != 1; ++i) {
@@ -3266,11 +3266,11 @@ public:
     virtual void Unk08();
     virtual void Unk10();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void Unk28();
     virtual void Unk30();
     virtual void Unk38();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -3288,9 +3288,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_25264f67(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BGSDecalManager_lambda_25264f67_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -3486,7 +3486,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Register(void* setting) = 0;
+    virtual void __fastcall Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_INIPrefSettingCollection_pCollection;
@@ -3507,7 +3507,7 @@ Setting::Setting(void* apID, uint32_t aiValue)
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->Register(this);
+    SettingT_INIPrefSettingCollection_pCollection->Add(this);
     etMemContextS = saved;
 }
 }   // namespace ns_SettingT_INIPrefSettingCollection_ctor_int
@@ -3522,7 +3522,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Register(void* setting) = 0;
+    virtual void __fastcall Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_INIPrefSettingCollection_pCollection;
@@ -3543,7 +3543,7 @@ Setting::Setting(void* apID, uint32_t aiValue)
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->Register(this);
+    SettingT_INIPrefSettingCollection_pCollection->Add(this);
     etMemContextS = saved;
 }
 }   // namespace ns_SettingT_INIPrefSettingCollection_ctor_uint
@@ -3669,7 +3669,7 @@ struct BSDFDecal
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -3701,7 +3701,7 @@ void* BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal(BSTempEffectScreenSpaceD
             long count0 = _InterlockedDecrement((long*)&value5->m_uiRefCount);
             if (count0 == 0)
             {
-                value5->vf1();
+                value5->DeleteThis();
             }
         }
     }
@@ -4171,7 +4171,7 @@ namespace ns_BSTempEffectScreenSpaceDecal_dtor {
 class NiRefObject {
 public:
     virtual void Destroy();     // vtable +0
-    virtual void Release();     // vtable +8
+    virtual void DeleteThis();     // vtable +8
     volatile long refCount;     // +0x08
 };
 
@@ -4203,7 +4203,7 @@ void BSTempEffectScreenSpaceDecal_dtor(BSTempEffectScreenSpaceDecal* self)
     if (current != NULL) {
         long count = _InterlockedDecrement(&current->refCount);
         if (count == 0)
-            current->Release();
+            current->DeleteThis();
     }
 
     BSTempEffect_dtor(self);
@@ -5120,7 +5120,7 @@ extern const void* const BSTempEffectScreenSpaceDecal_vftable[];
 struct NiRefObject
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -5153,7 +5153,7 @@ void* BSTempEffectScreenSpaceDecal_scalar_deleting_dtor(BSTempEffectScreenSpaceD
 
     NiRefObject* handle = object->effect;
     if (handle && _InterlockedDecrement(&handle->m_uiRefCount) == 0)
-        handle->unk08();
+        handle->DeleteThis();
 
     BSTempEffect_dtor(object);
 
@@ -5219,7 +5219,7 @@ struct BSTriShape
 struct BSTempEffect
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -5245,7 +5245,7 @@ void* BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(PendingSkinnedDec
         BSTempEffect* value2 = apArg1->m0;
         if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -7403,7 +7403,7 @@ class BGSDecalNode
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -7412,7 +7412,7 @@ void NiPointer_BGSDecalNode_Release(void* context, BGSDecalNode* apObject)
     if (apObject != NULL)
     {
         if (_InterlockedDecrement(&apObject->m_uiRefCount) == 0)
-            apObject->unknown008();
+            apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BGSDecalNode_Release
@@ -7425,7 +7425,7 @@ namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_Release {
 class BSDFDecal {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -7439,7 +7439,7 @@ struct Object {
 void Object::NiPointer_BSDeferredDecal_BSDFDecal_Release(BSDFDecal* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_Release
@@ -7452,7 +7452,7 @@ namespace ns_NiPointer_BSTempEffect_Release {
 class BSTempEffect {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -7466,7 +7466,7 @@ struct Object {
 void Object::NiPointer_BSTempEffect_Release(BSTempEffect* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BSTempEffect_Release
@@ -7479,7 +7479,7 @@ namespace ns_NiPointer_BSTempEffectGeometryDecal_Release {
 class BSTempEffectGeometryDecal {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -7493,7 +7493,7 @@ struct Object {
 void Object::NiPointer_BSTempEffectGeometryDecal_Release(BSTempEffectGeometryDecal* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BSTempEffectGeometryDecal_Release
@@ -7506,7 +7506,7 @@ namespace ns_NiPointer_BSTempEffectParticle_Release {
 class BSTempEffectParticle {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -7520,7 +7520,7 @@ struct Object {
 void Object::NiPointer_BSTempEffectParticle_Release(BSTempEffectParticle* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BSTempEffectParticle_Release
@@ -7533,7 +7533,7 @@ namespace ns_NiPointer_BSTriShape_Release {
 class BSTriShape {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -7547,7 +7547,7 @@ struct Object {
 void Object::NiPointer_BSTriShape_Release(BSTriShape* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BSTriShape_Release
@@ -9441,7 +9441,7 @@ namespace ns_init_BGSDecalManager_iMaxDecals {
 struct INIPrefSettingCollection
 {
     virtual ~INIPrefSettingCollection();
-    virtual void Register(Setting& setting);
+    virtual void Add(Setting& setting);
 };
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
@@ -9473,7 +9473,7 @@ int32_t init_BGSDecalManager_iMaxDecals()
     AllocationContext context;
     context.Enter(0x63);
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->Register(BGSDecalManager_iMaxDecals);
+    SettingT_INIPrefSettingCollection_pCollection->Add(BGSDecalManager_iMaxDecals);
     context.Leave();
     return atexit_atonexit(atexit_BGSDecalManager_iMaxDecals);
 }
@@ -9534,7 +9534,7 @@ extern RegistryEntry BGSDecalManager_iMaxSkinDecals;
 struct Registry
 {
     virtual void Clear() = 0;
-    virtual void Register(RegistryEntry* entry) = 0;
+    virtual void Add(RegistryEntry* entry) = 0;
 };
 extern Registry* SettingT_INISettingCollection_pCollection;
 
@@ -9559,7 +9559,7 @@ int init_BGSDecalManager_iMaxSkinDecals()
     AllocationContextScope context;
     context.Enter(0x63);
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&BGSDecalManager_iMaxSkinDecals);
+    SettingT_INISettingCollection_pCollection->Add(&BGSDecalManager_iMaxSkinDecals);
     context.Leave();
     return atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecals);
 }
@@ -9571,7 +9571,7 @@ struct IniSetting;
 struct IniSettingCollection
 {
     virtual void Open();
-    virtual void Insert(IniSetting* setting);
+    virtual void Add(IniSetting* setting);
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -9601,7 +9601,7 @@ int init_BGSDecalManager_iMaxSkinDecalsPerFrame()
     AllocationContextScope allocation;
     allocation.Enter(0x63);
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->Insert(&BGSDecalManager_iMaxSkinDecalsPerFrame);
+    SettingT_INIPrefSettingCollection_pCollection->Add(&BGSDecalManager_iMaxSkinDecalsPerFrame);
     allocation.Leave();
     return atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecalsPerFrame);
 }
@@ -9894,7 +9894,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9906,7 +9906,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9942,7 +9942,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9954,7 +9954,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9990,7 +9990,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10002,7 +10002,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10038,7 +10038,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10050,7 +10050,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10086,7 +10086,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10098,7 +10098,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10134,7 +10134,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10146,7 +10146,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10240,7 +10240,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10252,7 +10252,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10288,7 +10288,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10300,7 +10300,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -10377,7 +10377,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10389,7 +10389,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

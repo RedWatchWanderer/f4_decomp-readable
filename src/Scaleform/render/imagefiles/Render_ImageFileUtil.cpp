@@ -957,7 +957,7 @@ struct Target
     virtual void v12();
     virtual void v13();
     virtual void v14();
-    virtual uint64_t v15(uint64_t key, int arg);
+    virtual uint64_t LSeek(uint64_t key, int arg);
 };
 
 struct Owner
@@ -973,7 +973,7 @@ bool Owner::Scaleform_Render_FileImageSource_seekFileToDecodeStart()
 {
     if (target)
     {
-        if (target->v15(key, 0) == key)
+        if (target->LSeek(key, 0) == key)
             return true;
     }
     return false;

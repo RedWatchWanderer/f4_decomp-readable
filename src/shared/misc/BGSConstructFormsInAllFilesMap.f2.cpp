@@ -70,7 +70,7 @@ public:
   virtual void form30();
   virtual void form31();
   virtual void form32();
-  virtual TESObjectREFR *AsReference();
+  virtual TESObjectREFR *IsReference();
 
   char sourceFiles[8];
   unsigned int formFlags;
@@ -252,7 +252,7 @@ public:
 
 // src: PC_PDB_2019 0x140179590
 void BGSConstructFormsInAllFilesMap::InitConstructedForm(const ConstructFormData &arFormData, bool abStillLoading) {
-  TESObjectREFR *pRef = arFormData.pForm->AsReference();
+  TESObjectREFR *pRef = arFormData.pForm->IsReference();
   if (pRef) {
     TESBoundObject *pBase = pRef->GetObjectReference();
     if (pBase) {

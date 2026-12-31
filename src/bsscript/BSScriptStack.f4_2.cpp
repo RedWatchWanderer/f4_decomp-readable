@@ -102,10 +102,10 @@ class IFunction
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual const BSFixedString& GetName();     // 0x10
+    virtual const BSFixedString& GetObjectTypeName();     // 0x10
     virtual void GetStateName(); virtual void GetReturnType(); virtual void GetParamCount(); virtual void GetParam(); virtual void GetStackFrameSize();
     virtual void GetIsNative();
-    virtual bool IsDefault();                   // 0x48
+    virtual bool GetIsStatic();                   // 0x48
 };
 
 class IVirtualMachine
@@ -121,7 +121,7 @@ public:
     virtual void SetPropertyValue(); virtual void GetPropertyValue(); virtual void Unk37(); virtual void Unk38(); virtual void HandleImplementsEvent();
     virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall();
     virtual void Unk45(); virtual void Unk46(); virtual void DispatchUnboundMethodCall(); virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent();
-    virtual void* GetHandle();                  // 0x190
+    virtual void* GetErrorLogger();                  // 0x190
 };
 
 struct Binder;
@@ -139,14 +139,14 @@ struct Binder
 bool Binder::BSScript_BuildUnlinkedFunction(ObjectTypeInfo** apObjType, IVirtualMachine* akVM, Result* arkUnlinkedFunction)
 {
     bool result = true;
-    if (source->IsDefault())
+    if (source->GetIsStatic())
     {
-        BSScript_UnlinkedTypes_Function_SetFromFunction(arkUnlinkedFunction, this, 0, akVM->GetHandle());
+        BSScript_UnlinkedTypes_Function_SetFromFunction(arkUnlinkedFunction, this, 0, akVM->GetErrorLogger());
     }
     else
     {
         NodePtr node(*apObjType);
-        BSFixedString name(source->GetName());
+        BSFixedString name(source->GetObjectTypeName());
         for (;;)
         {
             if (!node.object)
@@ -158,7 +158,7 @@ bool Binder::BSScript_BuildUnlinkedFunction(ObjectTypeInfo** apObjType, IVirtual
             {
                 NameArray kreverseMemberHash;
                 BSScript_ObjectTypeInfo_GetVariableNameArray(node.object, &kreverseMemberHash);
-                BSScript_UnlinkedTypes_Function_SetFromFunction(arkUnlinkedFunction, this, &kreverseMemberHash, akVM->GetHandle());
+                BSScript_UnlinkedTypes_Function_SetFromFunction(arkUnlinkedFunction, this, &kreverseMemberHash, akVM->GetErrorLogger());
                 break;
             }
             node = node.object->pParentTypeInfo;

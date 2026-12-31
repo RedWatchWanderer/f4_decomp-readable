@@ -25,10 +25,10 @@ struct BSISoundDescriptor
     struct Resolution;
 
     virtual ~BSISoundDescriptor();
-    virtual bool Resolve(Resolution& resolution, float distance, ExtraResolutionData* data) const = 0;
+    virtual bool DoResolve(Resolution& resolution, float distance, ExtraResolutionData* data) const = 0;
     virtual void FUN_10() const = 0;
     virtual void FUN_18() const = 0;
-    virtual bool IsMultisound() const = 0;
+    virtual bool DoGetMultiResolves() const = 0;
 };
 
 struct ID
@@ -127,11 +127,11 @@ bool BSAudioManager::GetSoundHandle(BSSoundHandle& arHandle, const BSISoundDescr
     arHandle.iSoundID = static_cast<uint32_t>(-1);
     *reinterpret_cast<uint16_t*>(reinterpret_cast<char*>(&arHandle) + 4) = 0;
 
-    if (arDescriptor.IsMultisound())
+    if (arDescriptor.DoGetMultiResolves())
     {
         res = BSAudioManager_GetMultisoundHandle(this, arHandle, arDescriptor, afDistance, auiUsageFlags, apData);
     }
-    else if (arDescriptor.Resolve(resolution, afDistance, apData))
+    else if (arDescriptor.DoResolve(resolution, afDistance, apData))
     {
         res = BSAudioManager_GetSoundHandleFromResolution(this, arHandle, resolution, auiUsageFlags);
     }

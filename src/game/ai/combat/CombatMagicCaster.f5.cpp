@@ -581,7 +581,7 @@ public:
     // Slots this function does not use are placeholders.
     virtual void UnknownVirtualA0() = 0;
     virtual void UnknownVirtualA8() = 0;
-    virtual MagicItem* GetMagicItem() const;  // reasoned name: returns the form of the BGSObjectInstance at +0x10
+    virtual MagicItem* GetMagic() const;  // reasoned name: returns the form of the BGSObjectInstance at +0x10
 
     uint64_t uiUnknown08;  // meaning unknown
     uint64_t uiUnknown10;  // meaning unknown
@@ -626,7 +626,7 @@ bool CombatMagicCasterSummon::CheckShouldEquip(const CombatController* apCombatC
         && CheckCost(apCombatController, apMagicItem))
     {
         CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(apCombatController->spCachedAttacker, apCombatController->hAttacker));
-        if (!CheckAlreadyCast(spattacker.pPointer, apMagicItem->GetMagicItem())
+        if (!CheckAlreadyCast(spattacker.pPointer, apMagicItem->GetMagic())
             && CheckTargetValid(apCombatController, spattacker.pPointer, apMagicItem))
         {
             if (apMagicItem->fDuration > fCombatMagicDefaultLongDuration.uValue.f)
@@ -1304,7 +1304,7 @@ public:
     // Slots this function does not use are placeholders.
     virtual void UnknownVirtualA0() = 0;
     virtual void UnknownVirtualA8() = 0;
-    virtual MagicItem* GetMagicItem() const;  // reasoned name: returns the form of the BGSObjectInstance at +0x10
+    virtual MagicItem* GetMagic() const;  // reasoned name: returns the form of the BGSObjectInstance at +0x10
 
     EffectItem* pEffect;   // +0x38
     float fDuration;       // +0x40
@@ -1377,7 +1377,7 @@ bool CombatMagicCasterInvisibility::CheckShouldEquip(const CombatController* apC
 {
     bool bresult = false;
     CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(apCombatController->spCachedAttacker, apCombatController->hAttacker));
-    if (CheckCost(apCombatController, apMagicItem) && !CheckAlreadyCast(spattacker.pPointer, apMagicItem->GetMagicItem()))
+    if (CheckCost(apCombatController, apMagicItem) && !CheckAlreadyCast(spattacker.pPointer, apMagicItem->GetMagic()))
     {
         if (apCombatController->IsFleeing())
         {

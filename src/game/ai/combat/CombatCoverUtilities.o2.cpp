@@ -3034,7 +3034,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -3164,7 +3164,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicy
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -3290,7 +3290,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -3419,7 +3419,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicy
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -4077,7 +4077,7 @@ struct BSPathingStreamWrite {
     virtual void vf18();
     virtual void vf20();
     virtual void vf28();
-    virtual void vf30(uint16_t value);
+    virtual void DoWrite(uint16_t value);
     virtual void vf38();
     virtual void vf40();
     virtual void vf48();
@@ -4098,7 +4098,7 @@ extern "C" bool BSPathingStream_Trait_BSNavmeshTriHandle_Write(BSPathingStreamWr
         value = *p;
     }
     arStream->DoWriteNumericID(value);
-    arStream->vf30(arVal->usTriangle);
+    arStream->DoWrite(arVal->usTriangle);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriHandle_Write

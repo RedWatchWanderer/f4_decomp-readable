@@ -573,7 +573,7 @@ public:
     virtual void SetGroup();
     virtual void IsNiControllerManager();
     virtual void SetActiveVertexCount();
-    virtual void GetActiveVertexCount(NiParticlesData* node, uint16_t kind, void* context);
+    virtual void Initialize(NiParticlesData* node, uint16_t kind, void* context);
 };
 
 struct ListNode
@@ -600,7 +600,7 @@ void NiParticleSystem::InitializeNewParticle(uint16_t usNewParticle, NiPoint3* a
     {
         NiParticlesData** slot = &current->node;
         ListNode* next = current->next;
-        (*slot)->GetActiveVertexCount(m_spModelData, usNewParticle, apVerts);
+        (*slot)->Initialize(m_spModelData, usNewParticle, apVerts);
         current = next;
     }
 }

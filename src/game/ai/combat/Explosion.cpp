@@ -1056,7 +1056,7 @@ public:
 	virtual void V55();
 	virtual void V56();
 	virtual void V57();
-	virtual void V58(unsigned __int64, unsigned char);
+	virtual void AttachChild(unsigned __int64, unsigned char);
 };
 
 extern unsigned __int64 tes_2;
@@ -1079,7 +1079,7 @@ void Explosion::AttachDistant()
 	NiNode* pparent = BGSTerrainManager_spLODRoot;
 	if (pparent)
 	{
-	pparent->V58(r0, 1);
+	pparent->AttachChild(r0, 1);
 	return;
 	}
 	}
@@ -2341,7 +2341,7 @@ public:
 
 struct NiLight {
     virtual void Unk00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -2559,7 +2559,7 @@ void Explosion_Release3DRelatedData(Explosion* self)
                 self->spLight = 0;
                 uint32_t n = _InterlockedDecrement((long*)&old->m_uiRefCount);
                 if (n == 0)
-                    old->Destroy();
+                    old->DeleteThis();
             }
         }
         Explosion_StopSounds(self);

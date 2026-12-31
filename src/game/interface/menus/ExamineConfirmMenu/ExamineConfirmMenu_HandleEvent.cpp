@@ -18,7 +18,7 @@ class MenuObject {
 public:
     virtual void unk00();
     virtual void HasIDCode();
-    virtual StringHolder* getText();
+    virtual StringHolder* QUserEvent();
     char padding08[0x20];
     void* compareValue;
     char padding30[8];
@@ -75,7 +75,7 @@ void ExamineConfirmMenu::HandleEvent(const ButtonEvent* apEvent)
         atexit(&atexit_UserEvents_QAccept_AcceptStr);
     }
 
-    if (menu->getText()->text == UserEvents_QAccept_AcceptStr.text)
+    if (menu->QUserEvent()->text == UserEvents_QAccept_AcceptStr.text)
         goto accepted;
 
     const BSFixedString& active = UserEvents::QActivate();
@@ -83,7 +83,7 @@ void ExamineConfirmMenu::HandleEvent(const ButtonEvent* apEvent)
         goto accepted;
 
     const BSFixedString& cancel = UserEvents::QCancel();
-    if (menu->getText()->text != cancel.text)
+    if (menu->QUserEvent()->text != cancel.text)
         return;
 
     UIUtils::PlayMenuSound(str_UIMenuCancel);

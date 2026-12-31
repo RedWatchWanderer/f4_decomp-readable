@@ -22,7 +22,7 @@ public:
     virtual void Unknown20();
     virtual void Unknown28();
     virtual void Unknown30();
-    virtual void RegisterType(uint32_t uiType, const char* pcName);  // 0x38
+    virtual void RegisterObjectType(uint32_t uiType, const char* pcName);  // 0x38
 };
 
 // The object whose first member holds the registry.  src: reasoned name
@@ -34,7 +34,7 @@ struct FormTypeOwner
 // Registers the ConstructibleObject form type (0x8F) with the registry.  src: reasoned name
 void RegisterConstructibleObjectType(FormTypeOwner* pOwner)
 {
-    pOwner->m_pRegistry->RegisterType(0x8F, str_ConstructibleObject);
+    pOwner->m_pRegistry->RegisterObjectType(0x8F, str_ConstructibleObject);
 }
 
 // @f4 0x142ad6690  bsscript/bsscriptconstants.h:46

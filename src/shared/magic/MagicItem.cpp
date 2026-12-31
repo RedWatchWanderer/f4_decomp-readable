@@ -361,12 +361,12 @@ public:
     virtual void unknown320() = 0;
     virtual void unknown328() = 0;
     virtual void unknown330() = 0;
-    virtual uint32_t unknown338() = 0;
+    virtual uint32_t GetSpellType() = 0;
 };
 
 bool MagicItem_IsPermanent(MagicItem_IsPermanent_Object* object)
 {
-    uint32_t value = object->unknown338();
+    uint32_t value = object->GetSpellType();
     if (value == 1 || value == 4 || value == 10)
         return true;
     return false;
@@ -1039,7 +1039,7 @@ struct I {
     virtual bool f45();
     virtual bool f46();
     virtual bool f47();
-    virtual bool f48();
+    virtual bool IsMagicItem();
 };
 
 extern void* TESForm_GetFormByNumericID();
@@ -1052,7 +1052,7 @@ void* MagicItem_GetMagicItemByNumericID()
     if (!pform)
         goto done;
     I* p = (I*)pform;
-    if (!p->f48())
+    if (!p->IsMagicItem())
         goto done;
     return __RTDynamicCast(pform, 0, &TESForm_RTTI_Type_Descriptor, &MagicItem_RTTI_Type_Descriptor, 0);
 done:
@@ -1485,8 +1485,8 @@ struct MagicItem {
   unsigned count;
 };
 struct PreloadableVisitor {
-  virtual void visit(TESModel *) = 0;
-  virtual void visitForm(AssociatedForm *) = 0;
+  virtual void VisitModel(TESModel *) = 0;
+  virtual void VisitWeapon(AssociatedForm *) = 0;
 };
 extern EffectSetting *MagicItem_GetAVEffect(MagicItem *);
 extern bool MagicItem_HasAreaEffect(MagicItem *);
@@ -1500,22 +1500,22 @@ void MagicItem_ForAllPreloadables(MagicItem *magic, PreloadableVisitor *arVisito
   bool aimed = magic->methods->getDelivery(magic) == 2;
   if (main) {
     if (main->visual() && BSFixedString_QLength(&main->visual()->path))
-      arVisitor->visit(main->visual());
+      arVisitor->VisitModel(main->visual());
     if (!restricted) {
       if (main->castingArt && BSFixedString_QLength(&main->castingArt->path))
-        arVisitor->visit(main->castingArt);
+        arVisitor->VisitModel(main->castingArt);
       if (aimed && main->projectile)
-        arVisitor->visit(main->projectile);
+        arVisitor->VisitModel(main->projectile);
       if (bhasArea && main->explosion)
-        arVisitor->visit(main->explosion);
+        arVisitor->VisitModel(main->explosion);
       if (main->dualCast) {
         if (aimed && main->dualCast->Data_pProjectile)
-          arVisitor->visit(main->dualCast->Data_pProjectile);
+          arVisitor->VisitModel(main->dualCast->Data_pProjectile);
         if (bhasArea && main->dualCast->explosion)
-          arVisitor->visit(main->dualCast->explosion);
+          arVisitor->VisitModel(main->dualCast->explosion);
         if (main->dualCast->hitArt &&
             BSFixedString_QLength(&main->dualCast->hitArt->path))
-          arVisitor->visit(main->dualCast->hitArt);
+          arVisitor->VisitModel(main->dualCast->hitArt);
       }
     }
   }
@@ -1526,7 +1526,7 @@ void MagicItem_ForAllPreloadables(MagicItem *magic, PreloadableVisitor *arVisito
         AssociatedForm *form = e->associatedForm;
         if (form && e->usesAssociatedModel() && form->type == 0x2b &&
             BSFixedString_QLength(&form->path))
-          arVisitor->visitForm(form);
+          arVisitor->VisitWeapon(form);
       }
     }
 }

@@ -452,7 +452,7 @@ public:
         virtual void vf08();
         virtual void vf10();
         virtual void vf18();
-        virtual hkBool32 contactPointAddedCallback(const hknpCharacterRigidBody* characterRB, const ContactPointInfo& cpi);
+        virtual hkBool32 filterContactPoint(const hknpCharacterRigidBody* characterRB, const ContactPointInfo& cpi);
     };
 
     char m_pad0[0x10];
@@ -547,7 +547,7 @@ void hknpBSCharacterRigidBody::BetweenPhysicsCollideAndSolve(hknpWorld*, hknpSol
     for (int i = 0; i < arNewContacts.getSize(); ++i)
     {
         const ContactPointInfo& info = arNewContacts[i];
-        if (m_listener && !m_listener->contactPointAddedCallback(this, info))
+        if (m_listener && !m_listener->filterContactPoint(this, info))
             continue;
         m_contactPointInfo.pushBack(info);
         QueueContact(info, apCollideOut);

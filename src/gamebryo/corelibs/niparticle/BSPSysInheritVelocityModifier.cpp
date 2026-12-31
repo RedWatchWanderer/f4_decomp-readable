@@ -138,7 +138,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface_3e {
 public:
@@ -175,7 +175,7 @@ uint64_t BSPSysInheritVelocityModifier_SaveBinary(uint64_t self, uint64_t arStre
 {
     NiPSysModifier_SaveBinary();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    reinterpret_cast<DispatchInterface_24*>(arStream)->Invoke(value3);
+    reinterpret_cast<DispatchInterface_24*>(arStream)->SaveLinkID(value3);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_3e*>(value5)->Invoke(self + 0x54, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult3);

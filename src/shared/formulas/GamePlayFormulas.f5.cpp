@@ -1576,7 +1576,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -1592,7 +1592,7 @@ int init_PowerArmor_fPowerArmorPCArmorDamageMultiplier()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
-	SettingT_GameSettingCollection_pCollection->Register(&PowerArmor_fPowerArmorPCArmorDamageMultiplier);
+	SettingT_GameSettingCollection_pCollection->Add(&PowerArmor_fPowerArmorPCArmorDamageMultiplier);
 	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fPowerArmorPCArmorDamageMultiplier);
 }

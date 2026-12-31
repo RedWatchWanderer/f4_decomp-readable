@@ -922,7 +922,7 @@ struct BSPathingStreamRead
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
     virtual void v0c();
-    virtual void ReadObject(PathingRequest** out);     // slot 13 (+0x68)
+    virtual void DoReadPathingRequest(PathingRequest** out);     // slot 13 (+0x68)
 };
 
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(Stream* stream, void* dest) throw();
@@ -949,7 +949,7 @@ void BGSProcedureFlightGrabExecState::LoadGame(Stream* apLoadGameBuffer) throw()
     BSPathingStreamRead* reader = (BSPathingStreamRead*)stream;
     PathingStreamLoadGame_ctor(stream, apLoadGameBuffer);
     PathingRequest* sprequest = 0;
-    reader->ReadObject(&sprequest);
+    reader->DoReadPathingRequest(&sprequest);
     PathingRequest* p = sprequest;
     PathingRequest* old = object;
     if (p != old)

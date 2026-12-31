@@ -217,7 +217,7 @@ public:
     virtual void ReturnFromLatent(uint32_t auiStackID, const Variable& arValue);
     virtual void GetErrorLogger(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54(); virtual void GetSavePatcherInterface(); virtual void RegisterForLogEvent(); virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent();
-    virtual void TraceStack(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);
 };
 
 class GameVM {
@@ -294,7 +294,7 @@ bool GameVM::LoadGameImpl(const BSStorage& aStorage, bool& arbFatalLoad)
     Variable noneVal;
     for (uint32_t uiStackID : forceReturnLatents) {
         IVirtualMachine* pVM = pImpl;
-        pVM->TraceStack(CachedStringErrorMessage(str_Forcing_return_for_this_stack_due_to_fai), uiStackID, ErrorLogger::kError);
+        pVM->PostCachedErrorToLogger(CachedStringErrorMessage(str_Forcing_return_for_this_stack_due_to_fai), uiStackID, ErrorLogger::kError);
         pImpl->ReturnFromLatent(uiStackID, noneVal);
     }
     return bloaded && bdataValid;

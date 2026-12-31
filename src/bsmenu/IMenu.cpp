@@ -72,7 +72,7 @@ struct ContainerMessageData;
 struct ContainerMessage {
     virtual void Slot0();
     virtual void Slot1();
-    virtual ContainerMessageData* GetData();
+    virtual ContainerMessageData* QData();
 
     char unknown[8];
     uint32_t type;
@@ -97,7 +97,7 @@ int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage* message)
         return 0;
     case 5: {
         ContainerMovie* view = movie;
-        ContainerMessageData* data = message->GetData();
+        ContainerMessageData* data = message->QData();
         return IMenu_ProcessScaleformEvent(this, view, data);
     }
     case 7:
@@ -594,7 +594,7 @@ public:
     virtual void Unk019();
     virtual void Unk01A();
     virtual void Unk01B();
-    virtual void Unk01C();    virtual bool Passes(); // 0xe8
+    virtual void Unk01C();    virtual bool IsShutdownRenderingComplete(); // 0xe8
 };
 
 // Reasoned: the check at 0x40 (true without one).
@@ -609,7 +609,7 @@ struct IMenu_IsShutdownRenderingComplete_Owner
 bool IMenu_IsShutdownRenderingComplete_Owner::IMenu_IsShutdownRenderingComplete()
 {
     if (check)
-        return check->Passes();
+        return check->IsShutdownRenderingComplete();
     return true;
 }
 
@@ -872,12 +872,12 @@ public:
     virtual void ReservedSlot13() = 0;
     virtual void ReservedSlot14() = 0;
     virtual void ReservedSlot15() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t CacheShaderFXQuadsForRenderer_Impl() = 0;
 };
 
 uint64_t IMenu_CacheShaderFXQuadsForRenderer(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->CacheShaderFXQuadsForRenderer_Impl();
     *reinterpret_cast<uint8_t*>(self + 0x62) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }

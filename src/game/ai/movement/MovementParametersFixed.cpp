@@ -294,19 +294,19 @@ struct MovementParametersFixed {
 class BSPathingStreamWrite {
 public:
     virtual void Unused();
-    virtual void Write(float value);
+    virtual void DoWrite(float value);
 };
 
 // Writes the movement parameters in their on-disk order.  src: reasoned name
 void MovementParametersFixed_Write(const MovementParametersFixed* self, BSPathingStreamWrite& arStream)
 {
-    arStream.Write(self->fMaxSpeed);
-    arStream.Write(self->fAcceleration);
-    arStream.Write(self->fDeceleration);
-    arStream.Write(self->MaxRotationSpeedMult_x);
-    arStream.Write(self->MaxRotationSpeedMult_y);
-    arStream.Write(self->MaxRotationSpeedMult_z);
-    arStream.Write(self->fAngleAcceleration);
+    arStream.DoWrite(self->fMaxSpeed);
+    arStream.DoWrite(self->fAcceleration);
+    arStream.DoWrite(self->fDeceleration);
+    arStream.DoWrite(self->MaxRotationSpeedMult_x);
+    arStream.DoWrite(self->MaxRotationSpeedMult_y);
+    arStream.DoWrite(self->MaxRotationSpeedMult_z);
+    arStream.DoWrite(self->fAngleAcceleration);
 }
 }   // namespace ns_MovementParametersFixed_Write
 

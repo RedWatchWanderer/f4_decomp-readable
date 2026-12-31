@@ -1618,7 +1618,7 @@ public:
     virtual void GetTargetLocation();
     virtual void Update();
     virtual void ClearCombatController();
-    virtual CombatAimController* CreateAimController();
+    virtual CombatAimController* Clone();
 };
 
 class CombatController
@@ -2215,7 +2215,7 @@ void CombatBehaviorAcquireOptimalRange::Enter()
         CombatRange maximumRange(fMinimumRange, CombatRange(optimalRange.fMaxRange, pcombatController->pInventory->fMaximumRange).ClampDistance(fDistance - fCombatAcquireOptimalRangeMinMovementDistance_uValue_str));
         if (CombatController_CheckMovement_NiPoint3(pcombatController, targetLocation, maximumRange.fMaxRange))
         {
-            NiPointer<CombatAimController> spAimController(pcombatController->pAimSource->CreateAimController());
+            NiPointer<CombatAimController> spAimController(pcombatController->pAimSource->Clone());
             spAimController->Flags |= 2;
             spAimController->ClearAim();
             CombatPathingGoalPolicyFindAttackLocation findAttackLocationGoal(spAimController, optimalRange, maximumRange);

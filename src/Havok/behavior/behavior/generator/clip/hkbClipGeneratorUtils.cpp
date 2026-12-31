@@ -310,7 +310,7 @@ public:
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void v4();
-    virtual void sampleTracks(float time, int numTransformTracks, hkQsTransformf* transformTracks, int numFloatTracks, float* floatTracks) const;
+    virtual void samplePartialTracks(float time, int numTransformTracks, hkQsTransformf* transformTracks, int numFloatTracks, float* floatTracks) const;
 };
 
 class hkaAnimationBinding
@@ -331,7 +331,7 @@ public:
 // src: PC_PDB_2019 0x1419ae160
 void hkbClipGeneratorUtils::decompressAnimation(const hkbClipGenerator& clip, int echoIndex, float localTime, const hkQsTransformf* referencePose, const float* referenceFloats, int numTransformTracks, int numFloatTracks, hkQsTransformf* transformTracks, float* floatTracks)
 {
-    clip.m_binding->m_animation->sampleTracks(localTime, numTransformTracks, transformTracks, numFloatTracks, floatTracks);
+    clip.m_binding->m_animation->samplePartialTracks(localTime, numTransformTracks, transformTracks, numFloatTracks, floatTracks);
 }
 
 // @f4 0x1419ae1a0  Havok/behavior/behavior/generator/clip/hkbClipGeneratorUtils.cpp:569

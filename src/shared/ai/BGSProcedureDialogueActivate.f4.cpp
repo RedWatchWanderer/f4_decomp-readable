@@ -502,7 +502,7 @@ public:
     virtual void VSlot20() {}
     virtual void VSlot21() {}
     virtual void VSlot22() {}
-    virtual const BSFixedString& GetTypeName() const = 0;
+    virtual const BSFixedString& QType() const = 0;
 };
 
 class IProcedureTreeExecState
@@ -513,7 +513,7 @@ public:
     virtual void VSlot02() {}
     virtual void VSlot03() {}
     virtual void VSlot04() {}
-    virtual const BSFixedString& GetTypeName() const = 0;
+    virtual const BSFixedString& QType() const = 0;
 };
 
 class BGSProcedureDialogueExecState : public IProcedureTreeExecState
@@ -544,7 +544,7 @@ static inline void RecycleWorldLocation(const IAIWorldLocation* location)
 {
     if (location != 0)
     {
-        const BSFixedString& typeName = location->GetTypeName();
+        const BSFixedString& typeName = location->QType();
         IBSTCreator<IAIWorldLocation>* creator = BSTFactoryManager_GetFactory_IAIWorldLocation(&BSTSingletonImplicit<WorldLocationFactoryManager>::QInstance(), typeName);
         if (creator != 0)
             creator->Destroy(location);
@@ -555,7 +555,7 @@ static inline void RecycleExecState(const IProcedureTreeExecState* state)
 {
     if (state != 0)
     {
-        const BSFixedString& typeName = state->GetTypeName();
+        const BSFixedString& typeName = state->QType();
         IBSTCreator<IProcedureTreeExecState>* creator = BSTFactoryManager_GetFactory_IProcedureTreeExecState(&BSTSingletonImplicit<ExecStateFactoryManager>::QInstance(), typeName);
         if (creator != 0)
             creator->Destroy(state);

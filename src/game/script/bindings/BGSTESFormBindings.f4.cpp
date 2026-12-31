@@ -204,7 +204,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -224,7 +224,7 @@ bool mem_Form_HasKeyword(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check for a None keyword"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check for a None keyword"), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -359,7 +359,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -388,7 +388,7 @@ bool mem_Form_HasKeywordInFormList(BSScript::IVirtualMachine* apVM, unsigned int
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check for keywords in a None form list"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check for keywords in a None form list"), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }

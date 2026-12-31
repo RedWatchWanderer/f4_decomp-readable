@@ -216,7 +216,7 @@ virtual void GetGroup();
 virtual void SetGroup();
 virtual void IsNiControllerManager();
 virtual void slot40();
-virtual bool Query(float,void*,NiColorA*);
+virtual bool Update(float,void*,NiColorA*);
 virtual void slot42();
 virtual void slot43();
 virtual void slot44();
@@ -232,7 +232,7 @@ virtual void GuaranteeTimeRange();
 virtual void GetSequenceInterpolator();
 virtual void ResolveDependencies();
 virtual void SetUpDependencies();
-virtual bool IsReady();
+virtual bool AlwaysUpdate();
 };
 
 struct NiColorExtraDataController
@@ -262,13 +262,13 @@ void NiColorExtraDataController::NiColorExtraDataController_Update(const float* 
         time = NiInterpController_INVALID_TIME;
     } else if (NiTimeController_DontDoUpdate(this, *UpdateData)) {
 
-        if (!query || !query->IsReady())
+        if (!query || !query->AlwaysUpdate())
             return;
     }
 
     if (query) {
         NiColorA kValue;
-        if (query->Query( time, shape, &kValue) && listener)
+        if (query->Update( time, shape, &kValue) && listener)
             NiColorExtraData_SetValue_NiColorA(listener, kValue);
     }
 }

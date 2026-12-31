@@ -211,7 +211,7 @@ struct Part {
     virtual void Unknown84();
     virtual void Unknown85();
     virtual void Unknown86();
-    virtual void* Get() = 0;  // vtable +0x2b8
+    virtual void* GetSequencer() = 0;  // vtable +0x2b8
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -225,7 +225,7 @@ struct Owner {
 // The part's value, or null when there is no part.
 void* Owner::TESActionData_GetAnimationSequencer()
 {
-    return part ? part->Get() : 0;
+    return part ? part->GetSequencer() : 0;
 }
 
 // @f4 0x140f1e880  game/ai/TESActionData.cpp:69

@@ -1012,7 +1012,7 @@ namespace ns_init_sReverbClassNames {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1027,7 +1027,7 @@ int RegisterSReverbClassNames() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sReverbClassNames);
+    SettingT_GameSettingCollection_pCollection->Add(sReverbClassNames);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sReverbClassNames);
 }
@@ -1054,7 +1054,7 @@ namespace ns_init_uiReverbClassCount {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1069,7 +1069,7 @@ int RegisteruiReverbClassCount() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uiReverbClassCount);
+    SettingT_GameSettingCollection_pCollection->Add(uiReverbClassCount);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uiReverbClassCount);
 }

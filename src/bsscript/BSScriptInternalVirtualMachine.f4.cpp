@@ -4572,8 +4572,8 @@ namespace BSScript
         virtual ~IStackCallbackFunctor() throw();
         virtual void v01();
         virtual void v02();
-        virtual void OnBegin() throw();
-        virtual void OnEnd() throw();
+        virtual void StartMultiDispatch() throw();
+        virtual void EndMultiDispatch() throw();
 
         long refCount;
     };
@@ -4702,12 +4702,12 @@ namespace BSScript
                 : callback(c)
             {
                 if (callback.pPtr)
-                    callback.pPtr->OnBegin();
+                    callback.pPtr->StartMultiDispatch();
             }
             ~AutoDispatch() throw()
             {
                 if (callback.pPtr)
-                    callback.pPtr->OnEnd();
+                    callback.pPtr->EndMultiDispatch();
             }
 
             BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> callback;
@@ -14917,7 +14917,7 @@ public:
     virtual void v58();
     virtual void v59();
     virtual void v60();
-    virtual void ReportError(ICachedErrorMessage* error, uint32_t type);
+    virtual void PostCachedErrorToLogger(ICachedErrorMessage* error, uint32_t type);
 
     uint8_t unk_0008[0xbe68 - 8];
     StructArray structs;
@@ -14955,7 +14955,7 @@ bool BSScript_Internal_VirtualMachine_SaveStructs(BSScript::Internal::VirtualMac
 
     if (!result) {
         BSScript::Internal::CachedErrorMessageImpl<const char*> error("Unable to write structs to save game");
-        vm->ReportError(&error, 2);
+        vm->PostCachedErrorToLogger(&error, 2);
     }
 
     return result;
@@ -15843,7 +15843,7 @@ template <class T>
 class BSTCommonLLMessageQueue {
 public:
     virtual ~BSTCommonLLMessageQueue();
-    virtual bool TryPush(const T& akMessage);   // slot name guessed  src: reasoned
+    virtual bool Push(const T& akMessage);   // slot name guessed  src: reasoned
 };
 
 class VirtualMachine : public IVirtualMachine, public IVMSaveLoadInterface {
@@ -15876,7 +15876,7 @@ bool BSScript::Internal::VirtualMachine::LoadFuncMsgQueue(const BSStorage& akSto
         bool bmsgValid = true;
         bResult = kcurMsg.ReadMessage(akStorage, *this, *this, bmsgValid);
         if (bResult && bmsgValid) {
-            if (!kFuncMsgQueue.TryPush(kcurMsg))
+            if (!kFuncMsgQueue.Push(kcurMsg))
                 kOverflowFuncMsgArray.Add(kcurMsg);
             ++uiWaitingFunctionMessages;
         } else {
@@ -19794,7 +19794,7 @@ public:
     virtual void ReservedSaveSlot12() = 0;
     virtual void ReservedSaveSlot13() = 0;
     virtual void ReservedSaveSlot14() = 0;
-    virtual uint64_t GetArrayHandle(const Array* array) const = 0;
+    virtual uint64_t GetSaveHandleForArray(const Array* array) const = 0;
     virtual void ReservedSaveSlot16() = 0;
     virtual void ReservedSaveSlot17() = 0;
     virtual void ReservedSaveSlot18() = 0;
@@ -19849,7 +19849,7 @@ BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPoin
     uint32_t size = 0;
 
     if (apArray.get()) {
-        uiscriptHandle = saveLoad->GetArrayHandle(apArray.get());
+        uiscriptHandle = saveLoad->GetSaveHandleForArray(apArray.get());
         const TypeInfo& elementType = apArray->elementType;
         erawType = elementType.GetRawType();
         if (erawType == TypeInfo::kObject) {
@@ -20021,7 +20021,7 @@ public:
     virtual void VirtualFunction012();
     virtual void VirtualFunction013();
     virtual void VirtualFunction014();
-    virtual uint64_t GetSaveHandle(const Array* array) const;
+    virtual uint64_t GetSaveHandleForArray(const Array* array) const;
 };
 
 class IVirtualMachine {
@@ -20111,7 +20111,7 @@ struct ArraySaveFunctor {
 BSContainer::ForEachResult ArraySaveFunctor::BSScript_Internal_WriteArraysFunctor_operator_call(const BSTSmartPointer<BSScript::Array>& akArray)
 {
     if (akArray.get()) {
-        uint64_t handle = saveLoad->GetSaveHandle(akArray.get());
+        uint64_t handle = saveLoad->GetSaveHandleForArray(akArray.get());
         success = success && storage->Write(handle) == BSStorageDefs::kSuccess;
         success = success && akArray->SaveArray(*storage, *saveLoad, *vm);
         if (!success) {
@@ -20374,7 +20374,7 @@ public:
     virtual void UnknownVirtual158() = 0; virtual void UnknownVirtual160() = 0; virtual void UnknownVirtual168() = 0;
     virtual void UnknownVirtual170() = 0; virtual void UnknownVirtual178() = 0;
     // Looks the stack ID up in a VM table and returns whether it is there; real name unknown.
-    virtual bool UnknownVirtual180(unsigned int auiStackID) = 0;
+    virtual bool IsWaitingOnLatent(unsigned int auiStackID) = 0;
     virtual void UnknownVirtual188() = 0; virtual void UnknownVirtual190() = 0; virtual void UnknownVirtual198() = 0;
     virtual void UnknownVirtual1A0() = 0; virtual void UnknownVirtual1A8() = 0; virtual void UnknownVirtual1B0() = 0;
     virtual void UnknownVirtual1B8() = 0; virtual void UnknownVirtual1C0() = 0; virtual void UnknownVirtual1C8() = 0;
@@ -20406,7 +20406,7 @@ struct WriteStackTableFunctor
 BSContainer::ForEachResult WriteStackTableFunctor::operator()(unsigned int auiStackID, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount> const&)
 {
     bSuccess = bSuccess && pStorage->Write(auiStackID) == BSStorageDefs::kSuccess;
-    bSuccess = bSuccess && pStorage->Write(pVM->UnknownVirtual180(auiStackID) != false) == BSStorageDefs::kSuccess;
+    bSuccess = bSuccess && pStorage->Write(pVM->IsWaitingOnLatent(auiStackID) != false) == BSStorageDefs::kSuccess;
     BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (!bSuccess) {
         AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(18), false, 0, 0);

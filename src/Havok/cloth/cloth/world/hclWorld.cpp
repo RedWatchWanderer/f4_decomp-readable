@@ -253,7 +253,7 @@ public:
 	virtual ~hclWorldListener();
 	virtual void clothAddedCallback();
 	virtual void clothRemovedCallback();
-	virtual void objectAdded(hkReferencedObject* a_object);
+	virtual void collidableAddedCallback(hkReferencedObject* a_object);
 };
 
 class hclWorld
@@ -280,7 +280,7 @@ void hclWorld::hclWorld_registerWorldCollidable(hkReferencedObject* collidable)
 	collidable->addReference();
 	m_objects.pushBack(collidable);
 	for (int i = 0; i < m_listeners.m_size; ++i) {
-		m_listeners.m_data[i]->objectAdded(collidable);
+		m_listeners.m_data[i]->collidableAddedCallback(collidable);
 	}
 }
 }   // namespace ns_hclWorld_registerWorldCollidable
@@ -330,7 +330,7 @@ struct hclWorldListener {
     virtual void clothAddedCallback();
     virtual void clothRemovedCallback();
     virtual void OnEntryAdded(hclCollidable* entry);    // 18
-    virtual void OnEntryRemoved(hclCollidable* entry);  // 20
+    virtual void collidableRemovedCallback(hclCollidable* entry);  // 20
 };
 
 // A growable array: data, size, and the capacity with two flag bits on top.
@@ -392,7 +392,7 @@ void hclWorld::hclWorld_unregisterWorldCollidable(hclCollidable* collidable)
     if (index >= 0) {
         entries.RemoveAt(index);
         for (int32_t i = 0; i < listeners.size; ++i) {
-            listeners.data[i]->OnEntryRemoved(collidable);
+            listeners.data[i]->collidableRemovedCallback(collidable);
         }
         collidable->RemoveReference();
     }
@@ -713,7 +713,7 @@ struct hclWorldListener
     virtual void Unused10();
     virtual void Unused18();
     virtual void Unused20();
-    virtual void PreSimulate(hclWorld* world, float timestep);
+    virtual void preSimulationCallback(hclWorld* world, float timestep);
 };
 
 struct hclWorld
@@ -738,7 +738,7 @@ void hclWorld::stepSingleThreaded(float timestep, void* buffer)
 {
     hclWorld_allocateBuffers(buffer, 1);
     for (int32_t i = 0; i < listenerCount; ++i)
-        listeners[i]->PreSimulate(this, timestep);
+        listeners[i]->preSimulationCallback(this, timestep);
 
     const int32_t count = instanceCount;
     for (int64_t index = 0; index < count; ++index) {
@@ -1801,7 +1801,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -1813,7 +1813,7 @@ struct Array {
 void Array::hkArrayBase_hclClothInstance_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1828,7 +1828,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *memory, int size);
+    virtual void bufFree(void *memory, int size);
 };
 
 struct ArrayStorage
@@ -1843,7 +1843,7 @@ void hkArrayBase_hclWorldListener_clearAndDeallocate(ArrayStorage *array, hkMemo
     int capacity = array->capacity;
     array->size = 0;
     if (capacity >= 0) {
-        alloc->Free(array->data, (capacity & 0x3fffffff) * 8);
+        alloc->bufFree(array->data, (capacity & 0x3fffffff) * 8);
     }
     array->data = 0;
     array->capacity = (int)0x80000000;
@@ -1860,7 +1860,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -1874,7 +1874,7 @@ void Array::hkArrayBase_hclAction_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1888,7 +1888,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -1900,7 +1900,7 @@ struct Array {
 void Array::hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -2142,7 +2142,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* memory, uint32_t size);
+    virtual void bufFree(void* memory, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2150,7 +2150,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 inline void ReleaseMemory(void* memory, uint32_t size)
 {
     hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-    allocator->Free(memory, size);
+    allocator->bufFree(memory, size);
 }
 
 struct PointerArray

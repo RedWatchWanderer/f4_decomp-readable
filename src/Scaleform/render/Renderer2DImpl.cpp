@@ -503,7 +503,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Realloc();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -533,7 +533,7 @@ void Scaleform_HashSet_dtor_GradientImage(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -556,7 +556,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Realloc();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -586,7 +586,7 @@ void Scaleform_HashSet_dtor_PrimitiveFill(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -609,7 +609,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Realloc();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -639,7 +639,7 @@ void Scaleform_HashSetBase_dtor_GradientImage(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -662,7 +662,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Realloc();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -692,7 +692,7 @@ void Scaleform_HashSetBase_dtor_PrimitiveFill(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -715,7 +715,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Realloc();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -745,7 +745,7 @@ void Scaleform_HashSetLH_dtor_GradientImage(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -768,7 +768,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Realloc();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -798,7 +798,7 @@ void Scaleform_HashSetLH_dtor_PrimitiveFill(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -1053,7 +1053,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1063,7 +1063,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MeshKeyManager(void* apThis, u
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MeshKeyManager
@@ -1085,7 +1085,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1095,7 +1095,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_PrimitiveFillManager(void* apT
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_PrimitiveFillManager
@@ -1170,7 +1170,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1180,7 +1180,7 @@ void* Scaleform_Render_PrimitiveFillManager_scalar_deleting_dtor(void* apThis, u
 {
 	Scaleform_Render_PrimitiveFillManager_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillManager_scalar_deleting_dtor
@@ -1202,7 +1202,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1212,7 +1212,7 @@ void* Scaleform_Render_Renderer2DImpl_scalar_deleting_dtor(void* apThis, unsigne
 {
 	Scaleform_Render_Renderer2DImpl_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_scalar_deleting_dtor
@@ -1234,7 +1234,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1244,7 +1244,7 @@ void* Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_scalar_deleting_d
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_scalar_deleting_dtor
@@ -1278,7 +1278,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1288,7 +1288,7 @@ void* Scaleform_Render_TreeCacheRoot_scalar_deleting_dtor(void* apThis, unsigned
 {
 	Scaleform_Render_TreeCacheRoot_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_scalar_deleting_dtor
@@ -1443,7 +1443,7 @@ struct HAL
     virtual void shutdownHAL();
     virtual void IsInitialized();
     virtual void BeginFrame();
-    virtual void Shutdown(); // slot 6
+    virtual void EndFrame(); // slot 6
 };
 
 struct Part;
@@ -1464,7 +1464,7 @@ struct Renderer2DImpl
 // Shuts the helper down, then releases the part when there is one.
 void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_EndFrame()
 {
-    helper->Shutdown();
+    helper->EndFrame();
     Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify();
     if (part)
     {
@@ -1531,7 +1531,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Unk03();  // 18
+    virtual void ServiceQueues();  // 18
 };
 
 struct ServiceCommand {
@@ -1544,7 +1544,7 @@ struct ServiceCommand {
 
 void ServiceCommand::Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute()
 {
-    inner->Unk03();
+    inner->ServiceQueues();
 }
 
 // @f4 0x142324ee0  Scaleform/render/Renderer2DImpl.cpp:99
@@ -1609,7 +1609,7 @@ struct TreeCacheContainer {
     virtual void Function9();
     virtual void Function10();
     virtual void Function11();
-    virtual void Function12();
+    virtual void forceUpdateImages();
 };
 
 // An object kept in the owner's list: vtable, list links, then its source.
@@ -1637,7 +1637,7 @@ void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_ForceUpdateImages(void* pco
     for (TreeCacheRoot* object = Objects().next; object != static_cast<TreeCacheRoot*>(&Objects());
          object = object->next) {
         if (!pcontext || pcontext == Scaleform_Render_ContextImpl_Entry_GetContext(object->pNode)) {
-            object->Function12();
+            object->forceUpdateImages();
             Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth(object);
             Scaleform_Render_TreeCacheRoot_UpdateTreeData(object);
         }
@@ -1858,7 +1858,7 @@ public:
     virtual void Unk03A();
     virtual void Unk03B();
     virtual void Unk03C();
-    virtual void Unk03D();    virtual Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig_Data* GetData(); // 0x1f0
+    virtual void Unk03D();    virtual Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig_Data* GetMeshCache(); // 0x1f0
 };
 
 // Reasoned: the part (0x08) of the source's (0x50) data, or none.
@@ -1872,7 +1872,7 @@ struct Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig_Object
 
 void* Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig_Object::Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig() const
 {
-    Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig_Data* data = source->GetData();
+    Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig_Data* data = source->GetMeshCache();
     return data ? data->part : NULL;
 }
 

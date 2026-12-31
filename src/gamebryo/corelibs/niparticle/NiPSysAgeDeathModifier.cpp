@@ -214,7 +214,7 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0a();
-    virtual void WriteObject(void* object);
+    virtual void SaveLinkID(void* object);
 
     uint8_t unk008[0x398];
     OutputStream* stream;
@@ -240,7 +240,7 @@ void SavedNode::NiPSysAgeDeathModifier_SaveBinary(SaveContext* context) {
         OutputStream* stream = context->stream;
         stream->position += stream->Write(&value, 1);
     }
-    context->WriteObject(child);
+    context->SaveLinkID(child);
 }
 
 // @f4 0x141c6a120  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:175

@@ -198,7 +198,7 @@ public:
     virtual void Unk88();
     virtual void Unk89();
     virtual void Unk8A();
-    virtual PositionedObject* GetLocation(uint32_t flags);
+    virtual PositionedObject* Get3D(uint32_t flags);
 };
 
 struct TargetLink;
@@ -224,7 +224,7 @@ void BleedoutCameraState_GetTargetPos(TargetWatcher* watcher, NiPoint3* position
         if (override) {
             *position = override->position;
         } else {
-            *position = reference.object->GetLocation(0)->position;
+            *position = reference.object->Get3D(0)->position;
             position->z += Actor_GetEyeLevel(reference.object);
         }
     }

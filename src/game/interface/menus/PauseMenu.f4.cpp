@@ -636,7 +636,7 @@ class UIMessage {
 public:
   virtual ~UIMessage();
   virtual void Unk_01();
-  virtual UIMessageData *GetData();
+  virtual UIMessageData *QData();
   uint64_t pad08;
   UI_MESSAGE_TYPE type;
 };
@@ -756,8 +756,8 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
   UI_MESSAGE_RESULTS returnVal = StartMenuBase::ProcessMessage(arMessage);
   switch (arMessage.type) {
   case kUpdate: {
-    if (arMessage.GetData()) {
-      UIMessageData *data = arMessage.GetData();
+    if (arMessage.QData()) {
+      UIMessageData *data = arMessage.QData();
       if (data->str == InterfaceStrings_QShowJournal()) {
         menuObj.Invoke("ShowMenu", 0, 0, 0);
       } else if (data->str == InterfaceStrings_QJournalSetttingsSaved()) {
@@ -765,7 +765,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
       } else if (data->str == InterfaceStrings_QRefreshMenu()) {
         PauseMenu_CheckIfSaveLoadPossible(this);
       } else if (data->str == InterfaceStrings_QPauseMenuBackOutFromLoadGame()) {
-        PauseMenu_OnBackOutFromLoadGame(this, arMessage.GetData()->flag);
+        PauseMenu_OnBackOutFromLoadGame(this, arMessage.QData()->flag);
       } else {
         returnVal = kPassOn;
       }
@@ -799,7 +799,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
     break;
   }
   case kMessage: {
-    UIMessageData *data = arMessage.GetData();
+    UIMessageData *data = arMessage.QData();
     if (data) {
       if (data->str == TogglePauseFS) {
         Value params[2];

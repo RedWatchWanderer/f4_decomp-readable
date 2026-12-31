@@ -87,7 +87,7 @@ struct IMovementState {
   virtual void DoGetNumericID();
   virtual void DoGetPathingLocation();
   virtual void DoGetLocation(NiPoint3 &arLocation) const;
-  virtual void DoGetRotation(NiPoint3 &arRotation) const;
+  virtual void DoGetEulerAngles(NiPoint3 &arRotation) const;
 };
 struct __declspec(align(16)) IdleSelectionMovementData {
   char data[0xf0];
@@ -120,7 +120,7 @@ public:
                         float afTargetSpeed, float afDistanceToGoal)
       : pState(&arState), pPathFollowing(&arPathFollowing) {
     pState->DoGetLocation(StartLocation);
-    pState->DoGetRotation(StartRotation);
+    pState->DoGetEulerAngles(StartRotation);
     fTargetSpeed = afTargetSpeed;
     fDistanceToGoal = afDistanceToGoal;
   }
@@ -513,8 +513,8 @@ struct Source {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual void ReadFirst(void* target);
-    virtual void ReadSecond(void* target);
+    virtual void DoGetLocation(void* target);
+    virtual void DoGetEulerAngles(void* target);
 };
 
 // Binds the reader to its source and context, then fills the parts at +0x10 and +0x20 from the source; returns the
@@ -523,8 +523,8 @@ void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source*
 {
     reader[0] = arState;
     reader[1] = arPathFollowing;
-    arState->ReadFirst(reader + 2);
-    static_cast<Source*>(reader[0])->ReadSecond(reader + 4);
+    arState->DoGetLocation(reader + 2);
+    static_cast<Source*>(reader[0])->DoGetEulerAngles(reader + 4);
     return reader;
 }
 
@@ -787,7 +787,7 @@ public:
   virtual void CalculateAnticipatedLocation();
   virtual void CalculateAnticipatedLocationAndDirection();
   virtual void CalculateMaximumSpeedToFollowPath();
-  virtual bool GetPathPointAtDistance(float afDistance, NiPoint3 &arPoint,
+  virtual bool FindPointOnPath(float afDistance, NiPoint3 &arPoint,
                                       NiPoint3 &arTangent,
                                       const float &afStartHeading) const;
 };
@@ -824,7 +824,7 @@ bool PathStartIdleSelector::BuildCorrectionData(
     NiPoint3A closestPointOnPath;
     tangentAtPoint.set(
         _mm_add_ps(rot.TransformNormal(translation), StartLocation.vector()));
-    bret = pPathFollowing->GetPathPointAtDistance(
+    bret = pPathFollowing->FindPointOnPath(
         fLength, closestPointOnPath, tangentAtPoint, -1.0f);
     if (bret) {
       float fHeading = fStartHeading;

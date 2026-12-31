@@ -955,7 +955,7 @@ public:
   virtual void GetCurrentRequest();
   virtual void GetCurrentPath();
   virtual void GetCurrentGoalAndRadius();
-  virtual bool GetPathDistance(float &) const;
+  virtual bool GetDistanceToCurrentGoal(float &) const;
 };
 extern char IMovementQueryPathFollowing_TypeString;
 extern NiPoint3 NiPoint3_ZERO;
@@ -990,7 +990,7 @@ bool CombatPath::GetPathDistance(float &arfPathDistance) const {
         BSTSmartPointer<BSPathingSolution> sppath(0);
         IMovementQueryPathFollowing *pqueryPathFollowing = static_cast<IMovementQueryPathFollowing *>(
             spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathFollowing_TypeString));
-        if (pqueryPathFollowing && pqueryPathFollowing->GetPathDistance(arfPathDistance)) {
+        if (pqueryPathFollowing && pqueryPathFollowing->GetDistanceToCurrentGoal(arfPathDistance)) {
           success = true;
         } else if (state->GetCurrentPath(sppath)) {
           NiPoint3 closestPoint(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
@@ -1618,7 +1618,7 @@ public:
   virtual ~IMovementQueryPathFollowing();
   virtual void QLastGoalReached();
   virtual void QLastPathInterrupted();
-  virtual float GetCurrentPathParameter() const;
+  virtual float QCurrentPathParameter() const;
 
 };
 extern char IMovementQueryPathFollowing_TypeString;
@@ -1659,7 +1659,7 @@ bool CombatPath::CalculatePathLocation(float afDistance, NiPoint3& arPathLocatio
           IMovementQueryPathFollowing* pqueryPathFollowing = static_cast<IMovementQueryPathFollowing*>(
             spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathFollowing_TypeString));
           if (pqueryPathFollowing) {
-            fcurrentPathParameter = pqueryPathFollowing->GetCurrentPathParameter();
+            fcurrentPathParameter = pqueryPathFollowing->QCurrentPathParameter();
           } else {
             NiPoint3 closestPoint(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
             BSPathingSolution_FindClosestPointOnPath(sppath.pPtr, spactor.Get()->data.Location, 0.0f, fcurrentPathParameter, closestPoint);
@@ -1736,11 +1736,11 @@ class PathController
 public:
     virtual void Delete(unsigned int aiDelete);   // slot 0
     virtual float GetMaxSpeed();   // slot 1
-    virtual float GetMaxAcceleration();   // slot 2
-    virtual float GetMaxDeceleration();   // slot 3
-    virtual float GetMaxRotationSpeedMult();   // slot 4
-    virtual void GetVelocity(NiPoint3& arVelocity);   // slot 5
-    virtual unsigned int GetParametersCRC();   // slot 6
+    virtual float GetAcceleration();   // slot 2
+    virtual float GetDeceleration();   // slot 3
+    virtual float GetAngleAcceleration();   // slot 4
+    virtual void GetRotationSpeedMult(NiPoint3& arVelocity);   // slot 5
+    virtual unsigned int GetType();   // slot 6
 
     void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
     void DecRefCount()
@@ -1835,23 +1835,23 @@ void CombatPath::SetAccelerationDecelerationMult(float afAccelerationMult, float
                     uiParametersCRC = MovementParameters_GetClassType_icrc;
                 }
 
-                if (spController._ptr->GetParametersCRC() == uiParametersCRC)
+                if (spController._ptr->GetType() == uiParametersCRC)
                 {
                     float fAcceleration;
                     if (afAccelerationMult >= 0.0f)
                         fAcceleration = Actor_GetNormalizedAcceleration(pActor) * afAccelerationMult;
                     else
-                        fAcceleration = spController._ptr->GetMaxAcceleration();
+                        fAcceleration = spController._ptr->GetAcceleration();
 
                     float fDeceleration;
                     if (afDecelerationMult >= 0.0f)
                         fDeceleration = Actor_GetNormalizedDeceleration(pActor) * afDecelerationMult;
                     else
-                        fDeceleration = spController._ptr->GetMaxDeceleration();
+                        fDeceleration = spController._ptr->GetDeceleration();
 
                     NiPoint3 Velocity;
-                    spController._ptr->GetVelocity(Velocity);
-                    float maxRotationSpeedMult = spController._ptr->GetMaxRotationSpeedMult();
+                    spController._ptr->GetRotationSpeedMult(Velocity);
+                    float maxRotationSpeedMult = spController._ptr->GetAngleAcceleration();
                     float maxSpeed = spController._ptr->GetMaxSpeed();
                     spController._ptr->fAcceleration = fAcceleration;
                     spController._ptr->fMaxSpeed = maxSpeed;
@@ -4616,7 +4616,7 @@ public:
     virtual void Unknown70();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual BSPathingRequest* GetPathingRequest();   // slot 17
+    virtual BSPathingRequest* GetRequest();   // slot 17
 
     char cData08[0x10 - 0x08];
     BSPointerHandle<Actor> hActor;   // 0x10
@@ -4657,7 +4657,7 @@ public:
 // src: PC_PDB_2019 0x1411dd8d0
 void CombatPathDestinationRef::SetupRequest(CombatPath* apPath)
 {
-    BSPathingRequest* pRequest = apPath->GetPathingRequest();
+    BSPathingRequest* pRequest = apPath->GetRequest();
     if (apPath->eState == CombatPath::STATE_NONE)
     {
         ActorPtr spactor(apPath->hActor);
@@ -5175,7 +5175,7 @@ public:
     virtual void DeleteThis(); virtual void GetObjectType(); virtual void SaveGame(); virtual void LoadGame(); virtual void Update(); virtual void Queue(); virtual void Start();
     virtual void v40(); virtual void v48(); virtual void GetPathDistance(); virtual void CheckFinalPathSegment(); virtual void CalculatePathLocation(); virtual void v68(); virtual void v70(); virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual CombatPathData* GetData(); // slot 17 (+0x88)
+    virtual CombatPathData* GetRequest(); // slot 17 (+0x88)
     char pad08[0x0c];
     unsigned int eState; // +0x14
 };
@@ -5205,7 +5205,7 @@ CombatPathDestination::UPDATE_RESULT CombatPathDestinationRefs::Update(CombatPat
     {
         if (hRef.uiHandle == 0)
         {
-            CombatPathData* pData = apPath->GetData();
+            CombatPathData* pData = apPath->GetRequest();
             if (pData->uiDestinationIndex != 0xffffffff)
             {
                 NiPointer<TESObjectREFR> spref;
@@ -5252,7 +5252,7 @@ struct CombatPathDestinationRefs {
 // src: reasoned name, reference-counted ownership interface.
 struct NiRefObject {
     virtual void Reserved();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -5276,7 +5276,7 @@ struct ValueOwner {
         if (value) {
             NiRefObject* reference = &value->reference;
             if (((_InterlockedExchangeAdd(&reference->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-                reference->Release();
+                reference->DeleteThis();
         }
     }
     ResolvedValue* value;

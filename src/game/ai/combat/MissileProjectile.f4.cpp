@@ -435,7 +435,7 @@ public:
     virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
     virtual void SetSceneGraphObject(); virtual void UpdateWorldData(); virtual void Initialize(); virtual void Convert();
     virtual void LockMotionImpl();
-    virtual void RemoveFromWorld(bhkWorld* apWorld);
+    virtual void CreateInstance(bhkWorld* apWorld);
     virtual void AddToWorld(bhkWorld* apWorld);
     virtual void v47();
     virtual void SetCollisionFilterInfo(CFilter aFilter);
@@ -510,7 +510,7 @@ void MissileProjectile::MakeClutter(bhkNPCollisionObject* apColObj)
     bhkWorld* pw = m_pParentCell ? m_pParentCell->GetHavokWorld() : 0;
     if (apColObj && pw)
     {
-        apColObj->RemoveFromWorld(pw);
+        apColObj->CreateInstance(pw);
         CFilter filter = apColObj->GetCollisionFilterInfo();
         filter.SetLayer(4);
         filter.SetSystemGroup(BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->GetNewSystemGroup());

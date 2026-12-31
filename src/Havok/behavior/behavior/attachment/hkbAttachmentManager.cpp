@@ -764,7 +764,7 @@ public:
     virtual void getRigidBodyPropertyImpl();
     virtual void setRigidBodyPropertyImpl();
     virtual void createConstraintImpl();
-    virtual void removeConstraint(hkReferencedObject* constraint);   // e8
+    virtual void removeConstraintImpl(hkReferencedObject* constraint);   // e8
 };
 class hkbAttachmentInstance {
 public:
@@ -795,7 +795,7 @@ public:
 void hkbAttachmentManager::removeConstraint(hkbAttachmentInstance* attachment) {
     if (attachment->m_constraint) {
         if (m_physicsInterface)
-            m_physicsInterface->removeConstraint(attachment->m_constraint);
+            m_physicsInterface->removeConstraintImpl(attachment->m_constraint);
         attachment->m_constraint = 0;
     }
 }
@@ -1179,7 +1179,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbAttachmentInstance_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -1189,7 +1189,7 @@ void hkArrayBase_hkbAttachmentInstance_clearAndDeallocate(ValueBuffer* buffer, A
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

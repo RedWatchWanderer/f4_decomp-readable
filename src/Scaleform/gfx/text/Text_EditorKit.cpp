@@ -203,7 +203,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 struct Object3
@@ -266,21 +266,21 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_dtor()
                 if (--node->m8 == 0)
                 {
                     Scaleform_Render_Text_TextFormat_dtor(node);
-                    Scaleform_Memory_pGlobalHeap->vf12(node);
+                    Scaleform_Memory_pGlobalHeap->Free(node);
                 }
             }
             pEntry--;
             count--;
         } while (count);
     }
-    Scaleform_Memory_pGlobalHeap->vf12(this->m48);
+    Scaleform_Memory_pGlobalHeap->Free(this->m48);
     Object3* para = (Object3*)this->m40;
     if (para != 0)
     {
         if (--para->m8 == 0)
         {
             Scaleform_Render_Text_ParagraphFormat_dtor(para);
-            Scaleform_Memory_pGlobalHeap->vf12(para);
+            Scaleform_Memory_pGlobalHeap->Free(para);
         }
     }
     auto t1 = (uint8_t*)this;
@@ -295,7 +295,7 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_dtor()
         if (--fmt->m8 == 0)
         {
             Scaleform_Render_Text_TextFormat_dtor(fmt);
-            Scaleform_Memory_pGlobalHeap->vf12(fmt);
+            Scaleform_Memory_pGlobalHeap->Free(fmt);
         }
     }
     Scaleform_RefCountImplCore_dtor(this);
@@ -408,7 +408,7 @@ struct MemoryHeap
     virtual void v11();
     virtual void v12();
     virtual void v13();
-    virtual void Report(void *owner, void *argument, unsigned int *code);
+    virtual void AllocAutoHeap(void *owner, void *argument, unsigned int *code);
 };
 
 extern "C" MemoryHeap *Scaleform_Memory_pGlobalHeap;
@@ -417,7 +417,7 @@ extern "C" MemoryHeap *Scaleform_Memory_pGlobalHeap;
 void ReportWithCode(void *sz, void *adr)
 {
     unsigned int code = 0x145;
-    Scaleform_Memory_pGlobalHeap->Report(adr, sz, &code);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &code);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_325_operator_new
 
@@ -590,7 +590,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -600,7 +600,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_EditorKitBase(void* apThis, un
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_EditorKitBase
@@ -622,7 +622,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -632,7 +632,7 @@ void* Scaleform_GFx_Text_CompositionString_scalar_deleting_dtor(void* apThis, un
 {
 	Scaleform_GFx_Text_CompositionString_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_scalar_deleting_dtor
@@ -669,7 +669,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -679,7 +679,7 @@ void* Scaleform_GFx_Text_EditorKit_scalar_deleting_dtor(void* apThis, unsigned i
 {
 	Scaleform_GFx_Text_EditorKit_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_scalar_deleting_dtor
@@ -2487,7 +2487,7 @@ class CompositionString
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual unsigned __int64 V2();
+	virtual unsigned __int64 GetLength();
 };
 
 unsigned char Scaleform_GFx_Text_EditorKit_HasCompositionString(EditorKit* apThis)
@@ -2495,7 +2495,7 @@ unsigned char Scaleform_GFx_Text_EditorKit_HasCompositionString(EditorKit* apThi
 	CompositionString* p282 = apThis->p28;
 	if (p282)
 	{
-	unsigned __int64 r0 = p282->V2();
+	unsigned __int64 r0 = p282->GetLength();
 	unsigned __int64 v1 = r0;
 	if (v1)
 	{
@@ -4824,7 +4824,7 @@ struct StateObject
 {
     virtual void unk00();
     virtual void unk08();
-    virtual bool unk10();
+    virtual bool IsReadOnly();
 
     uint8_t unk08_pad[0x68];
     uint64_t unk70;
@@ -4834,7 +4834,7 @@ struct StateObject
 
 void Scaleform_GFx_Text_EditorKit_ResetBlink(StateObject* self, uint8_t allowFlag, uint8_t enableFlag)
 {
-    bool ready = self->unk10();
+    bool ready = self->IsReadOnly();
     if (!ready && allowFlag != 0)
     {
         self->flags |= 0x8;
@@ -5108,7 +5108,7 @@ struct EditorKit
 {
     virtual void v0();
     virtual void v1();
-    virtual bool Query();
+    virtual bool IsReadOnly();
     char pad[0x70 - 8];
     int64_t field70;
     char pad2[0xa0 - 0x78];
@@ -5133,7 +5133,7 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_SetCursorPosition(u
 {
     EditorKit* t = target;
     offset = pos;
-    if (!t->Query())
+    if (!t->IsReadOnly())
         t->flags |= 8;
     else
         t->flags &= 0xfff7;
@@ -5377,31 +5377,31 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t HasCompositionString() = 0;
 };
 class DispatchInterface_21 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetPosition() = 0;
 };
 class DispatchInterface_30 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetLength() = 0;
 };
 
 uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphPos(uint64_t self, uint64_t textPos)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->HasCompositionString();
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x28);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_21*>(value3)->Invoke();
+        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_21*>(value3)->GetPosition();
         if (!(textPos < callResult2)) {
             const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x28);
             const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
-            const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(value6)->Invoke();
+            const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(value6)->GetLength();
             return (callResult3 + textPos);
         }
         return textPos;

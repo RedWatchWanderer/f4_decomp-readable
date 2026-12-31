@@ -1290,13 +1290,13 @@ struct hkMemoryAllocator {
     virtual void unk00();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* allocate(uint32_t* size);
+    virtual void* bufAlloc(uint32_t* size);
 };
 
 void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
     uint32_t bytes = *reqNumInOut << 3;
-    void* result = allocator->allocate(&bytes);
+    void* result = allocator->bufAlloc(&bytes);
     *reqNumInOut = (int)bytes / 8;
     return result;
 }
@@ -2560,7 +2560,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 
@@ -2596,7 +2596,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 		pData[i].~T();
 	m_size = 0;
 	if (m_capacityAndFlags >= 0)
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
 }
@@ -2613,7 +2613,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -2625,7 +2625,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
@@ -2679,7 +2679,7 @@ public:
     virtual void vtable08() = 0;
     virtual void vtable10() = 0;
     virtual void vtable18() = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
 };
 
 template <typename T>
@@ -2706,7 +2706,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 
     if (m_capacityAndFlags >= 0)
     {
-        alloc.blockFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
     }
 
     m_data = 0;

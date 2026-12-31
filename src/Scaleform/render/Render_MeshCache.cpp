@@ -448,7 +448,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Realloc();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -478,7 +478,7 @@ void Scaleform_HashSet_dtor_MeshCacheItem(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -501,7 +501,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Realloc();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -531,7 +531,7 @@ void Scaleform_HashSetBase_dtor_MeshCacheItem(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -554,7 +554,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Func11();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -584,7 +584,7 @@ void Scaleform_HashSetLH_dtor_MeshCacheItem(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -1581,7 +1581,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Realloc();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1611,7 +1611,7 @@ void Scaleform_HashSetBase_Clear_MeshCacheItem(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -1634,7 +1634,7 @@ public:
     virtual void Slot09();
     virtual void Slot10();
     virtual void Realloc();
-    virtual void Deallocate(void* memory);  // src: reasoned
+    virtual void Free(void* memory);  // src: reasoned
 };
 
 extern MemoryManager* Scaleform_Memory_pGlobalHeap;
@@ -1802,7 +1802,7 @@ void Group::Release(Member* pskipMesh, bool freeMemory)
                             Group** local = groups.storage.local;
                             local[0] = heap[0];
                             local[1] = heap[1];
-                            Scaleform_Memory_pGlobalHeap->Deallocate(heap);
+                            Scaleform_Memory_pGlobalHeap->Free(heap);
                         }
                         break;
                     }
@@ -1830,7 +1830,7 @@ void Group::Release(Member* pskipMesh, bool freeMemory)
         if (group->data)
             Scaleform_Render_Fence_Release(group->data);
         group->data = 0;
-        Scaleform_Memory_pGlobalHeap->Deallocate(group);
+        Scaleform_Memory_pGlobalHeap->Free(group);
     }
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_Destroy
@@ -1933,7 +1933,7 @@ public:
     virtual void Unk009();
     virtual void Unk00A();
     virtual void Unk00B();
-    virtual void Unk00C();    virtual void Handle(void* value); // 0x68
+    virtual void Unk00C();    virtual void PostUpdateMesh(void* value); // 0x68
 };
 
 struct Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Source
@@ -1954,7 +1954,7 @@ struct Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Owner
 
 void Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Owner::Scaleform_Render_ComplexMeshVertexOutput_EndOutput()
 {
-    target->Handle(source->value);
+    target->PostUpdateMesh(source->value);
 }
 
 // @f4 0x14243d110  Scaleform/render/Render_MeshCache.cpp:470
@@ -1973,7 +1973,7 @@ public:
     virtual void Unk009();
     virtual void Unk00A();
     virtual void Unk00B();
-    virtual void Unk00C();    virtual void Handle(void* value); // 0x68
+    virtual void Unk00C();    virtual void PostUpdateMesh(void* value); // 0x68
 };
 
 // Reasoned: while flag 1 (0x38) is set, hands the value at 0x50 to the target at 0x08.
@@ -1992,7 +1992,7 @@ struct Scaleform_Render_MeshVertexOutput_EndOutput_Owner
 void Scaleform_Render_MeshVertexOutput_EndOutput_Owner::Scaleform_Render_MeshVertexOutput_EndOutput()
 {
     if (flags & 1)
-        target->Handle(value);
+        target->PostUpdateMesh(value);
 }
 
 // @f4 0x14243d130  Scaleform/render/Render_MeshCache.cpp:287
@@ -2156,7 +2156,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual size_t Process(QueueNode* node, void* context, void* extra);   // slot 8
+    virtual size_t Evict(QueueNode* node, void* context, void* extra);   // slot 8
 };
 
 struct Drainer
@@ -2169,7 +2169,7 @@ struct Drainer
 bool Drainer::Drain(QueueNode* queue, void* context, size_t limit)
 {
     while (queue->next != queue) {
-        if (handler->Process(queue->next, context, 0) >= limit)
+        if (handler->Evict(queue->next, context, 0) >= limit)
             return true;
     }
     return false;

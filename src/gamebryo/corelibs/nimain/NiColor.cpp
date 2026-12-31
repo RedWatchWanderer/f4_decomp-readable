@@ -102,7 +102,7 @@ struct Stream_141ba9aa0 {
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual int64_t Write(const void* data, uint64_t size);
+    virtual int64_t DoRead(const void* data, uint64_t size);
     int64_t position;
 };
 
@@ -114,7 +114,7 @@ struct Writer_141ba9aa0 {
 void NiColor_LoadBinary_uint(Writer_141ba9aa0* stream, const void* pkValues, uint32_t uiNumValues)
 {
     Stream_141ba9aa0* s = stream->stream;
-    s->position += s->Write(pkValues, (uint64_t)(uiNumValues * 3) << 2);
+    s->position += s->DoRead(pkValues, (uint64_t)(uiNumValues * 3) << 2);
 }
 
 // @f4 0x141ba9ad0  gamebryo/corelibs/nimain/NiColor.cpp:154
@@ -264,7 +264,7 @@ struct SubObject
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual uint64_t unknown028(uint64_t context, uint64_t byteCount);
+    virtual uint64_t DoRead(uint64_t context, uint64_t byteCount);
 
     uint64_t totalSize;
 };
@@ -278,7 +278,7 @@ struct Object
 void NiColorA_LoadBinary_uint(Object* stream, uint64_t pkValues, uint32_t uiNumValues)
 {
     SubObject* child = stream->unknown398;
-    child->totalSize += child->unknown028(pkValues, (uint64_t)(uiNumValues * 4) * 4);
+    child->totalSize += child->DoRead(pkValues, (uint64_t)(uiNumValues * 4) * 4);
 }
 
 // @f4 0x141ba9d60  gamebryo/corelibs/nimain/NiColor.cpp:185

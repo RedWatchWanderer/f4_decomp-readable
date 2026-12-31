@@ -1012,7 +1012,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -1027,7 +1027,7 @@ void Array::hkArrayBase_hkbFootIkDriver_InternalLegData_clearAndDeallocate(hkMem
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(InternalLegData));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(InternalLegData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1043,7 +1043,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -1057,7 +1057,7 @@ void Array::hkArrayBase_hkQuaternionf_clearAndDeallocate(hkMemoryAllocator& allo
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkQuaternionf));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(hkQuaternionf));
     data = 0;
     capacity = 0x80000000;
 }

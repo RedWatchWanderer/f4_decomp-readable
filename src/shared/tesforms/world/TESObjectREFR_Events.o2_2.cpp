@@ -2026,7 +2026,7 @@ namespace ns_TESSleepStartEvent_ctor {
 class NiRefObject {
 public:
     virtual void FUN_slot0();
-    virtual void FUN_Destroy();
+    virtual void DeleteThis();
     volatile long ref;
 };
 
@@ -2053,7 +2053,7 @@ TESSleepStartEvent* TESSleepStartEvent_ctor(TESSleepStartEvent* self, float afSt
     TESObjectREFR* r = *ahBed;
     if (r) {
         NiRefObject* s = &r->sub;
-        if (((_InterlockedExchangeAdd(&s->ref, -1) - 1) & 0x3ff) == 0) s->FUN_Destroy();
+        if (((_InterlockedExchangeAdd(&s->ref, -1) - 1) & 0x3ff) == 0) s->DeleteThis();
     }
     return self;
 }
@@ -8859,7 +8859,7 @@ class NiRefObject
 {
 public:
     virtual void Slot00();
-    virtual void Destroy();
+    virtual void DeleteThis();
 
     long m_uiRefCount;  // 0x08
 };
@@ -8878,7 +8878,7 @@ inline void ReleaseObject(TESObjectREFR* object)
     {
         NiRefObject* refCount = &object->refCount;
         if (((_InterlockedExchangeAdd(&refCount->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-            refCount->Destroy();
+            refCount->DeleteThis();
     }
 }
 
@@ -8906,7 +8906,7 @@ void HolotapeChatterEvent::HolotapeChatterEvent_dtor()
 namespace ns_HolotapePlayEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -8924,7 +8924,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -8938,7 +8938,7 @@ void HolotapePlayEvent_dtor(HolotapePlayEvent* p) {
 namespace ns_TESActivateEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -8956,7 +8956,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -8972,7 +8972,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;     // 0x08
 };
 
@@ -8997,14 +8997,14 @@ void TESActiveEffectApplyRemoveEvent::TESActiveEffectApplyRemoveEvent_dtor()
     {
         NiRefObject* c = &s->counted;
         if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
-            c->Destroy();
+            c->DeleteThis();
     }
     TESObjectREFR* f = hCaster;
     if (f)
     {
         NiRefObject* c = &f->counted;
         if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
-            c->Destroy();
+            c->DeleteThis();
     }
 }
 }   // namespace ns_TESActiveEffectApplyRemoveEvent_dtor
@@ -9013,7 +9013,7 @@ void TESActiveEffectApplyRemoveEvent::TESActiveEffectApplyRemoveEvent_dtor()
 namespace ns_TESCombatEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -9031,7 +9031,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -9045,7 +9045,7 @@ void TESCombatEvent_dtor(TESCombatEvent* p) {
 namespace ns_TESCommandModeCompleteCommandEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -9063,7 +9063,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -9077,7 +9077,7 @@ void TESCommandModeCompleteCommandEvent_dtor(TESCommandModeCompleteCommandEvent*
 namespace ns_TESCommandModeGiveCommandEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -9095,7 +9095,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -9194,7 +9194,7 @@ void TESDeferredKillEvent_dtor(TESDeferredKillEvent* references)
 namespace ns_TESExitFurnitureEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -9212,7 +9212,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -9226,7 +9226,7 @@ void TESExitFurnitureEvent_dtor(TESExitFurnitureEvent* p) {
 namespace ns_TESFurnitureEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -9244,7 +9244,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -9304,7 +9304,7 @@ void TESHitEvent_dtor(TESHitEvent* self)
 namespace ns_TESMagicEffectApplyEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -9322,7 +9322,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -9336,7 +9336,7 @@ void TESMagicEffectApplyEvent_dtor(TESMagicEffectApplyEvent* p) {
 namespace ns_TESMagicWardHitEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -9354,7 +9354,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -9368,7 +9368,7 @@ void TESMagicWardHitEvent_dtor(TESMagicWardHitEvent* p) {
 namespace ns_TESOpenCloseEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -9386,7 +9386,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -9400,7 +9400,7 @@ void TESOpenCloseEvent_dtor(TESOpenCloseEvent* p) {
 namespace ns_TESPerkEntryRunEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -9418,7 +9418,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -9511,7 +9511,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteReference();
+    virtual void DeleteThis();
 
     volatile long packedCount;
 };
@@ -9538,7 +9538,7 @@ struct ReferencePtr
             NiRefObject& handle = object->handle;
             const long count = _InterlockedExchangeAdd(&handle.packedCount, -1) - 1;
             if ((count & 0x3ff) == 0)
-                handle.DeleteReference();
+                handle.DeleteThis();
         }
     }
 };
@@ -9611,7 +9611,7 @@ void TESTriggerEvent_dtor(TESTriggerEvent* pair)
 namespace ns_TESTriggerLeaveEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -9629,7 +9629,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }

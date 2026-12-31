@@ -443,7 +443,7 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* apFile) {
 struct RefCountedObject
 {
     virtual void unk00();
-    virtual void unk01();
+    virtual void DeleteThis();
 
     long refCount;
 };
@@ -455,7 +455,7 @@ void TESLevCharacter_Clone3D(void* unusedRdx, void* unusedRcx, RefCountedObject*
     {
         *arsp3d = 0;
         if (_InterlockedDecrement(&object->refCount) == 0)
-            object->unk01();
+            object->DeleteThis();
     }
 }
 
@@ -893,7 +893,7 @@ namespace ns_init_TESLevCharacter_iLevCharLevelDifferenceMax {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -908,7 +908,7 @@ int RegisterILevCharLevelDifferenceMax() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESLevCharacter_iLevCharLevelDifferenceMax);
+    SettingT_GameSettingCollection_pCollection->Add(TESLevCharacter_iLevCharLevelDifferenceMax);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESLevCharacter_iLevCharLevelDifferenceMax);
 }

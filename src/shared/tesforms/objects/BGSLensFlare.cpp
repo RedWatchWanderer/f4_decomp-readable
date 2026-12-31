@@ -705,7 +705,7 @@ OBJECT_TYPE GetBGSLensFlareFactoryObjectType(const IFormFactory*)
 class Inner {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -719,7 +719,7 @@ struct Object {
 void Object::NiPointer_BSLensFlareSpriteRenderData_Release(Inner* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 

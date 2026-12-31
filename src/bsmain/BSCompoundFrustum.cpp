@@ -603,8 +603,8 @@ public:
 	virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
 	virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
 	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-	virtual bool TestA(TreeOperand* op);  // slot 0x160
-	virtual bool TestB(TreeOperand* op);  // slot 0x168
+	virtual bool WithinFrustum(TreeOperand* op);  // slot 0x160
+	virtual bool CompletelyWithinFrustum(TreeOperand* op);  // slot 0x168
 };
 
 struct ConditionTree
@@ -634,13 +634,13 @@ bool ConditionTree::WalkToLeaf(TreeContext* context)
 			case 7:
 				{
 					TreeOperand* operand = &operands[nodes[index + 1].type];
-					result = context->TestA(operand);
+					result = context->WithinFrustum(operand);
 				}
 				break;
 			case 8:
 				{
 					TreeOperand* operand = &operands[nodes[index + 1].type];
-					result = !context->TestB(operand);
+					result = !context->CompletelyWithinFrustum(operand);
 				}
 				break;
 			default:
@@ -925,7 +925,7 @@ public:
     virtual void SetGroup();
     virtual void IsNiControllerManager();
 
-    virtual bool IsReady(); // slot 40
+    virtual bool GetIsPlane(); // slot 40
 
     uint8_t  unk008[0x48];
     int32_t  state;   // 0x50: 1 accepted, 2 rejected
@@ -954,7 +954,7 @@ struct Manager
 // its state set to accepted (1) or rejected (2).
 void Manager::BSCompoundFrustum_AddOcclusionShapeIfVisible(Object* apShape, BSCompoundFrustum* apCompoundFrustum)
 {
-    if (apShape->IsReady())
+    if (apShape->GetIsPlane())
     {
         if (apShape->state == 1 && (!apCompoundFrustum || apCompoundFrustum->BSCompoundFrustum_ProcessPlane(apShape)))
         {

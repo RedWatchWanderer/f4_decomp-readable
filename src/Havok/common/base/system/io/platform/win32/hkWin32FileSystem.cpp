@@ -536,7 +536,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, unsigned);
+    virtual void bufFree(void*, unsigned);
 };
 struct Array
 {
@@ -550,7 +550,7 @@ void Array::hkArrayBase_wchar_t_clearAndDeallocate(hkMemoryAllocator* alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc->ReturnMemory(data, (capacity & 0x3fffffff) * 2);
+        alloc->bufFree(data, (capacity & 0x3fffffff) * 2);
     data = 0;
     capacity = 0x80000000;
 }

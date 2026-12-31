@@ -455,7 +455,7 @@ public:
     VF1(1060) VF1(1061) VF1(1062) VF1(1063) VF1(1064) VF1(1065) VF1(1066) VF1(1067) VF1(1068) VF1(1069) VF1(1070) VF1(1071)
     VF1(1072) VF1(1073) VF1(1074) VF1(1075) VF1(1076) VF1(1077) VF1(1078) VF1(1079) VF1(1080) VF1(1081) VF1(1082) VF1(1083)
     VF1(1084) VF1(1085) VF1(1086) VF1(1087) VF1(1088)
-    virtual bool vf2d0();
+    virtual bool DoesFloat();
     VF1(2000) VF1(2001) VF1(2002) VF1(2003) VF1(2004) VF1(2005) VF1(2006) VF1(2007) VF1(2008) VF1(2009) VF1(2010) VF1(2011)
     VF1(2012) VF1(2013) VF1(2014) VF1(2015) VF1(2016) VF1(2017) VF1(2018) VF1(2019) VF1(2020) VF1(2021) VF1(2022) VF1(2023)
     VF1(2024) VF1(2025) VF1(2026) VF1(2027) VF1(2028) VF1(2029) VF1(2030) VF1(2031) VF1(2032) VF1(2033) VF1(2034) VF1(2035)
@@ -470,7 +470,7 @@ public:
     VF1(2132) VF1(2133) VF1(2134) VF1(2135) VF1(2136) VF1(2137) VF1(2138) VF1(2139) VF1(2140) VF1(2141) VF1(2142) VF1(2143)
     VF1(2144) VF1(2145) VF1(2146) VF1(2147) VF1(2148) VF1(2149) VF1(2150) VF1(2151) VF1(2152) VF1(2153) VF1(2154) VF1(2155)
     VF1(2156) VF1(2157)
-    virtual void vf7c8();
+    virtual void InitiateGetUpPackage();
     char pad30[0x130 - 0x30];
     unsigned flags130;
     char pad134[0x300 - 0x134];
@@ -562,14 +562,14 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
         }
         if (!bAtDestination && (bNewPackage || (bPathComplete && !bPathFailed))) {
             if (pActor->IsInSittingSleepingState(false)) {
-                pActor->vf7c8();
+                pActor->InitiateGetUpPackage();
                 return;
             }
             if (!pActor->IsImmobile()) {
                 ScopedMemoryTag tag;
                 spRequest = new PathingRequest;
                 pActor->BuildRequest(spRequest, pDestination->GetLocationCoord(), pDestination->GetParentCell(), pDestination->GetWorldSpace(), fRadius, 0, false);
-                if (pActor->vf2d0() && pDestination->IsAirborne())
+                if (pActor->DoesFloat() && pDestination->IsAirborne())
                     spRequest.ptr->flags83 |= 0x10;
                 PathingRequest *r = spRequest.ptr; bool soft = GetUseSoftRadius(); r->flags83 &= 0xfc; r->flags83 |= soft ? 1 : 2;
                 if (!pActor->SetPathfindingGoal(spRequest))
@@ -580,7 +580,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
         SmartPtr spcurrentFurniture(AIProcess_GetCurrentFurnitureHandle(process, &hFurn));
         if (!bAtDestination && !bPathFailed) {
             if (pActor->IsInSittingSleepingState(false)) {
-                pActor->vf7c8();
+                pActor->InitiateGetUpPackage();
                 return;
             }
             SmartPtr spdestRef(pDestination->GetAsRef().Raw());
@@ -608,7 +608,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
                     spRequest = new PathingRequest;
                     pActor->BuildRequest(spRequest, pDestination->GetLocationCoord(), pDestination->GetParentCell(), pDestination->GetWorldSpace(), fRadius, 0, false);
                     process->SetLastSeenLocation(loc);
-                    if (pActor->vf2d0() && pDestination->IsAirborne())
+                    if (pActor->DoesFloat() && pDestination->IsAirborne())
                         spRequest.ptr->flags83 |= 0x10;
                     PathingRequest *r = spRequest.ptr; bool soft = GetUseSoftRadius(); r->flags83 &= 0xfc; r->flags83 |= soft ? 1 : 2;
                     pActor->SetPathfindingGoal(spRequest);
@@ -780,12 +780,12 @@ public:
     virtual void UnknownVirtual18();
     virtual float GetRefDistanceSqFrom(TESObjectREFR*) const;
     virtual bool IsRefAt(TESObjectREFR*) const;
-    virtual float UnknownVirtual30() const;
-    virtual const NiPoint3& UnknownVirtual38() const;
-    virtual TESObjectCELL* UnknownVirtual40() const;
+    virtual float GetOrientation() const;
+    virtual const NiPoint3& GetLocationCoord() const;
+    virtual TESObjectCELL* GetParentCell() const;
     virtual TESWorldSpace* GetWorldSpace() const;
     virtual float GetOuterBoundRadius() const;
-    virtual float UnknownVirtual58() const;
+    virtual float GetRadius() const;
     virtual bool IsMobile() const;
     virtual bool GetPathingShouldOrientAtEnd() const;
 };
@@ -958,7 +958,7 @@ void BGSProcedureTravelExecState::ProcessLow(BGSProcessContext& arContext, bool 
         return;
     }
 
-    float fRadius = pDestination->UnknownVirtual58();
+    float fRadius = pDestination->GetRadius();
     bool bNotPathing = !Actor_IsPathing(pActor);
     if (BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse))
         return;
@@ -969,7 +969,7 @@ void BGSProcedureTravelExecState::ProcessLow(BGSProcessContext& arContext, bool 
         {
             AutoMemContext kContext(static_cast<MEM_CONTEXT>(0x4a), false, 0, 0);
             spRequest = new PathingRequest;
-            pActor->BuildRequest(spRequest, pDestination->UnknownVirtual38(), pDestination->UnknownVirtual40(),
+            pActor->BuildRequest(spRequest, pDestination->GetLocationCoord(), pDestination->GetParentCell(),
                 pDestination->GetWorldSpace(), fRadius, 0, false);
             PathingRequest* pRequest = spRequest.pPtr;
             bool bSoftRadius = GetUseSoftRadius();
@@ -981,7 +981,7 @@ void BGSProcedureTravelExecState::ProcessLow(BGSProcessContext& arContext, bool 
     else
     {
         if (pDestination->GetPathingShouldOrientAtEnd() && !bIgnoreHeading)
-            pActor->SetHeading(pDestination->UnknownVirtual30());
+            pActor->SetHeading(pDestination->GetOrientation());
         arContext.SetNodeSucceeded();
     }
 }

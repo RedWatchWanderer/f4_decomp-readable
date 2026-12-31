@@ -200,12 +200,12 @@ void NiLightRadiusController_dtor(NiLightRadiusController* apThis)
 namespace ns_NiLightRadiusController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; TypeInfo* parent; };
 extern TypeInfo NiLight_ms_RTTI;
-struct NiObjectNET { virtual void slot0(); virtual void DeleteThis(); virtual TypeInfo* getType(); };
+struct NiObjectNET { virtual void slot0(); virtual void DeleteThis(); virtual TypeInfo* GetRTTI(); };
 struct NiLightRadiusController { bool NiLightRadiusController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
 bool NiLightRadiusController::NiLightRadiusController_InterpTargetIsCorrectType(NiObjectNET* apTarget) const {
  if(apTarget) {
-  TypeInfo* type=apTarget->getType();
+  TypeInfo* type=apTarget->GetRTTI();
   if(type) { do { if(type==&NiLight_ms_RTTI) return true; type=type->parent; } while(type); }
  }
  return false;

@@ -8377,7 +8377,7 @@ class Stream
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06();
-    virtual ErrorCode DoRead(void* apBuffer, uint64_t auiBytes, uint64_t auiOffset, uint64_t& auiRead) const;
+    virtual ErrorCode DoReadAt(void* apBuffer, uint64_t auiBytes, uint64_t auiOffset, uint64_t& auiRead) const;
 
     char pad8[4];
     uint32_t uiFlags;
@@ -8411,7 +8411,7 @@ ErrorCode DataReader::DataLoader::FillIOBuffer(StreamSmartPtr& arspStream)
     if (pStream->uiFlags & 1)
         eResult = RC_INVALID;
     else
-        eResult = pStream->DoRead(pBuffer, 0x100000, uiOffset, end);
+        eResult = pStream->DoReadAt(pBuffer, 0x100000, uiOffset, end);
     uiOffset += end;
     uiBufferSize = end;
     uiBufferPos = 0;

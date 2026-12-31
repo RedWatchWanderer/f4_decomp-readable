@@ -24,7 +24,7 @@ public:
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
     virtual void Unk04(); virtual void Unk05(); virtual void Unk06(); virtual void Unk07();
     virtual void Unk08();
-    virtual void Register(void* object); // 0x48
+    virtual void ChangeObject(void* object); // 0x48
 
     void  NiStream_LoadCString(void* id);  // reads a link id
     void* BSStream_GetObjectReference(void* id);  // resolves a link id
@@ -46,7 +46,7 @@ void BSReference_LoadBinary_Node::BSReference_LoadBinary(BSReference_LoadBinary_
     stream->NiStream_LoadCString(&link);
     void* object = stream->BSStream_GetObjectReference(link);
     if (object)
-        stream->Register(object);
+        stream->ChangeObject(object);
 }
 
 // @f4 0x141cfb720  bsmain/BSReference.cpp:95

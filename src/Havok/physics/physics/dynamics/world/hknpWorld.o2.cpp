@@ -202,7 +202,7 @@ public:
     virtual void Fn0();
     virtual void Fn1();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union {
         volatile long m_refCountWord;
@@ -232,7 +232,7 @@ void RefCountedHandle::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCou
             newValue = (oldValue & 0xFFFF0000) | ((oldValue - 1) & 0xFFFF);
         } while (_InterlockedCompareExchange(&old->m_refCountWord, newValue, oldValue) != oldValue);
         if ((uint16_t)newValue == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     m_ptr = e;
 }
@@ -247,7 +247,7 @@ public:
     virtual ~hknpMaterialLibrary();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -273,7 +273,7 @@ void hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount(hknpMaterialLibrar
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -287,7 +287,7 @@ public:
     virtual ~hknpMotionPropertiesLibrary();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -313,7 +313,7 @@ void hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount(hknpMotion
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }

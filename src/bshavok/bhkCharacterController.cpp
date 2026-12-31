@@ -502,7 +502,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t DamageImpactData_operator_assign(uint64_t arg1, uint64_t arSource)
@@ -519,7 +519,7 @@ uint64_t DamageImpactData_operator_assign(uint64_t arg1, uint64_t arSource)
                 const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
                 if (!(atomicValue521 != 0)) {
                     const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value211);
-                    reinterpret_cast<NiRefObject*>(value211)->Invoke();
+                    reinterpret_cast<NiRefObject*>(value211)->DeleteThis();
                 }
             }
         }
@@ -2056,7 +2056,7 @@ public:
     virtual void Unknown38();
     virtual void Unknown40();
     virtual void Unknown48();
-    virtual bool IsOwned();            // 0x50
+    virtual bool IsReleasableImpl();            // 0x50
 };
 
 struct bhkCharacterController
@@ -2070,7 +2070,7 @@ struct bhkCharacterController
 // Replaces the controller, deleting the old one when it is owned and not the replacement.
 void bhkCharacterController::bhkCharacterController_SetOrientationController(bhkICharOrientationController* arNewController)
 {
-    if (controller && controller->IsOwned() && controller != arNewController)
+    if (controller && controller->IsReleasableImpl() && controller != arNewController)
         delete controller;
     controller = arNewController;
 }
@@ -2237,12 +2237,12 @@ class bhkICharOrientationController
 
 public:
 	virtual void V0();
-	virtual void V1(bhkCharacterController*, float);
+	virtual void SetSizeImpl(bhkCharacterController*, float);
 };
 
 void bhkCharacterController::SetSize(float afNewSize)
 {
-	pOrientationCtrl->V1(this, afNewSize);
+	pOrientationCtrl->SetSizeImpl(this, afNewSize);
 }
 }   // namespace ns_bhkCharacterController_SetSize
 
@@ -2255,7 +2255,7 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual int32_t GetKind();
+    virtual int32_t getType();
 
     uint8_t unk08[0xc];
     float m_convexRadius;
@@ -2274,7 +2274,7 @@ struct bhkCharacterController
 float bhkCharacterController::bhkCharacterController_GetRadius()
 {
     float frad = fRadius;
-    if (target && target->GetKind() == 3)
+    if (target && target->getType() == 3)
     {
         frad = target->m_convexRadius;
     }
@@ -2754,7 +2754,7 @@ struct bhkICharOrientationController {
     virtual void Unused6();
     virtual void Unused7();
     virtual void Unused8();
-    virtual void Reset();
+    virtual void ResetSupportImpl();
 };
 
 // Clears bit 2 of the flags at +0x300 and the vector at +0x1E0, then resets the listener at +0x268.
@@ -2762,7 +2762,7 @@ void bhkCharacterController_Reset(char* object)
 {
     *reinterpret_cast<uint32_t*>(object + 0x300) &= ~4u;
     *reinterpret_cast<__m128*>(object + 0x1E0) = _mm_setzero_ps();
-    (*reinterpret_cast<bhkICharOrientationController**>(object + 0x268))->Reset();
+    (*reinterpret_cast<bhkICharOrientationController**>(object + 0x268))->ResetSupportImpl();
 }
 }   // namespace ns_bhkCharacterController_Reset
 
@@ -6709,7 +6709,7 @@ struct hkRefPtr_hknpCapsuleShape_dtor_Object {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
     volatile long bits;
 };
 
@@ -6725,7 +6725,7 @@ void hkRefPtr_hknpCapsuleShape_dtor(hkRefPtr_hknpCapsuleShape_dtor_Object** poin
             newBits = (oldBits & 0xffff0000) | ((oldBits - 1) & 0xffff);
         } while (_InterlockedCompareExchange(&object->bits, newBits, oldBits) != oldBits);
         if ((uint16_t)newBits == 0) {
-            object->Destroy();
+            object->deleteThisReferencedObject();
         }
     }
     *pointer = 0;
@@ -7325,7 +7325,7 @@ struct hkReferencedObject {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     uint16_t refCount;
     uint16_t flags;
@@ -7367,7 +7367,7 @@ void hkRefPtr_hknpShape_operator_assign_bhkCharacterController(RefPtr* self, Ref
     hkReferencedObject* old = self->object;
     if (old && old->flags) {
         if (DecRef(old) == 0) {
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
         }
     }
     self->object = rp->object;
@@ -7390,7 +7390,7 @@ class NiRefObject
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void DeleteThis();
 	volatile long u8;
 };
 
@@ -7407,7 +7407,7 @@ unsigned int BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject(void*
 	{
 	if (!_InterlockedDecrement(&p302->u8))
 	{
-	p302->V1();
+	p302->DeleteThis();
 	}
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -7473,7 +7473,7 @@ public:
     virtual void V01();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual unsigned int GetShapeType() const;
+    virtual unsigned int getType() const;
 
     unsigned __int64 m_pad08;
     unsigned __int64 m_pad10;
@@ -7518,8 +7518,8 @@ BSVisit::BSVisitControl FindCharacterWorldObjFunctor::operator()(bhkNPCollisionO
         return BSVisit::BSVC_Continue;
     }
 
-    if (ptestShape->GetShapeType() == 3 ||
-        (ptestShape->GetShapeType() == 11 && ptestShape->pChild && ptestShape->pChild->GetShapeType() == 3))
+    if (ptestShape->getType() == 3 ||
+        (ptestShape->getType() == 11 && ptestShape->pChild && ptestShape->pChild->getType() == 3))
     {
         if (spFoundObject.pObject)
             bFoundMultiple = true;
@@ -7567,7 +7567,7 @@ extern "C" char MemoryManager_Instance_cbuffer[];
 // src: reasoned name
 struct NiRefObject {
     virtual void Destroy(uint32_t flags);  // slot 0
-    virtual void Release();                // slot 1
+    virtual void DeleteThis();                // slot 1
     volatile long refCount;                // +0x08
 };
 
@@ -7585,7 +7585,7 @@ void* DeleteOwned(Owned* self, uint32_t flags)
     NiRefObject* payload = self->payload;
     if (payload != NULL) {
         if (_InterlockedDecrement(&payload->refCount) == 0)
-            payload->Release();
+            payload->DeleteThis();
     }
     if ((flags & 1) != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -9686,7 +9686,7 @@ public:
     virtual ~bhkCharacterState();
     virtual void Unk_08();
     virtual void Unk_10();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -9712,7 +9712,7 @@ void hkRefPtr_bhkCharacterState_setAndDontIncrementRefCount(bhkCharacterState** 
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }

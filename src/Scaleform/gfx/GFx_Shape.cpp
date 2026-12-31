@@ -94,7 +94,7 @@ public:
     virtual void Realloc();
     virtual void Free();
     virtual void V13();
-    virtual void* Alloc(const void* p, unsigned __int64 size, const int* pAlignment);
+    virtual void* AllocAutoHeap(const void* p, unsigned __int64 size, const int* pAlignment);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -143,7 +143,7 @@ unsigned char* PathAllocator::AllocMemoryBlock(unsigned long sizeForCurrentPage,
         if (sizeInNewPage > pageSize)
             pageSize = sizeInNewPage;
 
-        pPage = (Page*)Scaleform_Memory_pGlobalHeap->Alloc(this, (unsigned __int64)pageSize + sizeof(Page), 0);
+        pPage = (Page*)Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, (unsigned __int64)pageSize + sizeof(Page), 0);
 
         if (!pPage)
             return 0;

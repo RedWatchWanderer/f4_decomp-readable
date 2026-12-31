@@ -478,7 +478,7 @@ public:
     virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
     virtual void s20(); virtual void s21(); virtual void s22();
-    virtual const unsigned long long& GetFactoryKey() const;   // 0xb8
+    virtual const unsigned long long& QType() const;   // 0xb8
 };
 
 class IAIWorldLocationCreator
@@ -519,7 +519,7 @@ class IAIWorldLocationHandle
 {
 public:
     virtual void h0();
-    virtual IAIWorldLocation* GetLocation(AILocationContext& context);   // 0x08 of vtable
+    virtual IAIWorldLocation* AllocateLocation(AILocationContext& context);   // 0x08 of vtable
 };
 
 
@@ -551,7 +551,7 @@ IPackageDataAIWorldLocationHandle* BGSProcedureBase::AllocateLocation(BGSProcess
     const IAIWorldLocation* old = arpLocation;
     if (old)
     {
-        IAIWorldLocationCreator* creator = (IAIWorldLocationCreator*)BSTFactoryManager_GetFactory_IAIWorldLocation(&BSTSingletonImplicit_QInstance_IAIWorldLocation(), old->GetFactoryKey());
+        IAIWorldLocationCreator* creator = (IAIWorldLocationCreator*)BSTFactoryManager_GetFactory_IAIWorldLocation(&BSTSingletonImplicit_QInstance_IAIWorldLocation(), old->QType());
         if (creator)
             creator->Destroy(const_cast<IAIWorldLocation*>(old));
     }
@@ -569,7 +569,7 @@ IPackageDataAIWorldLocationHandle* BGSProcedureBase::AllocateLocation(BGSProcess
         BGSProcessParams& p = arContext.rParams;
         void* a = p.rProcessingActor; void* b = p.pDataList; void* c = p.pQuest;
         AILocationContext locContext = { a, b, c };
-        arpLocation = handle->GetLocation(locContext);
+        arpLocation = handle->AllocateLocation(locContext);
     }
     return handle;
 }

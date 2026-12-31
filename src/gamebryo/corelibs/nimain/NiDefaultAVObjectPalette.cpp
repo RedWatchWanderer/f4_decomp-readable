@@ -139,7 +139,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual NiNode* GetAsNiNode();
+    virtual NiNode* IsNode();
 
     uint64_t unk08;
     NameString* name;
@@ -167,7 +167,7 @@ void RecurseAndRemoveObjectsFromPalette(NiAVObject* apObj3D, NiDefaultAVObjectPa
         if (BSFixedString_QString(reinterpret_cast<NameString*>(&apObj3D->name))) {
             apPalette->VisitName(reinterpret_cast<NameString*>(&apObj3D->name), 0);
         }
-        NiNode* pnode = apObj3D->GetAsNiNode();
+        NiNode* pnode = apObj3D->IsNode();
         if (pnode) {
             for (uint32_t i = 0; i < pnode->children.GetSize(); ++i) {
                 RecurseAndRemoveObjectsFromPalette(pnode->children.GetAt(i), apPalette);

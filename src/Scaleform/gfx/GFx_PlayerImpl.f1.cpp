@@ -1487,7 +1487,7 @@ struct MemoryHeap
     virtual void h9() {}
     virtual void h10() {}
     virtual void h11() {}
-    virtual void free(void* data) {}
+    virtual void Free(void* data) {}
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1600,7 +1600,7 @@ unsigned __int64 Scaleform_GFx_MovieImpl_GetASTimerMs(MovieImpl* movie) // src: 
         unsigned __int64 savedResult = result;
         if ( _InterlockedDecrement(&data->refCount) == 0 )
         {
-            Scaleform_Memory_pGlobalHeap->free(data);
+            Scaleform_Memory_pGlobalHeap->Free(data);
             return savedResult;
         }
         return result;

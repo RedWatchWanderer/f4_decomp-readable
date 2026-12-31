@@ -1083,7 +1083,7 @@ public:
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void Unknown60();
-    virtual void Detach(BSMultiBoundNode* apNode);
+    virtual void DetachChild(BSMultiBoundNode* apNode);
 };
 
 class BSMultiBoundNode : public NiRefObject {
@@ -1177,7 +1177,7 @@ void TESObjectLAND::Detach3D()
         }
         if (pLoadedData->spMultiBound) {
             if (pLoadedData->spMultiBound->pBlock)
-                pLoadedData->spMultiBound->pBlock->Detach(pLoadedData->spMultiBound);
+                pLoadedData->spMultiBound->pBlock->DetachChild(pLoadedData->spMultiBound);
             pLoadedData->spMultiBound = 0;
         }
     }

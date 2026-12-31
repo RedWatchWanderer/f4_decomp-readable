@@ -58,14 +58,14 @@ void* BSTSingletonImplicit_NullMovementState_QInstance();
 struct MovementControllerAI {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void* Find(const void* const* id);
+    virtual void* GetInterface(const void* const* id);
 };
 
 // src: RTTI (slot 5 of the vtables of MovementControllerNPC and MovementControllerAI); the function's name is not known.
 // Returns the controller's own interface for MovementManager_CurrentMovementStateInterfaceName, or BSTSingletonImplicit_NullMovementState_QInstance's answer when it has none.
 void* MovementControllerAI_QCurrentState(MovementControllerAI* object)
 {
-    void* pmovementState = object->Find(&MovementManager_CurrentMovementStateInterfaceName);
+    void* pmovementState = object->GetInterface(&MovementManager_CurrentMovementStateInterfaceName);
     if (pmovementState) {
         return pmovementState;
     }
@@ -699,13 +699,13 @@ namespace ns_FindArbiterByNameFunctor {
 struct MovementArbiter {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void** GetKey();
+    virtual void** GetArbiterType();
 };
 
 // Answers whether the object exists and the key its third virtual function reports equals the key given.
 bool FindArbiterByNameFunctor(MovementArbiter* apArbiter, void* const* arName)
 {
-    if (apArbiter && *apArbiter->GetKey() == *arName) {
+    if (apArbiter && *apArbiter->GetArbiterType() == *arName) {
         return true;
     }
     return false;
@@ -722,12 +722,12 @@ struct ObjectKey
 struct MovementArbiter
 {
     virtual ~MovementArbiter();
-    virtual const ObjectKey& GetKey() const;
+    virtual const ObjectKey& GetPipelineStage() const;
 };
 
 bool FindArbiterByStageFunctor(const MovementArbiter* apArbiter, const ObjectKey& arStage)
 {
-    return apArbiter && apArbiter->GetKey().value == arStage.value;
+    return apArbiter && apArbiter->GetPipelineStage().value == arStage.value;
 }
 }   // namespace ns_FindArbiterByStageFunctor
 
@@ -738,13 +738,13 @@ class MovementAgent
 {
 public:
     virtual void         Unk00();
-    virtual const void** GetKey(); // slot 1
+    virtual const void** GetAgentType(); // slot 1
 };
 
 // Whether the object exists and its key equals the given key.
 bool FindAgentByNameFunctor(MovementAgent* apAgent, const void* const* arName)
 {
-    if (apAgent && *apAgent->GetKey() == *arName)
+    if (apAgent && *apAgent->GetAgentType() == *arName)
         return true;
     return false;
 }
@@ -2820,14 +2820,14 @@ struct MovementArbiter {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Visit(void* value);
+    virtual void RegisterWithController(void* value);
 };
 
 // Lets the visitor it is given visit the pointer the object holds in its first field (the visitor's fifth virtual
 // function); returns 1.
 uint32_t RegisterWithController_MovementArbiter_operator_call(void** object, MovementArbiter* apItem)
 {
-    apItem->Visit(*object);
+    apItem->RegisterWithController(*object);
     return BSContainer::Continue;
 }
 }   // namespace ns_RegisterWithController_MovementArbiter_operator_call
@@ -2850,13 +2850,13 @@ struct MovementArbiter {
     virtual void Unused12();
     virtual void Unused13();
     virtual void Unused14();
-    virtual void Visit(void* object);
+    virtual void AddAgent(void* object);
 };
 
 // Lets the visitor it is given visit the object (the visitor's sixteenth virtual function); returns 1.
 uint32_t AddAgentToArbiters_AddAgentToArbiter_operator_call(void* object, MovementArbiter* apArbiter)
 {
-    apArbiter->Visit(object);
+    apArbiter->AddAgent(object);
     return BSContainer::Continue;
 }
 }   // namespace ns_AddAgentToArbiters_AddAgentToArbiter_operator_call
@@ -2973,18 +2973,18 @@ class MovementArbiter
 {
 public:
     virtual void v0();
-    virtual void* GetKey();
+    virtual void* GetPipelineStage();
     virtual void GetArbiterType(); virtual void GetArbiterSaveType(); virtual void RegisterWithController(); virtual void GetDebugRenderingInterface(); virtual void Activate(); virtual void Init();
     virtual void UpdateSmallDelta(); virtual void UpdateLargeDelta(); virtual void Kill(); virtual void Deactivate(); virtual void UnregisterWithController(); virtual void SaveGame();
     virtual void LoadGame(); virtual void AddAgent();
-    virtual void Visit(void* context);
+    virtual void RemoveAgent(void* context);
 };
 
 class MovementAgent
 {
 public:
     virtual void v0(); virtual void GetAgentType(); virtual void GetAgentSaveType();
-    virtual void* Find(void* key);
+    virtual void* GetPipelineStageInterface(void* key);
 };
 
 struct Context
@@ -2995,8 +2995,8 @@ struct Context
 uint64_t MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter_operator_call(Context* context, MovementArbiter* apArbiter)
 {
     MovementAgent* lookup = context->lookup;
-    if (lookup->Find(apArbiter->GetKey()))
-        apArbiter->Visit(context);
+    if (lookup->GetPipelineStageInterface(apArbiter->GetPipelineStage()))
+        apArbiter->RemoveAgent(context);
     return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter_operator_call

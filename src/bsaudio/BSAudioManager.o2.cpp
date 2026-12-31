@@ -1967,7 +1967,7 @@ void* BSGameSound::GetBeamEnd() {
 struct Source {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v3(); virtual void v4(); virtual void v5();
-    virtual uint16_t Get(uint32_t id);
+    virtual uint16_t GetCategoryAttenuation(uint32_t id);
 };
 struct Interp {
     char pad0[8];
@@ -1981,9 +1981,9 @@ struct Interp {
 
 int64_t Interp::CategoryChangeCrossfade_GetCurrentAttenuation() {
     float b = 0.0f;
-    float a = from ? (float)from->Get(6) : 0.0f;
+    float a = from ? (float)from->GetCategoryAttenuation(6) : 0.0f;
     if (to)
-        b = (float)to->Get(6);
+        b = (float)to->GetCategoryAttenuation(6);
     return (int64_t)(elapsed / duration * (b - a) + a);
 }
 
@@ -2728,14 +2728,14 @@ struct vc0 {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void s6();
+    virtual void DoGetUseSoSDelay();
 };
 
 
 void BSISoundOutputModel_GetUseSoSDelay(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s6();
+    ((vc0*)((__int64)(self)))->DoGetUseSoSDelay();
     return;
 }
 
@@ -7645,7 +7645,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_6e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 uint64_t NiObjectGarbage_Add(uint64_t);
 class DispatchInterface_44 {
@@ -7688,7 +7688,7 @@ uint64_t BSSoundMessage_SetSPData(uint64_t self, uint64_t arspIn)
                 return value751;
             } else {
                 const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value711);
-                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->Invoke();
+                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->DeleteThis();
                 return callResult1101;
             }
         }
@@ -7983,7 +7983,7 @@ void BSTBTreePolicy_ShiftRight_BSGameSound(Entry** entries, uint32_t first, uint
 struct Unk_Inner
 {
 	virtual void Unk00();
-	virtual unsigned int Unk08();
+	virtual unsigned int GetStorageSize();
 	int unk08;
 	unsigned int flags;
 };
@@ -8003,7 +8003,7 @@ bool ShouldCache(Unk_Obj* apToCache, unsigned int auiMaxSize)
 {
 	if (apToCache) {
 		Unk_Inner* inner = apToCache->unk68;
-		if (!inner || !(inner->flags & 0x3000000) || inner->Unk08() <= auiMaxSize) {
+		if (!inner || !(inner->flags & 0x3000000) || inner->GetStorageSize() <= auiMaxSize) {
 			if (!(apToCache->flags94 & 0x80) && apToCache->unkBE <= 0x80)
 				return true;
 		}

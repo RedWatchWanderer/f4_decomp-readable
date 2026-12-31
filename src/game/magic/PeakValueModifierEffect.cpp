@@ -139,7 +139,7 @@ public:
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* GetActiveEffects();
+    virtual ActiveEffectList* GetActiveEffectList();
 };
 
 class ActiveEffect
@@ -171,7 +171,7 @@ void PeakValueModifierEffect::ClearTargetImpl()
 {
     if (pTarget)
     {
-        ActiveEffectList* pList = pTarget->GetActiveEffects();
+        ActiveEffectList* pList = pTarget->GetActiveEffectList();
         if (pList)
         {
             ++pList->cIterating;

@@ -661,7 +661,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -687,7 +687,7 @@ void Scaleform_StringLH_HashNode_dtor_LoaderImpl(Owner* owner)
 
     Block* block = (Block*)(owner->tagged & ~(uint64_t)3);
     if (_InterlockedDecrement(&block->refCount) == 0)
-        Scaleform_Memory_pGlobalHeap->unk60(block);
+        Scaleform_Memory_pGlobalHeap->Free(block);
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_dtor_LoaderImpl
 
@@ -852,7 +852,7 @@ struct Heap {
     virtual void v09() = 0;
     virtual void v10() = 0;
     virtual void v11() = 0;
-    virtual void ReleaseInstance(void* object) = 0;
+    virtual void Free(void* object) = 0;
 };
 
 extern Heap* Scaleform_Memory_pGlobalHeap;
@@ -887,15 +887,15 @@ struct MovieHeaderData {
 MovieHeaderData::~MovieHeaderData() {
     void* plain = mExporterInfo.mThird;
     if (plain)
-        Scaleform_Memory_pGlobalHeap->ReleaseInstance(plain);
+        Scaleform_Memory_pGlobalHeap->Free(plain);
 
     RefObject* second = reinterpret_cast<RefObject*>(mExporterInfo.mSecond & ~static_cast<uintptr_t>(3));
     if (_InterlockedDecrement(&second->RefCount) == 0)
-        Scaleform_Memory_pGlobalHeap->ReleaseInstance(second);
+        Scaleform_Memory_pGlobalHeap->Free(second);
 
     RefObject* first = reinterpret_cast<RefObject*>(mExporterInfo.mFirst & ~static_cast<uintptr_t>(3));
     if (_InterlockedDecrement(&first->RefCount) == 0)
-        Scaleform_Memory_pGlobalHeap->ReleaseInstance(first);
+        Scaleform_Memory_pGlobalHeap->Free(first);
 }
 
 }  // namespace GFx
@@ -1135,7 +1135,7 @@ void* Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl(Object* apArg1
 struct RefTarget {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void Release();
 };
 
 struct RefHolder {
@@ -1146,7 +1146,7 @@ RefHolder* Scaleform_Ptr_Scaleform_Render_ImageSource_operator_assign(RefHolder*
 {
     RefTarget* current = holder->target;
     if (current)
-        current->unk10();
+        current->Release();
     holder->target = value;
     return holder;
 }
@@ -1597,7 +1597,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1608,7 +1608,7 @@ void* Scaleform_GFx_MovieImageLoadTask_scalar_deleting_dtor(void* apArg1, int ap
     Scaleform_GFx_MovieImageLoadTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1638,7 +1638,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1651,7 +1651,7 @@ void* Scaleform_GFx_Task_scalar_deleting_dtor(Task* apArg1, int apArg2)
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2081,7 +2081,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -2102,7 +2102,7 @@ void Scaleform_ArrayBase_Clear_ulong_AllocatorGH(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -2935,14 +2935,14 @@ void LogBase<LogState>::LogError(const char* pfmt, ...) const
 struct Formatter
 {
     virtual void unk00();
-    virtual void format(void* out, const char* format, void* args);
+    virtual void LogMessageVarg(void* out, const char* format, void* args);
 };
 
 void Scaleform_Log_LogMessage(Formatter* self, const char* format, ...)
 {
     void* args = &format + 1;
     uint32_t flags = 0x1000;
-    self->format(&flags, format, args);
+    self->LogMessageVarg(&flags, format, args);
 }
 
 // @f4 0x14212e7a0  Scaleform/gfx/GFx_Log.h:252

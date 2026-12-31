@@ -91,7 +91,7 @@ public:
     virtual void v11();
     virtual void v12();
     virtual void v13();
-    virtual void* GetWriter();
+    virtual void* GetWritableStringTable();
 };
 
 void BSScript_Internal_WritableStringTable_AddToStringTable(void* writer, void* data);
@@ -165,7 +165,7 @@ void Node::BSScript_Array_PreSave(SaveVisitor* visitor) {
         item = header.BSScript_TypeInfo_GetStructTypeInfo();
     }
     if (item) {
-        BSScript_Internal_WritableStringTable_AddToStringTable(visitor->GetWriter(), item->data);
+        BSScript_Internal_WritableStringTable_AddToStringTable(visitor->GetWritableStringTable(), item->data);
     }
     for (Child& child : *this) {
         child.BSScript_Variable_PreSave(visitor);
@@ -537,7 +537,7 @@ public:
     virtual void GetSaveHandleForStruct();
     virtual void SetSaveHandleForStruct();
     virtual void GetStructBySaveHandle();
-    virtual const char* GetText(void* argument);  // vtable slot 0x78
+    virtual const char* GetSaveHandleForArray(void* argument);  // vtable slot 0x78
 
     uint8_t m_pad08[8];
 };
@@ -572,7 +572,7 @@ BSFixedString& FormatElementError(MessageOwner* self, BSFixedString* arsError)
     char serrorText[0x400];
 
     BSsprintf_char_uint64(serrorText, 0x400, str_Failed_to_read_element_data_for_element, *self->m_index,
-                  self->m_source->GetText(*self->m_argument));
+                  self->m_source->GetSaveHandleForArray(*self->m_argument));
 
     return *arsError = serrorText;
 }

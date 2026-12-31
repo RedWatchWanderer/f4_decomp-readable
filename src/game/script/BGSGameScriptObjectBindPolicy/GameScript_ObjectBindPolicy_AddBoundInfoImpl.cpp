@@ -42,7 +42,7 @@ namespace BSScript
         virtual bool ShouldAttemptToCleanHandle(unsigned __int64 auiCObjHandle) const = 0;   // slot 5
         virtual unsigned __int64 EmptyHandle() const = 0;   // slot 6: 0xffff00000000, the handle of form id 0
         virtual unsigned __int64 GetHandleForObject(unsigned int auiTypeID, const void* apObject) const = 0;   // slot 7
-        virtual bool IsReferenceHandle(unsigned __int64 auiCObjHandle) const = 0;   // slot 8: HandleIsType(0x40, the TESObjectREFR type)
+        virtual bool HasParent(unsigned __int64 auiCObjHandle) const = 0;   // slot 8: HandleIsType(0x40, the TESObjectREFR type)
     };
 
     // The base of every bind policy (bsscript, abstract): the private virtuals the game's policy implements, three of
@@ -246,7 +246,7 @@ struct ScopedMemoryContext
 void GameScript::ObjectBindPolicy::AddBoundInfoImpl(unsigned __int64 auiCObjHandle)
 {
     BSScript::IObjectHandlePolicy& handlePolicy = pVM->GetObjectHandlePolicy();
-    if (auiCObjHandle == handlePolicy.EmptyHandle() || handlePolicy.IsReferenceHandle(auiCObjHandle))
+    if (auiCObjHandle == handlePolicy.EmptyHandle() || handlePolicy.HasParent(auiCObjHandle))
     {
         BSAutoLock<BSSpinLock> lock(kQueueLock);
         if (!bInitialLoadDone && !kInitiallyLoadedObjects.BSTSetBase_GetIsElement_uint64(auiCObjHandle))

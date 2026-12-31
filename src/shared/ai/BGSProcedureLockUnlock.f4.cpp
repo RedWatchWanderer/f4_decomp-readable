@@ -40,8 +40,8 @@ public:
     virtual void GetRefDistanceSqFrom();
     virtual void IsRefAt();
     virtual void GetOrientation();
-    virtual const NiPoint3& GetLocation() const;
-    virtual TESObjectCELL* GetCell() const;
+    virtual const NiPoint3& GetLocationCoord() const;
+    virtual TESObjectCELL* GetParentCell() const;
 };
 
 class IPackageData
@@ -189,7 +189,7 @@ void BGSProcedureLockUnlockExecState::Process(BGSProcessContext& arContext)
 {
     if (!bDone)
     {
-        TESObjectCELL* pcell = pLocation->GetCell();
+        TESObjectCELL* pcell = pLocation->GetParentCell();
         if (!pcell || !pcell->IsInterior())
         {
             bDone = true;
@@ -201,7 +201,7 @@ void BGSProcedureLockUnlockExecState::Process(BGSProcessContext& arContext)
             Actor* ractor = arContext.rParams.pActor;
             int iCount = arContext.rParams.iCount;
             AIProcess* pProcess = ractor->currentProcess;
-            const NiPoint3& rLocation = pLocation->GetLocation();
+            const NiPoint3& rLocation = pLocation->GetLocationCoord();
             Actor* pActorToWarn = 0;
             if (bLock)
             {

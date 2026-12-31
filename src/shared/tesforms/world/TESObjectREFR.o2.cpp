@@ -1641,7 +1641,7 @@ struct ChainNode
 	virtual void Unk24();
 	virtual void Unk25();
 	virtual void Unk26();
-	virtual void* Query();
+	virtual void* IsNiControllerManager();
 
 	unsigned long long m_word08;
 	unsigned short m_flag0 : 1;
@@ -1674,7 +1674,7 @@ bool CheckTimeControllers(ChainNode* a_node, bool a_walk)
 	{
 		if (a_walk)
 		{
-			if (a_node->PassesThrough() || a_node->Query())
+			if (a_node->PassesThrough() || a_node->IsNiControllerManager())
 				return CheckTimeControllers(a_node->m_parent, a_walk);
 		}
 		return true;
@@ -1735,7 +1735,7 @@ struct NiTimeController
     virtual void Stop();
     virtual void Update();
     virtual void SetTarget();
-    virtual bool IsRelevant() const; // +0x160
+    virtual bool IsTransformController() const; // +0x160
 
     uint8_t unk08[0x38];
     NiTimeController* next; // +0x40
@@ -1769,7 +1769,7 @@ uint32_t CheckAnimatedFunctor::TESObjectREFR_lambda_d871e172_operator_call(NiAVO
     {
         for (NiTimeController* pcont = ap3D->controllers; pcont && !*found; pcont = pcont->next)
         {
-            *found = pcont->IsRelevant() || pcont->GetRTTI() == &NiMultiTargetTransformController_ms_RTTI;
+            *found = pcont->IsTransformController() || pcont->GetRTTI() == &NiMultiTargetTransformController_ms_RTTI;
         }
     }
     return *found ? 1u : 0u;
@@ -2245,7 +2245,7 @@ void ShadowSceneNode_RemoveLight_NiLight(void* owner, void* value);
 struct NiAVObject {
     virtual void slot00() = 0;
     virtual void DeleteThis() = 0;
-    virtual ListNode* getFirstNode() = 0;   // vtable +0x10
+    virtual ListNode* GetRTTI() = 0;   // vtable +0x10
     virtual void slot18() = 0;
     virtual void slot20() = 0;
     virtual void IsSwitchNode() = 0;
@@ -2263,7 +2263,7 @@ struct NiAVObject {
     virtual void IsParticlesGeom() = 0;
     virtual void IsParticleSystem() = 0;
     virtual void IsLinesGeom() = 0;
-    virtual void* getValue() = 0;           // vtable +0xa0
+    virtual void* IsLight() = 0;           // vtable +0xa0
 };
 
 extern "C" int TESObjectREFR_lambda_6436565b_helper_func_cdecl(NiAVObject* apObj)
@@ -2271,14 +2271,14 @@ extern "C" int TESObjectREFR_lambda_6436565b_helper_func_cdecl(NiAVObject* apObj
     if (!apObj)
         return BSVisit::Continue;
 
-    ListNode* node = apObj->getFirstNode();
+    ListNode* node = apObj->GetRTTI();
     while (node) {
         if (node == (ListNode*)&BSValueNode_ms_RTTI)
             return BSVisit::SkipChildren;
         node = node->next;
     }
 
-    void* value = apObj->getValue();
+    void* value = apObj->IsLight();
     if (value)
         ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, value);
     return BSVisit::Continue;
@@ -2293,7 +2293,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsNode() = 0;
 };
 uint64_t TaskQueueInterface_QueueNodeDetach(uint64_t, uint64_t);
 uint64_t Actor_GetBodyPartData(uint64_t);
@@ -2304,7 +2304,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint32_t TESObjectREFR_lambda_a0a352cc_operator_call(uint64_t self, uint64_t apChild)
 {
-    const uint64_t callResult1 = reinterpret_cast<NiObject*>(apChild)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<NiObject*>(apChild)->IsNode();
     if (!(callResult1 == 0)) {
         const uint64_t value3 = FixedStrings_strLimbNodeName;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apChild + 0x10);
@@ -2411,7 +2411,7 @@ struct NiObject
     virtual void DeleteThis();
     virtual void GetType();
     virtual void AsObject();
-    virtual SceneNode* AsNode();
+    virtual SceneNode* IsNode();
 };
 
 struct SceneNode
@@ -2435,7 +2435,7 @@ bool DoAttachedModsHavePhysicsRec(NiObject* arObj, bool aUnderModChild)
         return true;
 
     bool found = false;
-    SceneNode* pnode = arObj->AsNode();
+    SceneNode* pnode = arObj->IsNode();
     if (pnode)
     {
         unsigned visitResult = 1;
@@ -2699,7 +2699,7 @@ public:
     virtual void A17();
     virtual void A18();
     virtual void A19();
-    virtual NiAVObject* GetInner();    // 0xa0
+    virtual NiAVObject* IsLight();    // 0xa0
 };
 
 struct Manager;
@@ -2714,7 +2714,7 @@ struct Handler {
 int Handler::TESObjectREFR_lambda_5c5ea8f4_operator_call(NiObject* apObj)
 {
     if (apObj) {
-        NiAVObject* inner = apObj->GetInner();
+        NiAVObject* inner = apObj->IsLight();
         if (inner) {
             inner->Apply(0);
             ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, inner, true);
@@ -2936,7 +2936,7 @@ public:
     virtual void Unk029();
     virtual void Unk02A();
     virtual void Unk02B();
-    virtual void Unk02C();    virtual void SetState(bool value); // 0x168
+    virtual void Unk02C();    virtual void SetAppCulled(bool value); // 0x168
 };
 
 // Reasoned: clears the object's state (virtual 0x168, false); returns 0 (the owner is not used).
@@ -2947,7 +2947,7 @@ struct TESObjectREFR_lambda_5ec7cd0a_operator_call_Owner
 
 uint32_t TESObjectREFR_lambda_5ec7cd0a_operator_call_Owner::TESObjectREFR_lambda_5ec7cd0a_operator_call(TESObjectREFR_lambda_5ec7cd0a_operator_call_Object* object)
 {
-    object->SetState(false);
+    object->SetAppCulled(false);
     return 0;
 }
 
@@ -3076,7 +3076,7 @@ public:
     virtual void Unk029();
     virtual void Unk02A();
     virtual void Unk02B();
-    virtual void Unk02C();    virtual void SetState(bool value); // 0x168
+    virtual void Unk02C();    virtual void SetAppCulled(bool value); // 0x168
 };
 
 // Reasoned: sets the object's state (virtual 0x168, true); returns 0 (the owner is not used).
@@ -3087,7 +3087,7 @@ struct TESObjectREFR_lambda_8968cc37_operator_call_Owner
 
 uint32_t TESObjectREFR_lambda_8968cc37_operator_call_Owner::TESObjectREFR_lambda_8968cc37_operator_call(TESObjectREFR_lambda_8968cc37_operator_call_Object* object)
 {
-    object->SetState(true);
+    object->SetAppCulled(true);
     return 0;
 }
 
@@ -6230,7 +6230,7 @@ struct TESForm {
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
     virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform();
     virtual void GetSoundTagComponent();
-    virtual uint32_t GetFlags();
+    virtual uint32_t GetFilledSlots();
 
     uint8_t pad8[0x12];
     uint8_t cFormType;
@@ -6278,7 +6278,7 @@ uint32_t TESObjectREFR_lambda_6f174649_operator_call(Ctx* ctx, Src* apContObj)
                 TESForm* form = s->form;
                 uint32_t type = form->cFormType;
                 if (type != 0x22 && (uint32_t)(type - 0x2b) > 1) {
-                    *out |= form->GetFlags();
+                    *out |= form->GetFilledSlots();
                 }
             }
         }
@@ -17383,7 +17383,7 @@ struct BGSKeywordForm {
     virtual void* vt4() = 0;
     virtual void* vt5() = 0;
     virtual void* vt6() = 0;
-    virtual void* tail() = 0;   // vtable + 0x38
+    virtual void* GetDefaultKeyword() = 0;   // vtable + 0x38
 
     void* reserved;             // 0x8
     void** pKeywordsA;                // 0x10
@@ -17400,7 +17400,7 @@ void BGSKeywordForm::ForEachKeyword(void** arFunc)
         if (slot)
             AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*arFunc, &slot);
     }
-    void* tail = this->tail();
+    void* tail = this->GetDefaultKeyword();
     if (tail) {
         slot = tail;
         AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*arFunc, &slot);
@@ -19076,7 +19076,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -19163,7 +19163,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_5c5ea8f4(NiAVObject* apAVObject, 
             leaf->SetAppCulled(0);
             ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, leaf, true);
         }
-        if (Node* node = apAVObject->unk20()) {
+        if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -19187,7 +19187,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -19243,7 +19243,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_5ec7cd0a(NiAVObject* apAVObject, 
     int result = 0;
     if (apAVObject) {
         apAVObject->SetAppCulled(0);
-        Node* pnode = apAVObject->unk20();
+        Node* pnode = apAVObject->IsNode();
         if (pnode) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
@@ -19296,11 +19296,11 @@ struct Node
 	virtual void DeleteThis();
 	virtual void GetRTTI();
 	virtual void v03();
-	virtual Node* GetOwner();   // slot 4 (+0x20)
+	virtual Node* IsNode();   // slot 4 (+0x20)
 	virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips();
 	virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry();
 	virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
-	virtual void* GetKey();               // slot 20 (+0xa0)
+	virtual void* IsLight();               // slot 20 (+0xa0)
 	char pad[0x128 - 8];
 	Node** children;            // +0x128
 	char pad2[0x132 - 0x130];
@@ -19314,10 +19314,10 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6ff0289a(Node* apAVObject, void* 
 {
 	int result = 0;
 	if (apAVObject) {
-		void* key = apAVObject->GetKey();
+		void* key = apAVObject->IsLight();
 		if (key)
 			ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, key);
-		Node* owner = apAVObject->GetOwner();
+		Node* owner = apAVObject->IsNode();
 		if (owner) {
 			uint32_t icount = owner->childCount;
 			uint32_t i = 0;
@@ -19472,7 +19472,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual void* v4();
+    virtual void* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -19503,7 +19503,7 @@ int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48(void*** visi
         if (result == 2) {
             result = 0;
         } else {
-            void* inner = this->v4();
+            void* inner = this->IsNode();
             if (inner) {
                 uint32_t icount = *(uint16_t*)((uint8_t*)inner + 0x132);
                 if (icount != 0) {
@@ -19652,7 +19652,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual void* v4();
+    virtual void* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -19683,7 +19683,7 @@ int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_f3a0daef(void*** visi
         if (result == 2) {
             result = 0;
         } else {
-            void* inner = this->v4();
+            void* inner = this->IsNode();
             if (inner) {
                 uint32_t icount = *(uint16_t*)((uint8_t*)inner + 0x132);
                 if (icount != 0) {
@@ -19990,7 +19990,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
 
     uint8_t pad08[0x100 - 0x08];
     CollisionObject* m_spCollisionObject;
@@ -20023,7 +20023,7 @@ BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_65fa405f(NiAVObject*
         CollisionObject* pcolObj = apAVObject->m_spCollisionObject;
         if (pcolObj)
             result = visitor(pcolObj);
-        Node* node = apAVObject->unk20();
+        Node* node = apAVObject->IsNode();
         if (node) {
             uint32_t icount = node->size;
             for (uint32_t i = 0; i < icount; ++i) {
@@ -20049,7 +20049,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -20104,7 +20104,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_caabe569(NiAVObject* apAVObject
                 result = 0;
             }
         }
-        if (Node* node = apAVObject->unk20()) {
+        if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -20368,7 +20368,7 @@ public:
     virtual void CollisionReserved21();
     virtual void CollisionReserved22();
     virtual void CollisionReserved23();
-    virtual bhkNPCollisionObject* AsbhkNPCollisionObject();
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
 };
 
 class NiAVObject
@@ -20421,7 +20421,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_cdd2bb87(Ni
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
-        if (pcolObj && pcolObj->AsbhkNPCollisionObject())
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
         {
             econtrol = visitor(pcolObj);
         }
@@ -20581,7 +20581,7 @@ struct NiAVObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual Node* CastToNode();
+    virtual Node* IsNode();
 };
 
 // The node's child array (an object array at +0x120 of the node).
@@ -20609,7 +20609,7 @@ int BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(NiAVObject* ap3D, CullAddo
     int result = 0;
     if (ap3D)
     {
-        Node* pnode = ap3D->CastToNode();
+        Node* pnode = ap3D->IsNode();
         if (pnode)
         {
             result = visitor->CullAddonsFunctor_operator_call(pnode);

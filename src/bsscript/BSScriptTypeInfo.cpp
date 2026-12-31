@@ -204,7 +204,7 @@ class IComplexType
 {
 public:
     virtual ~IComplexType();
-    virtual uint32_t GetType() const;
+    virtual uint32_t GetRawType() const;
 };
 
 class StructTypeInfo;
@@ -239,7 +239,7 @@ StructTypeInfo* TypeInfo::GetStructTypeInfo() const
             if (IsArrayRawTypeRange() || (value & 1))
                 value &= ~static_cast<uint64_t>(1);
             IComplexType* type = reinterpret_cast<IComplexType*>(value);
-            if (type && type->GetType() == 7)
+            if (type && type->GetRawType() == 7)
                 return reinterpret_cast<StructTypeInfo*>(type);
         }
     }
@@ -251,7 +251,7 @@ StructTypeInfo* TypeInfo::GetStructTypeInfo() const
 struct Castable
 {
     virtual void unk00();
-    virtual uint32_t unk08();
+    virtual uint32_t GetRawType();
 };
 
 struct TaggedValue
@@ -275,7 +275,7 @@ Castable* BSScript_TypeInfo_GetArrayObjectTypeInfo(TaggedValue* obj)
 
             if (ptr != 0)
             {
-                if (((Castable*)ptr)->unk08() == 1)
+                if (((Castable*)ptr)->GetRawType() == 1)
                     return (Castable*)ptr;
             }
         }
@@ -368,13 +368,13 @@ namespace ns_BSScript_ObjectTypeInfo_AsThisType {
 class IComplexType {
 public:
     virtual void Unk00();
-    virtual int32_t GetType();  // slot 1
+    virtual int32_t GetRawType();  // slot 1
 };
 
 // The value when it has type 1, otherwise null.
 IComplexType* BSScript_ObjectTypeInfo_AsThisType(IComplexType* apComplexType)
 {
-    if (apComplexType && apComplexType->GetType() == 1) {
+    if (apComplexType && apComplexType->GetRawType() == 1) {
         return apComplexType;
     }
     return 0;
@@ -386,13 +386,13 @@ namespace ns_BSScript_StructTypeInfo_AsThisType {
 class IComplexType {
 public:
     virtual void Unk00();
-    virtual int32_t GetType();  // slot 1
+    virtual int32_t GetRawType();  // slot 1
 };
 
 // The value when it has type 7, otherwise null.
 IComplexType* BSScript_StructTypeInfo_AsThisType(IComplexType* apComplexType)
 {
-    if (apComplexType && apComplexType->GetType() == 7) {
+    if (apComplexType && apComplexType->GetRawType() == 7) {
         return apComplexType;
     }
     return 0;

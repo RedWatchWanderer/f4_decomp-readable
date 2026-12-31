@@ -287,7 +287,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkMemorySnapshot_dtor(void* nested);
@@ -315,7 +315,7 @@ void hkTrackerSnapshot_dtor(DualBuffer* object)
     if (count1 >= 0)
     {
         uint32_t bytes1 = static_cast<uint32_t>(count1 & 0x3fffffff) * 32;
-        allocator->unk20(object->data1, bytes1);
+        allocator->bufFree(object->data1, bytes1);
     }
     object->data1 = 0;
     (&object->count1)[0] = static_cast<int32_t>(0x80000000u);
@@ -325,7 +325,7 @@ void hkTrackerSnapshot_dtor(DualBuffer* object)
     if (count2 >= 0)
     {
         uint32_t bytes2 = static_cast<uint32_t>(count2 & 0x3fffffff);
-        allocator->unk20(object->data2, bytes2);
+        allocator->bufFree(object->data2, bytes2);
     }
     object->data2 = 0;
     object->count2 = static_cast<int32_t>(0x80000000u);

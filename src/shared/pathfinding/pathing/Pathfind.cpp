@@ -6820,7 +6820,7 @@ namespace ns_FetchNavmeshPtrIntoScrapMap_operator_call {
 class BSNavmesh {
 public:
     virtual void Dummy0();
-    virtual uint32_t GetHash();
+    virtual uint32_t QNavmeshID();
 };
 
 struct ScatterTable {
@@ -6847,7 +6847,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh
 uint32_t Owner::FetchNavmeshPtrIntoScrapMap_operator_call(BSNavmesh** key)
 {
     bool slot;
-    uint32_t hash = (*key)->GetHash();
+    uint32_t hash = (*key)->QNavmeshID();
     ScatterTable* t = &inner->table;
     uint32_t result;
     BSCRC32_GenerateCRC_2(&result, hash, 0);

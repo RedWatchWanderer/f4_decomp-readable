@@ -32,7 +32,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_47 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
@@ -55,7 +55,7 @@ uint64_t NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
                 return callResult241;
             } else {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult711 = reinterpret_cast<DispatchInterface_47*>(value291)->Invoke();
+                const uint64_t callResult711 = reinterpret_cast<DispatchInterface_47*>(value291)->DeleteThis();
                 return callResult711;
             }
         }
@@ -138,7 +138,7 @@ public:
     virtual void RegisterSaveObject();
     virtual void ChangeObject();
     virtual void GetLinkIDFromObject();
-    virtual void WriteMeshesData(const void* data);
+    virtual void SaveLinkID(const void* data);
 };
 
 class NiNode;
@@ -152,7 +152,7 @@ extern void NiParticlesData_SaveBinary(NiParticleMeshesData* particles, NiStream
 void NiParticleMeshesData_SaveBinary(NiParticleMeshesData* particles, NiStream& kStream)
 {
     NiParticlesData_SaveBinary(particles, &kStream);
-    kStream.WriteMeshesData(particles->m_spParticleMeshes);
+    kStream.SaveLinkID(particles->m_spParticleMeshes);
 }
 }   // namespace ns_NiParticleMeshesData_SaveBinary
 

@@ -1023,13 +1023,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // BGSStoryTeller_lambda_fbd88443_operator_call: notify the optional object, then report success.
 int BGSStoryTeller_lambda_fbd88443_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -1042,14 +1042,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSStoryTeller_lambda_fbd88443_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -3124,7 +3124,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -3136,7 +3136,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

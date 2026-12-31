@@ -110,7 +110,7 @@ struct ObjectBase
     virtual void unknown008();
     virtual void unknown010();
     virtual void unknown018();
-    virtual bool unknown020(void** value);
+    virtual bool CreateTaskGroupData(void** value);
 };
 
 struct Object : ObjectBase
@@ -123,7 +123,7 @@ bool BSTaskletManager_CreateTaskGroup(Object* object, void** aResult)
     if (object->unknown008 != 0)
     {
         void* pData;
-        bool bResult = object->unknown020(&pData);
+        bool bResult = object->CreateTaskGroupData(&pData);
         *aResult = pData;
         return bResult;
     }
@@ -136,7 +136,7 @@ class DispatchInterface_24 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t Cancel() = 0;
 };
 class DispatchInterface_48 {
 public:
@@ -148,12 +148,12 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DestroyTaskGroupData(uint64_t) = 0;
 };
 class DispatchInterface_3c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t WaitForCompletion(uint32_t) = 0;
 };
 
 void BSTaskletManager_DestroyTaskGroup(uint64_t self, uint64_t aGroup, uint8_t abPoll)
@@ -161,18 +161,18 @@ void BSTaskletManager_DestroyTaskGroup(uint64_t self, uint64_t aGroup, uint8_t a
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(aGroup);
     if (!(value181 == 0)) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(value181);
-        reinterpret_cast<DispatchInterface_24*>(value181)->Invoke();
+        reinterpret_cast<DispatchInterface_24*>(value181)->Cancel();
         const uint64_t value391 = *reinterpret_cast<const uint64_t*>(aGroup);
         if (!(value391 == 0)) {
             const uint8_t value471 = *reinterpret_cast<const uint8_t*>(value391 + 0x8);
             if (!(value471 != 0)) {
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value391);
-                reinterpret_cast<DispatchInterface_3c*>(value391)->Invoke(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abPoll))));
+                reinterpret_cast<DispatchInterface_3c*>(value391)->WaitForCompletion(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abPoll))));
             }
         }
         const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value661 = *reinterpret_cast<const uint64_t*>(aGroup);
-        reinterpret_cast<DispatchInterface_48*>(self)->Invoke(value661);
+        reinterpret_cast<DispatchInterface_48*>(self)->DestroyTaskGroupData(value661);
         *reinterpret_cast<uint64_t*>(aGroup) = 0;
     }
 }

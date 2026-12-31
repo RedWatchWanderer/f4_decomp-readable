@@ -20,7 +20,7 @@
 class Rel {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void DeleteThis();
     long refc;          // +0x08
 };
 
@@ -33,14 +33,14 @@ void BSDFPrePassShader::KillSDM()
     if (o) {
         spBoneTintingMaskTexture = 0;
         if (_InterlockedDecrement(&o->refc) == 0) {
-            o->Slot1();
+            o->DeleteThis();
         }
     }
     Rel* o2 = spBoneTintingScanTexture;
     if (o2) {
         spBoneTintingScanTexture = 0;
         if (_InterlockedDecrement(&o2->refc) == 0) {
-            o2->Slot1();
+            o2->DeleteThis();
         }
     }
 }

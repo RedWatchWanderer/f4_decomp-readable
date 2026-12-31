@@ -260,7 +260,7 @@ public:
     virtual void SetFullLODRef();
     virtual void GetSequencer();
     virtual void QCanUpdateSync();
-    virtual bool CanBePromoted();
+    virtual bool GetAllowPromoteToPersistent();
 
     uint8_t unk08[0x10 - 0x08];
     uint32_t uiFormFlags;  // 10
@@ -353,7 +353,7 @@ bool BGSDynamicPersistenceManager::PromoteReference(TESObjectREFR* apRef, TESFor
 {
     ScopedMemoryContext context(100);
     bool bPromoted = false;
-    if (apRef->CanBePromoted()) {
+    if (apRef->GetAllowPromoteToPersistent()) {
         BSAutoLock<BSSpinLock> kLocker(PromoteLock);
         if (!TESObjectREFR_GetPersistFlagValue(apRef)) {
             apRef->SetRefPersists(true);
@@ -522,7 +522,7 @@ public:
     virtual void SetFullLODRef();
     virtual void GetSequencer();
     virtual void QCanUpdateSync();
-    virtual bool CanBePromoted();
+    virtual bool GetAllowPromoteToPersistent();
     virtual void DoesFloat();
     virtual void CheckForCurrentAliasPackage();
     virtual void GetCurrentScene();
@@ -664,7 +664,7 @@ public:
 bool BGSDynamicPersistenceManager::DemoteReference(TESObjectREFR* apRef, TESForm* apOwner, bool abAllowActors)
 {
     bool bStillPromoted = true;
-    if (apRef && apRef->CanBePromoted()) {
+    if (apRef && apRef->GetAllowPromoteToPersistent()) {
         ScopedMemoryContext context(100);
         BSAutoLock<BSSpinLock> kLocker(PromoteLock);
         Actor* pActor = apRef->ucFormType == kFormType_ACHR ? static_cast<Actor*>(apRef) : nullptr;

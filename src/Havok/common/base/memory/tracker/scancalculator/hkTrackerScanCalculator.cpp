@@ -19,7 +19,7 @@ struct Manager
     virtual void unk20() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
-    virtual void unk38() = 0;
+    virtual void clearTypeDefinitions() = 0;
 };
 
 extern void* hkMemoryTracker_s_singleton;
@@ -32,7 +32,7 @@ uint64_t hkTrackerScanCalculator_createSnapshot(uint64_t self, uint64_t snapshot
     hkTrackerTypeInit_registerTypes((*reinterpret_cast<Manager**>(&hkMemoryTracker_s_singleton)));
     uint64_t result = hkTrackerScanCalculator_createSnapshot_2(self, snapshot, layoutCalc);
     if ((*&hkMemoryTracker_s_singleton) != 0)
-        (*reinterpret_cast<Manager**>(&hkMemoryTracker_s_singleton))->unk38();
+        (*reinterpret_cast<Manager**>(&hkMemoryTracker_s_singleton))->clearTypeDefinitions();
     return result;
 }
 
@@ -264,7 +264,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_void_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -274,7 +274,7 @@ void hkArrayBase_void_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator*
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

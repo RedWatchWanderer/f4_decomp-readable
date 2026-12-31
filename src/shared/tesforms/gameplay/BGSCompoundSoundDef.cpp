@@ -2586,12 +2586,12 @@ extern "C" int BSTSetBase_SetForEachShimFunctor_MaxAudibleDistanceFunctor_operat
 
 // @f4 0x1402cff40  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:100
 namespace ns_AudibilityTestFunctor_operator_call {
-struct BSISoundDescriptor { virtual void Method0(); virtual void DoResolve(); virtual void DoMultiResolve(); virtual bool Test(float); };
+struct BSISoundDescriptor { virtual void Method0(); virtual void DoResolve(); virtual void DoMultiResolve(); virtual bool DoAudibilityTest(float); };
 struct Object { uint64_t a, b, c, d; BSISoundDescriptor handler; };
 struct State { float value; bool result; };
 int AudibilityTestFunctor_operator_call(State* state, Object* apDescriptor)
 {
-    state->result = apDescriptor && apDescriptor->handler.Test(state->value);
+    state->result = apDescriptor && apDescriptor->handler.DoAudibilityTest(state->value);
     return state->result ? 0 : 1;
 }
 }   // namespace ns_AudibilityTestFunctor_operator_call
@@ -3268,14 +3268,14 @@ struct vc0 {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void s9();
+    virtual void DoGetAttenuation();
 };
 
 
 void BSISoundOutputModel_GetAttenuation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s9();
+    ((vc0*)((__int64)(self)))->DoGetAttenuation();
     return;
 }
 

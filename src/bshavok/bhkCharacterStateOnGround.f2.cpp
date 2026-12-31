@@ -316,13 +316,13 @@ public:
 class bhkCharacterController : public bhkNPCollisionObject
 {
 public:
-    virtual float GetCenterHeight() const;                            // 188
+    virtual float GetKeepDistanceImpl() const;                            // 188
     virtual void InitPhysicsSystemImpl();
-    virtual void GetPosition(hkVector4f& arPos, bool abApplyCenterOffset) const;  // 198
+    virtual void GetPositionImpl(hkVector4f& arPos, bool abApplyCenterOffset) const;  // 198
     virtual void SetPositionImpl(); virtual void GetPredictedPositionImpl(); virtual void ClearPreviousStepCachedDataImpl(); virtual void GetTransformImpl(); virtual void SetTransformImpl();
     virtual void GetLinearVelocityImpl(); virtual void SetLinearVelocityImpl(); virtual void CheckPenetrationImpl(); virtual void IntegrateStepImpl(); virtual void FinishMoveImpl();
     virtual void CheckSupportImpl(); virtual void SetWorldImpl();
-    virtual bhkWorld* GetbhkWorld() const;                             // 200
+    virtual bhkWorld* GetWorldImpl() const;                             // 200
 
     void UpdateState();
     __forceinline hkVector4f GetVelocity() const { return OutVelocity; }
@@ -433,7 +433,7 @@ __forceinline hkVector4f CopyVec4(hkVector4f v) { return v; }
 void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw()  // Q14: omits EH frame under /EHsc
 {
     hkVector4f surfaceVelocity = arInput.SurfaceInfo.m_surfaceVelocity;
-    hkVector4f gravity = !arInput.QFlag(1) ? arInput.GetbhkWorld()->GetGravity() : hkVector4f::getZero();
+    hkVector4f gravity = !arInput.QFlag(1) ? arInput.GetWorldImpl()->GetGravity() : hkVector4f::getZero();
 
     if (!arInput.QFlag(8) && !arInput.bFakeSupport &&
         (arInput.GetWantState() == arInput.Context.getState() ||
@@ -441,15 +441,15 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
          arInput.GetWantState() == hknpCharacterState::HK_CHARACTER_JUMPING))
     {
         hkVector4f ccpos;
-        arInput.GetPosition(ccpos, true);
-        ccpos(2) += arInput.GetCenterHeight();
+        arInput.GetPositionImpl(ccpos, true);
+        ccpos(2) += arInput.GetKeepDistanceImpl();
         hkVector4f castEnd = ccpos;
         castEnd(2) -= fUnsupportCastLengthS_uValue_str;
 
         bhkPickData pickData(arInput.GetCollisionFilterInfo());
         pickData.SetStartEnd(ccpos, castEnd);
         if (bUseUnsupportedCastS_uValue_str)
-            arInput.GetbhkWorld()->PickObject(pickData);
+            arInput.GetWorldImpl()->PickObject(pickData);
 
         if (!pickData.HasHit() || (pickData.GetBody()->m_flags & 4))
         {
@@ -469,7 +469,7 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
         {
             const float fCastDepth = fUnsupportCastLengthS_uValue_str;
             float fGravityScale = fUnsupportedGravMultS_uValue_str;
-            const float fHeight = arInput.GetCenterHeight();
+            const float fHeight = arInput.GetKeepDistanceImpl();
             const float fcastLenToHit = pickData.GetHitFraction() * (fHeight + fCastDepth);
             const hkSimdFloat32 gravityZ = gravity.getComponent<2>();
             if (fcastLenToHit >= 0.0f && arInput.StepInfo.m_deltaTime > 0.0f && !gravityZ.equalZero().anyIsSet())
@@ -491,7 +491,7 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
     {
         const hkVector4f fakeSupportStart = arInput.FakeSupportStart;
         hkVector4f curLoc;
-        arInput.GetPosition(curLoc, true);
+        arInput.GetPositionImpl(curLoc, true);
         hkVector4f delta;
         delta.setSub(curLoc, fakeSupportStart);
         if (delta.length<3>().getReal() > fBS2HkScaleSC_bhkCharacterStateOnGround * 64.0f ||

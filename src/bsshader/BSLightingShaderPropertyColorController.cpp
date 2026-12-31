@@ -412,7 +412,7 @@ struct NiObjectNET
 {
     virtual void slot0();
     virtual void DeleteThis();
-    virtual TypeInfo* GetType();
+    virtual TypeInfo* GetRTTI();
 };
 struct BSLightingShaderPropertyColorController
 {
@@ -422,7 +422,7 @@ bool BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorContr
 {
     if (pkTarget)
     {
-        const TypeInfo* type = pkTarget->GetType();
+        const TypeInfo* type = pkTarget->GetRTTI();
         if (type)
         {
             do

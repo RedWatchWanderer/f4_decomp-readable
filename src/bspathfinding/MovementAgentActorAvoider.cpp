@@ -69,7 +69,7 @@ extern const void* IMovementQueryActorAvoidance_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
+    virtual void RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementAgentActorAvoider's vtable); the function's name is not known. Keeps the registry it is given at +0x38 and
@@ -78,7 +78,7 @@ void MovementAgentActorAvoider_RegisterWithController(MovementAgentActorAvoider*
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38) = &arRegisterInterface;
-    arRegisterInterface.Find(&IMovementQueryActorAvoidance_TypeString, bytes + 0x28);
+    arRegisterInterface.RegisterInterface(&IMovementQueryActorAvoidance_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementAgentActorAvoider_RegisterWithController
 
@@ -95,7 +95,7 @@ struct IMovementControllerRegisterInterface
     virtual void unused08();
     virtual void unused10();
     virtual void unused18();
-    virtual void SetName(const char* name);
+    virtual void UnregisterInterface(const char* name);
 };
 
 // Actor avoidance state: a reference to an avoidance object at +0x38.
@@ -112,7 +112,7 @@ struct MovementAgentActorAvoider
 void MovementAgentActorAvoider::Reset()
 {
     if (this->target != NULL) {
-        this->target->SetName(IMovementQueryActorAvoidance_TypeString);
+        this->target->UnregisterInterface(IMovementQueryActorAvoidance_TypeString);
         this->target = NULL;
     }
 }
@@ -124,7 +124,7 @@ class MovementAgentActorAvoider;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual uint32_t GetValue();
+    virtual uint32_t DoGetNumericID();
 };
 
 // src: RTTI (slot 6 of MovementAgentActorAvoider's vtable); the function's name is not known. Caches the value the object at +0x10
@@ -132,7 +132,7 @@ struct IMovementState {
 void MovementAgentActorAvoider_Activate(MovementAgentActorAvoider* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x30) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x30) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->DoGetNumericID();
 }
 }   // namespace ns_MovementAgentActorAvoider_Activate
 
@@ -145,7 +145,7 @@ public:
     virtual void GetMaxSpeed();
     virtual void GetAcceleration();
     virtual void GetDeceleration();
-    virtual void GetAngleAcceleration(uint32_t& handle) const;
+    virtual void DoRead(uint32_t& handle) const;
 };
 
 // MovementAgent base first; the avoided actor's handle is kept at +0x68.
@@ -174,7 +174,7 @@ public:
 void MovementAgentActorAvoider::Init(const IMovementParameters& arInitStream)
 {
     uint32_t handle;
-    arInitStream.GetAngleAcceleration(handle);
+    arInitStream.DoRead(handle);
     actorHandle = handle;
 }
 }   // namespace ns_MovementAgentActorAvoider_Init
@@ -291,13 +291,13 @@ struct Owner {
     virtual void Unused19();
     virtual void Unused20();
     virtual void Unused21();
-    virtual bool IsActive();
+    virtual bool DoGetUseVelocityObstacles();
 };
 
 struct Avoider {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void Update(void* actor);
+    virtual void GetSphereObstacles(void* actor);
 };
 
 // src: RTTI (slot 2 of MovementAgentActorAvoider's vtable); the function's name is not known. While the owner (the
@@ -305,8 +305,8 @@ struct Avoider {
 void MovementAgentActorAvoider_UpdateSmallDelta(char* base, void* unused, char* arRetData)
 {
     Owner* owner = *reinterpret_cast<Owner**>(base - 8);
-    if (owner->IsActive()) {
-        reinterpret_cast<Avoider*>(base + 0x10)->Update(*reinterpret_cast<void**>(arRetData + 0x50));
+    if (owner->DoGetUseVelocityObstacles()) {
+        reinterpret_cast<Avoider*>(base + 0x10)->GetSphereObstacles(*reinterpret_cast<void**>(arRetData + 0x50));
     }
 }
 
@@ -406,7 +406,7 @@ public:
   virtual void SetMovementParametersArbitration();
   virtual void DoNotArbitrateNextFrame();
   virtual void GetArbitrateNextFrame();
-  virtual float GetSpeed() const;
+  virtual float GetTimeSinceLastUnblockedTranslation() const;
 };
 class IMovementControllerRegisterInterface {
 public:
@@ -502,7 +502,7 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
                 static_cast<IMovementPlannerSetArbitration *>(pRegisterInterface->QueryInterface(IMovementPlannerSetArbitration_TypeString));
             if (psetArbitration) {
               float fMinSpeed = fMaxTimeBlockedByActorsSC_uValue_str;
-              if (psetArbitration->GetSpeed() > fMinSpeed)
+              if (psetArbitration->GetTimeSinceLastUnblockedTranslation() > fMinSpeed)
                 arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_FAIL;
             }
           }
@@ -880,7 +880,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 uint64_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(uint64_t, uint32_t);
 uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
@@ -888,7 +888,7 @@ uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
 uint8_t BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(uint64_t self, uint64_t arRetVal)
 {
     uint32_t outputValue1;
-    reinterpret_cast<BSPathingStreamRead*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(self)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value321 = outputValue1;
     BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
     const uint32_t value461 = outputValue1;
@@ -1833,7 +1833,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 uint64_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(uint64_t, uint32_t);
 uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
@@ -1841,7 +1841,7 @@ uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
 uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read(uint64_t arStream, uint64_t arRetVal)
 {
     uint32_t isize;
-    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&isize));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&isize));
     const uint32_t value321 = isize;
     BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
     const uint32_t value461 = isize;
@@ -2239,7 +2239,7 @@ public:
 	virtual void Unk01();
 	virtual void Unk02();
 	virtual void Unk03();
-	virtual void WriteCount(uint32_t a_count);  // slot 4
+	virtual void DoWrite(uint32_t a_count);  // slot 4
 };
 
 struct SavedRecord
@@ -2267,7 +2267,7 @@ struct SavedRecordArray
 bool BSPathingStream_Trait_Write_AvoidActorInfo(SaveStream* a_stream, SavedRecordArray* a_records)
 {
 	uint32_t isize = a_records->size;
-	a_stream->WriteCount(isize);
+	a_stream->DoWrite(isize);
 	for (uint32_t i = 0; i < isize; ++i)
 		a_records->data[i].AvoidActorInfo_Write(a_stream);
 	return true;

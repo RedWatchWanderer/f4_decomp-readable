@@ -270,7 +270,7 @@ struct Node
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
-    virtual Node* getChild();
+    virtual Node* IsFadeNode();
 
     uint8_t unk08Data[0x100];
     uint64_t flags;
@@ -284,11 +284,11 @@ struct Item
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual Node* getLinked();
+    virtual Node* IsNode();
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
-    virtual void* getSource();
+    virtual void* IsGeometry();
 
     uint8_t unk08Data[0xA8];
     uint8_t unkB0[0xC];
@@ -324,20 +324,20 @@ int32_t BSCullingProcess_lambda_e672c220_operator_call(Context* context, Item* a
     if (flags & 1)
         goto done;
 
-    void* source = apAVObject->getSource();
+    void* source = apAVObject->IsGeometry();
     if (source != 0)
     {
         BSCullingGroup_AddP1(context->unk00, apAVObject, apAVObject->unkB0, 0, false, false, *context->unk08);
         goto done;
     }
 
-    Node* pnode = apAVObject->getLinked();
+    Node* pnode = apAVObject->IsNode();
     if (pnode == 0)
         goto done;
 
     if (pnode->TestFlag(14))
     {
-        Node* pfade = pnode->getChild();
+        Node* pfade = pnode->IsFadeNode();
         if (pfade != 0)
         {
             if (context->unk00->unk169 != 0)

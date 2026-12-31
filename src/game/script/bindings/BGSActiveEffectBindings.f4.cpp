@@ -245,14 +245,14 @@ public:
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
 void BSScript_IVirtualMachine_PostErrorToLogger_char_57(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
-    handler->Report(&message, severity, flags);
+    handler->PostCachedErrorToLogger(&message, severity, flags);
 }
 
 // @f4 0x141385c20  bsscript/bsscriptnativefunctionimpl.inl:83

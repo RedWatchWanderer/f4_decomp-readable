@@ -299,7 +299,7 @@ class Provider
 {
 public:
     virtual void* vf00();
-    virtual Node* GetNode();
+    virtual Node* Create();
 };
 
 extern Provider* BGSAIWorldLocationInteriorCell_LocFactory;
@@ -308,7 +308,7 @@ void TESObjectCELL_DetermineCOCPlacement(void* self, NiPoint3* pos, NiPoint3* ro
 
 void* BGSAIWorldLocationInteriorCell_Allocate(TESObjectCELL* apCell)
 {
-    Node* presult = BGSAIWorldLocationInteriorCell_LocFactory->GetNode();
+    Node* presult = BGSAIWorldLocationInteriorCell_LocFactory->Create();
     presult->owner = apCell;
 
     NiPoint3 unusedRotationInfo;

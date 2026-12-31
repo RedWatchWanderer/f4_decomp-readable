@@ -257,7 +257,7 @@ struct RecordGroup {
     virtual void Clear();
     virtual uint32_t GetSize();
     virtual bool IsEmpty();
-    virtual void Accept(RecordVisitor*);
+    virtual void InitComponent(RecordVisitor*);
 };
 
 struct RecordGroups {
@@ -272,7 +272,7 @@ void FormComponentCollection_InitAllComponents(const RecordGroups* collection, R
         do {
             RecordGroup* group = *slot;
             if (group)
-                group->Accept(apOwner);
+                group->InitComponent(apOwner);
             ++slot;
         } while (--remaining);
     }

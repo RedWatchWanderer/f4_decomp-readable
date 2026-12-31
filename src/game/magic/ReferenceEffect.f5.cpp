@@ -251,7 +251,7 @@ public:
     virtual void Unused060();
     virtual void Unused068();
     virtual void Unused070();
-    virtual NiAVObject* GetTarget3D();   // reasoned name: returns the target reference's 3D
+    virtual NiAVObject* GetAttachRoot();   // reasoned name: returns the target reference's 3D
     virtual void Unused080();
     virtual void Unused088();
     virtual void Unused090();
@@ -293,7 +293,7 @@ bool ReferenceEffect::Update(float afTimeDelta)
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
     if (sptarget && !sptarget->IsDisabled() && !sptarget->IsDeleted() &&
-        (sptarget->Get3D() || (pController && (pController->GetTarget3D() || pController->GetAllowNo3D()))))
+        (sptarget->Get3D() || (pController && (pController->GetAttachRoot() || pController->GetAllowNo3D()))))
     {
         bResult = true;
         bFinished = bFinished || (fLifetime >= 0.0f && fLifetime < fAge);

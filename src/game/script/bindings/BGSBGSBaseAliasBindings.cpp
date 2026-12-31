@@ -21,14 +21,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSBGSBaseAliasBindings_lambda_47a56b7f_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -42,14 +42,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSBGSBaseAliasBindings_lambda_47a56b7f_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1127,7 +1127,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -1139,7 +1139,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0xa0, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0xa0, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }

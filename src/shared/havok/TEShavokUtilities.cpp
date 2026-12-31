@@ -2932,7 +2932,7 @@ public:
     virtual void Unk08();
     virtual void Unk10();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
 };
 
 class NiObject {
@@ -2962,7 +2962,7 @@ public:
     virtual void UnkB0();
     virtual void UnkB8();
     virtual void UnkC0();
-    virtual void* UnkC8();
+    virtual void* IsbhkNPCollisionObject();
 };
 
 struct Node {
@@ -2992,7 +2992,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* apAVObject
     if (apAVObject) {
         NiObject* sub = ((Node*)apAVObject)->sub;
         if (sub) {
-            if (sub->UnkC8()) {
+            if (sub->IsbhkNPCollisionObject()) {
                 SubInner* inner = (SubInner*)sub;
                 if (inner->unk10) {
                     SubInner2* inner2 = (SubInner2*)inner->unk10;
@@ -3006,7 +3006,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* apAVObject
             }
         }
 
-        Node* node = apAVObject->AsNode();
+        Node* node = apAVObject->IsNode();
         if (node) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
@@ -3155,7 +3155,7 @@ struct NiCollisionObject {
     virtual void v22();
     virtual void v23();
     virtual void v24();
-    virtual void* Check();
+    virtual void* IsbhkNPCollisionObject();
 
 };
 struct NiAVObject {
@@ -3187,7 +3187,7 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->colObj;
-        if (pcolObj && pcolObj->Check()) {
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject()) {
             res = visitor(pcolObj);
         }
         NiNode* node = apAVObject->IsNode();
@@ -4028,7 +4028,7 @@ struct hknpShape
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual uint32_t Slot20(uint32_t* a, uint32_t b, uint32_t c, void* d);
+    virtual uint32_t getShapeKeys(uint32_t* a, uint32_t b, uint32_t c, void* d);
 };
 
 struct GetShapeKeysConfig
@@ -4057,7 +4057,7 @@ Holder* hknpShapeKeyIterator_64_ctor(Holder* self, hknpShape* shape, const GetSh
     p->c = config->c;
     uint32_t* pid = &self->id;
     *pid = 0xffffffff;
-    self->result = self->source->Slot20(pid, 0x40, 0xffffffff, p);
+    self->result = self->source->getShapeKeys(pid, 0x40, 0xffffffff, p);
     self->result2 = 0;
     return self;
 }

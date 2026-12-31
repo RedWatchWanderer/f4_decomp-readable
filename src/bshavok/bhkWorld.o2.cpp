@@ -103,7 +103,7 @@ public:
     virtual ~hclBSWorld();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -129,7 +129,7 @@ void hkRefPtr_hclBSWorld_setAndDontIncrementRefCount(hclBSWorld** slot, hclBSWor
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -143,7 +143,7 @@ public:
     virtual ~hkTaskQueue();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -169,7 +169,7 @@ void hkRefPtr_hkTaskQueue_setAndDontIncrementRefCount(hkTaskQueue** slot, hkTask
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -183,7 +183,7 @@ public:
     virtual ~hkbnpPhysicsInterface();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -209,7 +209,7 @@ void hkRefPtr_hkbnpPhysicsInterface_setAndDontIncrementRefCount(hkbnpPhysicsInte
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -223,7 +223,7 @@ public:
     virtual ~hknpBSWorld();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -249,7 +249,7 @@ void hkRefPtr_hknpBSWorld_setAndDontIncrementRefCount(hknpBSWorld** slot, hknpBS
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -259,7 +259,7 @@ struct hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Object {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
     volatile long bits;
 };
 
@@ -279,7 +279,7 @@ void hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount(hkRefPtr_hknpBroa
             newBits = (oldBits & 0xffff0000) | ((oldBits - 1) & 0xffff);
         } while (_InterlockedCompareExchange(&previous->bits, newBits, oldBits) != oldBits);
         if ((uint16_t)newBits == 0) {
-            previous->Destroy();
+            previous->deleteThisReferencedObject();
         }
     }
     pointer->object = object;

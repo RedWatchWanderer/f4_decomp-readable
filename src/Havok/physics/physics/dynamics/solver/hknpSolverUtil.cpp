@@ -428,7 +428,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -441,7 +441,7 @@ void hkInplaceArray_unsigned_char_3_hkContainerHeapAllocator_dtor(ByteBuffer* bu
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

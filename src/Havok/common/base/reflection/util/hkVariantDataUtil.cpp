@@ -597,7 +597,7 @@ public:
     virtual void finishLoadedObject();
     virtual void cleanupLoadedObject();
     virtual void merge();
-    virtual const hkTypeInfo* finishLoadedObjectInfo(const char* name) const;     // 0x40
+    virtual const hkTypeInfo* getTypeInfo(const char* name) const;     // 0x40
 };
 
 struct hkVariantDataUtil
@@ -608,7 +608,7 @@ struct hkVariantDataUtil
 
 void hkVariantDataUtil::deleteArray(const hkTypeInfoRegistry* infoReg, const hkClass& cls, void* array, int size, int stride)
 {
-    const hkTypeInfo* info = infoReg->finishLoadedObjectInfo(cls.getName());
+    const hkTypeInfo* info = infoReg->getTypeInfo(cls.getName());
     if (info && info->m_cleanupFunction && 0 < size)
     {
         for (int i = 0; i < size; i++)

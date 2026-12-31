@@ -124,7 +124,7 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk10();
-    virtual void WriteUInt32(uint32_t value); // slot 11
+    virtual void DoWriteNumericID(uint32_t value); // slot 11
 };
 
 // src: RTTI
@@ -143,7 +143,7 @@ public:
 // Virtual slot 3: writes the door id.
 void PathingDoor::Save(BSPathingStreamWrite* arStream)
 {
-    arStream->WriteUInt32(doorId);
+    arStream->DoWriteNumericID(doorId);
 }
 }   // namespace ns_PathingDoor_Write
 
@@ -177,12 +177,12 @@ struct BSPathingStreamRead
     virtual void unknown048() {}
     virtual void unknown050() {}
     virtual void unknown058() {}
-    virtual void unknown060(uint8_t* data) {}
+    virtual void DoReadNumericID(uint8_t* data) {}
 };
 
 void PathingDoor_Read(PathingDoor* object, BSPathingStreamRead& arStream)
 {
-    arStream.unknown060(&object->unknown010);
+    arStream.DoReadNumericID(&object->unknown010);
     object->ThisSideDoorLoc_uiFlags |= 2;
     object->OtherSideDoorLoc_uiFlags |= 2;
     object->hDoor = BSUntypedPointerHandle_21_5_hNull;
@@ -196,7 +196,7 @@ class PathingDoor_FixupNumericID_Visitor
 {
 public:
     virtual void Unk00();
-    virtual void Visit(PathingDoor_FixupNumericID_Data* data); // 0x08
+    virtual void FixupNumericID(PathingDoor_FixupNumericID_Data* data); // 0x08
 };
 
 // Reasoned: hands this object's data (at 0x10) to a visitor.
@@ -210,7 +210,7 @@ struct PathingDoor_FixupNumericID_Owner
 
 void PathingDoor_FixupNumericID_Owner::PathingDoor_FixupNumericID(PathingDoor_FixupNumericID_Visitor* arVisitor)
 {
-    arVisitor->Visit(reinterpret_cast<PathingDoor_FixupNumericID_Data*>(data));
+    arVisitor->FixupNumericID(reinterpret_cast<PathingDoor_FixupNumericID_Data*>(data));
 }
 
 // @f4 0x140778020  shared/pathfinding/pathing/PathingDoor.cpp:228
@@ -2068,7 +2068,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2080,7 +2080,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

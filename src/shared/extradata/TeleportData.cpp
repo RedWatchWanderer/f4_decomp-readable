@@ -499,7 +499,7 @@ public:
 	virtual void SetDisplayGeometry();
 	virtual void TryUpdateActorLastSeenTime();
 	virtual void SaveGameTest();
-	virtual TESObjectCELL* GetParentCell();
+	virtual TESObjectCELL* GetSaveParentCell();
 
 	char _pad_08[0x18];
 	BSHandleRefObject handleRef;
@@ -533,7 +533,7 @@ TESWorldSpace* DoorTeleportData::GetTeleportWorldSpace()
 		TESObjectCELL* pcell = pDoor->pParentCell;
 		if (!pcell)
 		{
-			pcell = pDoor->GetParentCell();
+			pcell = pDoor->GetSaveParentCell();
 		}
 		if (pcell)
 		{

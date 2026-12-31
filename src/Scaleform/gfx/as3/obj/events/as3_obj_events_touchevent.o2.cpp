@@ -564,7 +564,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -575,7 +575,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_events_StageOrientationEvent_scalar_de
     Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1203,7 +1203,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1214,7 +1214,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_events_TouchEvent_scalar_deleting_dtor
     Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1267,7 +1267,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1278,7 +1278,7 @@ void* Scaleform_GFx_AS3_Classes_fl_events_TransformGestureEvent_scalar_deleting_
     Scaleform_GFx_AS3_Class_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1302,7 +1302,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1313,7 +1313,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_events_TransformGestureEvent_scalar_de
     Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1337,7 +1337,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void Realloc();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1348,7 +1348,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scalar_deletin
     Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -12679,7 +12679,7 @@ struct AppLifecycleEvent
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual Object3* vf22(void*);
+    virtual Object3* Clone(void*);
 };
 
 struct Object3
@@ -12700,7 +12700,7 @@ Object* Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_clone_AS3_Obj_Ev
 {
     Object4* tmp;
     apArg2->m0 = 0;
-    Object3* result = apArg1->vf22(&tmp);
+    Object3* result = apArg1->Clone(&tmp);
     Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(apArg2, result->m0);
     Object4* value = tmp;
     if (value != 0 && (((unsigned __int64)value) & 1) == 0 && (value->m20 & 0x3fffff) != 0)

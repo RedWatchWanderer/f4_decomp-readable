@@ -871,7 +871,7 @@ namespace ns_init_TESSoulGem_iSoulLevelValueCommon {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -886,7 +886,7 @@ int RegisterISoulLevelValueCommon() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESSoulGem_iSoulLevelValueCommon);
+    SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_iSoulLevelValueCommon);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueCommon);
 }
@@ -897,7 +897,7 @@ namespace ns_init_TESSoulGem_iSoulLevelValueGrand {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -912,7 +912,7 @@ int RegisterISoulLevelValueGrand() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESSoulGem_iSoulLevelValueGrand);
+    SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_iSoulLevelValueGrand);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueGrand);
 }
@@ -923,7 +923,7 @@ namespace ns_init_TESSoulGem_iSoulLevelValueGreater {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -938,7 +938,7 @@ int RegisterISoulLevelValueGreater() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESSoulGem_iSoulLevelValueGreater);
+    SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_iSoulLevelValueGreater);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueGreater);
 }
@@ -949,7 +949,7 @@ namespace ns_init_TESSoulGem_iSoulLevelValueLesser {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -964,7 +964,7 @@ int RegisterISoulLevelValueLesser() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESSoulGem_iSoulLevelValueLesser);
+    SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_iSoulLevelValueLesser);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESSoulGem_iSoulLevelValueLesser);
 }
@@ -975,7 +975,7 @@ namespace ns_init_TESSoulGem_iSoulLevelValuePetty {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -990,7 +990,7 @@ int RegisterISoulLevelValuePetty() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESSoulGem_iSoulLevelValuePetty);
+    SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_iSoulLevelValuePetty);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESSoulGem_iSoulLevelValuePetty);
 }
@@ -1001,7 +1001,7 @@ namespace ns_init_TESSoulGem_sSoulLevelNameCommon {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1016,7 +1016,7 @@ int RegisterSSoulLevelNameCommon() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESSoulGem_sSoulLevelNameCommon);
+    SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_sSoulLevelNameCommon);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameCommon);
 }
@@ -1027,7 +1027,7 @@ namespace ns_init_TESSoulGem_sSoulLevelNameGrand {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1042,7 +1042,7 @@ int RegisterSSoulLevelNameGrand() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESSoulGem_sSoulLevelNameGrand);
+    SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_sSoulLevelNameGrand);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameGrand);
 }
@@ -1053,7 +1053,7 @@ namespace ns_init_TESSoulGem_sSoulLevelNameGreater {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1068,7 +1068,7 @@ int RegisterSSoulLevelNameGreater() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESSoulGem_sSoulLevelNameGreater);
+    SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_sSoulLevelNameGreater);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameGreater);
 }
@@ -1079,7 +1079,7 @@ namespace ns_init_TESSoulGem_sSoulLevelNameLesser {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1094,7 +1094,7 @@ int RegisterSSoulLevelNameLesser() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESSoulGem_sSoulLevelNameLesser);
+    SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_sSoulLevelNameLesser);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESSoulGem_sSoulLevelNameLesser);
 }
@@ -1105,7 +1105,7 @@ namespace ns_init_TESSoulGem_sSoulLevelNamePetty {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1120,7 +1120,7 @@ int RegisterSSoulLevelNamePetty() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESSoulGem_sSoulLevelNamePetty);
+    SettingT_GameSettingCollection_pCollection->Add(TESSoulGem_sSoulLevelNamePetty);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESSoulGem_sSoulLevelNamePetty);
 }
@@ -1402,7 +1402,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void remove(const void* setting);
-    virtual void add(const void* setting);
+    virtual void Remove(const void* setting);
 };
 
 extern SettingT<GameSettingCollection> TESSoulGem_sSoulLevelNameLesser;   // the setting object storage
@@ -1419,7 +1419,7 @@ void atexit_TESSoulGem_sSoulLevelNameLesser()
 
     SettingT_GameSettingCollection_InitCollection();
 
-    SettingT_GameSettingCollection_pCollection->add(&TESSoulGem_sSoulLevelNameLesser);
+    SettingT_GameSettingCollection_pCollection->Remove(&TESSoulGem_sSoulLevelNameLesser);
 
     Setting_dtor(&TESSoulGem_sSoulLevelNameLesser);
 }

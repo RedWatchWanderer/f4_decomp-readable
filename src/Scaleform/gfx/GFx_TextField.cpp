@@ -1817,7 +1817,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* arg);
+    virtual void Free(void* arg);
 };
 
 struct ShadowParams {
@@ -1835,8 +1835,8 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* obj);
 
 void Scaleform_GFx_TextField_ShadowParams_dtor(ShadowParams* state)
 {
-    Scaleform_Memory_pGlobalHeap->unk60(state->TextOffsets_Data_Data);
-    Scaleform_Memory_pGlobalHeap->unk60(state->ShadowOffsets_Data_Data);
+    Scaleform_Memory_pGlobalHeap->Free(state->TextOffsets_Data_Data);
+    Scaleform_Memory_pGlobalHeap->Free(state->ShadowOffsets_Data_Data);
 
     ASStringNode* obj = state->ShadowStyleStr;
     if (--obj->refCount == 0)
@@ -2029,7 +2029,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2038,7 +2038,7 @@ void Scaleform_NewOverrideBase_323_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x143;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_323_operator_new
 
@@ -2062,7 +2062,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2071,7 +2071,7 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_74_operator_new(void*
 {
     int tmp;
     tmp = 0x4a;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_74_operator_new
 
@@ -2095,7 +2095,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2104,7 +2104,7 @@ void Scaleform_StringHashLH_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 2;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_StringHashLH_operator_new
 
@@ -2757,7 +2757,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2768,7 +2768,7 @@ void* Scaleform_StringHashLH_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_HashSetBase_dtor_ImageDesc(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3191,7 +3191,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3202,7 +3202,7 @@ void* Scaleform_Render_ShadowFilter_scalar_deleting_dtor(void* apArg1, int apArg
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3287,7 +3287,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3298,7 +3298,7 @@ void* Scaleform_GFx_TextField_TextDocumentListener_scalar_deleting_dtor(void* ap
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3322,7 +3322,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3333,7 +3333,7 @@ void* Scaleform_GFx_TextField_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_GFx_TextField_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4043,7 +4043,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -4064,7 +4064,7 @@ void Scaleform_ArrayBase_Clear_Point(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -4229,7 +4229,7 @@ struct EditorKit
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void* vf7();
+    virtual void* GetCompositionString();
 };
 
 extern unsigned char str_empty_69[];
@@ -4243,7 +4243,7 @@ void TextField::ClearCompositionString()
 {
     if (me0->md8 != 0)
     {
-        void* result = me0->md8->vf7();
+        void* result = me0->md8->GetCompositionString();
         if (result != 0)
         {
             Scaleform_RefCountImpl_AddRef(result);
@@ -4317,7 +4317,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void release(void* target);
+    virtual void Free(void* target);
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
@@ -4330,7 +4330,7 @@ void TextField::ClearIdImageDescAssoc()
     if (target) {
         Scaleform_HashSetBase_dtor_ImageDesc(target);
         MemoryHeap* manager = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
-        manager->release(target);
+        manager->Free(target);
         this->target = 0;
     } else {
         this->target = 0;
@@ -6751,7 +6751,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 struct Holder
@@ -6782,7 +6782,7 @@ void* Scaleform_GFx_TextField_GetHtml(Holder* self, void** out)
     uint8_t* ref = (uint8_t*)(token & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)(ref + 8)) == 0)
     {
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(ref);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(ref);
     }
 
     return out;
@@ -9905,7 +9905,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(Object2*);
+    virtual void Free(Object2*);
 };
 
 
@@ -9923,7 +9923,7 @@ void TextField::RemoveIdImageDescAssoc()
         Object2* sub = (Object2*)(((unsigned __int64)tmp) & 0xfffffffffffffffc);
         if (_InterlockedDecrement((long*)&sub->m8) == 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(sub);
+            Scaleform_Memory_pGlobalHeap->Free(sub);
         }
     }
 }
@@ -10189,7 +10189,7 @@ struct LocalOuter;
 struct EditorKit {
     virtual void unk00();
     virtual void unk08();
-    virtual bool unk10();
+    virtual bool IsReadOnly();
 };
 
 struct DocView {
@@ -10210,7 +10210,7 @@ void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 void TextField::ResetBlink(bool state, bool blocked)
 {
     EditorKit* inner = holder->inner;
-    if (inner != 0 && !inner->unk10())
+    if (inner != 0 && !inner->IsReadOnly())
     {
         Scaleform_GFx_Text_EditorKit_ResetBlink(holder->inner, state, blocked);
         Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode((LocalOuter*)this));

@@ -609,9 +609,9 @@ public:
     virtual void Func07();
     virtual void Func08();
     virtual void Func09();
-    virtual void* Allocate(unsigned long long size, const unsigned int& alignment);
+    virtual void* Alloc(unsigned long long size, const unsigned int& alignment);
     virtual void Func11();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -628,9 +628,9 @@ void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(Buffer* buffer, unsigned long
     if (cap > buffer->capacity)
     {
         if (buffer->data)
-            Scaleform_Memory_pGlobalHeap->Deallocate(buffer->data);
+            Scaleform_Memory_pGlobalHeap->Free(buffer->data);
         buffer->capacity = cap + extraTail;
-        buffer->data = buffer->capacity ? Scaleform_Memory_pGlobalHeap->Allocate(buffer->capacity, 2) : 0;
+        buffer->data = buffer->capacity ? Scaleform_Memory_pGlobalHeap->Alloc(buffer->capacity, 2) : 0;
     }
     buffer->used = 0;
 }

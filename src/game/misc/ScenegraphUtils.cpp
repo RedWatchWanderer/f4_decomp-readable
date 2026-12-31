@@ -93,7 +93,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual NiNode* AsNode();
+    virtual NiNode* IsNode();
 };
 
 // src: reasoned
@@ -169,8 +169,8 @@ namespace ScenegraphUtils {
 bool ReparentChildrenByName(NiAVObject* apSceneRoot, const BSFixedString& arFrom, const BSFixedString& arTo, unsigned int auiChildIndex) {
     NiAVObject* pfrom = BSUtilities::GetObjectByName(apSceneRoot, arFrom, true, true);
     NiAVObject* pto = BSUtilities::GetObjectByName(apSceneRoot, arTo, true, true);
-    NiNode* pfromNode = pfrom ? pfrom->AsNode() : 0;
-    NiNode* ptoNode = pto ? pto->AsNode() : 0;
+    NiNode* pfromNode = pfrom ? pfrom->IsNode() : 0;
+    NiNode* ptoNode = pto ? pto->IsNode() : 0;
     bool bret = false;
     if (pfromNode && ptoNode) {
         if (auiChildIndex == (unsigned int)-1) {

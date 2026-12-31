@@ -6770,7 +6770,7 @@ namespace ns_init_sGenderFemale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6785,7 +6785,7 @@ int RegisterSGenderFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sGenderFemale);
+    SettingT_GameSettingCollection_pCollection->Add(sGenderFemale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sGenderFemale);
 }
@@ -6796,7 +6796,7 @@ namespace ns_init_sGenderMale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6811,7 +6811,7 @@ int RegisterSGenderMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sGenderMale);
+    SettingT_GameSettingCollection_pCollection->Add(sGenderMale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sGenderMale);
 }
@@ -6822,7 +6822,7 @@ namespace ns_init_sPronounFemale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6837,7 +6837,7 @@ int RegisterSPronounFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounFemale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounFemale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounFemale);
 }
@@ -6848,7 +6848,7 @@ namespace ns_init_sPronounIntFemale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6863,7 +6863,7 @@ int RegisterSPronounIntFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounIntFemale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounIntFemale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounIntFemale);
 }
@@ -6874,7 +6874,7 @@ namespace ns_init_sPronounIntMale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6889,7 +6889,7 @@ int RegisterSPronounIntMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounIntMale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounIntMale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounIntMale);
 }
@@ -6900,7 +6900,7 @@ namespace ns_init_sPronounMale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6915,7 +6915,7 @@ int RegisterSPronounMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounMale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounMale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounMale);
 }
@@ -6926,7 +6926,7 @@ namespace ns_init_sPronounObjFemale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6941,7 +6941,7 @@ int RegisterSPronounObjFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounObjFemale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounObjFemale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounObjFemale);
 }
@@ -6952,7 +6952,7 @@ namespace ns_init_sPronounObjMale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6967,7 +6967,7 @@ int RegisterSPronounObjMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounObjMale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounObjMale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounObjMale);
 }
@@ -6978,7 +6978,7 @@ namespace ns_init_sPronounPosFemale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6993,7 +6993,7 @@ int RegisterSPronounPosFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounPosFemale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounPosFemale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounPosFemale);
 }
@@ -7004,7 +7004,7 @@ namespace ns_init_sPronounPosMale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7019,7 +7019,7 @@ int RegisterSPronounPosMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounPosMale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounPosMale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounPosMale);
 }
@@ -7030,7 +7030,7 @@ namespace ns_init_sPronounPosObjFemale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7045,7 +7045,7 @@ int RegisterSPronounPosObjFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounPosObjFemale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounPosObjFemale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounPosObjFemale);
 }
@@ -7056,7 +7056,7 @@ namespace ns_init_sPronounPosObjMale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7071,7 +7071,7 @@ int RegisterSPronounPosObjMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounPosObjMale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounPosObjMale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounPosObjMale);
 }
@@ -7082,7 +7082,7 @@ namespace ns_init_sPronounRefFemale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7097,7 +7097,7 @@ int RegisterSPronounRefFemale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounRefFemale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounRefFemale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounRefFemale);
 }
@@ -7108,7 +7108,7 @@ namespace ns_init_sPronounRefMale {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7123,7 +7123,7 @@ int RegisterSPronounRefMale() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sPronounRefMale);
+    SettingT_GameSettingCollection_pCollection->Add(sPronounRefMale);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sPronounRefMale);
 }
@@ -7862,7 +7862,7 @@ class SettingCollection
 public:
     virtual ~SettingCollection();
     virtual void AddSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -7875,7 +7875,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

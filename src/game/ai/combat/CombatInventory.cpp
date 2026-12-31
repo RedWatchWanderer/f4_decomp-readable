@@ -3364,7 +3364,7 @@ public:
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void GetMinRange();
-    virtual float GetValue();   // slot 6
+    virtual float GetMaxRange();   // slot 6
 };
 
 struct List : BSTArrayHeapAllocator, BSTArrayBase
@@ -3387,7 +3387,7 @@ float Owner::GetLargestValue(int32_t aeCategory)
     for (uint32_t i = 0; i < lists[aeCategory].size; ++i) {
         CombatInventoryItem* pitem = lists[aeCategory][i];
         if (CombatInventory_IsItemValid(pitem)) {
-            float value = pitem->GetValue();
+            float value = pitem->GetMaxRange();
             largest = value < largest ? largest : value;
         }
     }
@@ -3447,7 +3447,7 @@ public:
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void Unk05();
-    virtual float GetMinRange() const;      // +0x30
+    virtual float GetMaxRange() const;      // +0x30
     virtual float GetOptimalRange() const;  // +0x38
 };
 
@@ -3477,7 +3477,7 @@ float CombatInventory::CalculateModifiedOptimalRange(const CombatInventoryItem* 
     float factorCollisionExtentsOffset = (fActorCollisionExtents - fActorExtents) + fCombatInventoryOptimalRangeCollisionOffset_uValue_str;
     if (fModifiedRange > 0.0f && !(fModifiedRange >= factorCollisionExtentsOffset))
     {
-        float fMinRange = apItem->GetMinRange();
+        float fMinRange = apItem->GetMaxRange();
         return factorCollisionExtentsOffset >= fMinRange ? fMinRange : factorCollisionExtentsOffset;
     }
     return fModifiedRange;

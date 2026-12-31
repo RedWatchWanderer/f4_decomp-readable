@@ -3084,7 +3084,7 @@ extern __declspec(thread) int32_t etMemContextS;
 struct Registry
 {
 	virtual void Unk00();
-	virtual void Register(const void* a_descriptor);
+	virtual void Add(const void* a_descriptor);
 };
 
 extern Registry* SettingT_INISettingCollection_pCollection;
@@ -3101,7 +3101,7 @@ void init_uRegionSoundsAllowedPerUpdate()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&uRegionSoundsAllowedPerUpdate);
+	SettingT_INISettingCollection_pCollection->Add(&uRegionSoundsAllowedPerUpdate);
 	etMemContextS = saved;
 	atexit_atonexit(atexit_uRegionSoundsAllowedPerUpdate);
 }
@@ -3113,7 +3113,7 @@ struct IniSetting;
 struct IniSettingCollection
 {
     virtual void Destroy();
-    virtual void Register(IniSetting* setting);
+    virtual void Add(IniSetting* setting);
 };
 
 extern IniSetting uWeaponSoundOverlapFadeMSecs;
@@ -3130,7 +3130,7 @@ void init_uWeaponSoundOverlapFadeMSecs()
     int32_t previous = etMemContextS;
     *context = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&uWeaponSoundOverlapFadeMSecs);
+    SettingT_INISettingCollection_pCollection->Add(&uWeaponSoundOverlapFadeMSecs);
     *context = previous;
     return atexit_atonexit(atexit_uWeaponSoundOverlapFadeMSecs);
 }

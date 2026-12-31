@@ -125,7 +125,7 @@ struct Provider
 {
     virtual void unk00();
     virtual void unk01();
-    virtual Target* GetTarget(); // slot 2
+    virtual Target* GetTargetStatsObject(); // slot 2
 };
 
 struct Object
@@ -144,9 +144,9 @@ Target* Object::NightEyeEffect_Start()
 {
     scale = 1.0f;
     ValueModifierEffect_Start();
-    if (provider->GetTarget())
+    if (provider->GetTargetStatsObject())
     {
-        return provider->GetTarget();
+        return provider->GetTargetStatsObject();
     }
     return NULL;
 }

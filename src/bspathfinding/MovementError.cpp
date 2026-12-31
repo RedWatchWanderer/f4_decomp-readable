@@ -214,7 +214,7 @@ class BSPathingStreamWrite
 {
 public:
     virtual void Dummy0();
-    virtual void WriteFloat(float value);
+    virtual void DoWrite(float value);
 };
 
 class MovementErrorTracker
@@ -229,13 +229,13 @@ public:
 
 void MovementErrorTracker::MovementErrorTracker_Write(BSPathingStreamWrite& arStream)
 {
-    arStream.WriteFloat(f18);
+    arStream.DoWrite(f18);
     MovementErrorTracker_WriteFrameBuffer(&arStream);
-    arStream.WriteFloat(f1c);
-    arStream.WriteFloat(f20);
-    arStream.WriteFloat(f24);
-    arStream.WriteFloat(f28);
-    arStream.WriteFloat(f2c);
+    arStream.DoWrite(f1c);
+    arStream.DoWrite(f20);
+    arStream.DoWrite(f24);
+    arStream.DoWrite(f28);
+    arStream.DoWrite(f2c);
 }
 }   // namespace ns_MovementErrorTracker_Write
 
@@ -342,7 +342,7 @@ class BSPathingStreamWrite
 {
 public:
     virtual void v0();
-    virtual void WriteFloat(float value);
+    virtual void DoWrite(float value);
 };
 
 struct MovementErrorFrame
@@ -354,19 +354,19 @@ struct MovementErrorFrame
 
 void MovementErrorFrame::MovementErrorFrame_Write(BSPathingStreamWrite& arStream)
 {
-    arStream.WriteFloat(v[0]);
-    arStream.WriteFloat(v[1]);
-    arStream.WriteFloat(v[2]);
-    arStream.WriteFloat(v[3]);
-    arStream.WriteFloat(v[4]);
-    arStream.WriteFloat(v[5]);
-    arStream.WriteFloat(v[6]);
-    arStream.WriteFloat(v[7]);
-    arStream.WriteFloat(v[8]);
-    arStream.WriteFloat(v[9]);
-    arStream.WriteFloat(v[10]);
-    arStream.WriteFloat(v[11]);
-    arStream.WriteFloat(v[12]);
+    arStream.DoWrite(v[0]);
+    arStream.DoWrite(v[1]);
+    arStream.DoWrite(v[2]);
+    arStream.DoWrite(v[3]);
+    arStream.DoWrite(v[4]);
+    arStream.DoWrite(v[5]);
+    arStream.DoWrite(v[6]);
+    arStream.DoWrite(v[7]);
+    arStream.DoWrite(v[8]);
+    arStream.DoWrite(v[9]);
+    arStream.DoWrite(v[10]);
+    arStream.DoWrite(v[11]);
+    arStream.DoWrite(v[12]);
 }
 }   // namespace ns_MovementErrorFrame_Write
 
@@ -820,7 +820,7 @@ struct BSPathingStreamWrite {
     virtual void slot1() = 0;
     virtual void slot2() = 0;
     virtual void slot3() = 0;
-    virtual void prepare(uint32_t count) = 0;
+    virtual void DoWrite(uint32_t count) = 0;
 };
 
 void MovementErrorFrame_Write(ChannelRecord* record, BSPathingStreamWrite* sink);
@@ -828,7 +828,7 @@ void MovementErrorFrame_Write(ChannelRecord* record, BSPathingStreamWrite* sink)
 // Copies every record of the list into the sink.
 bool BSPathingStream_Trait_Write_MovementErrorFrame(BSPathingStreamWrite* arStream, RecordList* arVal) {
     uint32_t isize = arVal->count;
-    arStream->prepare(isize);
+    arStream->DoWrite(isize);
     if (isize == 0) {
         return true;
     }

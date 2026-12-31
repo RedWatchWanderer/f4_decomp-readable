@@ -202,7 +202,7 @@ struct MemoryHeap
     virtual void v0c();
     virtual void v0d();
     virtual void v0e();
-    virtual void* FUN_slot15(void* arg);
+    virtual void* GetAllocHeap(void* arg);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -233,7 +233,7 @@ Obj* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser_2(Obj*
     self->f00 = 0;
     self->f08 = 0;
     self->f10 = 0;
-    self->inner.Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Scaleform_Memory_pGlobalHeap->FUN_slot15(self));
+    self->inner.Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Scaleform_Memory_pGlobalHeap->GetAllocHeap(self));
     self->f70 = 0;
     self->f78 = 1;
     self->f80 = 0;
@@ -473,7 +473,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(StackElemDesc* data);
+    virtual void Free(StackElemDesc* data);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -497,7 +497,7 @@ void Scaleform_ArrayDataBase_dtor_SGMLStackElemDesc(Object* array)
         } while (count != 0);
     }
 
-    Scaleform_Memory_pGlobalHeap->unk60(array->data);
+    Scaleform_Memory_pGlobalHeap->Free(array->data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_SGMLStackElemDesc
 
@@ -878,7 +878,7 @@ struct MemoryHeap
     virtual void unknown040();
     virtual void unknown048();
     virtual void* unknown050(uint64_t size, uint32_t flags);
-    virtual void* unknown058(void* oldPointer, uint64_t size);
+    virtual void* Realloc(void* oldPointer, uint64_t size);
 };
 
 struct Buffer
@@ -903,7 +903,7 @@ void Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf(Buffer* buffer, ui
         if (!data)
             buffer->data = static_cast<uint16_t*>(buffer->heap->unknown050(newCapacity * 2, 0));
         else
-            buffer->data = static_cast<uint16_t*>(Scaleform_Memory_pGlobalHeap->unknown058(data, newCapacity * 2));
+            buffer->data = static_cast<uint16_t*>(Scaleform_Memory_pGlobalHeap->Realloc(data, newCapacity * 2));
     }
     buffer->data[buffer->count] = uniChar;
     buffer->count++;

@@ -688,7 +688,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk458();
-    virtual NiNode* Unk460() const;
+    virtual NiNode* Get3D() const;
 
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
@@ -891,7 +891,7 @@ void MagicTarget::StartSpell(MagicItem* apSpell)
     Unknown_Ref* ptargetREFR = GetTargetStatsObject();
     if (ptargetREFR) {
         Unknown_Ref* pActor = ptargetREFR->formType == 0x41 ? ptargetREFR : nullptr;
-        if ((!pActor || pActor->currentProcess) && ptargetREFR->Unk460() && ptargetREFR->parentCell && ptargetREFR->parentCell->Get3D()) {
+        if ((!pActor || pActor->currentProcess) && ptargetREFR->Get3D() && ptargetREFR->parentCell && ptargetREFR->parentCell->Get3D()) {
             Unknown_SpellEffectGatherFunctor gatherSpellEffects(apSpell);
             ActiveEffectList* pList = GetActiveEffectList();
             if (pList) {

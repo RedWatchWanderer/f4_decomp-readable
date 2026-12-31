@@ -56,7 +56,7 @@ public:
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSGeometry *GetAsGeometry();
+    virtual BSGeometry *IsGeometry();
     virtual void IsTriStrips();
     virtual void IsTriShape();
     virtual void IsDynamicTriShape();
@@ -252,7 +252,7 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         for (unsigned i = 0; i < count; i++) {
             NiAVObject *pchild = spStars.p->ppChildren[i];
             if (pchild) {
-                BSGeometry *pGeom = pchild->GetAsGeometry();
+                BSGeometry *pGeom = pchild->IsGeometry();
                 if (pGeom && pGeom->spShaderProperty && pGeom->spShaderProperty->GetRTTI() == &BSSkyShaderProperty_ms_RTTI && pGeom->spShaderProperty) {
                     BSSkyShaderProperty *pProp = (BSSkyShaderProperty *)pGeom->spShaderProperty;
                     pProp->r = apSky->kColor.r;

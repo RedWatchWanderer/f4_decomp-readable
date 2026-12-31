@@ -340,7 +340,7 @@ struct hkSerializeDeprecated {
     virtual void saveXmlPackfile();
     virtual void isLoadable();
     virtual void loadOldPackfile();
-    virtual hkObjectResource* load(hkStreamReader* sr, const hkSerializeUtil::FormatDetails* details, hkSerializeUtil::ErrorDetails* errorOut);
+    virtual hkObjectResource* loadOldPackfileOnHeap(hkStreamReader* sr, const hkSerializeUtil::FormatDetails* details, hkSerializeUtil::ErrorDetails* errorOut);
 };
 
 #pragma warning(disable: 4190)
@@ -390,10 +390,10 @@ extern "C" hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(hkStreamR
             }
             return 0;
         } else {
-            return hkSingleton_hkSerializeDeprecated_s_instance->load(streamIn, &details, errorOut);
+            return hkSingleton_hkSerializeDeprecated_s_instance->loadOldPackfileOnHeap(streamIn, &details, errorOut);
         }
     case 3:
-        return hkSingleton_hkSerializeDeprecated_s_instance->load(streamIn, &details, errorOut);
+        return hkSingleton_hkSerializeDeprecated_s_instance->loadOldPackfileOnHeap(streamIn, &details, errorOut);
     case 4: {
         hkDataWorldDict world;
         if (loadBinaryTagfileIntoWorld(streamIn, &world, errorOut, classReg) == HK_SUCCESS) {
@@ -602,7 +602,7 @@ struct hkStreamReader {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual __int64 s4(__int64);
+    virtual __int64 isOk(__int64);
 };
 struct hkSerializeDeprecated {
     virtual void s0();
@@ -611,7 +611,7 @@ struct hkSerializeDeprecated {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual int s6(__int64);
+    virtual int isLoadable(__int64);
 };
 
 extern unsigned char hkBinaryPackfileWriter_CURRENT_FILE_VERSION[];
@@ -677,7 +677,7 @@ unsigned int hkSerializeUtil_isLoadable(__int64 sr)
         __int64 v1070;
         v1004 = (__int64)(*(__int64*)((char*)((__int64)(sr))));
         v1005 = (__int64)((__int64)&v_lh0);
-        v1010 = (__int64)((hkStreamReader*)((__int64)(sr)))->s4((__int64)(v1005));
+        v1010 = (__int64)((hkStreamReader*)((__int64)(sr)))->isOk((__int64)(v1005));
         if ((unsigned char)*(unsigned char*)((char*)(v1010)) != (unsigned char)0) {
             v1019 = (__int64)((__int64)&v_lh0);
             v1020 = (__int64)(v1003);
@@ -725,7 +725,7 @@ unsigned int hkSerializeUtil_isLoadable(__int64 sr)
             v1115 = (__int64)((__int64)(*(__int64*)hkSingleton_hkSerializeDeprecated_s_instance));
             v1116 = (__int64)((__int64)&details);
             v1117 = (__int64)(*(__int64*)((char*)(v1115)));
-            v1122 = (int)((hkSerializeDeprecated*)(v1115))->s6((__int64)(v1116));
+            v1122 = (int)((hkSerializeDeprecated*)(v1115))->isLoadable((__int64)(v1116));
             if (v1122 == (unsigned int)0) goto LType;
             LCopy:;
             v1131 = (unsigned int)((int)1);
@@ -1254,7 +1254,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerTempAllocator_s_alloc;
@@ -1276,7 +1276,7 @@ void BufferStub::hkArray_hkDataClassImpl_hkContainerTempAllocator_dtor()
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -1429,7 +1429,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -1456,7 +1456,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;

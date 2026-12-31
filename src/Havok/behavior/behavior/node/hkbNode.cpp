@@ -182,7 +182,7 @@ struct BehaviorNode
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(CollectorContext *context);
+    virtual void collectBindables(CollectorContext *context);
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
@@ -200,7 +200,7 @@ struct BehaviorNode
     virtual void unk98();
     virtual void unka0();
     virtual void unka8();
-    virtual void unkb0(void *target);
+    virtual void getActiveVariablesSpecial(void *target);
 };
 
 void hkbNode_getActiveVariables(BehaviorNode *node, void *target)
@@ -209,8 +209,8 @@ void hkbNode_getActiveVariables(BehaviorNode *node, void *target)
     context.vtable = &hkbNode_BoundVariablesCollector_vftable;
     context.target = target;
 
-    node->unk20(&context);
-    node->unkb0(target);
+    node->collectBindables(&context);
+    node->getActiveVariablesSpecial(target);
 }
 
 // @f4 0x1418bb810  Havok/behavior/behavior/node/hkbNode.cpp:161

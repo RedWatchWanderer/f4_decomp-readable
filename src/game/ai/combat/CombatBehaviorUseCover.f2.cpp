@@ -3811,7 +3811,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshEdgeHandle {
@@ -3918,7 +3918,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchP
         fCost = 0.0f;
     }
     float fParentCost = apParentNode->fCost;
-    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
@@ -3962,7 +3962,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshEdgeHandle {
@@ -4057,7 +4057,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchP
         fCost = 0.0f;
     }
     float fParentCost = apParentNode->fCost;
-    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
@@ -6071,7 +6071,7 @@ struct IMovementQueryPathFollowing
     virtual void GetLastNode() = 0;
     virtual void GetLastNodeIndex() = 0;
     virtual void IterateOverNextNodes() = 0;
-    virtual bool getPoint(NiPoint3* point) = 0;
+    virtual bool GetCurrentPathDirection(NiPoint3* point) = 0;
 };
 
 struct MovementControllerNPC
@@ -6181,7 +6181,7 @@ void CombatChangePositionPathController_Update(CombatChangePositionPathControlle
     IMovementQueryPathFollowing* pquery = wrapper->iface->find(&IMovementQueryPathFollowing_TypeString);
     if (!pquery)
         goto release;
-    if (!pquery->getPoint(&pathTangent.point))
+    if (!pquery->GetCurrentPathDirection(&pathTangent.point))
         goto release;
     if (pathTangent.point.x == 0.0f && pathTangent.point.y == 0.0f)
         goto release;

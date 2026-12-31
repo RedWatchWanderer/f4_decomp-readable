@@ -183,7 +183,7 @@ public:
     virtual void Unk05(); virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09();
     virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14();
     virtual void Unk15(); virtual void Unk16(); virtual void Unk17();
-    virtual bool Resolve(uint32_t id, void* out);                     // 0x90
+    virtual bool GetStackByID(uint32_t id, void* out);                     // 0x90
 };
 
 class IFuncCallQuery
@@ -234,7 +234,7 @@ bool FunctionMessage::BSScript_Internal_FunctionMessage_ReadMessage(BSStorage* s
     }
     else
         success = false;
-    *ok = akSaveLoadInterface->Resolve(id, target) && *ok;
+    *ok = akSaveLoadInterface->GetStackByID(id, target) && *ok;
 
     if (success)
     {
@@ -1358,13 +1358,13 @@ public:
     virtual void Unk25();
     virtual void Unk26();
     virtual void Unk27();
-    virtual void* Call(void* a, void* none, void* b, bool flag);  // slot 28
+    virtual void* SetCallableFromTasklets(void* a, void* none, void* b, bool flag);  // slot 28
 };
 
 // Forwards to slot 28 with a null second argument.
 void* BSScript_Internal_VirtualMachine_SetCallableFromTasklets(VirtualMachine* object, void* asObjectName, void* asFunctionName, bool abTaskletCallable)
 {
-    return object->Call(asObjectName, 0, asFunctionName, abTaskletCallable);
+    return object->SetCallableFromTasklets(asObjectName, 0, asFunctionName, abTaskletCallable);
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SetCallableFromTasklets_BSScriptInternalVirtualMachine
 
@@ -1618,13 +1618,13 @@ struct VirtualMachine {
     virtual void unkE0() = 0;
     virtual void unkE8() = 0;
     virtual void unkF0() = 0;
-    virtual bool findOrCreate(void*, void*, bool, void**, bool) = 0;
+    virtual bool FindBoundObject(void*, void*, bool, void**, bool) = 0;
     virtual void unk100() = 0;
     virtual void unk108() = 0;
     virtual void unk110() = 0;
     virtual void unk118() = 0;
     virtual void unk120() = 0;
-    virtual bool LocalRegister(void**, uint32_t, void*) = 0;
+    virtual bool GetVariableValue(void**, uint32_t, void*) = 0;
 };
 
 bool BSScript_Internal_VirtualMachine_GetVariableValue_uint64(VirtualMachine* self, void* ahCObjHandle, void* asScriptName, uint32_t auiVarIndex, void* arkVar)
@@ -1644,9 +1644,9 @@ bool BSScript_Internal_VirtualMachine_GetVariableValue_uint64(VirtualMachine* se
     void* slotRaw = 0;
     void* intermediate = BSFixedString_QString(asScriptName);
 
-    bool found = self->findOrCreate(ahCObjHandle, intermediate, true, &slotRaw, false);
+    bool found = self->FindBoundObject(ahCObjHandle, intermediate, true, &slotRaw, false);
     void* slot = slotRaw;
-    bool result = (found && slot != 0) ? self->LocalRegister(&slotRaw, auiVarIndex, arkVar) : false;
+    bool result = (found && slot != 0) ? self->GetVariableValue(&slotRaw, auiVarIndex, arkVar) : false;
     slot = slotRaw;
 
     if (slot != 0 && BSScript_Object_DecRef(slot) == 0) {
@@ -2020,7 +2020,7 @@ struct IObjectHandlePolicy {
     virtual unsigned __int64 unused3() { return 0; }
     virtual unsigned __int64 unused4() { return 0; }
     virtual unsigned __int64 unused5() { return 0; }
-    virtual unsigned __int64 getErrorHandle() { return 0; }
+    virtual unsigned __int64 EmptyHandle() { return 0; }
 };
 
 // Virtual machine. rkErrorLogger is the error handler at offset 0x80. // src: PDB 1.10.155
@@ -2034,7 +2034,7 @@ unsigned __int64 BSScript_Internal_VirtualMachine_GetBoundHandle(VirtualMachine*
     void* object = apObj->pPtr;
     if (object != nullptr)
         return BSScript_Object_GetHandle(object);
-    return self->rkErrorLogger->getErrorHandle();
+    return self->rkErrorLogger->EmptyHandle();
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetBoundHandle
 
@@ -4440,7 +4440,7 @@ struct IVirtualMachine {
     virtual void slot58() = 0;
     virtual void slot59() = 0;
     virtual void slot60() = 0;
-    virtual void postError(void* message, int severity) = 0;
+    virtual void PostCachedErrorToLogger(void* message, int severity) = 0;
 };
 
 struct PendingArrays {
@@ -4492,7 +4492,7 @@ bool VirtualMachine::SaveArrays(void* akStorage) {
             BSFixedString* text = reinterpret_cast<BSFixedString*>(&kwriteFunctor.vm);
             kwriteFunctor.second = const_cast<char*>("Unable to write arrays to save game");
             BSFixedString_ctor(text);
-            reinterpret_cast<IVirtualMachine*>(this)->postError(&kwriteFunctor, 2);
+            reinterpret_cast<IVirtualMachine*>(this)->PostCachedErrorToLogger(&kwriteFunctor, 2);
             text->~BSFixedString();
             BSScript_ICachedErrorMessage_dtor(&kwriteFunctor);
         }

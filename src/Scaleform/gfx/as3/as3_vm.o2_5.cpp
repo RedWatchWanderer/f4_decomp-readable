@@ -4487,7 +4487,7 @@ public:
     virtual void unknown050();
     virtual void unknown058();
     virtual void unknown060();
-    virtual bool unknown068(TypeInterface* other);
+    virtual bool SupportsInterface(TypeInterface* other);
 };
 
 class Traits
@@ -4519,7 +4519,7 @@ bool Traits::IsParentTypeOf(const Traits& other) const
         {
             TypeInterface* sourceType = current->unknown0c8;
             TypeInterface* targetType = this->unknown0c8;
-            if (sourceType->unknown068(targetType))
+            if (sourceType->SupportsInterface(targetType))
                 return true;
             current = current->unknown090;
             if (current == this)
@@ -10615,7 +10615,7 @@ struct Object
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual bool unk38(void* param);
+    virtual bool HasEventHandler(void* param);
 };
 
 struct AvmSprite
@@ -10645,7 +10645,7 @@ bool Scaleform_GFx_AS3_AvmSprite_MustBeInPlaylist(AvmSprite* sub)
         params.unk0c = 0;
         params.unk10 = 0xff00;
 
-        if (!obj->unk38(&params))
+        if (!obj->HasEventHandler(&params))
             return false;
     }
     return true;
@@ -11167,7 +11167,7 @@ struct UserDataHolder
 struct ASUserData
 {
     virtual void vf0();
-    virtual void vf1(void*, void*);
+    virtual void OnDestroy(void*, void*);
 };
 
 void Scaleform_GFx_ASUserData_SetLastObjectValue(void*, int, int, int);
@@ -11177,7 +11177,7 @@ void UserDataHolder::NotifyDestroy(void* apArg2)
     if (pUserData != 0)
     {
         Scaleform_GFx_ASUserData_SetLastObjectValue(pUserData, 0, 0, 0);
-        pUserData->vf1(pMovieView, apArg2);
+        pUserData->OnDestroy(pMovieView, apArg2);
         pUserData = 0;
     }
 }
@@ -14835,7 +14835,7 @@ struct MemoryHeap {
     virtual void ContainsBlockImpl() {}
     virtual void AllocateAlignImpl() {}
     virtual void DeallocateAlignImpl() {}
-    virtual void OnFreeSegmentNotify(unsigned __int64 newLimit) {}
+    virtual void SetLimit(unsigned __int64 newLimit) {}
 };
 
 struct HeapLimit {
@@ -14856,7 +14856,7 @@ void Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnFreeSegment(HeapLimit* self
     {
         unsigned __int64 newLimit = cur - freeingSize;
         self->CurrentLimit = newLimit;
-        heap->OnFreeSegmentNotify(newLimit);
+        heap->SetLimit(newLimit);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnFreeSegment

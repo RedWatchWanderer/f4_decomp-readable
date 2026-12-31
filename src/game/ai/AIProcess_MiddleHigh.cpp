@@ -1795,7 +1795,7 @@ public:
     virtual void VirtualSlot159();
     virtual void VirtualSlot160();
     virtual void VirtualSlot161();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;  // slot 162
+    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped() const;  // slot 162
 
     void InitDefaultWorn(bool abForce, bool abFirstPerson);
 
@@ -1886,7 +1886,7 @@ void AIProcess::ProcessRemoveWorn(Actor* apActor, bool abInterateIndex)
             pData->usUpdateFlags |= 1;
         }
     } else {
-        ((TESNPC*)pBase)->InitParts(apActor, apActor->GetCurrentBiped(), true);
+        ((TESNPC*)pBase)->InitParts(apActor, apActor->GetBiped(), true);
     }
     if (abInterateIndex) {
         AddToProcedureIndexRunning(apActor, 1);
@@ -2037,7 +2037,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t auiCount)
@@ -2058,7 +2058,7 @@ uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint
         } else {
             const uint64_t value511 = spequippedWeaponData;
             const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value511);
-            const uint64_t callResult591 = reinterpret_cast<NiRefObject*>(value511)->Invoke();
+            const uint64_t callResult591 = reinterpret_cast<NiRefObject*>(value511)->DeleteThis();
             return callResult591;
         }
     }
@@ -4915,7 +4915,7 @@ struct Object3
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -4958,7 +4958,7 @@ void AIProcess::SetCharController(Object3* apControl)
         NiRefObject* value8 = apControl->m0;
         if (_InterlockedDecrement((long*)&apControl->m0->m_uiRefCount) == 0)
         {
-            value8->vf1();
+            value8->DeleteThis();
         }
     }
 }
@@ -9845,7 +9845,7 @@ struct Projectile
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     uint8_t pad8[0x20];
     void* m28; // +0x28
 };
@@ -9908,7 +9908,7 @@ void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObje
         long count0 = _InterlockedDecrement((long*)&value10->m8);
         if (count0 == 0)
         {
-            spequippedWeaponData->vf1();
+            spequippedWeaponData->DeleteThis();
         }
         value13 = value11;
         value14 = value10;
@@ -9927,7 +9927,7 @@ extern uint64_t MemoryManager_Instance_cbuffer;
 struct ResultObject
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     long refCount;
     uint64_t unk10;
     uint64_t unk18;
@@ -9958,7 +9958,7 @@ void AIProcess_ClearMuzzleFlash(void* source, void* aEquipIndex, void* extra)
         result->allocation = 0;
     }
     if (result && _InterlockedDecrement(&result->refCount) == 0)
-        ((ResultObject*)spequippedWeaponData)->unk08();
+        ((ResultObject*)spequippedWeaponData)->DeleteThis();
 }
 }   // namespace ns_AIProcess_ClearMuzzleFlash
 
@@ -10914,7 +10914,7 @@ uint64_t AIProcess_GetEquippedWeaponData(uint64_t, uint64_t, uint64_t, uint64_t)
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void AIProcess_SetWeaponIdleSound(uint64_t self, uint64_t aEquipIndex, uint64_t ahSound, uint64_t arg4)
@@ -10932,7 +10932,7 @@ void AIProcess_SetWeaponIdleSound(uint64_t self, uint64_t aEquipIndex, uint64_t 
         if (!(atomicValue491 != 0)) {
             const uint64_t value551 = spequippedWeaponData;
             const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value551);
-            reinterpret_cast<NiRefObject*>(value551)->Invoke();
+            reinterpret_cast<NiRefObject*>(value551)->DeleteThis();
         }
     }
 }
@@ -10950,7 +10950,7 @@ struct BGSEquipIndex
 struct EquippedWeaponData
 {
     virtual void Slot0();
-    virtual void Release();
+    virtual void DeleteThis();
     int32_t refCount;
     uint8_t pad_0C[4];
     uint8_t pad_10[0x60];
@@ -10981,7 +10981,7 @@ void AIProcess::GetWeaponIdleSound(BGSEquipIndex aEquipIndex, BSSoundHandle& arh
     }
     if (spequippedWeaponData.p && _InterlockedDecrement((long*)&spequippedWeaponData.p->refCount) == 0)
     {
-        spequippedWeaponData.p->Release();
+        spequippedWeaponData.p->DeleteThis();
     }
 }
 }   // namespace ns_AIProcess_GetWeaponIdleSound
@@ -12236,7 +12236,7 @@ public:
 	virtual void Unk01();
 	virtual void Unk02();
 	virtual void Unk03();
-	virtual int32_t GetKind();  // 20
+	virtual int32_t GetType();  // 20
 
 	uint64_t unk08;     // 08
 	uint8_t  formType;  // 10
@@ -12281,7 +12281,7 @@ public:
 
 void AIProcess::AIProcess_RemovePerkEntry(Form* apPerkEntry)
 {
-	if (storage && storage->arrays && apPerkEntry && apPerkEntry->GetKind() == 2 && apPerkEntry->formType < 0x9E) {
+	if (storage && storage->arrays && apPerkEntry && apPerkEntry->GetType() == 2 && apPerkEntry->formType < 0x9E) {
 		AIPerkData& array = storage->arrays[apPerkEntry->formType];
 		uint32_t index = array.IndexOf(apPerkEntry);
 		if (index < array.size)
@@ -13012,7 +13012,7 @@ public:
     virtual void VSlot80(); virtual void VSlot81(); virtual void VSlot82(); virtual void VSlot83();
     virtual void VSlot84(); virtual void VSlot85(); virtual void VSlot86(); virtual void VSlot87();
     virtual void VSlot88(); virtual void VSlot89();
-    virtual bool IsInAir();   // slot 90 (+0x2d0)  // src: reasoned
+    virtual bool DoesFloat();   // slot 90 (+0x2d0)  // src: reasoned
 };
 
 class BGSLoadGameBuffer {
@@ -13102,7 +13102,7 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
             if (pactor) {
                 int knock = pactor->state.GetKnockState();
                 if (knock == 3 || knock == 7) {
-                    pController->SetTrueState((hknpCharacterState::hknpCharacterStateType)(((Actor_V*)pactor)->IsInAir() ? 6 : 0));
+                    pController->SetTrueState((hknpCharacterState::hknpCharacterStateType)(((Actor_V*)pactor)->DoesFloat() ? 6 : 0));
                     pController->SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
                     pController->unk1e0.m_quad = xmm_000000003f8000000000000000000000;
                 }
@@ -17672,7 +17672,7 @@ public:
 	virtual void V45();
 	virtual void V46();
 	virtual void V47();
-	virtual void V48(unsigned int);
+	virtual void SetCollisionFilterInfo(unsigned int);
 };
 
 void bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject*, void*);
@@ -17684,7 +17684,7 @@ unsigned int AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(void*, bhkNPColl
 	bhkNPCollisionObject_GetCollisionFilterInfo(apArg1, &kLocal10);
 	unsigned int v0 = (kLocal10.u0 & 0xffffff88) | 8;
 	kLocal10.u0 = v0;
-	apArg1->V48(v0);
+	apArg1->SetCollisionFilterInfo(v0);
 	bhkNPCollisionObject_SetMotionType(apArg1, 2);
 	return BSVisit::Continue;
 }

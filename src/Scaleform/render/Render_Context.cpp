@@ -982,7 +982,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -993,7 +993,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_RTHandle(void* apArg1, int apA
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1017,7 +1017,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1028,7 +1028,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_ContextLock(void* apArg1, int 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1052,7 +1052,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1063,7 +1063,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_69(void* 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1161,7 +1161,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1172,7 +1172,7 @@ void* Scaleform_Render_ContextImpl_RTHandle_HandleData_scalar_deleting_dtor(void
     Scaleform_Render_ContextImpl_RTHandle_HandleData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1203,7 +1203,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1214,7 +1214,7 @@ void* Scaleform_Render_ContextImpl_Snapshot_HeapNode_scalar_deleting_dtor(HeapNo
     Scaleform_Render_LinearHeap_ClearAndRelease(&apArg1->m10, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2208,7 +2208,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2223,7 +2223,7 @@ void SnapshotPage::Free()
     {
         m18->m20 = m20;
     }
-    Scaleform_Memory_pGlobalHeap->vf12(this);
+    Scaleform_Memory_pGlobalHeap->Free(this);
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_Free
 
@@ -5516,7 +5516,7 @@ struct EntryData
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void* vf4();
+    virtual void* Destroy();
 };
 
 struct MemoryHeap
@@ -5587,7 +5587,7 @@ Entry* Context::createEntryHelper(EntryData* pdata)
     Entry* result = (Entry*)(Scaleform_Render_ContextImpl_EntryTable_AllocEntry(&m10, pdata));
     if (!result)
     {
-        pdata->vf4();
+        pdata->Destroy();
         Scaleform_Memory_pGlobalHeap->vf12(pdata);
         return 0;
     }
@@ -5649,7 +5649,7 @@ struct MemoryHeap
     virtual void unk48(EntryData* object) = 0;
     virtual void unk50(EntryData* object) = 0;
     virtual void unk58(EntryData* object) = 0;
-    virtual void unk60(EntryData* object) = 0;
+    virtual void Free(EntryData* object) = 0;
 };
 
 extern Object1478a0* Scaleform_Memory_pGlobalHeap;
@@ -5694,7 +5694,7 @@ void Context::destroyNativeNodes(Node* destroyList)
         node->next->prev = node->prev;
 
         ((EntryData*)(node->taggedObject & ~(uintptr_t)1))->unk20();
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60((EntryData*)(node->taggedObject & ~(uintptr_t)1));
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free((EntryData*)(node->taggedObject & ~(uintptr_t)1));
         node->taggedObject = 0;
 
         Node* tail = (Node*)(head + 4);
@@ -6035,7 +6035,7 @@ struct MemoryHeap {
     virtual void unk48() = 0;
     virtual void** unk50(uint64_t sizeBytes, uint32_t flags) = 0;
     virtual void unk58() = 0;
-    virtual void unk60(void* ptr) = 0;
+    virtual void Free(void* ptr) = 0;
 };
 
 struct GrowableArray {
@@ -6064,7 +6064,7 @@ bool Scaleform_Render_DepthUpdateArrayPOD_grow(GrowableArray* array, uint32_t de
 
     void** oldData = array->data;
     if (oldData != array->inlineData)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(oldData);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(oldData);
 
     array->data = newData;
     array->size = depth;

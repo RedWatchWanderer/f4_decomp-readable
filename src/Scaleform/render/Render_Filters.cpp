@@ -697,7 +697,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* memory);
+    virtual void Free(void* memory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -715,7 +715,7 @@ void Scaleform_ArrayData_dtor_Filter(PointerArray* array)
         --remaining;
     }
     if (array->elements)
-        Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
+        Scaleform_Memory_pGlobalHeap->Free(array->elements);
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_Filter
 
@@ -743,7 +743,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* memory);
+    virtual void Free(void* memory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -761,7 +761,7 @@ void Scaleform_ArrayDataBase_dtor_Filter(PointerArray* array)
         --remaining;
     }
     if (array->elements)
-        Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
+        Scaleform_Memory_pGlobalHeap->Free(array->elements);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_Filter
 
@@ -833,7 +833,7 @@ public:
     virtual void slot09() = 0;
     virtual void slot10() = 0;
     virtual void slot11() = 0;
-    virtual void Deallocate(void* block) = 0;
+    virtual void Free(void* block) = 0;
 };
 
 // The global functor instance.  src: the code that loads it as a virtual call.
@@ -875,7 +875,7 @@ void ReleaseGraphNodeChildren(GraphNode* self)
     }
 
     if (self->children)
-        Scaleform_Memory_pGlobalHeap->Deallocate(self->children);
+        Scaleform_Memory_pGlobalHeap->Free(self->children);
 
     Scaleform_RefCountImplCore_dtor((RefCountImplCore*)self);
 }
@@ -941,7 +941,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Realloc();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -951,7 +951,7 @@ void* Scaleform_RefCountBase_Scaleform_Render_FilterSet_2_scalar_deleting_dtor(v
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_FilterSet_2_scalar_deleting_dtor
@@ -1014,7 +1014,7 @@ struct MemoryHeap {
     virtual void Unknown09();
     virtual void Unknown10();
     virtual void Unknown11();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 struct Scaleform_Render_CacheAsBitmapFilter_scalar_deleting_dtor_Object;
@@ -1028,7 +1028,7 @@ Scaleform_Render_CacheAsBitmapFilter_scalar_deleting_dtor_Object* Scaleform_Rend
 {
     Scaleform_RefCountImplCore_dtor(object);
     if (flags & 1) {
-        Scaleform_Memory_pGlobalHeap->Deallocate(object);
+        Scaleform_Memory_pGlobalHeap->Free(object);
     }
     return object;
 }
@@ -1219,7 +1219,7 @@ public:
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual bool Visit(bool a, bool b, bool c);
+    virtual bool CanCacheAcrossTransform(bool a, bool b, bool c);
 };
 
 struct ChildList14232 {
@@ -1234,7 +1234,7 @@ bool Scaleform_Render_FilterSet_CanCacheAcrossTransform(ChildList14232* list, bo
 {
     for (uint32_t i = 0; i < list->count; ++i) {
         ChildVisitor14232* child = list->children[i];
-        if (child && !child->Visit(a, b, c))
+        if (child && !child->CanCacheAcrossTransform(a, b, c))
             return false;
     }
     return true;
@@ -1296,7 +1296,7 @@ public:
     virtual void Free();
     virtual void Unk0d();
     virtual void Unk0e();
-    virtual MemoryHeap* GetAllocator(BevelFilter* desc);
+    virtual MemoryHeap* GetAllocHeap(BevelFilter* desc);
 };
 
 extern ShaderManager* Scaleform_Memory_pGlobalHeap;
@@ -1315,7 +1315,7 @@ void Scaleform_Render_BevelFilter_ctor_BlurFilterParams(void* object, uint8_t* s
 // Creates the geometry object for the description.
 void BevelFilter::Scaleform_Render_BevelFilter_Clone(MemoryHeap* heap) {
     if (!heap) {
-        heap = Scaleform_Memory_pGlobalHeap->GetAllocator(this);
+        heap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
     }
     void* memory = heap->Allocate(0x48, 0);
     if (memory) {
@@ -1725,7 +1725,7 @@ class Element
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual bool unknown010();
+    virtual bool IsContributing();
 };
 
 struct Container
@@ -1745,7 +1745,7 @@ bool Scaleform_Render_FilterSet_IsContributing(Container* object)
     for (uint32_t i = 0; i < object->count; ++i)
     {
         Element* element = object->elements[i];
-        if (element && element->unknown010())
+        if (element && element->IsContributing())
             return true;
     }
     return false;

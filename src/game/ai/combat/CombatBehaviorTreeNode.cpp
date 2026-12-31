@@ -162,13 +162,13 @@ void* CombatBehaviorTreeNode_GetName(CombatBehaviorTreeNode* self) {
 class DispatchInterface_7 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetName() = 0;
 };
 uint64_t BSFixedString_QString(uint64_t);
 
 uint64_t CombatBehaviorTreeNode_GetDisplayName(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_7*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_7*>(self)->GetName();
     const uint64_t pname = BSFixedString_QString(callResult1);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(pname);
     if (value4 != 0x21) {

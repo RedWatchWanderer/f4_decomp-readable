@@ -147,7 +147,7 @@ struct TESModel {
     virtual void unk00();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
-    virtual void Shutdown();
+    virtual void ClearDataComponent();
 };
 
 struct LoadNIFData {
@@ -169,7 +169,7 @@ void TESLoadScreen_ClearData(TESLoadScreen* owner)
 {
     TESCondition_ClearAllConditionItems(owner->member20);
     if (owner->pLoadNIFData) {
-        owner->pLoadNIFData->inner.Shutdown();
+        owner->pLoadNIFData->inner.ClearDataComponent();
         LoadNIFData* owned = owner->pLoadNIFData;
         if (owned) {
             TESModel_dtor(&owned->inner);

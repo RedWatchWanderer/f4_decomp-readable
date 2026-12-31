@@ -2566,9 +2566,9 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Slot03();
-    virtual NiNode* AsNode();           // 0x20
+    virtual NiNode* IsNode();           // 0x20
     virtual void IsSwitchNode();
-    virtual BSFadeNode* AsFadeNode();   // 0x30
+    virtual BSFadeNode* IsFadeNode();   // 0x30
 
     bool IsFadeEnabled() const { return (m_uFlags >> 14) & 1; }
 
@@ -2588,14 +2588,14 @@ void ShadowSceneNode::RemoveQueuedObject(NiAVObject* apObject) throw()
 {
     if (apObject->IsFadeEnabled())
     {
-        BSFadeNode* pfn = apObject->AsFadeNode();
+        BSFadeNode* pfn = apObject->IsFadeNode();
         if (pfn)
         {
             pfn->kLightData.RemoveFromLights(pfn);
             return;
         }
     }
-    NiNode* pnode = apObject->AsNode();
+    NiNode* pnode = apObject->IsNode();
     if (pnode)
         RemoveObjectRecurse(pnode);
 }
@@ -2701,9 +2701,9 @@ class NiObject {
 public:
     virtual ~NiObject();
     virtual void o1(); virtual void o2(); virtual void o3();
-    virtual NiNode* GetAsNiNode();      // 0x20
+    virtual NiNode* IsNode();      // 0x20
     virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void o9(); virtual void o10(); virtual void o11(); virtual void o12(); virtual void o13(); virtual void o14(); virtual void o15(); virtual void o16(); virtual void o17(); virtual void o18(); virtual void o19();
-    virtual NiLight* GetAsNiLight();    // 0xa0
+    virtual NiLight* IsLight();    // 0xa0
 };
 
 class NiAVObject : public NiObject {
@@ -2714,7 +2714,7 @@ public:
 class NiLight : public NiAVObject {
 public:
     virtual void l21(); virtual void l22(); virtual void l23(); virtual void l24(); virtual void l25(); virtual void l26(); virtual void l27(); virtual void l28(); virtual void l29(); virtual void l30(); virtual void l31(); virtual void l32(); virtual void l33(); virtual void l34(); virtual void l35(); virtual void l36(); virtual void l37(); virtual void l38(); virtual void l39(); virtual void l40(); virtual void l41(); virtual void l42(); virtual void l43(); virtual void l44();
-    virtual void SetCulled(bool abCull);   // 0x168
+    virtual void SetAppCulled(bool abCull);   // 0x168
 };
 
 class NiNode : public NiAVObject {
@@ -2739,16 +2739,16 @@ void ShadowSceneNode::FindAndCullLightRecurse(NiNode* apNode, bool abCull, bool 
         NiAVObject* pavobj = apNode->m_pData[i];
         if (pavobj)
         {
-            NiLight* pchlight = pavobj->GetAsNiLight();
+            NiLight* pchlight = pavobj->IsLight();
             if (pchlight)
             {
-                pchlight->SetCulled(abCull);
+                pchlight->SetAppCulled(abCull);
                 if (abRemove)
                     RemoveLight(pchlight);
             }
             else
             {
-                NiNode* pchnode = pavobj->GetAsNiNode();
+                NiNode* pchnode = pavobj->IsNode();
                 if (pchnode)
                     FindAndCullLightRecurse(pchnode, abCull, abRemove);
             }

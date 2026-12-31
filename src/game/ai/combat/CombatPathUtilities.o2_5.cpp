@@ -8353,7 +8353,7 @@ public:
     virtual void Unk0A();
     virtual void DoWriteNumericID();
     virtual void WriteRequest(RequestPointer& request);
-    virtual void WriteSolution(SolutionPointer& solution);
+    virtual void DoWritePathingSolution(SolutionPointer& solution);
 };
 
 PathingStreamSaveGame* PathingStreamSaveGame_ctor(PathingStreamSaveGameData* saver, BSPathingStreamWrite* stream);
@@ -8429,7 +8429,7 @@ void CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationActor
         SolutionPointer sppath;
         sppath.object = 0;
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->CombatPathManager_GetPath(this, sppath);
-        saver->WriteSolution(sppath);
+        saver->DoWritePathingSolution(sppath);
         sppath.Release();
         PathingStreamSaveGame_dtor(&stream);
     }
@@ -11771,7 +11771,7 @@ struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
     virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
     virtual void U8();
-    virtual bool Check(void* parent);
+    virtual bool StartSearch(void* parent);
 };
 struct Obj {
     uint64_t pad0[0x118 / 8];
@@ -11781,7 +11781,7 @@ struct Obj {
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(Obj* self) {
     bool bresult = (self->unk118 != 0);
-    if (!bresult && self->unk170->Check(self)) {
+    if (!bresult && self->unk170->StartSearch(self)) {
         bresult = true;
     }
     return bresult;

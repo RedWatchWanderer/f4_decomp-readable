@@ -1701,7 +1701,7 @@ struct DisplayObjectBase
     virtual void unknown1b0();
     virtual void unknown1b8();
     virtual void unknown1c0();
-    virtual void* unknown1c8();
+    virtual void* GetFilters();
 };
 
 struct DisplayObject
@@ -1713,7 +1713,7 @@ struct DisplayObject
 
 void DisplayObject::cacheAsBitmapGet(bool& result)
 {
-    result = unknown060->unknown1c8() != nullptr;
+    result = unknown060->GetFilters() != nullptr;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_cacheAsBitmapGet
 
@@ -6881,7 +6881,7 @@ struct DisplayObject
     virtual void vf80();
     virtual void vf81();
     virtual void vf82();
-    virtual Object6* vf83();
+    virtual Object6* GetDrawingContext();
 };
 
 struct Object5
@@ -6929,7 +6929,7 @@ void Sprite::graphicsGet(Object8* apArg2)
         {
             Object5* sub = (Object5*)&m78;
             Object7* value3 = sub->m0;
-            Object6* result2 = m60->vf83();
+            Object6* result2 = m60->GetDrawingContext();
             if (result2 != 0)
             {
                 ++result2->m8;
@@ -7035,7 +7035,7 @@ public:
     virtual void unknown168();
     virtual void unknown170();
     virtual void unknown178();
-    virtual double unknown180();
+    virtual double GetHeight();
 };
 
 } }
@@ -7052,7 +7052,7 @@ struct DisplayObject
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_heightGet(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* object, double& result)
 {
-    result = object->pDispObj->unknown180();
+    result = object->pDispObj->GetHeight();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_heightGet
 
@@ -7358,7 +7358,7 @@ struct Sprite {
     virtual void unk88();
     virtual void unk90();
     virtual void unk98();
-    virtual void unka0();
+    virtual void CreateStageObject();
 
     uint8_t field08[0x58];
     void* field60;
@@ -7372,7 +7372,7 @@ void Sprite::hitAreaSet(void* result, Sprite* value)
     if (value != 0)
     {
         if (value->field60 == 0)
-            value->unka0();
+            value->CreateStageObject();
         Scaleform_GFx_Sprite_SetHitArea(field60, value->field60);
     }
     else
@@ -11442,7 +11442,7 @@ struct DisplayObjectBase {
     virtual void unkf8();
     virtual void unk100();
     virtual void unk108();
-    virtual double unk110();
+    virtual double GetRotation();
 };
 
 struct Outer {
@@ -11464,7 +11464,7 @@ struct Outer {
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationGet(Outer* self, double* result)
 {
     DisplayObjectBase* inner = self->inner;
-    *result = inner->unk110();
+    *result = inner->GetRotation();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationGet
 
@@ -11622,7 +11622,7 @@ public:
     virtual void unknown118();
     virtual void unknown120();
     virtual void unknown128();
-    virtual double unknown130();
+    virtual double GetYRotation();
 };
 
 }
@@ -11652,7 +11652,7 @@ public:
 
 void Scaleform::GFx::AS3::Instances::fl_display::DisplayObject::rotationYGet(double& result)
 {
-    result = pDispObj->unknown130();
+    result = pDispObj->GetYRotation();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationYGet
 
@@ -11711,7 +11711,7 @@ struct DisplayObjectBase {
     virtual void unkF8();
     virtual void unk100();
     virtual void unk108();
-    virtual double getValue();
+    virtual double GetRotation();
 };
 
 struct Outer {
@@ -11733,7 +11733,7 @@ struct Outer {
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationZGet(Outer* self, double* result)
 {
     DisplayObjectBase* inner = self->inner;
-    *result = inner->getValue();
+    *result = inner->GetRotation();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationZGet
 
@@ -12290,7 +12290,7 @@ public:
     virtual void unkSlot10(); virtual void unkSlot11(); virtual void unkSlot12(); virtual void unkSlot13();
     virtual void unkSlot14(); virtual void unkSlot15(); virtual void unkSlot16(); virtual void unkSlot17();
     virtual void unkSlot18(); virtual void unkSlot19(); virtual void unkSlot1A();
-    virtual void SetScaleX(double percent);
+    virtual void SetXScale(double percent);
 };
 
 namespace AS3 {
@@ -12313,7 +12313,7 @@ public:
 // src: STRING "scaleX" (property setter of the ActionScript class flash.display.DisplayObject)
 void DisplayObject::scaleXSet(const Value&, double value)
 {
-    pDispObj->SetScaleX(value * 100.0);
+    pDispObj->SetXScale(value * 100.0);
 }
 
 }
@@ -12360,7 +12360,7 @@ public:
     virtual void unknown0d8();
     virtual void unknown0e0();
     virtual void unknown0e8();
-    virtual double unknown0f0();
+    virtual double GetYScale();
 };
 
 struct DisplayObject
@@ -12373,7 +12373,7 @@ struct DisplayObject
 void DisplayObject::scaleYGet(double& result)
 {
     DisplayObjectBase* object = this->object;
-    result = object->unknown0f0() / real_4059000000000000;
+    result = object->GetYScale() / real_4059000000000000;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleYGet
 
@@ -12394,7 +12394,7 @@ public:
     virtual void unkSlot14(); virtual void unkSlot15(); virtual void unkSlot16(); virtual void unkSlot17();
     virtual void unkSlot18(); virtual void unkSlot19(); virtual void unkSlot1A(); virtual void unkSlot1B();
     virtual void unkSlot1C();
-    virtual void SetScaleY(double percent);
+    virtual void SetYScale(double percent);
 };
 
 namespace AS3 {
@@ -12417,7 +12417,7 @@ public:
 // src: STRING "scaleY" (property setter of the ActionScript class flash.display.DisplayObject)
 void DisplayObject::scaleYSet(const Value&, double value)
 {
-    pDispObj->SetScaleY(value * 100.0);
+    pDispObj->SetYScale(value * 100.0);
 }
 
 }
@@ -12466,7 +12466,7 @@ public:
     virtual double v29();
     virtual double v30();
     virtual double v31();
-    virtual double v32();
+    virtual double GetZScale();
 };
 
 struct DisplayObject {
@@ -12478,7 +12478,7 @@ struct DisplayObject {
 // src: PC_PDB_2019 0x142262950
 void DisplayObject::scaleZGet(double* result) const
 {
-    *result = m_pDispObj->v32() / real_4059000000000000;
+    *result = m_pDispObj->GetZScale() / real_4059000000000000;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleZGet
 
@@ -12499,7 +12499,7 @@ public:
     virtual void unkSlot14(); virtual void unkSlot15(); virtual void unkSlot16(); virtual void unkSlot17();
     virtual void unkSlot18(); virtual void unkSlot19(); virtual void unkSlot1A(); virtual void unkSlot1B();
     virtual void unkSlot1C(); virtual void unkSlot1D(); virtual void unkSlot1E();
-    virtual void SetScaleZ(double percent);
+    virtual void SetZScale(double percent);
 };
 
 namespace AS3 {
@@ -12522,7 +12522,7 @@ public:
 // src: STRING "scaleZ" (property setter of the ActionScript class flash.display.DisplayObject)
 void DisplayObject::scaleZSet(const Value&, double value)
 {
-    pDispObj->SetScaleZ(value * 100.0);
+    pDispObj->SetZScale(value * 100.0);
 }
 
 }
@@ -16259,7 +16259,7 @@ public:
     virtual void unknown158();
     virtual void unknown160();
     virtual void unknown168();
-    virtual double unknown170();
+    virtual double GetWidth();
 };
 
 }
@@ -16286,7 +16286,7 @@ public:
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_widthGet(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* const object, double& result)
 {
-    result = object->pDispObj->unknown170();
+    result = object->pDispObj->GetWidth();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_widthGet
 
@@ -16570,7 +16570,7 @@ public:
     virtual void unknown098();
     virtual void unknown0a0();
     virtual void unknown0a8();
-    virtual double unknown0b0();
+    virtual double GetX();
 };
 
 }
@@ -16597,7 +16597,7 @@ public:
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_xGet(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* const object, double& result)
 {
-    result = object->pDispObj->unknown0b0();
+    result = object->pDispObj->GetX();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_xGet
 
@@ -16653,7 +16653,7 @@ public:
     virtual void unknown0a8();
     virtual void unknown0b0();
     virtual void unknown0b8();
-    virtual double unknown0c0();
+    virtual double GetY();
 };
 
 }
@@ -16680,7 +16680,7 @@ public:
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_yGet(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* const object, double& result)
 {
-    result = object->pDispObj->unknown0c0();
+    result = object->pDispObj->GetY();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_yGet
 
@@ -16735,7 +16735,7 @@ public:
     virtual void v23();
     virtual void v24();
     virtual void v25();
-    virtual double v26();
+    virtual double GetZ();
 };
 
 // src: PC_PDB_2019 0x1422650d0 (DisplayObject::zGet)
@@ -16746,7 +16746,7 @@ struct LocalDisplayObject {
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_zGet(LocalDisplayObject* self, double& result)
 {
-    result = self->pDispObj->v26() * real_3fa999999999999a;
+    result = self->pDispObj->GetZ() * real_3fa999999999999a;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_zGet
 

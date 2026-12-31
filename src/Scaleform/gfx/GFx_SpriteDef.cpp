@@ -2721,7 +2721,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -2742,7 +2742,7 @@ void Scaleform_ArrayBase_Clear_TimelineSnapshot(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -3950,7 +3950,7 @@ struct TimelineDef {
     virtual void unk08();
     virtual void unk09();
     virtual void unk0a();
-    virtual void unk58(ElementArray* out, uint32_t index);
+    virtual void GetPlaylist(ElementArray* out, uint32_t index);
 };
 
 void Scaleform_GFx_TimelineSnapshot_MakeSnapshot(void* arg, TimelineDef* pdef, uint32_t startFrame, uint32_t endFrame)
@@ -3960,7 +3960,7 @@ void Scaleform_GFx_TimelineSnapshot_MakeSnapshot(void* arg, TimelineDef* pdef, u
 
     for (uint32_t index = startFrame; index <= endFrame; ++index) {
         ElementArray elements;
-        pdef->unk58(&elements, index);
+        pdef->GetPlaylist(&elements, index);
         for (uint32_t i = 0; i < elements.size; ++i) {
             elements.data[i]->unk30(arg, index);
         }
@@ -4246,7 +4246,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4263,7 +4263,7 @@ void Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(ArrayData* object, uint64_t i
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
-                allocator->unknown060(elements);
+                allocator->Free(elements);
                 object->elements = NULL;
             }
             object->unknown010 = 0;
@@ -4693,7 +4693,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SetBackgroundColor(uint64_t) = 0;
 };
 
 uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(uint64_t self, uint64_t color)
@@ -4701,7 +4701,7 @@ uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(uint64_t self, uint64_t
     uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
     outputValue1 = value1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(self)->SetBackgroundColor(reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint32_t*>(self + 0x2f80) = (*reinterpret_cast<const uint32_t*>(self + 0x2f80) | 0x20000);
     return callResult1;
 }

@@ -414,7 +414,7 @@ class BSTCommonStaticMessageQueue
 {
 public:
     virtual ~BSTCommonStaticMessageQueue();
-    virtual bool AddMessage(const T& arMessage);   // slot 1
+    virtual bool Push(const T& arMessage);   // slot 1
 };
 
 namespace BSScript
@@ -593,7 +593,7 @@ namespace BSScript
                 bResult = ksuspendedStack.ReadStack(akStorage, *this, *this, bmsgValid);
                 if (bResult && bmsgValid)
                 {
-                    if (!akTargetQueue.AddMessage(ksuspendedStack))
+                    if (!akTargetQueue.Push(ksuspendedStack))
                     {
                         unsigned int uiIndex;
                         {

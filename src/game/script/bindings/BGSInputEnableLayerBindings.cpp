@@ -1148,7 +1148,7 @@ struct IVirtualMachine {
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool Resolve(const char* name, uint32_t* outId);
+    virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
         typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
@@ -1170,7 +1170,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->Resolve(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
         void* val = akHandlePolicy->GetHandleForObject(0xa4, akCObj);
         if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
@@ -2662,7 +2662,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -2674,7 +2674,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0xa4, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0xa4, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }

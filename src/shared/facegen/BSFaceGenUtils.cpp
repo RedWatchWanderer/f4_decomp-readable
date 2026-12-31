@@ -1554,7 +1554,7 @@ public:
 	virtual void ShouldBackgroundClone();
 	virtual void IsReadyForAttach();
 	virtual void V139();
-	virtual unsigned __int64 V140();
+	virtual unsigned __int64 Get3D();
 };
 
 struct Local8
@@ -1568,7 +1568,7 @@ void BSFaceGenUtils_UpdateBodyTintOnActor(Actor* apThis, unsigned __int64 arTint
 {
 	Local8 kLocal8;
 	kLocal8.u0 = arTintColor;
-	unsigned __int64 r0 = apThis->V140();
+	unsigned __int64 r0 = apThis->Get3D();
 	BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(r0, &kLocal8);
 }
 }   // namespace ns_BSFaceGenUtils_UpdateBodyTintOnActor
@@ -1722,7 +1722,7 @@ public:
 	virtual void ShouldBackgroundClone();
 	virtual void IsReadyForAttach();
 	virtual void V139();
-	virtual unsigned __int64 V140();
+	virtual unsigned __int64 Get3D();
 };
 
 struct Local8
@@ -1736,7 +1736,7 @@ void BSFaceGenUtils_UpdateHairColorOnActor(Actor* apThis, unsigned __int64 arTin
 {
 	Local8 kLocal8;
 	kLocal8.u0 = arTintColor;
-	unsigned __int64 r0 = apThis->V140();
+	unsigned __int64 r0 = apThis->Get3D();
 	BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(r0, &kLocal8);
 }
 }   // namespace ns_BSFaceGenUtils_UpdateHairColorOnActor
@@ -1914,7 +1914,7 @@ struct BSFaceGenUtils
     virtual void Set3D();
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
-    virtual void* vf139(int);
+    virtual void* Get3D(int);
     uint8_t pad8[0x438];
     int uiMoreFlags;
 };
@@ -2019,7 +2019,7 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apHeadPart
     StackObj30 UpdateData;
     if (apThis != 0)
     {
-        void* result = apThis->vf139(0);
+        void* result = apThis->Get3D(0);
         NiNode* result2 = apThis->GetFaceNodeSkinned();
         void* pnpc = Actor_GetNPC(apThis);
         BSFaceGenUtils* value16 = apThis;
@@ -2911,7 +2911,7 @@ struct TESObjectREFR {
     virtual void IsChild();
     virtual void GetTemplateActorBase();
     virtual void SetTemplateActorBase();
-    virtual void* GetTarget();
+    virtual void* GetFaceNodeSkinned();
 };
 
 // The four values handed to the callee, in the order it expects them.
@@ -2926,7 +2926,7 @@ void BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(void* target, CallArgs
 
 void BSFaceGenUtils_FindFace(TESObjectREFR* apRefObject, void* apFace, void* apHair, void* apHairline, void* apEyes)
 {
-    void* pfacenode = apRefObject->GetTarget();
+    void* pfacenode = apRefObject->GetFaceNodeSkinned();
     CallArgs args;
     args.first = apFace;
     args.second = apHairline;
@@ -4121,8 +4121,8 @@ public:
   virtual void Receive();
   virtual void Compare();
   virtual void Update();
-  virtual unsigned Feature() const;
-  virtual unsigned Type() const;
+  virtual unsigned GetFeature() const;
+  virtual unsigned GetType() const;
 };
 struct FaceShader {
   char propertyState[0x30];
@@ -4164,10 +4164,10 @@ unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
     FaceGeometry *apGeometry) const {
   FaceShader *pprop = apGeometry->shader;
   BSLightingShaderMaterialBase *pmat = pprop->material;
-  BSLightingShaderMaterialBase *plitmat = pmat->Type() == 2 ? pmat : 0;
+  BSLightingShaderMaterialBase *plitmat = pmat->GetType() == 2 ? pmat : 0;
   AlphaProperty *palpha = apGeometry->alpha;
   if (!face && (pprop->flags & 2) > 0 && plitmat &&
-      plitmat->Feature() == 4) {
+      plitmat->GetFeature() == 4) {
     face = apGeometry->methods->asTriShape(apGeometry);
   } else if ((pprop->flags & 2) > 0 && plitmat && (pprop->flags & 16) > 0) {
     char name[260] = "\0";
@@ -4183,7 +4183,7 @@ unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
       hair = apGeometry->methods->asTriShape(apGeometry);
   } else if (!palpha && plitmat && (pprop->flags & 1) > 0 &&
              (BSGeometry_GetVertexDesc(apGeometry) & 0x4010000000000000ULL) &&
-             plitmat->Feature() != 4 &&
+             plitmat->GetFeature() != 4 &&
              BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apGeometry->name), str_eye)) {
     eyes = apGeometry->methods->asTriShape(apGeometry);
   }
@@ -5797,7 +5797,7 @@ public:
     virtual void IsChild();
     virtual void GetTemplateActorBase();
     virtual void SetTemplateActorBase();
-    virtual Sink* GetSink();
+    virtual Sink* GetFaceNodeSkinned();
 };
 
 struct List
@@ -5827,7 +5827,7 @@ int Owner::BSTArray_ForEach_RemoveHeadPartOnActorFunctor(Actor** functor)
         Actor* object = *functor;
         void* item = *it;
         void* source = Actor_GetNPC(object);
-        Sink* sink = object->GetSink();
+        Sink* sink = object->GetFaceNodeSkinned();
         if (source && sink)
         {
             Args args = { source, sink, item };
@@ -6198,7 +6198,7 @@ struct Child {
     virtual void IsGeometry();
     virtual void IsTriStrips();
     virtual void IsTriShape();
-    virtual void* GetNode();
+    virtual void* IsDynamicTriShape();
     char pad[0x138];
     void* target;       // 0x140
 };
@@ -6223,7 +6223,7 @@ int NiNode::NiNode_ForEachChild_lambda_6ec21535(void*** aFunctor)
             done = true;
         } else {
             Child* pchild = m_kChildren_m_pBase[uicurChild];
-            if (pchild && pchild->GetNode() && pchild->target)
+            if (pchild && pchild->IsDynamicTriShape() && pchild->target)
                 TESNPC_ScaleFaceBones_BSSkin(**aFunctor, pchild->target);
             ++uicurChild;
         }
@@ -6623,7 +6623,7 @@ struct NiNode {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Slot3();
-    virtual SkinNode* GetSkinNode();
+    virtual SkinNode* IsNode();
 };
 
 struct ForEachFunctor {
@@ -6695,7 +6695,7 @@ void MorphTable::ForEachImpl(const ForEachFunctor& aFunctor) const
         visitor.target = &target;
         visitor.extra = aFunctor.extra;
         if (provider) {
-            SkinNode* node = provider->GetSkinNode();
+            SkinNode* node = provider->IsNode();
             if (node) {
                 int done;
                 MorphEntry* current = visitor.entry;
@@ -7065,11 +7065,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -7087,9 +7087,9 @@ int BSVisit_TraverseScenegraphGeometries_CacheBoneNamesFunctor(NiAVObject* apAVO
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = CacheBoneNamesFunctor_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -7229,11 +7229,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -7251,9 +7251,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BSFaceGenUtils_lambda_85f794f5_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -7279,11 +7279,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -7301,9 +7301,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BSFaceGenUtils_lambda_8689f2c3_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -7428,11 +7428,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -7450,9 +7450,9 @@ int BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(NiAVObj
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BSFaceGenUtils_DoUpdateBodyTint_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -7578,7 +7578,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Slot03();
-    virtual NiNode* GetAsNiNode();
+    virtual NiNode* IsNode();
 };
 
 struct NiNode {
@@ -7601,7 +7601,7 @@ int BSVisit_TraverseScenegraphNodes_lambda_0b47755c(NiAVObject* ap3D, NodeNameCo
 {
     int result = 0;
     if (ap3D) {
-        NiNode* pnode = ap3D->GetAsNiNode();
+        NiNode* pnode = ap3D->IsNode();
         if (pnode) {
             BSFixedString_operator_assign(&(*visitor->names)[(*visitor->count)++], &pnode->name);
             uint32_t icount = pnode->childCount;
@@ -7982,7 +7982,7 @@ public:
     virtual void IsMultiBoundNode();
     virtual void Unk40();
     virtual void IsTriStrips();
-    virtual BSGeometry* IsGeometry();
+    virtual BSGeometry* IsTriShape();
 
     void* pUnknown08;
     BSFixedString kName;
@@ -8075,7 +8075,7 @@ struct CacheBoneNamesFunctor {
 // src: PC_PDB_2019 0x140693580
 BSVisit::BSVisitControl CacheBoneNamesFunctor::operator()(BSGeometry* apGeometry) const
 {
-    BSGeometry* pGeom = apGeometry->IsGeometry();
+    BSGeometry* pGeom = apGeometry->IsTriShape();
     if (pGeom) {
         BSFaceGenModelExtraData* pData = static_cast<BSFaceGenModelExtraData*>(pGeom->GetExtraData(BSFaceGenModelExtraData_sTag));
         if (pData) {
@@ -8172,7 +8172,7 @@ struct NiObject
 {
     virtual void d0();
     virtual void d1();
-    virtual void* GetType();   // +0x10
+    virtual void* GetRTTI();   // +0x10
 };
 
 struct Node
@@ -8193,7 +8193,7 @@ struct Message
     virtual void d5();
     virtual void d6();
     virtual void d7();
-    virtual Node* GetNode();   // +0x40
+    virtual Node* IsGeometry();   // +0x40
 };
 
 struct NiNode
@@ -8259,7 +8259,7 @@ struct NiNode
     virtual void d58();
     virtual void d59();
     virtual void d60();
-    virtual void Handle(Node* node);   // +0x1e8
+    virtual void DetachChild(Node* node);   // +0x1e8
 };
 
 struct Owner
@@ -8281,11 +8281,11 @@ struct Handler
 
 int Handler::BSFaceGenUtils_RemoveHeadPartFromNodeFunctor_operator_call(Message* apAVObject)
 {
-    Node* pgeom = apAVObject->GetNode();
-    if (pgeom && pgeom->type && pgeom->type->GetType() == &BSFaceGenNiNode_ms_RTTI
+    Node* pgeom = apAVObject->IsGeometry();
+    if (pgeom && pgeom->type && pgeom->type->GetRTTI() == &BSFaceGenNiNode_ms_RTTI
         && (void*)pgeom->type == context && pgeom->owner == owner->ownerKey)
     {
-        context->Handle(pgeom);
+        context->DetachChild(pgeom);
         TESNPC_RemoveHeadPart(target, owner, 0);
         return BSVisit::Stop;
     }
@@ -9255,7 +9255,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9267,7 +9267,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9303,7 +9303,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9315,7 +9315,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9351,7 +9351,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9363,7 +9363,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9399,7 +9399,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9411,7 +9411,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -9447,7 +9447,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -9459,7 +9459,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

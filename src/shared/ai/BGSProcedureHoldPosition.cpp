@@ -524,7 +524,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -546,19 +546,19 @@ void BGSProcedureHoldPositionExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBu
     bool bhasHoldLocation = pHoldLocation != 0;
     apSaveGameBuffer->Write(bhasHoldLocation);
     if (bhasHoldLocation) {
-        apSaveGameBuffer->SaveString(pHoldLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pHoldLocation->QType().QString(), 0);
         pHoldLocation->SaveGame(apSaveGameBuffer);
     }
     bool bhasHoldPreferredLocation = pHoldPreferredLocation != 0;
     apSaveGameBuffer->Write(bhasHoldPreferredLocation);
     if (bhasHoldPreferredLocation) {
-        apSaveGameBuffer->SaveString(pHoldPreferredLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pHoldPreferredLocation->QType().QString(), 0);
         pHoldPreferredLocation->SaveGame(apSaveGameBuffer);
     }
     bool bhasHoldUntilEngagedLocation = pHoldUntilEngagedLocation != 0;
     apSaveGameBuffer->Write(bhasHoldUntilEngagedLocation);
     if (bhasHoldUntilEngagedLocation) {
-        apSaveGameBuffer->SaveString(pHoldUntilEngagedLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pHoldUntilEngagedLocation->QType().QString(), 0);
         pHoldUntilEngagedLocation->SaveGame(apSaveGameBuffer);
     }
 }
@@ -789,7 +789,7 @@ struct Ref {
     virtual void s23();
     virtual void s24();
     virtual void s25();
-    virtual void SetValue(void* value);   // +0xd0
+    virtual void InitLoadGame(void* value);   // +0xd0
 };
 
 // The state whose three references receive the value.  src: reasoned name
@@ -804,11 +804,11 @@ struct State {
 void BGSProcedureHoldPositionExecState_InitLoadGame(State* self, void* apLoadGameBuffer)
 {
     if (self->field8 != NULL)
-        self->field8->SetValue(apLoadGameBuffer);
+        self->field8->InitLoadGame(apLoadGameBuffer);
     if (self->field10 != NULL)
-        self->field10->SetValue(apLoadGameBuffer);
+        self->field10->InitLoadGame(apLoadGameBuffer);
     if (self->field18 != NULL)
-        self->field18->SetValue(apLoadGameBuffer);
+        self->field18->InitLoadGame(apLoadGameBuffer);
 }
 
 // @f4 0x1406e4750  game/ai/AIProcess.h:1380

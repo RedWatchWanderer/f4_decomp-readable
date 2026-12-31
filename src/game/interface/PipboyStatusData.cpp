@@ -2006,7 +2006,7 @@ public:
     virtual void Serialize();
     virtual void SerializeChanges();
     virtual void GetType();
-    virtual void SetDirty();
+    virtual void OnValueChanged();
 };
 
 template <class T>
@@ -2108,7 +2108,7 @@ void PipboyStatusData::UpdateMenuOpened()
     PipboyPrimitiveValue<bool>* pValue = rStatusObject.GetPrimitiveMember<bool>(PipboyStatusData_IsMenuOpenKeySC);
     if (pValue->Value != bMenuOpened) {
         pValue->Value = bMenuOpened;
-        pValue->SetDirty();
+        pValue->OnValueChanged();
     }
 }
 }   // namespace ns_PipboyStatusData_UpdateMenuOpened

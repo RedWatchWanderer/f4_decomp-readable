@@ -494,7 +494,7 @@ class MovementMessage {
 public:
     virtual ~MovementMessage();
     virtual void Unknown08();
-    virtual unsigned int GetMessageType() const;
+    virtual unsigned int GetType() const;
     long refCount;
 };
 
@@ -552,7 +552,7 @@ BSContainer::ForEachResult SkipJumpNode::operator()(const BSPathingNode& arNode,
     } else {
         BSTSmartPointer<MovementMessage> spactionAtNode;
         skipJump = arNode.GetActionAtNode(spactionAtNode) &&
-                   spactionAtNode.ptr->GetMessageType() == MovementMessageJump::GetClassType();
+                   spactionAtNode.ptr->GetType() == MovementMessageJump::GetClassType();
     }
     return result;
 }

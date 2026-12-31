@@ -528,7 +528,7 @@ public:
     virtual void ActorSlot196();
     virtual void ActorSlot197();
     virtual void ActorSlot198();
-    virtual float GetFacingAngle() const;   // slot 199
+    virtual float GetHeading() const;   // slot 199
 
     float GetRadius() const;
     unsigned char GetTraversalFlags() const;
@@ -685,7 +685,7 @@ bool SummonCreatureEffect::GetBestSummonLocation(Actor* apOwnerActor, NiPoint3& 
         BSPathingLocation ownerPathingLocation = Pathing::QInstance()->MakePathingLocation(apOwnerActor);
         float fownerRadius = apOwnerActor->GetRadius();
         float fsummonRadius = pobject->GetBoundXYSize();
-        float fangle = apOwnerActor->GetFacingAngle();
+        float fangle = apOwnerActor->GetHeading();
         float fsin = sinf(fangle);
         float fcos = cosf(fangle);
         NiPoint3 searchLocation = NiPoint3(fsin, fcos, 0.0f) * (real_3f000000 * fSummonedCreatureSearchRadius_uValue_str + (fsummonRadius + fownerRadius)) + ownerPathingLocation.Location;

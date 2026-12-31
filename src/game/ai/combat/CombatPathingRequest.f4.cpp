@@ -495,7 +495,7 @@ public:
     }
     CombatPathingSearchArea();
     virtual void Unk00();
-    virtual void Release();
+    virtual void DeleteThis();
     volatile long refCount;   // +0x08
     CombatMathUtilities::ShapeCollection shapes; // +0x10
     unsigned char padTail[8];
@@ -514,7 +514,7 @@ void CombatPathingRequest::AddPreferredSearchArea(CombatMathUtilities::GenericSh
             spSearchArea = created;
             if (previous) {
                 if (_InterlockedDecrement(&previous->refCount) == 0)
-                    previous->Release();
+                    previous->DeleteThis();
             }
         }
     } else if (abAddUnique) {

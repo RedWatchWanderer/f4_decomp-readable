@@ -9462,7 +9462,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -9472,7 +9472,7 @@ void* Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterQuality_scalar_deleting_d
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterQuality_scalar_deleting_dtor
@@ -9544,7 +9544,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -9554,7 +9554,7 @@ void* Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_scalar_deleting_dtor
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_scalar_deleting_dtor
@@ -10106,7 +10106,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -10116,7 +10116,7 @@ void* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_scalar_dele
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_scalar_deleting_dtor
@@ -10277,7 +10277,7 @@ public:
     virtual void unk48();
     virtual void unk50();
     virtual void Realloc();
-    virtual void NotifyDropped(void* owner); // +0x60
+    virtual void Free(void* owner); // +0x60
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -10305,7 +10305,7 @@ GlowFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_scalar_deleting_
     }
     Scaleform_GFx_AS3_Traits_dtor(self);
     if (notify & 1)
-        Scaleform_Memory_pGlobalHeap->NotifyDropped(self);
+        Scaleform_Memory_pGlobalHeap->Free(self);
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_scalar_deleting_dtor
@@ -13147,7 +13147,7 @@ public:
 	virtual void V17();
 	virtual void V18();
 	virtual void V19();
-	virtual Result0* V20();
+	virtual Result0* GetBevelFilterData();
 };
 
 struct Result0
@@ -13158,7 +13158,7 @@ struct Result0
 
 void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYSet(BevelFilter* apThis, void*, double value)
 {
-	Result0* r0 = apThis->V20();
+	Result0* r0 = apThis->GetBevelFilterData();
 	Result0* v0 = r0;
 	r0->f24 = (float)value * 20.0f;
 }
@@ -14916,12 +14916,12 @@ public:
     virtual void Slot17();
     virtual void Slot18();
     virtual void Slot19();
-    virtual BSRecord* GetRecord();
+    virtual BSRecord* GetBevelFilterData();
 };
 
 BSRecord* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorSet(BSRecordOwner* self, int unused, uint32_t value)
 {
-    BSRecord* record = self->GetRecord();
+    BSRecord* record = self->GetBevelFilterData();
     uint8_t savedFlags = record->flags;
     record->value = value;
     record->flags = savedFlags;
@@ -15878,12 +15878,12 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetBevelFilterData() = 0;
 };
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->GetBevelFilterData();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x1c);
     *reinterpret_cast<uint32_t*>(result) = value3;
     return callResult1;
@@ -15952,12 +15952,12 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetBevelFilterData() = 0;
 };
 
 void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualitySet(uint64_t self, uint64_t result, uint64_t value)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_15*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_15*>(self)->GetBevelFilterData();
     *reinterpret_cast<uint32_t*>(callResult1 + 0x1c) = (static_cast<uint32_t>(value) < 15) ? static_cast<uint32_t>(value) : 15;
     return;
 }
@@ -16386,12 +16386,12 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetBevelFilterData() = 0;
 };
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->GetBevelFilterData();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x34);
     *reinterpret_cast<uint32_t*>(result) = (value3 & 0xffffff);
     return callResult1;
@@ -16591,11 +16591,11 @@ struct VirtualObject {
   virtual void U88();
   virtual void U90();
   virtual void U98();
-  virtual void *SlotA0();
+  virtual void *GetBevelFilterData();
 };
 
 void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_strengthSet(VirtualObject *object, void *, double value) {
-  void *result = object->SlotA0();
+  void *result = object->GetBevelFilterData();
   float converted = static_cast<float>(value);
   *reinterpret_cast<float *>(static_cast<char *>(result) + 0x30) = converted;
 }
@@ -16708,7 +16708,7 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetBevelFilterData() = 0;
 };
 uint64_t Scaleform_GFx_ASString_operator_assign_char(uint64_t, uint64_t);
 
@@ -16717,7 +16717,7 @@ extern unsigned char str_outer[];
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->GetBevelFilterData();
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x18);
     if ((value3 & 0x20) != 0) {
         return Scaleform_GFx_ASString_operator_assign_char(result, reinterpret_cast<uintptr_t>(str_inner));

@@ -532,7 +532,7 @@ public:
     virtual bool WriteSigned16(short) = 0;
     virtual bool WriteUnsigned8(unsigned char) = 0;
     virtual bool WriteSigned8(char) = 0;
-    virtual bool WriteBool(bool) = 0;
+    virtual bool DoWrite(bool) = 0;
 };
 
 
@@ -686,9 +686,9 @@ void BSPathingRequest::Write(BSPathingStreamWrite& arStream) const
     arStream.WriteUnsigned32(inumOptionalStarts);
     for (unsigned int index = 0; index < inumOptionalStarts; ++index)
         optionalStarts[index].Write(arStream);
-    arStream.WriteBool(useStartIdleCorrection);
-    arStream.WriteBool(straightLinePath);
-    arStream.WriteBool(useEndSpeed);
+    arStream.DoWrite(useStartIdleCorrection);
+    arStream.DoWrite(straightLinePath);
+    arStream.DoWrite(useEndSpeed);
 }
 }   // namespace ns_BSPathingRequest_Write
 

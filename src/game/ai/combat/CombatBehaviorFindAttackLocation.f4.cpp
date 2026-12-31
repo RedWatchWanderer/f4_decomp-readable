@@ -394,7 +394,7 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual bool CheckLocation(const NiPoint3& arLocation);  // +0x48
+    virtual bool CheckAim(const NiPoint3& arLocation);  // +0x48
 
     bool QFlag(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
 
@@ -555,7 +555,7 @@ void CombatBehaviorContextFindAttackLocation::Enter()
             return;
         }
     }
-    if (!pcombatState->bAttackLocationFound && pactiveAimController->CheckLocation(spattacker->GetPosition())) {
+    if (!pcombatState->bAttackLocationFound && pactiveAimController->CheckAim(spattacker->GetPosition())) {
         pController->pCombatBlackboard->Set<AITimeStamp>(FindAttackLocationFailedTimeStampKey, AITimeStamp(AITimer_fTimer));
         Fail();
     }
@@ -1456,7 +1456,7 @@ public:
     virtual void FUN_vf28();
     virtual void FUN_vf30();
     virtual void FUN_vf38();
-    virtual bool FUN_vf40(CombatNavmeshSearch* apSearch);
+    virtual bool SetupSearch(CombatNavmeshSearch* apSearch);
 };
 
 class CombatNavmeshSearch
@@ -1555,7 +1555,7 @@ template <class GoalPolicy, class SearchPolicy>
 CombatNavmeshSearchT<GoalPolicy, SearchPolicy>::CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest>& arspRequest)
     : CombatNavmeshSearch(apBuilder, arspRequest)
 {
-    if (!spRequest.pPtr->FUN_vf40(this))
+    if (!spRequest.pPtr->SetupSearch(this))
     {
         eState = 2;
     }

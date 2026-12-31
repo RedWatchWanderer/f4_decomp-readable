@@ -727,7 +727,7 @@ public:
     virtual void characterDeactivatedCallback() = 0;
     virtual void eventRaisedCallback() = 0;
     virtual void postGenerateCallback() = 0;
-    virtual void behaviorLinkedCallback(hkbCharacter* character, hkbBehaviorGraph* behavior) = 0;
+    virtual void postLinkCallback(hkbCharacter* character, hkbBehaviorGraph* behavior) = 0;
 };
 
 class hkbWorld {
@@ -768,7 +768,7 @@ void hkbWorld::link(hkbCharacter* character, hkbBehaviorGraph* behavior) {
         hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(*behavior, m_eventMap);
     }
     for (int i = 0; i < m_listeners.getSize(); ++i) {
-        m_listeners[i]->behaviorLinkedCallback(character, behavior);
+        m_listeners[i]->postLinkCallback(character, behavior);
     }
 }
 }   // namespace ns_hkbWorld_link
@@ -1370,7 +1370,7 @@ struct hkbWorldListener {
     virtual void activeNodesChangedCallback();
     virtual void characterActivatedCallback();
     virtual void characterDeactivatedCallback();
-    virtual void onEvent(hkbCharacter& character, const hkbEvent& event, bool isFromBehavior);
+    virtual void eventRaisedCallback(hkbCharacter& character, const hkbEvent& event, bool isFromBehavior);
 };
 
 class hkbWorld {
@@ -1398,7 +1398,7 @@ void hkbWorld::notifyListenersOfEvents(hkbCharacter& character, hkbEventQueue& e
         while (tempQueue.m_elementsInUse != 0) {
             hkbEvent e;
             tempQueue.dequeue(e);
-            m_listenersData[i]->onEvent(character, e, raisedBySdk);
+            m_listenersData[i]->eventRaisedCallback(character, e, raisedBySdk);
         }
     }
     if (m_criticalSection) {

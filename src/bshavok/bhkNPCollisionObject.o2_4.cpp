@@ -36,7 +36,7 @@ public:
     virtual void ReservedSlot23() = 0;
     virtual void ReservedSlot24() = 0;
     virtual void ReservedSlot25() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t CreateClone(uint64_t) = 0;
 };
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -45,7 +45,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_5e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void bhkNPCollisionObject_CopyMembers(uint64_t self, uint64_t apDest, uint64_t arCloneData)
@@ -56,7 +56,7 @@ void bhkNPCollisionObject_CopyMembers(uint64_t self, uint64_t apDest, uint64_t a
     const uint64_t value371 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (!(value371 == 0)) {
         const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value371);
-        const uint64_t callResult521 = reinterpret_cast<DispatchInterface_34*>(value371)->Invoke(arCloneData);
+        const uint64_t callResult521 = reinterpret_cast<DispatchInterface_34*>(value371)->CreateClone(arCloneData);
         const uint64_t value581 = *reinterpret_cast<const uint64_t*>(apDest + 0x20);
         if (!(value581 == callResult521)) {
             if (!(callResult521 == 0)) {
@@ -67,7 +67,7 @@ void bhkNPCollisionObject_CopyMembers(uint64_t self, uint64_t apDest, uint64_t a
                 const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
                 if (!(atomicValue851 != 0)) {
                     const uint64_t value911 = *reinterpret_cast<const uint64_t*>(value581);
-                    reinterpret_cast<DispatchInterface_5e*>(value581)->Invoke();
+                    reinterpret_cast<DispatchInterface_5e*>(value581)->DeleteThis();
                 }
             }
         }
@@ -254,7 +254,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface_5c {
 public:
@@ -274,7 +274,7 @@ uint64_t bhkNPCollisionObject_SaveBinary(uint64_t self, uint64_t arStream)
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(self + 0x18, 2);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    reinterpret_cast<DispatchInterface_42*>(arStream)->Invoke(value7);
+    reinterpret_cast<DispatchInterface_42*>(arStream)->SaveLinkID(value7);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_5c*>(value9)->Invoke(self + 0x28, 4);
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult4);

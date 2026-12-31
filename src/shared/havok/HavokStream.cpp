@@ -454,7 +454,7 @@ struct BSFile
     virtual void GetBufferInfo();
     virtual void DoRead();
     virtual void DoWrite();
-    virtual void unknown038(int64_t index, int value);
+    virtual void Seek(int64_t index, int value);
 };
 
 struct ObjectHolder
@@ -469,7 +469,7 @@ int* HavokFileStreambufReader_seek(ObjectHolder* holder, int* result, int aiOffs
     *result = 1;
     if (object != NULL)
     {
-        object->unknown038(aiOffset, aeWhence);
+        object->Seek(aiOffset, aeWhence);
         *result = 0;
     }
     return result;
@@ -671,7 +671,7 @@ struct BSFile
     virtual void GetBufferInfo();
     virtual void DoRead();
     virtual void DoWrite();
-    virtual void unknown038(int64_t index, int value);
+    virtual void Seek(int64_t index, int value);
 };
 
 struct ObjectHolder
@@ -686,7 +686,7 @@ int* HavokFileStreambufWriter_seek(ObjectHolder* holder, int* result, int aiOffs
     *result = 1;
     if (object != NULL)
     {
-        object->unknown038(aiOffset, aeWhence);
+        object->Seek(aiOffset, aeWhence);
         *result = 0;
     }
     return result;

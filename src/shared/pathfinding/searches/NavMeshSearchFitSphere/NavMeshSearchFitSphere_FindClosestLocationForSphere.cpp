@@ -14,7 +14,7 @@
 class BSNavmesh {
 public:
     virtual void DeleteThis(unsigned int auiFlags);
-    virtual unsigned int GetID() const;
+    virtual unsigned int QNavmeshID() const;
 
     unsigned int uiRefCount;
 };
@@ -173,7 +173,7 @@ bool NavMeshSearchFitSphere::FindClosestLocationForSphere(BSPathingLocation& arS
             keepMeshesAround.Add(spstartMesh);
             unsigned short usTri = usstartTri;
             BSFastNavmeshTriLocation startLoc(spstartMesh.pPtr, usTri, SearchCenter);
-            uint64_t uiKey = (uint64_t)(startLoc.pNavmesh->GetID() << 16) | usTri;
+            uint64_t uiKey = (uint64_t)(startLoc.pNavmesh->QNavmeshID() << 16) | usTri;
             AStarNode* pNode = AddNode(uiKey, startLoc, 0.0f, 0.0f);
             if (!pStartNode)
                 pStartNode = pNode;

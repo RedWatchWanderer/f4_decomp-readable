@@ -159,7 +159,7 @@ namespace ns_MovementAgentPathFollowerFlight_RegisterWithController {
 class IMovementControllerRegisterInterface {
 public:
     virtual void v00();
-    virtual void Bind(const void* key, void* value);
+    virtual void RegisterInterface(const void* key, void* value);
 };
 
 // src: RTTI (.?AVMovementAgentPathFollowerFlight@@); fields from this function
@@ -182,10 +182,10 @@ extern uint8_t IMovementQueryState_TypeString;   // the key bound to +0x20
 void MovementAgentPathFollowerFlight_RegisterWithController(MovementAgentPathFollowerFlight* agent, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     agent->pRegisterInterface = &arRegisterInterface;
-    arRegisterInterface.Bind(&IMovementQueryPathFollowing_TypeString, agent->unk40);
-    agent->pRegisterInterface->Bind(&IMovementQueryFlight_TypeString, agent->unk48);
-    agent->pRegisterInterface->Bind(&IMovementSetState_TypeString, agent->unk18);
-    agent->pRegisterInterface->Bind(&IMovementQueryState_TypeString, agent->unk20);
+    arRegisterInterface.RegisterInterface(&IMovementQueryPathFollowing_TypeString, agent->unk40);
+    agent->pRegisterInterface->RegisterInterface(&IMovementQueryFlight_TypeString, agent->unk48);
+    agent->pRegisterInterface->RegisterInterface(&IMovementSetState_TypeString, agent->unk18);
+    agent->pRegisterInterface->RegisterInterface(&IMovementQueryState_TypeString, agent->unk20);
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_RegisterWithController
 
@@ -195,7 +195,7 @@ namespace ns_MovementAgentPathFollowerFlight_UnregisterWithController {
 class IMovementControllerRegisterInterface {
 public:
     virtual void v00(); virtual void RegisterInterface(); virtual void v02(); virtual void v03();
-    virtual void Unbind(const void* key);
+    virtual void UnregisterInterface(const void* key);
 };
 
 // src: RTTI (.?AVMovementAgentPathFollowerFlight@@); fields from this function
@@ -214,10 +214,10 @@ extern uint8_t IMovementQueryState_TypeString;   // the key bound to +0x20
 void MovementAgentPathFollowerFlight_UnregisterWithController(MovementAgentPathFollowerFlight* agent)
 {
     if (agent->pRegisterInterface) {
-        agent->pRegisterInterface->Unbind(&IMovementQueryPathFollowing_TypeString);
-        agent->pRegisterInterface->Unbind(&IMovementQueryFlight_TypeString);
-        agent->pRegisterInterface->Unbind(&IMovementSetState_TypeString);
-        agent->pRegisterInterface->Unbind(&IMovementQueryState_TypeString);
+        agent->pRegisterInterface->UnregisterInterface(&IMovementQueryPathFollowing_TypeString);
+        agent->pRegisterInterface->UnregisterInterface(&IMovementQueryFlight_TypeString);
+        agent->pRegisterInterface->UnregisterInterface(&IMovementSetState_TypeString);
+        agent->pRegisterInterface->UnregisterInterface(&IMovementQueryState_TypeString);
         agent->pRegisterInterface = 0;
     }
 }
@@ -229,7 +229,7 @@ class MovementAgentPathFollowerFlight;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual uint32_t GetValue();
+    virtual uint32_t DoGetNumericID();
 };
 
 // src: RTTI (slot 6 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Caches the value the object at +0x10
@@ -237,7 +237,7 @@ struct IMovementState {
 void MovementAgentPathFollowerFlight_Activate(MovementAgentPathFollowerFlight* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0xA8) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0xA8) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->DoGetNumericID();
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_Activate
 
@@ -297,7 +297,7 @@ class MovementAgentPathFollowerFlight_GetPlannerAgentType_Outer
 {
 public:
     virtual void Unk00();
-    virtual void Run();
+    virtual void GetAgentType();
 };
 
 struct MovementAgentPathFollowerFlight_GetPlannerAgentType_Inner
@@ -307,7 +307,7 @@ struct MovementAgentPathFollowerFlight_GetPlannerAgentType_Inner
 
 void MovementAgentPathFollowerFlight_GetPlannerAgentType_Inner::MovementAgentPathFollowerFlight_GetPlannerAgentType()
 {
-    reinterpret_cast<MovementAgentPathFollowerFlight_GetPlannerAgentType_Outer*>(reinterpret_cast<char*>(this) - 0x28)->Run();
+    reinterpret_cast<MovementAgentPathFollowerFlight_GetPlannerAgentType_Outer*>(reinterpret_cast<char*>(this) - 0x28)->GetAgentType();
 }
 
 // @f4 0x142540090  bspathfinding/MovementAgentPathFollowerFlight.cpp:236
@@ -316,7 +316,7 @@ class MovementAgentPathFollowerFlight_GetPathManagerAgentType_Outer
 {
 public:
     virtual void Unk00();
-    virtual void Run();
+    virtual void GetAgentType();
 };
 
 struct MovementAgentPathFollowerFlight_GetPathManagerAgentType_Inner
@@ -326,7 +326,7 @@ struct MovementAgentPathFollowerFlight_GetPathManagerAgentType_Inner
 
 void MovementAgentPathFollowerFlight_GetPathManagerAgentType_Inner::MovementAgentPathFollowerFlight_GetPathManagerAgentType()
 {
-    reinterpret_cast<MovementAgentPathFollowerFlight_GetPathManagerAgentType_Outer*>(reinterpret_cast<char*>(this) - 0x30)->Run();
+    reinterpret_cast<MovementAgentPathFollowerFlight_GetPathManagerAgentType_Outer*>(reinterpret_cast<char*>(this) - 0x30)->GetAgentType();
 }
 
 // @f4 0x1425400b0  bspathfinding/MovementAgentPathFollowerFlight.cpp:747

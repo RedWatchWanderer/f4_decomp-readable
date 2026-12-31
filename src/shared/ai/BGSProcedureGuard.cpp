@@ -1113,7 +1113,7 @@ public:
 	virtual void IsAirborne();
 	virtual void GetHeight();
 	virtual void SetRadius();
-	virtual const uint64_t& GetKey();  // B8
+	virtual const uint64_t& QType();  // B8
 };
 
 class Handler
@@ -1132,7 +1132,7 @@ void* ScatterTableFindValue(Owner* a_owner, const uint64_t& a_key);
 inline void NotifyRemoved(IAIWorldLocation* a_object)
 {
 	if (a_object) {
-		Handler* handler = static_cast<Handler*>(ScatterTableFindValue(BSTSingletonImplicit_QInstance_IAIWorldLocation(), a_object->GetKey()));
+		Handler* handler = static_cast<Handler*>(ScatterTableFindValue(BSTSingletonImplicit_QInstance_IAIWorldLocation(), a_object->QType()));
 		if (handler)
 			handler->OnRemoved(a_object);
 	}
@@ -1717,7 +1717,7 @@ public:
     virtual void IsRefAt();
     virtual void GetOrientation();
     virtual void GetLocationCoord();
-    virtual TESForm* GetForm() const;
+    virtual TESForm* GetParentCell() const;
     virtual void GetWorldSpace();
     virtual void GetOuterBoundRadius();
     virtual void GetRadius();
@@ -1772,7 +1772,7 @@ bool BGSProcedureGuardExecState::CheckGuardWarnTargets(BGSProcessContext& arCont
             spguardedRef.pPtr->kHandleRef.DecRefCount();
         }
         else
-            bResult = arFormList.GetItemIndex(pArea->GetForm()) >= 0;
+            bResult = arFormList.GetItemIndex(pArea->GetParentCell()) >= 0;
     }
     return bResult;
 }

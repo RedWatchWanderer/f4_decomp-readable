@@ -280,7 +280,7 @@ public:
     virtual void v54();
     virtual void v55();
     virtual void v56();
-    virtual bool v57();
+    virtual bool AlwaysUpdate();
 };
 
 // src: reasoned layout from this function: the update data (the time first, flags at +0x10)
@@ -314,7 +314,7 @@ void Update(NiVisControllerView* controller, NiVisUpdateData& data)
     if (controller->TestFlag(5)) {
         controller->lastTime = NiInterpController_INVALID_TIME;
     } else if (NiTimeController_DontDoUpdate(controller, data.time)) {
-        if (!controller->interpolator || !controller->interpolator->v57()) {
+        if (!controller->interpolator || !controller->interpolator->AlwaysUpdate()) {
             return;
         }
     }
@@ -347,14 +347,14 @@ struct QueryObj
 {
     virtual void vf0();
     virtual void vf1();
-    virtual ChainNode* getNode();
+    virtual ChainNode* GetRTTI();
 };
 
 bool NiVisController_InterpTargetIsCorrectType(void* unused, QueryObj* pkTarget)
 {
     if (!pkTarget)
         return false;
-    ChainNode* cur = pkTarget->getNode();
+    ChainNode* cur = pkTarget->GetRTTI();
     if (!cur)
         return false;
     do

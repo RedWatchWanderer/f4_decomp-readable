@@ -276,7 +276,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void FreeBlock(void* memory, uint32_t bytes);
+    virtual void bufFree(void* memory, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -284,7 +284,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 inline void ReleaseBlock(void* memory, uint32_t bytes)
 {
     hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-    allocator->FreeBlock(memory, bytes);
+    allocator->bufFree(memory, bytes);
 }
 
 struct HavokArray

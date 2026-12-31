@@ -67,7 +67,7 @@ class BSIFootIkRaycastInterfaceDB
 {
 public:
     virtual void unknown000();
-    virtual hkbSpatialQueryInterface* getSpatialQueryInterface(const hkbCharacter* character);
+    virtual hkbSpatialQueryInterface* RequestImpl(const hkbCharacter* character);
 };
 
 extern BSIFootIkRaycastInterfaceDB* BSIFootIkRaycastInterfaceDB_pInstanceS;
@@ -192,7 +192,7 @@ void hkbFootIkDriver::computeGroundNormalForNarrowQuadrupeds(hkVector4f* legPosi
             hkbSpatialQueryInterface* __restrict spatialQuery = nullptr;
             if (raycastInterfaceDB != nullptr)
             {
-                spatialQuery = raycastInterfaceDB->getSpatialQueryInterface(context.m_character);
+                spatialQuery = raycastInterfaceDB->RequestImpl(context.m_character);
             }
             hkbCharacter* character = context.m_character;
             if (spatialQuery == nullptr)

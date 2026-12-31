@@ -1390,7 +1390,7 @@ public:
     virtual void GetFormDetailedString();
     virtual void GetKnown();
     virtual void GetRandomAnim();
-    virtual bool CanBePickedUp(TBO_InstanceData* apInstanceData) const;
+    virtual bool GetPlayable(TBO_InstanceData* apInstanceData) const;
 
     uint8_t pad08[0x12];
     uint8_t cFormType;
@@ -1439,7 +1439,7 @@ bool BGSInventoryItem::CanBePickedUp() const
         }
 
         const Stack* pStack2 = GetStackByID(0);
-        if (pObj->CanBePickedUp(pStack2 ? pStack2->pExtraData->GetInstanceData() : 0))
+        if (pObj->GetPlayable(pStack2 ? pStack2->pExtraData->GetInstanceData() : 0))
         {
             return true;
         }
@@ -3741,13 +3741,13 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" char BGSInventoryItem_InventoryCS;
 
 struct StackDataWriteFunctor {
-    virtual void BGSInventoryItem_StackDataWriteFunctor_WriteData_0(void* a, void* b);
+    virtual void WriteDataImpl(void* a, void* b);
 };
 
 extern "C" void BGSInventoryItem_StackDataWriteFunctor_WriteData(StackDataWriteFunctor* self, void* arBaseObj, void* arStack)
 {
     EnterCriticalSection(&BGSInventoryItem_InventoryCS);
-    self->BGSInventoryItem_StackDataWriteFunctor_WriteData_0(arBaseObj, arStack);
+    self->WriteDataImpl(arBaseObj, arStack);
     LeaveCriticalSection(&BGSInventoryItem_InventoryCS);
 }
 }   // namespace ns_BGSInventoryItem_StackDataWriteFunctor_WriteData
@@ -3991,7 +3991,7 @@ public:
     class StackDataCompareFunctor
     {
     public:
-        virtual bool CompareStackData(Stack* apStack);
+        virtual bool CompareData(Stack* apStack);
     };
 
     class StackDataWriteFunctor
@@ -4017,7 +4017,7 @@ void BGSInventoryItem::MassWriteStackData(StackDataCompareFunctor& arCompareFunc
 {
     if (!arWriteFunc.bShouldSplitStacks) {
         for (Stack* pstack = spStackData; pstack; pstack = pstack->pNext) {
-            if (arCompareFunc.CompareStackData(pstack))
+            if (arCompareFunc.CompareData(pstack))
                 WriteStackData(BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount>(pstack), arWriteFunc);
         }
         if (!abManualMerge) {

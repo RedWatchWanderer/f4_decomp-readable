@@ -883,7 +883,7 @@ struct IProcedure {
     virtual void QExpectedParamType();
     virtual void QExpectedParamName();
     virtual void GetParamRequired();
-    virtual bool Check() = 0;  // vtable +0xa8
+    virtual bool GetCanSucceed() = 0;  // vtable +0xa8
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -897,7 +897,7 @@ struct BGSProcedureTreeProcedure {
 // True when there is a part and it says yes.
 bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetCanSucceed() const
 {
-    return part && part->Check();
+    return part && part->GetCanSucceed();
 }
 }   // namespace ns_BGSProcedureTreeProcedure_GetCanSucceed
 
@@ -932,7 +932,7 @@ struct IProcedure {
     virtual void GetSandbox();
     virtual void GetCombatProcedure();
     virtual void IsForceGreet();
-    virtual bool Check() = 0;  // vtable +0xd8
+    virtual bool GetAllowPreferredSpeed() = 0;  // vtable +0xd8
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -946,7 +946,7 @@ struct BGSProcedureTreeProcedure {
 // True when there is a part and it says yes.
 bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetAllowPreferredSpeed() const
 {
-    return part && part->Check();
+    return part && part->GetAllowPreferredSpeed();
 }
 }   // namespace ns_BGSProcedureTreeProcedure_GetAllowPreferredSpeed
 
@@ -1103,7 +1103,7 @@ struct IProcedure {
     virtual void QExpectedParamName();
     virtual void GetParamRequired();
     virtual void GetCanSucceed();
-    virtual bool Check() = 0;  // vtable +0xb0
+    virtual bool GetSuccessCompletesPackage() = 0;  // vtable +0xb0
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -1117,7 +1117,7 @@ struct BGSProcedureTreeProcedure {
 // True when there is a part and it says yes.
 bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetSuccessCompletesPackage() const
 {
-    return part && part->Check();
+    return part && part->GetSuccessCompletesPackage();
 }
 }   // namespace ns_BGSProcedureTreeProcedure_GetSuccessCompletesPackage
 
@@ -1150,7 +1150,7 @@ struct IProcedure {
     virtual void GetSuccessCompletesPackage();
     virtual void GetContinueWhenDone();
     virtual void GetSandbox();
-    virtual bool Check() = 0;  // vtable +0xc8
+    virtual bool GetCombatProcedure() = 0;  // vtable +0xc8
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -1164,7 +1164,7 @@ struct BGSProcedureTreeProcedure {
 // True when there is a part and it says yes.
 bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetCombatProcedure() const
 {
-    return part && part->Check();
+    return part && part->GetCombatProcedure();
 }
 }   // namespace ns_BGSProcedureTreeProcedure_GetCombatProcedure
 
@@ -1292,7 +1292,7 @@ public:
     virtual void GetCanSucceed();
     virtual void GetAllowPreferredSpeed();
     virtual void ReceiveVisitor();
-    virtual const BranchData* GetData() const;
+    virtual const BranchData* GetFlagOverrides() const;
     virtual void SetData(BranchData* apData);
     virtual bool HasData() const;
 };
@@ -1361,10 +1361,10 @@ void BGSProcedureTreeBranch::Copy(const IProcedureTreeItem* apCopy, TESForm* apO
     }
     if (HasData()) {
         BranchData* pData = 0;
-        if (pCopy->GetData()) {
+        if (pCopy->GetFlagOverrides()) {
             MemoryContext context(0x70);
             pData = new BranchData;
-            *pData = *pCopy->GetData();
+            *pData = *pCopy->GetFlagOverrides();
             context.restore();
         }
         SetData(pData);

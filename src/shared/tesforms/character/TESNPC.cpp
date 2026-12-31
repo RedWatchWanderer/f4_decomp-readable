@@ -602,7 +602,7 @@ public:
     virtual void vfn41();
     virtual void vfn42();
     virtual void vfn43();
-    virtual const void* GetComponentData68() const;
+    virtual const void* GetObjectTemplate() const;
     virtual void vfn45();
     virtual void vfn46();
     virtual void vfn47();
@@ -639,7 +639,7 @@ public:
     virtual void vfn66();
     virtual void vfn67();
     virtual void* GetLinkedData();
-    virtual void SetLinkedData(void* data);
+    virtual void SetCombatStyle(void* data);
 
     uint8_t unk008[0x1a - 0x08];
     uint8_t typeCode;                    // 0x1a
@@ -777,7 +777,7 @@ void TESNPC_Copy(ActorBaseForm* form, ActorBaseForm* source)
     BGSPropertySheet_CopyComponent_TESForm(form->component1A0, source->component1A0, form);
     BGSNativeTerminalForm_CopyComponent(form->component208, source->component208);
     BGSSkinForm_CopyComponent(form->component148, source->component148);
-    form->component30.CopyData(source->GetComponentData68(), form);
+    form->component30.CopyData(source->GetObjectTemplate(), form);
     form->component220.CopyFrom(&source->component220, form);
     BGSForcedLocRefType_CopyComponent_TESForm(form->component1F8, source->component1F8, form);
     form->unk238 = source->unk238;
@@ -786,7 +786,7 @@ void TESNPC_Copy(ActorBaseForm* form, ActorBaseForm* source)
     form->pDefOutfit = source->pDefOutfit;
     form->pSleepOutfit = source->pSleepOutfit;
     form->pDefaultPackList = source->pDefaultPackList;
-    form->SetLinkedData(source->GetLinkedData());
+    form->SetCombatStyle(source->GetLinkedData());
     form->pCrimeFaction = source->pCrimeFaction;
     TESNPC_CopyHeadData(form, source, true);
     form->pPowerArmorFurn = source->pPowerArmorFurn;
@@ -927,7 +927,7 @@ struct NiAVObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual void* unk20();
+    virtual void* IsNode();
 };
 
 struct Form
@@ -948,7 +948,7 @@ void TESNPC_InstanceData_PostAttach3D(void* a, NiAVObject* obj, Form* apRef)
     if (obj == 0)
         return;
 
-    void* proot = obj->unk20();
+    void* proot = obj->IsNode();
     if (proot == 0)
         return;
 
@@ -9266,14 +9266,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int TESNPC_lambda_aca36f50_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -9288,14 +9288,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int TESNPC_lambda_aca36f50_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -9892,7 +9892,7 @@ struct TESBoundObject
     virtual void DecRef();
     virtual void LoadGraphics();
     virtual void CreateInstanceData();
-    virtual InstanceData* GetValueHolder();
+    virtual InstanceData* GetBaseInstanceData();
 };
 
 float BGSMod_Property_Mod_StepValue_float(void* source, float current, float delta, bool flag);
@@ -9900,7 +9900,7 @@ float BGSMod_Property_Mod_StepValue_float(void* source, float current, float del
 // Recomputes the holder's value from the source and the provider's entry.
 void ModfColorRemappingIndex_TESNPC(InstanceData* arData, void* arMod, TESBoundObject* apObj, bool acRank)
 {
-    float delta = apObj && apObj->GetValueHolder() ? apObj->GetValueHolder()->fColorRemappingIndex : 0.0f;
+    float delta = apObj && apObj->GetBaseInstanceData() ? apObj->GetBaseInstanceData()->fColorRemappingIndex : 0.0f;
     arData->fColorRemappingIndex = BGSMod_Property_Mod_StepValue_float(arMod, arData->fColorRemappingIndex, delta, acRank);
 }
 }   // namespace ns_ModfColorRemappingIndex_TESNPC
@@ -18591,11 +18591,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -18613,9 +18613,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_58b78af5(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = TESNPC_lambda_58b78af5_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

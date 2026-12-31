@@ -608,7 +608,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Slot139();
-    virtual TrackedPoints* GetTrackedPoints();  // slot 140
+    virtual TrackedPoints* Get3D();  // slot 140
 
     uint8_t pad08[0x20];
     uint32_t handleRefCount;  // 0x28
@@ -639,7 +639,7 @@ WobbleControl* WobbleControl::Projectile_WobbleControl_ctor(TESObjectREFR* apPro
     reference.value = 0;
     pad34 = 0;
     reference = ReferenceHandle(apProjectile);
-    TrackedPoints* p3d = apProjectile->GetTrackedPoints();
+    TrackedPoints* p3d = apProjectile->Get3D();
     if (p3d)
     {
         for (int i = 0; i < 3; ++i)
@@ -1466,7 +1466,7 @@ public:
 	virtual void V44();
 	virtual void V45();
 	virtual void V46();
-	virtual void V47();
+	virtual void RemoveFromWorld();
 };
 
 void Projectile_DropRef();
@@ -1484,7 +1484,7 @@ void Projectile_DetachHavok(Projectile* apThis, unsigned __int64 ap3d)
 	bhkNPCollisionObject* p1702 = apThis->spCollisionObject;
 	if (p1702)
 	{
-	p1702->V47();
+	p1702->RemoveFromWorld();
 	}
 	TESObjectREFR_DetachHavok(apThis, ap3d);
 }
@@ -3161,7 +3161,7 @@ uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
 class DispatchInterface_46 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern uint64_t BSShaderManager_St;
@@ -3183,7 +3183,7 @@ void Projectile_DetachLight(uint64_t self)
     if (atomicValue6 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_46*>(value4)->Invoke();
+    reinterpret_cast<DispatchInterface_46*>(value4)->DeleteThis();
     return;
 }
 
@@ -3396,7 +3396,7 @@ public:
     virtual void vm202();
     virtual void vm203();
     virtual void vm204();
-    virtual void vm205();
+    virtual void Process3D();
     unsigned char reserved[600];
     unsigned long long flags;
 };
@@ -3408,7 +3408,7 @@ void Projectile_TurnOffTracer(FlagOwner* self)
     unsigned char c = static_cast<unsigned char>(f >> 4);
     if ((c & 1) != 0) {
         self->flags = f & ~0x10ULL;
-        self->vm205();
+        self->Process3D();
     }
 }
 
@@ -7735,7 +7735,7 @@ namespace ns_DoUpdate_Projectile {
 struct NiRefObject {
     int m_uiRefCount;
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
 };
 
 struct RefHolder {
@@ -7921,7 +7921,7 @@ void TESObjectREFR::DoUpdate_Projectile(Param* p)
         Projectile_Update(this, &data);
         NiRefObject* r = data.ref;
         if (r) {
-            if (_InterlockedDecrement((long*)&r->m_uiRefCount) == 0) r->Destroy();
+            if (_InterlockedDecrement((long*)&r->m_uiRefCount) == 0) r->DeleteThis();
         }
     }
 }
@@ -8447,9 +8447,9 @@ struct EnchantmentItem
     virtual void vf102();
     virtual void vf103();
     virtual void vf104();
-    virtual int vf105();
+    virtual int GetCastingType();
     virtual void vf106();
-    virtual int vf107();
+    virtual int GetDelivery();
 };
 
 struct Object2
@@ -8603,10 +8603,10 @@ int Projectile_lambda_f0055337_operator_call(Object2* apArg1, EnchantmentItem* a
 {
     if (apEnch != 0)
     {
-        int result = apEnch->vf105();
+        int result = apEnch->GetCastingType();
         if (result == 1)
         {
-            int result2 = apEnch->vf107();
+            int result2 = apEnch->GetDelivery();
             if (result2 == 1)
             {
                 MagicCaster* result3 = apArg1->m0->m0->vf124(3);
@@ -9962,7 +9962,7 @@ struct TBO_InstanceData {
     virtual void* slot_04();
     virtual void* slot_05();
     virtual void* slot_06();
-    virtual void* GetTarget();
+    virtual void* GetEnchantmentArray();
 };
 
 struct ExtraDataList {};
@@ -9981,7 +9981,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337(TESForm* apForm,
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* pencharray = apData->GetTarget();
+            void* pencharray = apData->GetEnchantmentArray();
             if (pencharray) {
                 BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(pencharray, arFunc);
             }
@@ -10284,11 +10284,11 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
-    virtual Leaf* unk40();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -10307,14 +10307,14 @@ int BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(NiAVObject* apAVObject,
     int result = 0;
     if (apAVObject)
     {
-        if (apAVObject->unk40() != 0)
+        if (apAVObject->IsGeometry() != 0)
         {
             *visitor->flag = 1;
             result = 1;
         }
         else
         {
-            Node* node = apAVObject->unk20();
+            Node* node = apAVObject->IsNode();
             if (node != 0)
             {
                 uint32_t icount = node->count;
@@ -10467,7 +10467,7 @@ struct NiCollisionObject {
     virtual void v22();
     virtual void v23();
     virtual void v24();
-    virtual void* Check();
+    virtual void* IsbhkNPCollisionObject();
 
 };
 struct NiAVObject {
@@ -10502,7 +10502,7 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->colObj;
-        if (pcolObj && pcolObj->Check()) {
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject()) {
             res = visitor(pcolObj);
         }
         NiNode* pnode = apAVObject->IsNode();
@@ -13543,7 +13543,7 @@ struct RegistrationEntry;
 struct Registry
 {
     virtual void Reset();
-    virtual void Register(const RegistrationEntry* entry);
+    virtual void Add(const RegistrationEntry* entry);
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -13577,7 +13577,7 @@ void init_cImpactDecalMaxResults()
     AllocationContext context;
     context.Enter(0x63);
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&cImpactDecalMaxResults);
+    SettingT_INISettingCollection_pCollection->Add(&cImpactDecalMaxResults);
     context.Leave();
     atexit_atonexit(atexit_cImpactDecalMaxResults);
 }

@@ -22,8 +22,8 @@ struct RegSettingCollection
     virtual void LocalUnk10();
     virtual void LocalUnk18();
     virtual void LocalUnk20();
-    virtual void LocalOpen(bool open);
-    virtual void close();
+    virtual void Open(bool open);
+    virtual void Close();
 
     uint64_t unk08;
     uint64_t unk10;
@@ -73,7 +73,7 @@ bool RegSettingCollection_WriteSetting(RegSettingCollection* keyObj, Setting& ar
     {
         bool bopen = (keyObj->key == 0);
         if (bopen)
-            keyObj->LocalOpen(true);
+            keyObj->Open(true);
 
         if (keyObj->key != 0)
         {
@@ -90,7 +90,7 @@ bool RegSettingCollection_WriteSetting(RegSettingCollection* keyObj, Setting& ar
         }
 
         if (bopen)
-            keyObj->close();
+            keyObj->Close();
     }
 
     return bres;

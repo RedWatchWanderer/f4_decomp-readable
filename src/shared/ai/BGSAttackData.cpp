@@ -1339,7 +1339,7 @@ struct BSFixedString
 struct BGSAttackData
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -1353,7 +1353,7 @@ void BSTScatterTableDefaultKVStorage_dtor_BGSAttackData(Object* object)
 {
     BGSAttackData* refCounted = object->refCounted;
     if (refCounted != NULL && _InterlockedDecrement(&refCounted->m_uiRefCount) == 0)
-        refCounted->unknown008();
+        refCounted->DeleteThis();
     object->text.~BSFixedString();
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSAttackData

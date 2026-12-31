@@ -3482,7 +3482,7 @@ struct Stream {
     virtual void DoStartTaggedPrioritizedRead();
     virtual void DoWaitTags();
     virtual void DoPrefetchAll();
-    virtual bool Matches(BSFixedString* name);
+    virtual bool DoGetName(BSFixedString* name);
 
     uint32_t uiTotalSize;
     uint32_t uiFlags;
@@ -3517,7 +3517,7 @@ int BSResource_EntryDBBase_DemandEntry_BSPrecomputedVisibility(void* first, cons
         BSFixedString streamName;
         BSFixedString_ctor(&streamName);
         if (apNameText == nullptr || *apNameText == 0) {
-            if (pcurr->Matches(&streamName)) {
+            if (pcurr->DoGetName(&streamName)) {
                 apNameText = BSFixedString_QString(&streamName);
             }
         }

@@ -725,7 +725,7 @@ struct Thing;
 
 struct TESObjectREFR {
     virtual void unused0() {}
-    virtual bool check(void* a, void* b) { (void)a; (void)b; return false; }
+    virtual bool HasKeyword(void* a, void* b) { (void)a; (void)b; return false; }
 };
 
 struct FlagHolder {
@@ -918,10 +918,10 @@ void BGSObjectInstanceExtra_RecreateSubsegmentDamage(Thing* self, Thing* arRef, 
     if (!ppreventSubsegmentDamage || ppreventSubsegmentDamage->type != 4) ppreventSubsegmentDamage = (Thing*)0;
     Thing* pallowSubsegmentDamage = ActorAllowSubsegmentDamage_DO_pForm;
     if (!pallowSubsegmentDamage || pallowSubsegmentDamage->type != 4) pallowSubsegmentDamage = (Thing*)0;
-    bool early = pactor->sub.check(pallowSubsegmentDamage, nullptr);
+    bool early = pactor->sub.HasKeyword(pallowSubsegmentDamage, nullptr);
     if (!early) {
         if (testFlag(pactor->flags2d0, 26)) return;
-        if (pactor->sub.check(ppreventSubsegmentDamage, nullptr)) return;
+        if (pactor->sub.HasKeyword(ppreventSubsegmentDamage, nullptr)) return;
     }
     result = pactor->getPart(nullptr);
     if (!result) return;
@@ -1031,7 +1031,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual ModArray* GetModArray();        // 0x220
+    virtual ModArray* GetObjectTemplate();        // 0x220
 
     char unk08[0x12];
     unsigned char formType;                 // 0x1a
@@ -1108,7 +1108,7 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
             if (pForm)
             {
-                ModArray* pArray = pForm->GetModArray();
+                ModArray* pArray = pForm->GetObjectTemplate();
                 if (!pArray || usItemIndex >= pArray->count)
                     usItemIndex = 0xffff;
             }
@@ -2715,7 +2715,7 @@ struct NiAVObject {
     virtual void AttachProperty() = 0;
     virtual void SetMaterialNeedsUpdate() = 0;
     virtual void SetDefaultMaterialNeedsUpdateFlag() = 0;
-    virtual void SetSwitchNode(uint8_t enable) = 0; // vtable +0x168
+    virtual void SetAppCulled(uint8_t enable) = 0; // vtable +0x168
 };
 
 struct ExtraData {
@@ -2807,7 +2807,7 @@ __int64 BGSObjectInstanceExtraVisitConnectPoint(VisitorState* state, NiAVObject*
                     if (mod != nullptr)
                         AddUnique_BGSMod_Attachment_Mod_BSScrapArrayAllocator_BGSObjectInstanceExtra(state->modArray, &currentMod);
 
-                    target->SetSwitchNode(1);
+                    target->SetAppCulled(1);
                 }
             }
         }
@@ -10204,7 +10204,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -10216,7 +10216,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

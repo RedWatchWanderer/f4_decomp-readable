@@ -257,7 +257,7 @@ class LocationTraverser
 {
 public:
     virtual ~LocationTraverser();
-    virtual void FoundStream(const char* apPath, Location* apLocation); // slot 1
+    virtual void ProcessName(const char* apPath, Location* apLocation); // slot 1
 };
 
 struct LocalTranslatedPath
@@ -306,7 +306,7 @@ ErrorCode LooseFileLocation::DoCreateStream(const char* apPath, BSTSmartPointer<
         fileName[0] = 0;
     ErrorCode eresult = CreateStreamFromNames(dirName, fileName, arspResult, arpLocation, abWritable);
     if (eresult == kErrorNone && apTraverser)
-        apTraverser->FoundStream(apPath, this);
+        apTraverser->ProcessName(apPath, this);
     return eresult;
 }
 
@@ -776,7 +776,7 @@ int BSResource_LooseFileAsyncChild_DoOpen(LooseFileAsyncChild* self)
 struct AsyncTarget {
     virtual void slot00();
     virtual void slot08();
-    virtual void slot10();
+    virtual void DoClose();
 
     uint32_t unk08;
     volatile long flags;
@@ -790,7 +790,7 @@ void BSResource_LooseFileAsyncChild_DoClose(char* self)
     do {
         expected = target->flags;
     } while (_InterlockedCompareExchange(&target->flags, expected & ~0xe, expected) != expected);
-    target->slot10();
+    target->DoClose();
 }
 
 // @f4 0x141b84b60  bsresource/BSResourceLooseFiles.cpp:702
@@ -1235,7 +1235,7 @@ struct Location {
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
-    virtual uint32_t unk58();
+    virtual uint32_t DoGetMinimumAsyncPacketSize();
 };
 
 extern uint8_t BSResource_AsyncStream_vftable;
@@ -1252,7 +1252,7 @@ AsyncStream* BSResource_AsyncStream_ctor(AsyncStream* self, uint32_t auiTotalSiz
     self->unk08 = auiTotalSize;
     self->unk0C = abWritable ? 1 : 0;
     self->vtable = &BSResource_AsyncStream_vftable;
-    self->unk10 = apLocation->unk58();
+    self->unk10 = apLocation->DoGetMinimumAsyncPacketSize();
     return self;
 }
 }   // namespace ns_BSResource_AsyncStream_ctor

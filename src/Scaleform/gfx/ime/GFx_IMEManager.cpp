@@ -350,7 +350,7 @@ public:
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -385,7 +385,7 @@ void Scaleform_HashSetBase_dtor_Movie(Table** self)
         }
         Table* block = *self;
         if (block)
-            ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(block);
+            ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(block);
         *self = 0;
     }
 }
@@ -765,7 +765,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -778,7 +778,7 @@ void* Scaleform_GFx_ASIMEManager_IMEFuncHandler_scalar_deleting_dtor(IMEFuncHand
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -802,7 +802,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -813,7 +813,7 @@ void* Scaleform_GFx_IMEManagerBase_scalar_deleting_dtor(void* apArg1, int apArg2
     Scaleform_GFx_IMEManagerBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -997,7 +997,7 @@ public:
     virtual void unknown028();
     virtual void unknown030();
     virtual void unknown038();
-    virtual void unknown040(const char* pString);
+    virtual void BroadcastSetCurrentInputLanguage(const char* pString);
 };
 
 struct IMEManagerBase
@@ -1010,7 +1010,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastSetCurrentInputLanguage(IMEManagerBas
 {
     ASIMEManager* manager = object->pASIMEManager;
     if (manager != nullptr)
-        manager->unknown040(pString);
+        manager->BroadcastSetCurrentInputLanguage(pString);
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetCurrentInputLanguage
 
@@ -1059,7 +1059,7 @@ struct ASIMEManager
     virtual void unknown020();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038(const char* pString);
+    virtual void BroadcastSetSupportedIMEs(const char* pString);
 };
 
 struct IMEManagerBase
@@ -1072,7 +1072,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastSetSupportedIMEs(IMEManagerBase* obje
 {
     ASIMEManager* manager = object->pASIMEManager;
     if (manager != NULL)
-        manager->unknown038(pString);
+        manager->BroadcastSetSupportedIMEs(pString);
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetSupportedIMEs
 
@@ -1094,7 +1094,7 @@ public:
     virtual void unknown018() = 0;
     virtual void unknown020() = 0;
     virtual void unknown028() = 0;
-    virtual void unknown030(const char* pString) = 0;
+    virtual void BroadcastSetSupportedLanguages(const char* pString) = 0;
 };
 
 struct IMEManagerBase
@@ -1110,7 +1110,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastSetSupportedLanguages(Scaleform::GFx:
 {
     Scaleform::GFx::ASIMEManager* manager = object->pASIMEManager;
     if (manager != nullptr)
-        manager->unknown030(pString);
+        manager->BroadcastSetSupportedLanguages(pString);
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetSupportedLanguages
 
@@ -1221,7 +1221,7 @@ public:
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -1256,7 +1256,7 @@ void Scaleform_HashSetBase_Clear_Movie(Table** self)
         }
         Table* block = *self;
         if (block)
-            ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(block);
+            ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(block);
         *self = 0;
     }
 }
@@ -2219,7 +2219,7 @@ struct ASIMEManager
     virtual void unknown050();
     virtual void unknown058();
     virtual void unknown060();
-    virtual bool unknown068();
+    virtual bool IsCandidateListLoaded();
 };
 
 struct IMEManagerBase
@@ -2233,7 +2233,7 @@ bool IMEManagerBase::IsCandidateListLoaded()
 {
     ASIMEManager* candidateList = this->candidateList;
     if (candidateList != nullptr)
-        return candidateList->unknown068();
+        return candidateList->IsCandidateListLoaded();
     return false;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_IsCandidateListLoaded

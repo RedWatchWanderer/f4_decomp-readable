@@ -363,7 +363,7 @@ public:
     virtual void vr107();
     virtual void vr108();
     // src: reasoned name (slot 265, whether the reference is within the radius of a point)
-    virtual bool IsInRange(const NiPoint3& arPoint, float afRadius, bool abUseBounds, bool abUseZ);
+    virtual bool IsAtPoint(const NiPoint3& arPoint, float afRadius, bool abUseBounds, bool abUseZ);
 
     bool IsFurniture() const;
     TESWorldSpace* GetWorldspace();
@@ -570,7 +570,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                         if (!(sqrtf(fDX * fDX + fDY * fDY) >= 100.0f) && (esitSleepState == 3 || esitSleepState == 7))
                             bresult = true;
                     } else {
-                        bresult = apActor->IsInRange(loccoord, fradius, !bexactpos, true);
+                        bresult = apActor->IsAtPoint(loccoord, fradius, !bexactpos, true);
                     }
                 }
             }

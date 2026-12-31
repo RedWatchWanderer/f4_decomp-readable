@@ -1082,7 +1082,7 @@ public:
     virtual void PreAttachUpdate();
     virtual void PostAttachUpdate();
     virtual void OnVisible();
-    virtual void Apply(void* data, bool flag);
+    virtual void AttachChild(void* data, bool flag);
 };
 
 struct FlattenedBone {
@@ -1131,7 +1131,7 @@ void BSFlattenedBoneTree::AttachDeferredNodes()
             if (rbone->pending98) {
                 NiNode* pparentNode = BSFlattenedBoneTree_GetOrCreateBoneNode_int(this, rbone->id80, &bdefer);
                 if (pparentNode && rbone->data88)
-                    pparentNode->Apply(rbone->data88, true);
+                    pparentNode->AttachChild(rbone->data88, true);
                 rbone->pending98 = 0;
             }
         }

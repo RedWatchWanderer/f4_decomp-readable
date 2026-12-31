@@ -91,7 +91,7 @@ uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) throw();
 struct NiRefObject
 {
     virtual void Dummy0();
-    virtual void Destroy() throw();
+    virtual void DeleteThis() throw();
     volatile long refCount;
 };
 
@@ -145,7 +145,7 @@ PathingLockData::PathingLockData(const uint32_t* ahActor, bool abRespectMinUse) 
         }
         NiRefObject* h = &f->holder;
         if (((_InterlockedExchangeAdd(&h->refCount, -1) - 1) & 0x3ff) == 0)
-            h->Destroy();
+            h->DeleteThis();
     }
 }
 }   // namespace ns_PathingLockData_ctor_BSPointerHandle
@@ -308,9 +308,9 @@ struct BSPathingStreamRead
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50(bool& value);
+    virtual void DoRead(bool& value);
     virtual void unk58();
-    virtual void unk60(uint32_t& value);
+    virtual void DoReadNumericID(uint32_t& value);
 };
 
 struct PathingLockData
@@ -338,11 +338,11 @@ void PathingLockData::PathingLockData_Read(BSPathingStreamRead& arStream)
     (this)[0].bRespectMinUse = true;
 
     bool bhasActor = false;
-    arStream.unk50(bhasActor);
+    arStream.DoRead(bhasActor);
     if (bhasActor)
     {
         uint32_t uiactorID = 0;
-        arStream.unk60(uiactorID);
+        arStream.DoReadNumericID(uiactorID);
 
         TESForm* pactorForm = TESForm_GetFormByNumericID(uiactorID);
         if (pactorForm != 0)
@@ -359,7 +359,7 @@ void PathingLockData::PathingLockData_Read(BSPathingStreamRead& arStream)
                 ActorLockData_dtor(&lockData);
             }
         }
-        arStream.unk50(bRespectMinUse);
+        arStream.DoRead(bRespectMinUse);
     }
 }
 }   // namespace ns_PathingLockData_Read

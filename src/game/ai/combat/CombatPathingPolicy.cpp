@@ -532,7 +532,7 @@ public:
     virtual void GetSequencer();
     virtual void QCanUpdateSync();
     virtual void GetAllowPromoteToPersistent();
-    virtual bool IsInCombatState();
+    virtual bool DoesFloat();
 };
 
 bool Actor_UsesLargeActorPathing(Actor* actor);
@@ -559,7 +559,7 @@ void ActorStateSnapshot::CombatPathingSearchPolicyStandard_Setup_Actor(Actor* ac
         flag11 = Actor_UsesLargeActorPathing(actor);
         flag12 = Actor_DoesWalk(actor);
         flag13 = Actor_FightsInWater(actor);
-        flag14 = actor->IsInCombatState();
+        flag14 = actor->DoesFloat();
     }
 }
 

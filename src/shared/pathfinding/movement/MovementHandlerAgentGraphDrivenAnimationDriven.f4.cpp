@@ -70,9 +70,9 @@ public:
 	virtual void SetAnimationDrivenAllowRotation();
 	virtual void GetMotionDriven();
 	virtual void GetAnimationDriven();
-	virtual bool IsControlled() const;
+	virtual bool GetAllowRotation() const;
 	virtual void GetGraphDriven();
-	virtual void SetDriven(bool abDriven);
+	virtual void SetAnimationDrivenMotionFeedbackAllowed(bool abDriven);
 };
 
 class IMovementControllerRegisterInterface {
@@ -141,7 +141,7 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHa
 			ReferenceGuard reference = { *refr };
 			if (!AnimationSystemUtils::IsActiveGraphInTransition(*refr)) {
 				if (pmotionControl) {
-					pmotionControl->SetDriven(true);
+					pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(true);
 					State.state = 2;
 				} else {
 					State.state = 0;
@@ -151,7 +151,7 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHa
 	}
 	driver->WriteOutput(arUpdateData.rOutputDataSoFar);
 	arUpdateData.rOutputDataSoFar.speed = driver->GetCurrentSpeed();
-	if (!pmotionControl || !pmotionControl->IsControlled())
+	if (!pmotionControl || !pmotionControl->GetAllowRotation())
 		driver->ApplyTranslation(arUpdateData.rOutputDataSoFar.translation);
 }
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UpdateSmallDelta

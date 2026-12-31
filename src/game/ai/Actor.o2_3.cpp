@@ -193,7 +193,7 @@ public:
     virtual void VirtualSlot22();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
-    virtual void* GetWorld();
+    virtual void* IsbhkNPCollisionObject();
 };
 
 class bhkNPCollisionObject : public NiCollisionObject
@@ -240,7 +240,7 @@ namespace BSVisit
     {
         BSVisitControl operator()(bhkNPCollisionObject* collision) const
         {
-            if (collision->GetWorld())
+            if (collision->IsbhkNPCollisionObject())
                 collision->SetVelocity(g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_2_m128_f32_0);
             return kContinue;
         }
@@ -8406,7 +8406,7 @@ public:
     virtual void VirtualSlot189();
     virtual void VirtualSlot190();
     virtual void VirtualSlot191();
-    virtual bool IsInFaction192(bool abCheck);     // slot 192 (reasoned: an exclusion test taking a flag)
+    virtual bool IsDead(bool abCheck);     // slot 192 (reasoned: an exclusion test taking a flag)
 
     Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
     bool IsDisabled() const { return ((uiFormFlags >> 11) & 1) != 0; }
@@ -8495,7 +8495,7 @@ bool FindActorsToRespondToCrimeinHighListVisitor::operator()(const BSPointerHand
     Actor* pActor = spActor.m_pObject;
     if (pActor) {
         if (!pActor->IsBeingRidden() && pActor->kStateFlags.lifeState != 3 && !pActor->GetBoolBit31() &&
-            pActor != pCriminal && !pActor->IsInFaction192(false) && !pActor->IsDisabled() &&
+            pActor != pCriminal && !pActor->IsDead(false) && !pActor->IsDisabled() &&
             (!pActor->currentProcess || HasNoCommander(pActor->currentProcess)) &&
             !pActor->GetBoolBit26()) {
             pActor->RequestDetectionLevel(pCriminal, kDetectionPriority5);
@@ -8967,13 +8967,13 @@ struct VirtualObject {
   virtual void UnknownC0();
   virtual void UnknownC8();
   virtual void UnknownD0();
-  virtual void SlotD8(void *value);
+  virtual void FinishLoadGame(void *value);
 };
 
 bool FinishLoadGameMagicCasterVisitor_operator_call(void *holder, VirtualObject *apCaster) {
   if (apCaster) {
     void *value = *reinterpret_cast<void **>(holder);
-    apCaster->SlotD8(value);
+    apCaster->FinishLoadGame(value);
   }
   return true;
 }

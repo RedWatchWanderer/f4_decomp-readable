@@ -964,7 +964,7 @@ public:
     virtual void v0b();
     virtual void v0c();
     virtual void v0d();
-    virtual void* Dispatch(void* first, void* second, DispatchKind* kind);  // 70
+    virtual void* AllocAutoHeap(void* first, void* second, DispatchKind* kind);  // 70
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -974,7 +974,7 @@ void* Scaleform_AllocatorBaseLH_75_Alloc(void* pheapAddr, void* size)
 {
     DispatchKind kind;
     kind.kind = 0x4b;
-    return Scaleform_Memory_pGlobalHeap->Dispatch(pheapAddr, size, &kind);
+    return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, size, &kind);
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_75_Alloc
 
@@ -1657,7 +1657,7 @@ struct MemoryHeap
     virtual void Slot09();
     virtual void Slot0a();
     virtual void Slot0b();
-    virtual void Release(void* block);  // slot 12
+    virtual void Free(void* block);  // slot 12
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1679,7 +1679,7 @@ void Scaleform_ListAllocBase_ClearAndRelease_GlyphNode(NodeList* list)
     while (node)
     {
         Node* next = node->m_pNext;
-        Scaleform_Memory_pGlobalHeap->Release(node);
+        Scaleform_Memory_pGlobalHeap->Free(node);
         node = next;
     }
     list->m_pHead = nullptr;
@@ -1726,7 +1726,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(Type1_0*);
+	virtual void Free(Type1_0*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1741,7 +1741,7 @@ void Scaleform_ListAllocBase_ClearAndRelease_GlyphSlot(Object* apThis)
 	do
 	{
 	unsigned __int64 u33982 = v1->u3398;
-	Scaleform_Memory_pGlobalHeap->V12(v1);
+	Scaleform_Memory_pGlobalHeap->Free(v1);
 	v1 = (Type1_0*)u33982;
 	} while (v1);
 	}

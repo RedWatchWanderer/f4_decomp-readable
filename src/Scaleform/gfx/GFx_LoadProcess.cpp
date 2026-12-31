@@ -690,7 +690,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* memory);
+    virtual void Free(void* memory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -708,7 +708,7 @@ void Scaleform_ArrayBase_dtor_MovieDefImpl_AllocatorGH(PointerArray* array)
         --remaining;
     }
     if (array->elements)
-        Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
+        Scaleform_Memory_pGlobalHeap->Free(array->elements);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_MovieDefImpl_AllocatorGH
 
@@ -736,7 +736,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* memory);
+    virtual void Free(void* memory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -754,7 +754,7 @@ void Scaleform_ArrayData_dtor_Ptr_MovieDefImpl(PointerArray* array)
         --remaining;
     }
     if (array->elements)
-        Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
+        Scaleform_Memory_pGlobalHeap->Free(array->elements);
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_MovieDefImpl_AllocatorGH
 
@@ -782,7 +782,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* memory);
+    virtual void Free(void* memory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -800,7 +800,7 @@ void Scaleform_ArrayDataBase_dtor_MovieDefImpl_AllocatorGH(PointerArray* array)
         --remaining;
     }
     if (array->elements)
-        Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
+        Scaleform_Memory_pGlobalHeap->Free(array->elements);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_MovieDefImpl_AllocatorGH
 
@@ -1201,7 +1201,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1210,7 +1210,7 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountVImpl_3_operator_new(void*
 {
     int tmp;
     tmp = 3;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountVImpl_3_operator_new
 
@@ -2419,7 +2419,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2430,7 +2430,7 @@ void* Scaleform_GFx_MovieDefBindStates_scalar_deleting_dtor(void* apArg1, int ap
     Scaleform_GFx_MovieDefBindStates_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2454,7 +2454,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2465,7 +2465,7 @@ void* Scaleform_GFx_SubImageResource_scalar_deleting_dtor(void* apArg1, int apAr
     Scaleform_GFx_ImageResource_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2527,7 +2527,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2542,7 +2542,7 @@ void* Scaleform_Render_WrapperImageSource_scalar_deleting_dtor(WrapperImageSourc
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }

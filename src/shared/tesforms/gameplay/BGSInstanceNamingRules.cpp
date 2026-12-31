@@ -98,14 +98,14 @@ struct vc0 {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void s8();
+    virtual void ClearData();
 };
 
 
 void BGSInstanceNamingRules_InitializeData(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s8();
+    ((vc0*)((__int64)(self)))->ClearData();
     return;
 }
 
@@ -1112,7 +1112,7 @@ struct BGSKeywordForm
     virtual void slot1();     // 0x08
     virtual void slot2();     // 0x10
     virtual void slot3();     // 0x18
-    virtual void slot4(void* value);   // 0x20
+    virtual void InitComponent(void* value);   // 0x20
 };
 
 // The second input embeds the handler at +0x08.
@@ -1136,7 +1136,7 @@ struct Source
 // Forwards the source value to the holder's handler.
 extern "C" int32_t BGSInstanceNamingRules_lambda_76c3c6ee_operator_call(Source* source, Holder* arRuleData)
 {
-    arRuleData->handler.slot4(source->node->value);
+    arRuleData->handler.InitComponent(source->node->value);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_76c3c6ee_operator_call
@@ -1268,7 +1268,7 @@ struct BGSKeywordForm {
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void unk28();
-    virtual void Assign(const BGSKeywordForm* other);
+    virtual void CopyComponent(const BGSKeywordForm* other);
     uint8_t unk08Fields[0x18];
 };
 
@@ -1320,7 +1320,7 @@ int BGSInstanceNamingRules_lambda_586ec1f8_operator_call(Owner* owner, Entry* ar
     if (index < *(uint32_t*)((uint8_t*)owner->container + scaled * 8 + 0x38)) {
         Entry* slot = (Entry*)(*(uintptr_t*)((uint8_t*)owner->container + scaled * 8 + 0x28) + (uintptr_t)index * 0x38);
         BSFixedStringCS_operator_assign(&slot->ref, &arSourceData->ref);
-        slot->payload.Assign(&arSourceData->payload);
+        slot->payload.CopyComponent(&arSourceData->payload);
         slot->unk28 = arSourceData->unk28;
         slot->unk2c = arSourceData->unk2c;
         slot->unk2d = arSourceData->unk2d;
@@ -2432,7 +2432,7 @@ struct Context {
     virtual void* unk20();
     virtual void* unk28();
     virtual void* unk30();
-    virtual void* unk38();
+    virtual void* GetDefaultKeyword();
     uint64_t field08;
     void** elements;
     uint32_t count;
@@ -2464,7 +2464,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_ce548e73(Context* context, CallbackSta
             i = context->count;
     }
 
-    void* pdef = context->unk38();
+    void* pdef = context->GetDefaultKeyword();
     if (pdef != 0)
         *arFunc->flag = (*arFunc->matcher)->iface.unk08(pdef, *arFunc->arg);
 }

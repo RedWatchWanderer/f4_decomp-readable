@@ -697,7 +697,7 @@ struct TESObjectREFR {
     virtual void SetDialoguewithPlayer();
     virtual void AddDynamicIdleCRC();
     virtual void GetPreviousDynamicIdleCRCS();
-    virtual bool IsDisabled();
+    virtual bool GetFullLODRef();
     char field_08[0xb0];
     TESObjectCELL* pParentCell;
 };
@@ -720,7 +720,7 @@ bool BGSLargeRefData_ShouldAttachLargeRef(TESObjectREFR* apRef)
 {
     if (apRef) {
         TESObjectCELL* cell = apRef->pParentCell;
-        if (cell && cell->IsLarge() && !apRef->IsDisabled()) {
+        if (cell && cell->IsLarge() && !apRef->GetFullLODRef()) {
             ExtraData* extra = TESObjectREFR_GetExtraData(apRef, 0xa5);
             if (extra) {
                 OwnerCellChecker cellchecker;
@@ -3136,7 +3136,7 @@ struct Target_QueuedPromoteLargeReferencesTask_GetDescription {
     virtual void Unk1B8();
     virtual void Unk1C0();
     virtual void Unk1C8();
-    virtual const char* GetName();  // +0x1d0
+    virtual const char* GetFormEditorID();  // +0x1d0
 
     uint64_t unk08;
     uint32_t unk10;
@@ -3155,7 +3155,7 @@ bool QueuedPromoteLargeReferencesTask_GetDescription(Owner_QueuedPromoteLargeRef
 {
     Target_QueuedPromoteLargeReferencesTask_GetDescription* target = owner->target;
     uint32_t value = target->value;
-    FormatTextBuffer(buffer, size, str_QueuedPromoteLargeReferencesTask_for_i_i, TESObjectCELL_GetDataX(target), TESObjectCELL_GetDataY(target), target->GetName(), value);
+    FormatTextBuffer(buffer, size, str_QueuedPromoteLargeReferencesTask_for_i_i, TESObjectCELL_GetDataX(target), TESObjectCELL_GetDataY(target), target->GetFormEditorID(), value);
     return true;
 }
 
@@ -3438,7 +3438,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual NiAVObject* vf140();
+    virtual NiAVObject* Get3D();
     uint8_t pad8[0x18];
     unsigned char m20;
     uint8_t pad21[0x97];
@@ -3550,13 +3550,13 @@ void QueuedPromoteLargeReferencesTask_PostProcess(QueuedPromoteLargeReferencesTa
                     void* worldSpace = TESObjectCELL_GetWorldSpace(pskycell);
                     TESWorldSpace_AddToSky(worldSpace, refr);
                 }
-                NiAVObject* refrBase = refr->vf140();
+                NiAVObject* refrBase = refr->Get3D();
                 if (refrBase != 0)
                 {
                     unsigned char combined = TESObjectCELL_IsCombinedObjectRef(lrd, refr);
                     if (combined != 0)
                     {
-                        NiAVObject* combinedBase = refr->vf140();
+                        NiAVObject* combinedBase = refr->Get3D();
                         combinedBase->SetAppCulled(1);
                         refr->DetachHavok(0);
                     }

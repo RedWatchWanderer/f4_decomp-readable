@@ -276,15 +276,15 @@ public:
     virtual void StartGroupingAlphas();
     virtual void StopGroupingAlphas();
     virtual void RegisterObject();
-    virtual void First();   // slot 46
-    virtual void Second();  // slot 47
+    virtual void FinishAccumulatingPreResolveDepth();   // slot 46
+    virtual void FinishAccumulatingPostResolveDepth();  // slot 47
 };
 
 // Calls slots 46 and 47.
 void BSShaderAccumulator_FinishAccumulating(BSShaderAccumulator* object)
 {
-    object->First();
-    object->Second();
+    object->FinishAccumulatingPreResolveDepth();
+    object->FinishAccumulatingPostResolveDepth();
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating
 
@@ -972,7 +972,7 @@ public:
     virtual void Update();
     virtual void SetupGeometry();
     virtual void Unk2B();
-    virtual RenderPassArray* GetRenderPasses(NiObject* geometry, uint32_t renderMode, BSShaderAccumulator* accumulator);
+    virtual RenderPassArray* GetRenderPasses_ShadowMapOrMask(NiObject* geometry, uint32_t renderMode, BSShaderAccumulator* accumulator);
 
     uint8_t unk08[0x28];
     uint64_t ulFlags;  // 30
@@ -1008,7 +1008,7 @@ bool BSShaderAccumulator::BSShaderAccumulator_RegisterObject_ShadowMapOrMask(NiO
     else if (apGeometry && apGeometry->GetRTTI() == &BSInstanceGroup_ms_RTTI)
         ppasslist = BSInstanceGroup_GetRenderPasses(apGeometry, eRenderMode, this);
     else
-        ppasslist = apShaderProp->GetRenderPasses(apGeometry, eRenderMode, this);
+        ppasslist = apShaderProp->GetRenderPasses_ShadowMapOrMask(apGeometry, eRenderMode, this);
     if (ppasslist && ppasslist->head) {
         apShaderProp->uiLastAccumTime = BSShaderManager_St_uiFrameCount;
         for (RenderPass* pass = ppasslist->head; pass; pass = pass->next) {
@@ -1115,13 +1115,13 @@ public:
 	virtual void Type();
 	virtual void Update();
 	virtual void SetupGeometry();
-	virtual RenderPassArray* GetRenderPassArray(BSGeometry* apGeometry, uint32_t auiGroup, BSShaderAccumulator* apAccumulator);
+	virtual RenderPassArray* GetRenderPasses(BSGeometry* apGeometry, uint32_t auiGroup, BSShaderAccumulator* apAccumulator);
 };
 
 bool BSShaderAccumulator::RegisterObject_LODOnly(BSShaderAccumulator* apAccumulator, BSGeometry* apGeometry, BSShaderProperty* apShaderProp)
 {
 	uint32_t uiGroup = apAccumulator->currentGroup;
-	BSShaderProperty::RenderPassArray* pPasses = apShaderProp->GetRenderPassArray(apGeometry, uiGroup, apAccumulator);
+	BSShaderProperty::RenderPassArray* pPasses = apShaderProp->GetRenderPasses(apGeometry, uiGroup, apAccumulator);
 	BSRenderPass* pPass = pPasses != 0 ? pPasses->head : 0;
 	if (pPass == 0) return true;
 	while (pPass != 0)
@@ -1296,7 +1296,7 @@ struct BSShaderAccumulator {
 struct BSGeometry {
     virtual void vf0();
     virtual void DeleteThis();
-    virtual const unsigned char* GetType();
+    virtual const unsigned char* GetRTTI();
 };
 
 struct BSShaderProperty {
@@ -1344,7 +1344,7 @@ struct BSShaderProperty {
     virtual void s41();
     virtual void s42();
     virtual void s43();
-    virtual RenderPassArray* GetRenderPasses(BSGeometry* geometry, uint32_t pass, BSShaderAccumulator* accumulator);
+    virtual RenderPassArray* GetRenderPasses_ShadowMapOrMask(BSGeometry* geometry, uint32_t pass, BSShaderAccumulator* accumulator);
     char pad0[0x30 - 8];
     uint64_t ulFlags;
     char pad1[0x60 - 0x38];
@@ -1374,12 +1374,12 @@ bool BSShaderAccumulator::RegisterObject_OcclusionMap(
         return true;
 
     RenderPassArray* ppasslist;
-    if (apGeometry && apGeometry->GetType() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
+    if (apGeometry && apGeometry->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
         ppasslist = NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
-    } else if (apGeometry && apGeometry->GetType() == &BSInstanceGroup_ms_RTTI) {
+    } else if (apGeometry && apGeometry->GetRTTI() == &BSInstanceGroup_ms_RTTI) {
         ppasslist = BSInstanceGroup_GetRenderPasses(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
     } else {
-        ppasslist = apShaderProp->GetRenderPasses(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
+        ppasslist = apShaderProp->GetRenderPasses_ShadowMapOrMask(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
     }
 
     if (!ppasslist || !ppasslist->first)
@@ -3055,12 +3055,12 @@ public:
     virtual void* v56();
     virtual void* v57();
     virtual void* v58();
-    virtual void* V59();
+    virtual void* GetSegmentData();
 };
 
 bool GetGeometryHasSegmentData(Obj* p)
 {
-    return p ? p->V59() != 0 : false;
+    return p ? p->GetSegmentData() != 0 : false;
 }
 
 // @f4 0x14282f580  bsshader/BSShaderAccumulator.cpp:1361
@@ -3118,7 +3118,7 @@ struct NiAVObject {
     virtual void DeleteThis() {}
     virtual void GetRTTI() {}
     virtual void unk18() {}
-    virtual Node* unk20() = 0;
+    virtual Node* IsNode() = 0;
     virtual void IsSwitchNode() {}
     virtual void IsFadeNode() {}
     virtual void IsMultiBoundNode() {}
@@ -3244,7 +3244,7 @@ void RenderDebugGeo_Recursive(NiAVObject* apObj, BSShaderAccumulator* apAccumula
     }
     else
     {
-        Node* node = apObj->unk20();
+        Node* node = apObj->IsNode();
         if (node)
         {
             int childCount = node->count132;

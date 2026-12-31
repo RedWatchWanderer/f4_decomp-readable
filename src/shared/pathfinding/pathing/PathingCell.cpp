@@ -111,21 +111,21 @@ struct BSPathingStreamWrite {
     virtual void VirtualSlot2();
     virtual void VirtualSlot3();
     virtual void VirtualSlot4();
-    virtual void VirtualSlot5(int value);
+    virtual void DoWrite(int value);
     virtual void VirtualSlot6();
     virtual void VirtualSlot7();
     virtual void VirtualSlot8();
     virtual void VirtualSlot9();
     virtual void VirtualSlot10();
-    virtual void VirtualSlot11(int value);
+    virtual void DoWriteNumericID(int value);
 };
 
 void PathingCell_Write(const PathingCell* cell, BSPathingStreamWrite& arStream) {
-    arStream.VirtualSlot11(cell->Info_WorldSpaceID);
+    arStream.DoWriteNumericID(cell->Info_WorldSpaceID);
     if (cell->Info_WorldSpaceID != 0) {
-        return arStream.VirtualSlot5(cell->Info_CellID);
+        return arStream.DoWrite(cell->Info_CellID);
     }
-    return arStream.VirtualSlot11(cell->Info_CellID);
+    return arStream.DoWriteNumericID(cell->Info_CellID);
 }
 }   // namespace ns_PathingCell_Write
 

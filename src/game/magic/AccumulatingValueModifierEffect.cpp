@@ -240,7 +240,7 @@ public:
     virtual void IsInvulnerable() = 0;
     virtual void InvalidateCommandedActorEffect() = 0;
     virtual void CanAddActiveEffect() = 0;
-    virtual ActiveEffectList* GetActiveEffects() = 0;
+    virtual ActiveEffectList* GetActiveEffectList() = 0;
     Actor* GetTargetAsActor();
 };
 
@@ -269,7 +269,7 @@ void AccumulatingValueModifierEffect::Start()
         if (ptargetActor) {
             if (this->pActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pValue) {
                 float fMax = real_bf800000;
-                ActiveEffectList* pList = this->pTarget->GetActiveEffects();
+                ActiveEffectList* pList = this->pTarget->GetActiveEffectList();
                 if (pList) {
                     ++pList->lockCount;
                     uint32_t count = pList->count;

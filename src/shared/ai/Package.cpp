@@ -1703,7 +1703,7 @@ struct BGSIdleCollection
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void unk28();
-    virtual void unk30(void* value);
+    virtual void CopyComponent(void* value);
 };
 
 struct TESPackage
@@ -1734,7 +1734,7 @@ void TESPackage::SetPackageIdles(BGSIdleCollection* apIdles)
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
             pIdleCollection = memory ? BGSIdleCollection_ctor(memory) : 0;
         }
-        pIdleCollection->unk30(apIdles);
+        pIdleCollection->CopyComponent(apIdles);
     }
     else
     {
@@ -6884,14 +6884,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int Package_lambda_7c768cf6_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -6905,14 +6905,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int Package_lambda_7c768cf6_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

@@ -2272,7 +2272,7 @@ struct hkReferencedObject {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     uint16_t refCount;
     uint16_t flags;
@@ -2314,7 +2314,7 @@ void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManag
     hkReferencedObject* old = self->object;
     if (old && old->flags) {
         if (DecRef(old) == 0) {
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
         }
     }
     self->object = rp->object;
@@ -3209,7 +3209,7 @@ public:
     virtual ~hkbAnimationBindingWithTriggers();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -3235,7 +3235,7 @@ void hkRefPtr_hkbAnimationBindingWithTriggers_setAndDontIncrementRefCount(hkbAni
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }

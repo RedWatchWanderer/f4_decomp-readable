@@ -139,7 +139,7 @@ class TESModel {
 public:
     virtual void Unk00();
     virtual void GetFormComponentType();
-    virtual void Reset();
+    virtual void InitializeDataComponent();
 };
 
 struct BGSMaterialType {
@@ -164,7 +164,7 @@ void BGSMaterialType_InitializeData(BGSMaterialType* state) {
     state->position = NiColor_WHITE;
     state->pHavokImpactDataSet = 0;
     state->fBuoyancy = 1.0f;
-    state->BreakableFXModel.Reset();
+    state->BreakableFXModel.InitializeDataComponent();
 }
 }   // namespace ns_BGSMaterialType_InitializeData
 

@@ -34,7 +34,7 @@ public:
     virtual void GetOtherSideHeading();
     virtual void GetApproachDistance();
     virtual void GetAdditionalPathingCost();
-    virtual void GetOtherDoor(BSTSmartPointer<BSPathingDoor>& arOtherDoor) const;
+    virtual void GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& arOtherDoor) const;
 
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     uint32_t DecRef() { return _InterlockedDecrement(&iRefCount); }
@@ -140,7 +140,7 @@ bool ReversePath(const BSScrapNavmeshInfoPath& arPath, BSScrapNavmeshInfoPath& a
         BSTSmartPointer<BSPathingDoor> spdoor(arPath.kDoors[i]);
         BSTSmartPointer<BSPathingDoor> spotherDoor;
         if (spdoor) {
-            spdoor->GetOtherDoor(spotherDoor);
+            spdoor->GetOtherSideDoor(spotherDoor);
             bresult = spotherDoor != 0;
         }
         arOutReversePath.kDoors.push_back(spotherDoor);

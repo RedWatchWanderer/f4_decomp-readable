@@ -1731,7 +1731,7 @@ class bhkCharacterPointCollector
 public:
     virtual ~bhkCharacterPointCollector();
     virtual void Slot1();
-    virtual void Reset();
+    virtual void reset();
 
     char pad08[0x3f0 - 0x8];
     int iWorldValue;                        // 0x3f0
@@ -1772,7 +1772,7 @@ void bhkCharRigidBodyController::SetWorldImpl(bhkWorld* apNewWorld)
     GetSlot65(&value);
     PointCollector.iWorldValue = value;
     PointCollector.pWorld = apNewWorld;
-    PointCollector.Reset();
+    PointCollector.reset();
     CharRigidBody.pRigidBody->m_unused70 = 0;
 }
 }   // namespace ns_bhkCharRigidBodyController_SetWorldImpl
@@ -2235,14 +2235,14 @@ struct bhkCharRigidBodyController {
     virtual void Unused63();
     virtual void Unused64();
     virtual void Unused65();
-    virtual const hkTransformf* GetTransform();
+    virtual const hkTransformf* GetBodyImpl();
 };
 
 // src: RTTI (slot 55 of bhkCharRigidBodyController's vtable); the function's name is not known. Copies the transform
 // its virtual function 66 returns into the output.
 void bhkCharRigidBodyController_GetTransformImpl(bhkCharRigidBodyController* object, hkTransformf* arTransform)
 {
-    *arTransform = *object->GetTransform();
+    *arTransform = *object->GetBodyImpl();
 }
 }   // namespace ns_bhkCharRigidBodyController_GetTransformImpl
 
@@ -2538,14 +2538,14 @@ struct bhkCharRigidBodyController {
     virtual void Unused55();
     virtual void Unused56();
     virtual void Unused57();
-    virtual void Apply(void* member);
+    virtual void SetLinearVelocityImpl(void* member);
 };
 
 // src: RTTI (slot 60 of bhkCharRigidBodyController's vtable); the function's name is not known. Applies the member at
 // +0x160 through the controller's virtual function 58 and answers false.
 bool bhkCharRigidBodyController_IntegrateStepImpl(bhkCharRigidBodyController* object)
 {
-    object->Apply(reinterpret_cast<char*>(object) + 0x160);
+    object->SetLinearVelocityImpl(reinterpret_cast<char*>(object) + 0x160);
     return false;
 }
 }   // namespace ns_bhkCharRigidBodyController_IntegrateStepImpl
@@ -2617,7 +2617,7 @@ struct bhkCharRigidBodyController {
     virtual void Unused61();
     virtual void Unused62();
     virtual void Unused63();
-    virtual void* GetWorld();
+    virtual void* GetWorldImpl();
 };
 
 void bhkWorld_RegisterCharacterForNextUpdate(void* world, void* controller);
@@ -2626,7 +2626,7 @@ void bhkWorld_RegisterCharacterForNextUpdate(void* world, void* controller);
 // to bhkWorld_RegisterCharacterForNextUpdate for the world its virtual function 64 returns, when there is one.
 void bhkCharRigidBodyController_FinishMoveImpl(bhkCharRigidBodyController* object)
 {
-    void* pbhkWorld = object->GetWorld();
+    void* pbhkWorld = object->GetWorldImpl();
     if (pbhkWorld) {
         bhkWorld_RegisterCharacterForNextUpdate(pbhkWorld, object);
     }
@@ -3757,7 +3757,7 @@ struct hkMemoryAllocator
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
-    virtual void BufferFree(void* memory, int32_t bytes);
+    virtual void bufFree(void* memory, int32_t bytes);
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -3796,7 +3796,7 @@ void SolverBuffer::hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor()
     if (capacity >= 0)
     {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->BufferFree(blocks, (capacity & 0x3fffffff) * sizeof(ContactPointInfo));
+        heap->bufFree(blocks, (capacity & 0x3fffffff) * sizeof(ContactPointInfo));
     }
     blocks = 0;
     capacityAndFlags = INT32_MIN;

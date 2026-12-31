@@ -1097,7 +1097,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -1179,13 +1179,13 @@ void BGSProcedureUseMagicExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
     bool bhasLocation = pLocation != 0;
     apSaveGameBuffer->Write(bhasLocation);
     if (bhasLocation) {
-        apSaveGameBuffer->SaveString(pLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pLocation->QType().QString(), 0);
         pLocation->SaveGame(apSaveGameBuffer);
     }
     bool bhasTargetLocation = pTargetLocation != 0;
     apSaveGameBuffer->Write(bhasTargetLocation);
     if (bhasTargetLocation) {
-        apSaveGameBuffer->SaveString(pTargetLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pTargetLocation->QType().QString(), 0);
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
     bool btravelExecState = pTravelExecState != 0;
@@ -1620,14 +1620,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSProcedureUseMagic_lambda_11e89701_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1641,14 +1641,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSProcedureUseMagic_lambda_11e89701_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

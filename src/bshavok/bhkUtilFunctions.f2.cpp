@@ -285,7 +285,7 @@ public:
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled();
-    virtual Node* Lookup(Str_BSFixedString_dtor* name) throw();   // slot 46
+    virtual Node* GetObjectByName(Str_BSFixedString_dtor* name) throw();   // slot 46
 };
 
 bool GetDirectionUp_lambda_bbfe5385(void* aFunc, NiAVObject* obj, const char* apName)
@@ -297,7 +297,7 @@ bool GetDirectionUp_lambda_bbfe5385(void* aFunc, NiAVObject* obj, const char* ap
         if (apName)
         {
             Str_BSFixedString_dtor tmp;
-            node = obj->Lookup(BSFixedString_ctor_char(&tmp, apName));
+            node = obj->GetObjectByName(BSFixedString_ctor_char(&tmp, apName));
             BSFixedString_dtor(&tmp);
             if (!node)
                 node = (Node*)obj;

@@ -29,7 +29,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -45,7 +45,7 @@ int init_fDefaultAvoidNodeCostC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fDefaultAvoidNodeCostC);
+	SettingT_INISettingCollection_pCollection->Add(&fDefaultAvoidNodeCostC);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fDefaultAvoidNodeCost_Pathfinding);
 }
@@ -59,7 +59,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -75,7 +75,7 @@ int init_fDefaultStaticAvoidNodeRadiusSC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fDefaultStaticAvoidNodeRadiusSC);
+	SettingT_INISettingCollection_pCollection->Add(&fDefaultStaticAvoidNodeRadiusSC);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fDefaultStaticAvoidNodeRadius_Pathfinding);
 }
@@ -89,7 +89,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -105,7 +105,7 @@ int init_fTotalDisplacementThresholdRadiusMultC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fTotalDisplacementThresholdRadiusMultC);
+	SettingT_INISettingCollection_pCollection->Add(&fTotalDisplacementThresholdRadiusMultC);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fTotalDisplacementThresholdRadiusMult_Pathfinding);
 }

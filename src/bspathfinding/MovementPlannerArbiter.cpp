@@ -354,7 +354,7 @@ extern const void* IMovementPlannerSetArbitration_TypeString;  // an interface i
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
+    virtual void RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
@@ -363,7 +363,7 @@ void MovementPlannerArbiter_RegisterWithController(MovementPlannerArbiter* objec
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = &arRegisterInterface;
-    arRegisterInterface.Find(&IMovementPlannerSetArbitration_TypeString, bytes + 0x18);
+    arRegisterInterface.RegisterInterface(&IMovementPlannerSetArbitration_TypeString, bytes + 0x18);
 }
 }   // namespace ns_MovementPlannerArbiter_RegisterWithController
 
@@ -378,7 +378,7 @@ struct IMovementControllerRegisterInterface {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Remove(const void* const* id);
+    virtual void UnregisterInterface(const void* const* id);
 };
 
 // src: RTTI (slot 12 of MovementPlannerArbiter's vtable); the function's name is not known. Withdraws the interface IMovementPlannerSetArbitration_TypeString from the
@@ -387,7 +387,7 @@ void MovementPlannerArbiter_UnregisterWithController(MovementPlannerArbiter* obj
 {
     IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x60);
     if (registry) {
-        registry->Remove(&IMovementPlannerSetArbitration_TypeString);
+        registry->UnregisterInterface(&IMovementPlannerSetArbitration_TypeString);
         registry = 0;
     }
 }
@@ -553,12 +553,12 @@ struct MovementAgent {
     virtual void V0();
     virtual void GetAgentType();
     virtual void GetAgentSaveType();
-    virtual void* GetKey(void* id);
+    virtual void* GetPipelineStageInterface(void* id);
 };
 
 struct MovementPlannerArbiter {
     virtual void V0();
-    virtual void* GetId();
+    virtual void* GetPipelineStage();
     uint8_t unk08[0x28];
     void** pAgentsA_pBuffer;
     uint32_t pAgentsA_iAllocSize;
@@ -570,7 +570,7 @@ bool MovementPlannerArbiter_RemoveAgent(MovementPlannerArbiter* obj, MovementAge
     bool ok = false;
     MovementAgent* p = *aspAgent;
     if (p) {
-        void* key = p->GetKey(obj->GetId());
+        void* key = p->GetPipelineStageInterface(obj->GetPipelineStage());
         ok = (key != 0);
         if (ok) {
             uint32_t size = obj->base.size;
@@ -855,12 +855,12 @@ extern "C" void* MovementPlannerAgent_GetPipelineStageInterface(TargetObject* se
 struct Virtual2
 {
 	virtual void F0();
-	virtual void F1();
+	virtual void GetAgentType();
 };
 
 void MovementPlannerAgent_GetPlannerAgentType(char* apThis)
 {
-	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
+	reinterpret_cast<Virtual2*>(apThis - 0x18)->GetAgentType();
 }
 
 // @f4 0x14253cd90  bspathfinding/MovementPlannerArbiter.cpp:94
@@ -1074,7 +1074,7 @@ struct IMovementState {
     virtual void DoGetCurrentSpeed();
     virtual void DoGetRotationSpeed();
     virtual void DoGetMovementRotation();
-    virtual bool GetMaxSpeeds(Movement::MaxSpeeds& arOutMaxSpeeds) const;
+    virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds& arOutMaxSpeeds) const;
 };
 
 class IMovementParameters {
@@ -1084,7 +1084,7 @@ public:
     virtual void GetAcceleration();
     virtual void GetDeceleration();
     virtual void GetAngleAcceleration();
-    virtual void GetMaxRotationSpeedMult(NiPoint3& arOutMult) const;
+    virtual void GetRotationSpeedMult(NiPoint3& arOutMult) const;
 };
 
 class MovementVector {
@@ -1100,10 +1100,10 @@ namespace MovementUtils {
 
 void ComputeRotationSpeed(const IMovementState& arState, const IMovementParameters& arParameters, const MovementVector& arDesiredMovementVector, NiPoint3& arOutMaxRotationSpeed) {
     Movement::MaxSpeeds maxSpeeds;
-    if (arState.GetMaxSpeeds(maxSpeeds)) {
+    if (arState.DoGetCurrentMaxSpeeds(maxSpeeds)) {
         NiPoint3 maxRotationSpeed;
         NiPoint3 maxRequestedRotationSpeedMult;
-        arParameters.GetMaxRotationSpeedMult(maxRequestedRotationSpeedMult);
+        arParameters.GetRotationSpeedMult(maxRequestedRotationSpeedMult);
         MovementUtils::GetMaxRotationSpeedFromSpeed(arDesiredMovementVector.fSpeed, maxSpeeds, maxRotationSpeed);
         arOutMaxRotationSpeed = maxRotationSpeed * maxRequestedRotationSpeedMult;
     }

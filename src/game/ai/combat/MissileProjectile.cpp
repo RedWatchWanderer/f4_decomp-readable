@@ -139,7 +139,7 @@ public:
 struct bhkNPCollisionObject
 {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;             // 0x08
 };
 
@@ -213,7 +213,7 @@ struct NiNode
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void Slot60();
-    virtual void Notify(void* item);    // 0x1e8
+    virtual void DetachChild(void* item);    // 0x1e8
 };
 
 struct Item
@@ -246,13 +246,13 @@ MissileProjectile::~MissileProjectile() throw()
             bool one = true;
             Item* item = BSUtilities_GetObjectByName(TESObjectREFR_Get3D(this), FixedStrings_strPinnedLimb, one, one);
             if (item)
-                item->owner->Notify(item);
+                item->owner->DetachChild(item);
         }
     }
     TESObjectREFR_Predestroy(this);
     bhkNPCollisionObject* p = held;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        p->Destroy();
+        p->DeleteThis();
 }
 }   // namespace ns_MissileProjectile_dtor
 
@@ -324,7 +324,7 @@ struct LocalNiObject
     virtual void unk2A();
     virtual void unk2B();
     virtual void unk2C();
-    virtual void Update(uint32_t flags); // slot 45
+    virtual void SetAppCulled(uint32_t flags); // slot 45
 };
 
 // The reference whose 3D is checked.
@@ -485,7 +485,7 @@ void Reference::MissileProjectile_Process3D()
         {
             if (rtti == &NiNode_ms_RTTI)
             {
-                pav->Update(0);
+                pav->SetAppCulled(0);
                 return;
             }
         }
@@ -1188,7 +1188,7 @@ public:
     virtual void CreateInstance();
     virtual void AddToWorld();
     virtual void RemoveFromWorld();
-    virtual void WriteUInt32(uint32_t value); // slot 48
+    virtual void SetCollisionFilterInfo(uint32_t value); // slot 48
 };
 
 void bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject* stream, uint16_t* version); // reads the stream's version
@@ -1207,7 +1207,7 @@ int32_t Record::MissileProjectile_lambda_818033a2_operator_call(bhkNPCollisionOb
     uint32_t filter;
     bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, reinterpret_cast<uint16_t*>(&filter));
     filter = (uint16_t)filter | (id << 16);
-    apColObj->WriteUInt32(filter);
+    apColObj->SetCollisionFilterInfo(filter);
     return BSVisit::Continue;
 }
 }   // namespace ns_MissileProjectile_lambda_818033a2_operator_call

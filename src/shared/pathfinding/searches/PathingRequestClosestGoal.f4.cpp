@@ -480,7 +480,7 @@ public:
     virtual ~Pathing();
     virtual void GetPotentialNavMeshInfoForLocation();
     virtual void Unk10();
-    virtual bool GetLoadedNavmeshInfos(BSScrapArray<const BSNavmeshInfo*>& arNavmeshes);
+    virtual bool GetAllLoadedNavmeshes(BSScrapArray<const BSNavmeshInfo*>& arNavmeshes);
 };
 
 class BSPathing
@@ -538,7 +538,7 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPathToGoal(PathingRequest& arR
         && arRequest.Start.GetNavMeshAndTriangle(spstartMesh, usstartTri) && arRequest.Goal.GetNavMeshAndTriangle(spgoalMesh, usgoalTri)) {
         ExpiredNavmeshesAutoReadLock lockNavmeshes;
         BSScrapArray<const BSNavmeshInfo*> allLoadedMeshes(32);
-        bret = BSTSingletonSDMBase_pinstanceS_Pathing->GetLoadedNavmeshInfos(allLoadedMeshes);
+        bret = BSTSingletonSDMBase_pinstanceS_Pathing->GetAllLoadedNavmeshes(allLoadedMeshes);
         if (bret) {
             BSScrapArray<BSFastNavmeshEdgeHandle> ignoreBadNodes;
             BSScrapArray<BSFastNavmeshTriLocation> trianglePath(32);

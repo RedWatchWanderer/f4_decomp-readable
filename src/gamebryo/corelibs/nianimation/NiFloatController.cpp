@@ -37,7 +37,7 @@ public:
     virtual void ReservedSlot23() = 0;
     virtual void ReservedSlot24() = 0;
     virtual void ReservedSlot25() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t CreateClone(uint64_t) = 0;
 };
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -46,7 +46,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_56 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiFloatController_CopyMembers(uint64_t self, uint64_t pDest, uint64_t kCloning)
@@ -55,7 +55,7 @@ uint64_t NiFloatController_CopyMembers(uint64_t self, uint64_t pDest, uint64_t k
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (!(value291 == 0)) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
-        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->Invoke(kCloning);
+        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->CreateClone(kCloning);
         const uint64_t value501 = *reinterpret_cast<const uint64_t*>(pDest + 0x50);
         if (!(value501 == callResult441)) {
             if (!(callResult441 == 0)) {
@@ -66,7 +66,7 @@ uint64_t NiFloatController_CopyMembers(uint64_t self, uint64_t pDest, uint64_t k
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
                 if (!(atomicValue771 != 0)) {
                     const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
-                    const uint64_t callResult861 = reinterpret_cast<DispatchInterface_56*>(value501)->Invoke();
+                    const uint64_t callResult861 = reinterpret_cast<DispatchInterface_56*>(value501)->DeleteThis();
                     return callResult861;
                 } else {
                     return callResult441;
@@ -239,7 +239,7 @@ public:
     virtual void Slot8();
     virtual void Slot9();
     virtual void Slot10();
-    virtual void WriteControllerData(const void* data);
+    virtual void SaveLinkID(const void* data);
 };
 
 struct FloatController {
@@ -252,7 +252,7 @@ extern void NiTimeController_SaveBinary(FloatController* controller, BinaryStrea
 void NiFloatController_SaveBinary(FloatController* controller, BinaryStream* stream)
 {
     NiTimeController_SaveBinary(controller, stream);
-    stream->WriteControllerData(controller->controllerData);
+    stream->SaveLinkID(controller->controllerData);
 }
 
 // @f4 0x141c56830  gamebryo/corelibs/nianimation/NiFloatController.cpp:124
@@ -509,7 +509,7 @@ struct NiFloatData {
     virtual void RegisterStreamables();
     virtual void SaveBinary();
     virtual void IsEqual();
-    virtual void Visit(ControllerContext* context);
+    virtual void ProcessClone(ControllerContext* context);
 };
 
 struct NiFloatController {
@@ -525,7 +525,7 @@ void NiFloatController::ProcessClone(ControllerContext* kCloning)
 {
     NiTimeController_ProcessClone(this, kCloning);
     if (interpolator) {
-        interpolator->Visit(kCloning);
+        interpolator->ProcessClone(kCloning);
     }
 }
 }   // namespace ns_NiFloatController_ProcessClone

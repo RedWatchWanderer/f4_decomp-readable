@@ -1128,7 +1128,7 @@ class TESObject : public TESForm {
 
 class TESBoundObject : public TESObject {
 public:
-	virtual bool CanBeUsed(TBO_InstanceData* apInstance);
+	virtual bool GetPlayable(TBO_InstanceData* apInstance);
 };
 
 class TESFullName {
@@ -1220,7 +1220,7 @@ bool InventoryUserUIUtils::IsValidItem(const BGSInventoryItem& arItem, const BGS
 				if (pArmor->Keywords.Check(rManager.pObject, pInstance))
 					return false;
 			}
-			if (pobject->CanBeUsed(pInstance)) {
+			if (pobject->GetPlayable(pInstance)) {
 				if (!TESContainer::IsGold(pobject)) {
 					bFound = true;
 					return bFound;
@@ -2976,7 +2976,7 @@ public:
     virtual void DecRef();
     virtual void LoadGraphics();
     virtual void CreateInstanceData();
-    virtual ValueObject* GetDefaultObject();
+    virtual ValueObject* GetBaseInstanceData();
 };
 
 struct ValueItem
@@ -3004,7 +3004,7 @@ float ValueEvaluator::InventoryUserUIInterface_lambda_e1ea9bd4_operator_call(TES
             object = ExtraDataList_GetInstanceData(apStack->base);
         }
         if (!object) {
-            object = pweap->GetDefaultObject();
+            object = pweap->GetBaseInstanceData();
         }
         return CombatFormulas_GetWeaponDisplayRateOfFire(pweap, object);
     }
@@ -5901,7 +5901,7 @@ struct TBO_InstanceData {
     virtual void* GetBlockBashData();
     virtual void* DeleteBlockBashData();
     virtual void* CreateBlockBashData();
-    virtual void* GetTarget();
+    virtual void* GetEnchantmentArray();
 };
 
 
@@ -5919,7 +5919,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e5574e48(TESForm* apForm,
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* pencharray = apData->GetTarget();
+            void* pencharray = apData->GetEnchantmentArray();
             if (pencharray) {
                 BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e5574e48(pencharray, arFunc);
             }

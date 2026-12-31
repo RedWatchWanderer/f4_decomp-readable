@@ -197,7 +197,7 @@ void NiPSysColorModifier_LoadBinary(NiPSysColorModifier* self, NiStream* kStream
 // @f4 0x141c6dab0  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:123
 struct RefObject_141c6dab0 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     long refCount;
     uint32_t unk0c;
     uint32_t count;
@@ -235,7 +235,7 @@ void NiPSysColorModifier_LinkObject(Owner_141c6dab0* owner, void* kStream)
         if (current != 0) {
             long count0 = _InterlockedDecrement(&current->refCount);
             if (count0 == 0)
-                current->unk08();
+                current->DeleteThis();
         }
     }
 
@@ -738,7 +738,7 @@ const NiRTTI* NiPSysColorModifier::GetRTTI() const
 struct NiPSysColorModifier_SetColorData_RefObj
 {
 	virtual void VFunc00();
-	virtual void VFunc01();
+	virtual void DeleteThis();
 	volatile long refCount;	// 0x08
 	uint32_t unk0C;			// 0x0C
 	uint32_t count;			// 0x10
@@ -774,7 +774,7 @@ void NiPSysColorModifier_SetColorData(NiPSysColorModifier_SetColorData_Object *s
 		self->refObj = pkColorData;
 		if (oldRef) {
 			if (_InterlockedDecrement(&oldRef->refCount) == 0) {
-				oldRef->VFunc01();
+				oldRef->DeleteThis();
 			}
 		}
 	}

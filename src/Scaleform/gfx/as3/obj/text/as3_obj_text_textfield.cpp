@@ -12632,7 +12632,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -12642,7 +12642,7 @@ void* Scaleform_GFx_AS3_Classes_fl_text_AntiAliasType_scalar_deleting_dtor(void*
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_AntiAliasType_scalar_deleting_dtor
@@ -12751,7 +12751,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -12761,7 +12761,7 @@ void* Scaleform_GFx_AS3_Instances_fl_text_CSMSettings_scalar_deleting_dtor(void*
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_CSMSettings_scalar_deleting_dtor
@@ -12937,7 +12937,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -12947,7 +12947,7 @@ void* Scaleform_GFx_AS3_Classes_fl_text_Font_scalar_deleting_dtor(void* apThis, 
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_Font_scalar_deleting_dtor
@@ -13132,7 +13132,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13142,7 +13142,7 @@ void* Scaleform_GFx_AS3_Classes_fl_text_FontStyle_scalar_deleting_dtor(void* apT
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_FontStyle_scalar_deleting_dtor
@@ -13214,7 +13214,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13224,7 +13224,7 @@ void* Scaleform_GFx_AS3_Classes_fl_text_FontType_scalar_deleting_dtor(void* apTh
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_FontType_scalar_deleting_dtor
@@ -13324,7 +13324,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13334,7 +13334,7 @@ void* Scaleform_GFx_AS3_Classes_fl_text_GridFitType_scalar_deleting_dtor(void* a
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_GridFitType_scalar_deleting_dtor
@@ -13443,7 +13443,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13453,7 +13453,7 @@ void* Scaleform_GFx_AS3_Instances_fl_text_StaticText_scalar_deleting_dtor(void* 
 {
 	Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StaticText_scalar_deleting_dtor
@@ -13691,7 +13691,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13701,7 +13701,7 @@ void* Scaleform_GFx_AS3_Classes_fl_text_TextColorType_scalar_deleting_dtor(void*
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextColorType_scalar_deleting_dtor
@@ -13937,7 +13937,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13947,7 +13947,7 @@ void* Scaleform_GFx_AS3_Instances_fl_text_TextField_scalar_deleting_dtor(void* a
 {
 	Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_scalar_deleting_dtor
@@ -14019,7 +14019,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -14029,7 +14029,7 @@ void* Scaleform_GFx_AS3_Classes_fl_text_TextFieldAutoSize_scalar_deleting_dtor(v
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextFieldAutoSize_scalar_deleting_dtor
@@ -14101,7 +14101,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -14111,7 +14111,7 @@ void* Scaleform_GFx_AS3_Classes_fl_text_TextFieldType_scalar_deleting_dtor(void*
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextFieldType_scalar_deleting_dtor
@@ -14290,7 +14290,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -14300,7 +14300,7 @@ void* Scaleform_GFx_AS3_Classes_fl_text_TextFormatAlign_scalar_deleting_dtor(voi
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextFormatAlign_scalar_deleting_dtor
@@ -14409,7 +14409,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -14419,7 +14419,7 @@ void* Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_scalar_deleting_dtor(v
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_scalar_deleting_dtor
@@ -14491,7 +14491,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -14501,7 +14501,7 @@ void* Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_scalar_deleting_dtor(void* 
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_scalar_deleting_dtor
@@ -14917,7 +14917,7 @@ public:
     virtual void Unknown09();
     virtual void Unknown10();
     virtual void Realloc();
-    virtual void Release(Block* block);   // slot 12
+    virtual void Free(Block* block);   // slot 12
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -14935,7 +14935,7 @@ void Handle::Scaleform_HashsetNodeEntry_Clear_StyleKey()
 {
     Block* block = (Block*)(taggedBlock & ~3ull);
     if (_InterlockedDecrement(&block->refCount) == 0)
-        Scaleform_Memory_pGlobalHeap->Release(block);
+        Scaleform_Memory_pGlobalHeap->Free(block);
     id = -2;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_Clear_StyleKey

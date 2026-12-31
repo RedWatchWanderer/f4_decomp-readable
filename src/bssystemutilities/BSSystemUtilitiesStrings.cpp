@@ -50,14 +50,14 @@ BSSystemUtilitiesStrings& BSSystemUtilitiesStrings::QInstance()
 struct vc0 {
     virtual void s0();
     virtual void s1();
-    virtual void s2();
+    virtual void Destroy();
 };
 
 
 void BSSystemUtilitiesStrings_Initialize(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s2();
+    ((vc0*)((__int64)(self)))->Destroy();
     return;
 }
 

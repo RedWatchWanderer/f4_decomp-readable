@@ -23,13 +23,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // BGSBGSSceneBindings_lambda_df608cef_operator_call: notify the optional object, then report success.
 int BGSBGSSceneBindings_lambda_df608cef_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -42,14 +42,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSBGSSceneBindings_lambda_df608cef_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -677,7 +677,7 @@ struct IVirtualMachine
 	virtual void GetErrorLogger();
 	virtual void Unk33();
 	virtual void Unk34();
-	virtual void* Unk35();
+	virtual void* GetObjectBindPolicy();
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* a_mgr, void* a_owner, void* a_value);
@@ -699,7 +699,7 @@ void Owner::BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* akC
 	if (arVM->GetTypeIDForScriptObject(&obj->unk10, &id)) {
 		void* value = akHandlePolicy->GetHandleForObject(0x50, akCObj);
 		if (akHandlePolicy->HandleIsType(id, value) || value == akHandlePolicy->EmptyHandle()) {
-			BSScript_ObjectBindPolicy_BindObject(arVM->Unk35(), this, value);
+			BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), this, value);
 		}
 	}
 	if (obj && _InterlockedDecrement((long*)&obj->uiRefCount) == 0) {
@@ -1776,7 +1776,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -1788,7 +1788,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x7e, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x7e, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }

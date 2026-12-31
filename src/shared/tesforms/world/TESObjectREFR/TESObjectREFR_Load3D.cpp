@@ -310,7 +310,7 @@ class TESBoundObject
     virtual void SetObjectVoiceType();
     virtual void GetObjectVoiceType();
     virtual void GetSoundForTag();
-    virtual void Create3D(TESObjectREFR *apRef, NiPointer<NiAVObject> &arSp3D);
+    virtual void Clone3D(TESObjectREFR *apRef, NiPointer<NiAVObject> &arSp3D);
 
     const struct TESFileArray *SourceFiles;
     unsigned int iFormFlags;
@@ -607,7 +607,7 @@ struct TBO_InstanceData
     virtual void GetValue();
     virtual void GetHealth();
     virtual void GetColorRemappingIndex();
-    virtual void AttachObjectData(BSFadeNode *apNode, TESObjectREFR *apRef);
+    virtual void PostAttach3D(BSFadeNode *apNode, TESObjectREFR *apRef);
 
     unsigned int m_uiRefCount;
     void IncRefCount() { _InterlockedIncrement((long *)&m_uiRefCount); }
@@ -1039,7 +1039,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                 }
                 else
                 {
-                    pObjectReference->Create3D(this, sp3D);
+                    pObjectReference->Clone3D(this, sp3D);
                 }
                 pCurrent3D = sp3D;
             }
@@ -1254,7 +1254,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                     TESObjectREFR_AttachEmbeddedWeapons(this, sp3D);
                     TBO_InstanceData *pinstance = ExtraDataList_GetInstanceData(spExtraList);
                     if (pinstance != nullptr)
-                        pinstance->AttachObjectData(pfadenode, this);
+                        pinstance->PostAttach3D(pfadenode, this);
                 }
 
                 TESObjectREFR_InitAnimation(this);

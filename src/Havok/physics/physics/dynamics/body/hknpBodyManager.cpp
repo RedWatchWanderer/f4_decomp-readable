@@ -2197,7 +2197,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* memory, uint32_t size);
+    virtual void bufFree(void* memory, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2218,7 +2218,7 @@ void SixteenByteArray::hkArray_hkAabb16_hkContainerHeapAllocator_dtor()
     if (static_cast<int32_t>(capacityAndFlags) >= 0)
     {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Free(data, (capacityAndFlags & 0x3fffffff) * 16);
+        allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * 16);
     }
     data = 0;
     capacityAndFlags = 0x80000000;
@@ -2314,7 +2314,7 @@ namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate 
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
  virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
- virtual void returnStorage(void*, int);
+ virtual void bufFree(void*, int);
 };
 struct Buffer {
  void* storage; int used; int capacityFlags;
@@ -2322,7 +2322,7 @@ struct Buffer {
 };
 void Buffer::hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(hkMemoryAllocator& alloc) {
  used=0;
- if((capacityFlags&0x80000000)==0) alloc.returnStorage(storage,(capacityFlags&0x3fffffff)*12);
+ if((capacityFlags&0x80000000)==0) alloc.bufFree(storage,(capacityFlags&0x3fffffff)*12);
  storage=0; capacityFlags=0x80000000;
 }
 }   // namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate
@@ -2336,7 +2336,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -2350,7 +2350,7 @@ void Array::hkArrayBase_hkAabb16_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkAabb16));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(hkAabb16));
     data = 0;
     capacity = 0x80000000;
 }
@@ -2361,7 +2361,7 @@ namespace ns_hkArrayBase_hknpBody_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
  virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
- virtual void returnStorage(void*, int);
+ virtual void bufFree(void*, int);
 };
 struct Buffer {
  void* storage; int used; int capacityFlags;
@@ -2369,7 +2369,7 @@ struct Buffer {
 };
 void Buffer::hkArrayBase_hknpBody_clearAndDeallocate(hkMemoryAllocator& alloc) {
  used=0;
- if((capacityFlags&0x80000000)==0) alloc.returnStorage(storage,(capacityFlags&0x3fffffff)*144);
+ if((capacityFlags&0x80000000)==0) alloc.bufFree(storage,(capacityFlags&0x3fffffff)*144);
  storage=0; capacityFlags=0x80000000;
 }
 }   // namespace ns_hkArrayBase_hknpBody_clearAndDeallocate

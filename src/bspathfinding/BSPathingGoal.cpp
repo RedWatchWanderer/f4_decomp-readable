@@ -91,63 +91,63 @@ uint64_t BSPathingLocation_Write(uint64_t);
 class BSPathingStreamWrite {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_32 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_3f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_4d {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_5b {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_69 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_81 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 
 uint64_t BSPathingGoal_Write(uint64_t self, uint64_t arStream)
 {
     BSPathingLocation_Write((self + 16));
     const float value3 = *reinterpret_cast<const float*>(self + 0x44);
-    reinterpret_cast<BSPathingStreamWrite*>(arStream)->Invoke(value3);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value3);
     const float value6 = *reinterpret_cast<const float*>(self + 0x40);
-    reinterpret_cast<DispatchInterface_32*>(arStream)->Invoke(value6);
+    reinterpret_cast<DispatchInterface_32*>(arStream)->DoWrite(value6);
     const float value9 = *reinterpret_cast<const float*>(self);
-    reinterpret_cast<DispatchInterface_3f*>(arStream)->Invoke(value9);
+    reinterpret_cast<DispatchInterface_3f*>(arStream)->DoWrite(value9);
     const float value12 = *reinterpret_cast<const float*>(self + 0x4);
-    reinterpret_cast<DispatchInterface_4d*>(arStream)->Invoke(value12);
+    reinterpret_cast<DispatchInterface_4d*>(arStream)->DoWrite(value12);
     const float value15 = *reinterpret_cast<const float*>(self + 0x8);
-    reinterpret_cast<DispatchInterface_5b*>(arStream)->Invoke(value15);
+    reinterpret_cast<DispatchInterface_5b*>(arStream)->DoWrite(value15);
     const float value18 = *reinterpret_cast<const float*>(self + 0xc);
-    reinterpret_cast<DispatchInterface_69*>(arStream)->Invoke(value18);
+    reinterpret_cast<DispatchInterface_69*>(arStream)->DoWrite(value18);
     const float value21 = *reinterpret_cast<const float*>(self + 0x48);
-    return reinterpret_cast<DispatchInterface_81*>(arStream)->Invoke(value21);
+    return reinterpret_cast<DispatchInterface_81*>(arStream)->DoWrite(value21);
 }
 
 // @f4 0x142503a00  bspathfinding/BSPathingGoal.cpp:36
 class BSPathingStreamRead {
 public:
     virtual void Unk00();
-    virtual void Serialize(void* value);
+    virtual void DoRead(void* value);
 };
 
 struct BSPathingGoal {
@@ -166,11 +166,11 @@ void BSPathingLocation_Read(void* sub);
 
 void BSPathingGoal::Read(BSPathingStreamRead& arStream) {
     BSPathingLocation_Read(sub);
-    arStream.Serialize(&fGoalRadius);
-    arStream.Serialize(&fZDelta);
-    arStream.Serialize(&TargetPoint_x);
-    arStream.Serialize(&TargetPoint_y);
-    arStream.Serialize(&TargetPoint_z);
-    arStream.Serialize(&fTargetAngleTolerance);
-    arStream.Serialize(&fNormalizedSpeedAtGoal);
+    arStream.DoRead(&fGoalRadius);
+    arStream.DoRead(&fZDelta);
+    arStream.DoRead(&TargetPoint_x);
+    arStream.DoRead(&TargetPoint_y);
+    arStream.DoRead(&TargetPoint_z);
+    arStream.DoRead(&fTargetAngleTolerance);
+    arStream.DoRead(&fNormalizedSpeedAtGoal);
 }

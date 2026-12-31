@@ -1226,7 +1226,7 @@ struct MemoryHeap
     virtual void unk60() = 0;
     virtual void unk68() = 0;
     virtual void* unk70(void* context, uint32_t size, uint32_t* info) = 0;
-    virtual void* unk78(void* context) = 0;
+    virtual void* GetAllocHeap(void* context) = 0;
 };
 
 struct TextFormat
@@ -1275,7 +1275,7 @@ void TreeText::Init(Allocator* pallocator,
         previousView->Scaleform_RefCountImpl_Release();
     data->docView = newView;
 
-    tfmt.Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Scaleform_Memory_pGlobalHeap->unk78(this));
+    tfmt.Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Scaleform_Memory_pGlobalHeap->GetAllocHeap(this));
     tfmt.Scaleform_Render_Text_TextFormat_InitByDefaultValues();
     data->docView->styledText->Scaleform_Render_Text_StyledText_SetDefaultTextFormat(&tfmt);
 

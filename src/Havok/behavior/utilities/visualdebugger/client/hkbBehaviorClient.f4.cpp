@@ -979,7 +979,7 @@ public:
     virtual void onSimulationStateChanged();
     virtual void onBehaviorEventsChanged();
     // src: reasoned name
-    virtual void eventRaisedCallback(hkbBehaviorClient* client, hkUint64 characterId, const char* eventName, bool raisedBySdk, int senderId);
+    virtual void onEventRaised(hkbBehaviorClient* client, hkUint64 characterId, const char* eventName, bool raisedBySdk, int senderId);
 };
 
 
@@ -1000,7 +1000,7 @@ void hkbBehaviorClient::handleEventRaisedInfo(const hkbEventRaisedInfo& info)
 {
     if (getCharacterStateById(info.m_characterId)) {
         for (int i = 0; i < m_listeners.getSize(); i++) {
-            m_listeners[i]->eventRaisedCallback(this, info.m_characterId, info.m_eventName.cString(), info.m_raisedBySdk, info.m_senderId);
+            m_listeners[i]->onEventRaised(this, info.m_characterId, info.m_eventName.cString(), info.m_raisedBySdk, info.m_senderId);
         }
     } else {
         char assertBuf[512];

@@ -2326,7 +2326,7 @@ struct RenderTargetState {
 
 struct RenderTarget {
     virtual void unk00() = 0;
-    virtual void addRef() = 0;
+    virtual void AddRef() = 0;
     virtual void release() = 0;
 
     uint8_t unk08[0x18];
@@ -2415,7 +2415,7 @@ struct HAL {
     virtual void unk28() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;
-    virtual void prepare() = 0;
+    virtual void Flush() = 0;
 
     uint8_t unk08Data[8];
     uint8_t flags;
@@ -2429,7 +2429,7 @@ struct HAL {
 bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* ptarget, bool setState)
 {
     if (hal->flags & 4)
-        hal->prepare();
+        hal->Flush();
 
     if (hal->flags & 8)
         return false;
@@ -2454,7 +2454,7 @@ bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* ptarget,
         hal->context->OMSetRenderTargets(1, &prtView, extra);
     }
 
-    ptarget->addRef();
+    ptarget->AddRef();
 
     if (entry.target)
         entry.target->release();

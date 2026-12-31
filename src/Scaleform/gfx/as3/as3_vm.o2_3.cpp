@@ -936,7 +936,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 struct MethodInfo
@@ -951,8 +951,8 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ConstructorMov_Scaleform_GFx_AS3_MethodInfo_Destruct(MethodInfo* p)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(p->m20);
-    Scaleform_Memory_pGlobalHeap->vf12(p->m8);
+    Scaleform_Memory_pGlobalHeap->Free(p->m20);
+    Scaleform_Memory_pGlobalHeap->Free(p->m8);
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_MethodInfo_Destruct
 
@@ -1042,7 +1042,7 @@ struct MemoryHeap
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60(void* owner) = 0;
+    virtual void Free(void* owner) = 0;
 };
 
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
@@ -1059,7 +1059,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Destruct(Value* p)
     {
         RefCounted* item = p->item;
         if (--item->refCount == 0)
-            (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(item);
+            (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(item);
 
         p->item = 0;
         p->flags &= 0xfffffde0;
@@ -2024,7 +2024,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void DestroyArena();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2040,7 +2040,7 @@ void Scaleform_ConstructorMov_DestructArray_DisplayObject(void* p, unsigned __in
             void* value3 = cur->m0;
             if (--cur->m0->m0 == 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value3);
+                Scaleform_Memory_pGlobalHeap->Free(value3);
             }
         }
         cur = (Object*)((uint8_t*)cur - 0x8);
@@ -4694,11 +4694,11 @@ struct XML
     virtual void unka8();
     virtual void unkb0();
     virtual void unkb8();
-    virtual void unkc0(StringBuffer* name, int flags) = 0;
+    virtual void ToString(StringBuffer* name, int flags) = 0;
     virtual void unkc8();
-    virtual int unkd0() = 0;
-    virtual int unkd8(XML* other) = 0;
-    virtual bool unke0() = 0;
+    virtual int GetKind() = 0;
+    virtual int EqualsInternal(XML* other) = 0;
+    virtual bool HasSimpleContent() = 0;
 };
 
 struct ResultFlag
@@ -4717,18 +4717,18 @@ ResultFlag* Scaleform_GFx_AS3_XMLSupportImpl_EqualsXML(void* unused, ResultFlag*
                                      uint8_t* result, XML* l,
                                      XML* r)
 {
-    int kindA = l->unkd0();
-    int kindB = r->unkd0();
+    int kindA = l->GetKind();
+    int kindB = r->GetKind();
 
-    if (((kindA == 2 || kindA == 5) && r->unke0()) ||
-        ((kindB == 2 || kindB == 5) && l->unke0()))
+    if (((kindA == 2 || kindA == 5) && r->HasSimpleContent()) ||
+        ((kindB == 2 || kindB == 5) && l->HasSimpleContent()))
     {
         StringBuffer lbuf;
         StringBuffer rbuf;
         Scaleform_StringBuffer_ctor_SF_String_2(&lbuf, Scaleform_Memory_pGlobalHeap);
         Scaleform_StringBuffer_ctor_SF_String_2(&rbuf, Scaleform_Memory_pGlobalHeap);
-        l->unkc0(&lbuf, 0);
-        r->unkc0(&rbuf, 0);
+        l->ToString(&lbuf, 0);
+        r->ToString(&rbuf, 0);
 
         uint32_t equal;
         if (lbuf.Size == rbuf.Size &&
@@ -4748,7 +4748,7 @@ ResultFlag* Scaleform_GFx_AS3_XMLSupportImpl_EqualsXML(void* unused, ResultFlag*
     }
     else
     {
-        *result = l->unkd8(r) == 1;
+        *result = l->EqualsInternal(r) == 1;
     }
 
     flag->changed = 1;
@@ -4813,7 +4813,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 struct Value
@@ -4846,7 +4846,7 @@ void Scaleform_GFx_AS3_UserDefinedFunction_Execute(void* apArg1, void* _this, un
             Object* ref = result.m8;
             if (--ref->m0 == 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(ref);
+                Scaleform_Memory_pGlobalHeap->Free(ref);
             }
             return;
         }
@@ -12001,7 +12001,7 @@ struct Object;
 
 struct Object
 {
-    virtual void vf0(void*, void (*)());
+    virtual void ForEachChild_GC(void*, void (*)());
     virtual void vf1(int);
 };
 
@@ -12009,7 +12009,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_DisableCall();
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_Free_GC(Object* apArg1, void* prcc)
 {
-    apArg1->vf0(prcc, Scaleform_GFx_AS3_RefCountBaseGC_328_DisableCall);
+    apArg1->ForEachChild_GC(prcc, Scaleform_GFx_AS3_RefCountBaseGC_328_DisableCall);
     apArg1->vf1(1);
 }
 }   // namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_Free_GC
@@ -13801,7 +13801,7 @@ public:
     virtual void unk60();
     virtual void unk68();
     virtual void unk70();
-    virtual void* unk78();
+    virtual void* GetDefaultASClassName();
 
     uint8_t field08[0x10];
     void* owner;
@@ -13876,7 +13876,7 @@ public:
     virtual void unk1f8();
     virtual void unk200();
     virtual void unk208();
-    virtual void* unk210();
+    virtual void* GetResourceMovieDef();
 
     uint8_t field08[0x20];
     uint32_t id;
@@ -13898,12 +13898,12 @@ void* Scaleform_GFx_AS3_AvmDisplayObj_GetASClassName(Object* object, void* class
 
     DisplayObjectBase* owner = (DisplayObjectBase*)object->owner;
     uint32_t id = owner->id;
-    void* manager = owner->unk210();
+    void* manager = owner->GetResourceMovieDef();
     void* found = Scaleform_GFx_MovieDefImpl_GetNameOfExportedResource(manager, &id);
 
     if (found == 0)
     {
-        found = object->unk78();
+        found = object->GetDefaultASClassName();
         Scaleform_String_operator_assign_char(className, found);
     }
     else
@@ -14050,7 +14050,7 @@ struct MovieRoot
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void CheckAvm();
     uint8_t pad8[0x40];
     void* m48; // +0x48
 };
@@ -14058,7 +14058,7 @@ struct MovieRoot
 
 void* Scaleform_GFx_AS3_AvmDisplayObj_GetAVM(Object* apArg1)
 {
-    apArg1->m18->m20->vf4();
+    apArg1->m18->m20->CheckAvm();
     return apArg1->m18->m20->m48;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_GetAVM
@@ -14528,7 +14528,7 @@ struct Object
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void* vf3(int);
+    virtual void* GetStateAddRef(int);
 };
 
 struct Object2
@@ -14539,7 +14539,7 @@ struct Object2
 
 void* Scaleform_GFx_StateBag_GetActionControl(Object* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = apArg1->vf3(3);
+    apArg2->m0 = apArg1->GetStateAddRef(3);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetActionControl
@@ -14723,7 +14723,7 @@ struct Traits
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual Object2* vf7();
+    virtual Object2* GetFilePtr();
     uint8_t pad8[0x78];
     Object3* m80; // +0x80
 };
@@ -14743,7 +14743,7 @@ struct Object3
 
 void* Scaleform_GFx_AS3_Traits_GetAppDomain(Traits* apArg1)
 {
-    Object2* result = apArg1->vf7();
+    Object2* result = apArg1->GetFilePtr();
     if (result != 0)
     {
         return result->m30;

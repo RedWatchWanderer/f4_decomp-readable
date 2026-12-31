@@ -92,7 +92,7 @@ struct IVirtualMachine {
     virtual void Slot46();
     virtual void Slot47();
     virtual void Slot48();
-    virtual void ReturnVariable(unsigned int stackId, const void* value);
+    virtual void ReturnFromLatent(unsigned int stackId, const void* value);
     virtual void Slot50();
     virtual void Slot51();
     virtual void Slot52();
@@ -373,7 +373,7 @@ bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(uns
         noneVar_uiValue = 0;
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
-    this->ReturnVariable(auiStackID, &BSScript_Variable_QNoneValue_noneVar);
+    this->ReturnFromLatent(auiStackID, &BSScript_Variable_QNoneValue_noneVar);
     }
     return result;
 }

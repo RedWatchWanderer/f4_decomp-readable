@@ -552,7 +552,7 @@ public:
     virtual void Slot9();
     virtual void Slot10();
     virtual void Slot11();
-    virtual void Release(WeakPtrProxy* pTarget);   // +0x60
+    virtual void Free(WeakPtrProxy* pTarget);   // +0x60
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -569,7 +569,7 @@ void Scaleform_ConstructorMov_Destruct_WeakPtr(WeakPtrTo* p)
         return;
     if (--pTarget->m_refCount != 0)
         return;
-    Scaleform_Memory_pGlobalHeap->Release(pTarget);
+    Scaleform_Memory_pGlobalHeap->Free(pTarget);
 }
 }   // namespace ns_Scaleform_ConstructorMov_Destruct_WeakPtr
 

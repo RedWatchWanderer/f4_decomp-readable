@@ -414,7 +414,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t FinishLoadGameImpl() = 0;
 };
 class DispatchInterface_20 {
 public:
@@ -427,17 +427,17 @@ public:
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t SyncImpl() = 0;
 };
 
 uint64_t RefrInteraction_FinishLoadGame(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->FinishLoadGameImpl();
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
     if (value3 == 0) {
         return callResult1;
     }
-    return reinterpret_cast<DispatchInterface_20*>(self)->Invoke();
+    return reinterpret_cast<DispatchInterface_20*>(self)->SyncImpl();
 }
 
 // @f4 0x140f1c950  game/ai/RefrInteraction.cpp:510
@@ -1881,14 +1881,14 @@ struct vc0 {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void s9();
+    virtual void SyncImpl();
 };
 
 
 void RefrInteraction_BeginInteractionFinalizeImpl(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s9();
+    ((vc0*)((__int64)(self)))->SyncImpl();
     return;
 }
 

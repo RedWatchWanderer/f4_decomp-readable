@@ -988,7 +988,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool PassesCollectTest() const;  // slot 0x2e (reasoned name: the visitor keeps the forms it accepts)
+    virtual bool IsBoundObject() const;  // slot 0x2e (reasoned name: the visitor keeps the forms it accepts)
 };
 
 class FormReceiver;
@@ -1024,7 +1024,7 @@ void BGSListForm::BGSListForm_ForEachInList_AddToContainerFunctor(AddToContainer
     TESForm** end = forms.size == 0 ? 0 : forms.Items() + forms.size;
     for (; it != end; ++it) {
         TESForm* form = *it;
-        if (form->PassesCollectTest()) {
+        if (form->IsBoundObject()) {
             TESLeveledList_AddCalcedObject(arFunc.rTempCont, form, arFunc.iCount, false, 0, 0);
         }
     }
@@ -2260,7 +2260,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool PassesCollectTest() const;  // slot 0x2e (reasoned name: the visitor keeps the forms it accepts)
+    virtual bool IsBoundObject() const;  // slot 0x2e (reasoned name: the visitor keeps the forms it accepts)
 };
 
 // src: reasoned name. A BSTArray of form pointers on the engine heap.
@@ -2279,7 +2279,7 @@ public:
 // Appends the form when it passes the test; always asks for the next form.
 uint32_t CollectFormsVisitor::AddToRemoveAFunctor_operator_call(TESForm* apForm)
 {
-    if (apForm->PassesCollectTest()) {
+    if (apForm->IsBoundObject()) {
         FormArray* array = forms;
         uint32_t index = array->AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(array), array->capacity,
                                                  sizeof(TESForm*));

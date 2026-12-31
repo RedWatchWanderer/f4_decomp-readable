@@ -4780,7 +4780,7 @@ namespace ns_init_TESActorBaseData_iBaseDisposition {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4795,7 +4795,7 @@ int RegisterIBaseDisposition() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESActorBaseData_iBaseDisposition);
+    SettingT_GameSettingCollection_pCollection->Add(TESActorBaseData_iBaseDisposition);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESActorBaseData_iBaseDisposition);
 }
@@ -5016,7 +5016,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -5028,7 +5028,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -5056,7 +5056,7 @@ struct SettingT {
 struct SettingRegistrar {
     virtual void slot0();
     virtual void Add();
-    virtual void registerSetting(SettingT<GameSettingCollection>*);
+    virtual void Remove(SettingT<GameSettingCollection>*);
 };
 
 extern SettingT<GameSettingCollection> TESActorBaseData_fAlignGoodMinKarma;
@@ -5069,7 +5069,7 @@ void atexit_TESActorBaseData_fAlignGoodMinKarma()
 {
     TESActorBaseData_fAlignGoodMinKarma.SettingT<GameSettingCollection>::SettingT();
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->registerSetting(&TESActorBaseData_fAlignGoodMinKarma);
+    SettingT_GameSettingCollection_pCollection->Remove(&TESActorBaseData_fAlignGoodMinKarma);
     Setting_dtor(&TESActorBaseData_fAlignGoodMinKarma);
 }
 }   // namespace ns_atexit_TESActorBaseData_fAlignGoodMinKarma
@@ -5095,7 +5095,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -5107,7 +5107,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -5143,7 +5143,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -5155,7 +5155,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -5191,7 +5191,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -5203,7 +5203,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

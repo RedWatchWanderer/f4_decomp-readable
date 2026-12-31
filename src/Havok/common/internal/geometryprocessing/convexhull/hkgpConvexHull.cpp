@@ -7804,7 +7804,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkgpConvexHullImpl_Triangle_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -7814,7 +7814,7 @@ void hkArrayBase_hkgpConvexHullImpl_Triangle_clearAndDeallocate(ValueBuffer* buf
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -7832,7 +7832,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -7842,7 +7842,7 @@ void hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate(ValueBuffer* buffe
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -7956,7 +7956,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -7968,7 +7968,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
@@ -8059,7 +8059,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -8071,7 +8071,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
@@ -8185,7 +8185,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -8197,7 +8197,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
@@ -9530,7 +9530,7 @@ class hkMemoryAllocator
 public:
     virtual void vf0() = 0;
     virtual void* blockAlloc(int size) = 0;
-    virtual void deallocate(void* p, int size) = 0;   // vtable slot 2
+    virtual void blockFree(void* p, int size) = 0;   // vtable slot 2
 };
 
 // One block of the pool: the free-list links sit at the end of the block.
@@ -9565,7 +9565,7 @@ void hkgpTrianglePool::clear()
             m_freeList = p->m_next;
         if (p->m_next != 0)
             p->m_next->m_prev = p->m_prev;
-        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->deallocate(p, 0x1020);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->blockFree(p, 0x1020);
     }
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_clear_hkgpConvexHullImpl_Triangle
@@ -11742,7 +11742,7 @@ struct hkMemoryAllocator
 {
     virtual void unk00() = 0;
     virtual void blockAlloc() = 0;
-    virtual void deallocate(void* ptr, uint32_t size) = 0;
+    virtual void blockFree(void* ptr, uint32_t size) = 0;
 };
 
 struct AllocatorObject
@@ -11765,7 +11765,7 @@ void hkGeometryProcessing_PoolAllocator_releasePool_Vertex(Node** head, Node* po
     if (following != 0)
         following->previous = pool->previous;
 
-    reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->deallocate(pool, 0xa20);
+    reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->blockFree(pool, 0xa20);
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_releasePool_Vertex
 

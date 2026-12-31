@@ -286,7 +286,7 @@ struct IMovementControllerRegisterInterface {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Remove(const void* const* id);
+    virtual void UnregisterInterface(const void* const* id);
 };
 
 // src: RTTI (slot 12 of MovementTweenerArbiter's vtable); the function's name is not known. Withdraws its two interfaces from the
@@ -295,8 +295,8 @@ void MovementTweenerArbiter_UnregisterWithController(MovementTweenerArbiter* obj
 {
     IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x100);
     if (registry) {
-        registry->Remove(&IMovementSetTweener_TypeString);
-        registry->Remove(&IMovementQueryTweener_TypeString);
+        registry->UnregisterInterface(&IMovementSetTweener_TypeString);
+        registry->UnregisterInterface(&IMovementQueryTweener_TypeString);
         registry = 0;
     }
 }
@@ -308,7 +308,7 @@ class MovementTweenerArbiter;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual uint32_t GetValue();
+    virtual uint32_t DoGetNumericID();
 };
 
 // src: RTTI (slot 6 of MovementTweenerArbiter's vtable); the function's name is not known. Caches the value the object at +0x10
@@ -316,7 +316,7 @@ struct IMovementState {
 void MovementTweenerArbiter_Activate(MovementTweenerArbiter* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0xE0) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0xE0) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->DoGetNumericID();
 }
 }   // namespace ns_MovementTweenerArbiter_Activate
 
@@ -408,7 +408,7 @@ void MovementTweenerArbiter_ClearTweenerData(MovementTweenerArbiter* apArg1)
 class TweenerBlackboardValue {
 public:
     virtual void v00();
-    virtual void v01(void* data);
+    virtual void SetCorrectionData(void* data);
 };
 
 // src: reasoned layout from this function: the blackboard (slot 3 finds a key's value)
@@ -423,7 +423,7 @@ class MovementTweenerArbiterView {
 public:
     virtual void v00();
     virtual void v01();
-    virtual void v02();
+    virtual void ClearTweenerData();
 
     uint8_t unk08[0x30];
     uint8_t unk38[0xb0];              // 38
@@ -443,11 +443,11 @@ void MovementTweenerArbiter_InitTweeningCorrection(MovementTweenerArbiterView* a
         if (MovementCorrection_ComputeCorrection(arbiter->unk38, reinterpret_cast<void**>(arbiter)[-1], correctionData) && arbiter->blackboard) {
             TweenerBlackboardValue* psetCorrectionData = arbiter->blackboard->v03(&IMovementSetCorrectionData_TypeString);
             if (psetCorrectionData) {
-                psetCorrectionData->v01(correctionData);
+                psetCorrectionData->SetCorrectionData(correctionData);
             }
         }
     }
-    arbiter->v02();
+    arbiter->ClearTweenerData();
 }
 
 // @f4 0x1424f6970  bspathfinding/MovementTweenerArbiter.cpp:366
@@ -572,14 +572,14 @@ extern const void* IMovementQueryTweenerState_TypeString;  // an interface id
 
 struct IMovementQueryTweenerState {
     virtual void Unused0();
-    virtual bool IsActive();
+    virtual bool GetTweenerActive();
 };
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual IMovementQueryTweenerState* Find(const void* const* id);
+    virtual IMovementQueryTweenerState* GetInterface(const void* const* id);
 };
 
 // src: RTTI (slot 5 of MovementTweenerArbiter's vtable); the function's name is not known. Answers whether the tweener
@@ -588,9 +588,9 @@ bool MovementTweenerArbiter_GetTweenerActive(MovementTweenerArbiter* object)
 {
     IMovementControllerRegisterInterface* registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0xE0);
     if (registry) {
-        IMovementQueryTweenerState* pquery = registry->Find(&IMovementQueryTweenerState_TypeString);
+        IMovementQueryTweenerState* pquery = registry->GetInterface(&IMovementQueryTweenerState_TypeString);
         if (pquery) {
-            return pquery->IsActive();
+            return pquery->GetTweenerActive();
         }
     }
     return false;
@@ -859,7 +859,7 @@ class BSPathingStreamWrite
 {
 public:
     virtual void Unknown00();
-    virtual void WriteFloat(float value);   // slot 1
+    virtual void DoWrite(float value);   // slot 1
 };
 
 void MovementCorrection_Write(void* self, BSPathingStreamWrite* stream);
@@ -890,16 +890,16 @@ public:
 void MovementTweenerArbiter::SaveGame(BSPathingStreamWrite& arStream)
 {
     MovementCorrection_Write(pad50, &arStream);
-    arStream.WriteFloat(v0);
-    arStream.WriteFloat(v1);
-    arStream.WriteFloat(v2);
-    arStream.WriteFloat(v3);
-    arStream.WriteFloat(v4);
-    arStream.WriteFloat(v5);
-    arStream.WriteFloat(v6);
-    arStream.WriteFloat(v7);
-    arStream.WriteFloat(v8);
-    arStream.WriteFloat(v9);
+    arStream.DoWrite(v0);
+    arStream.DoWrite(v1);
+    arStream.DoWrite(v2);
+    arStream.DoWrite(v3);
+    arStream.DoWrite(v4);
+    arStream.DoWrite(v5);
+    arStream.DoWrite(v6);
+    arStream.DoWrite(v7);
+    arStream.DoWrite(v8);
+    arStream.DoWrite(v9);
 }
 }   // namespace ns_MovementTweenerArbiter_SaveGame
 
@@ -1377,12 +1377,12 @@ extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(MovementTweenerA
 struct Virtual2
 {
 	virtual void F0();
-	virtual void F1();
+	virtual void GetAgentType();
 };
 
 void MovementTweenerAgent_GetTweenerAgentType(char* apThis)
 {
-	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
+	reinterpret_cast<Virtual2*>(apThis - 0x18)->GetAgentType();
 }
 
 // @f4 0x1424f73e0  bscore/BSTArray.inl:1352

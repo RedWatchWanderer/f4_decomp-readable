@@ -997,7 +997,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Deallocate(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1032,7 +1032,7 @@ void hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_dtor(PointerArray* arr
     array->size = 0;
     if (array->capacity >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
     array->capacity = (int32_t)0x80000000;
@@ -1048,7 +1048,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -1075,7 +1075,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;

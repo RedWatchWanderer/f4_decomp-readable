@@ -3712,7 +3712,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, uint32_t count);     // 0x20
+    virtual void bufFree(void* p, uint32_t count);     // 0x20
 };
 
 template <class T>
@@ -3724,7 +3724,7 @@ struct hkArray
     {
         m_size = 0;
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            alloc.Free(m_data, getCapacity() * sizeof(T));
+            alloc.bufFree(m_data, getCapacity() * sizeof(T));
         m_data = 0;
         m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
     }
@@ -3744,7 +3744,7 @@ struct ArrayBlockAllocator
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void Free(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 // An array of pointers whose block comes from an external allocator.
@@ -3764,7 +3764,7 @@ void ExternalPointerArray::hkArrayBase_hkbAnimationBindingWithTriggers_clearAndD
     size = 0;
     if (static_cast<int32_t>(capacity) >= 0)
     {
-        alloc.Free(data, (capacity & 0x3fffffff) * sizeof(void*));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(void*));
     }
     data = NULL;
     capacity = 0x80000000;
@@ -3864,7 +3864,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 template <typename T>
@@ -3886,7 +3886,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 		pData[i].~T();
 	m_size = 0;
 	if (m_capacityAndFlags >= 0)
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
 }
@@ -3951,7 +3951,7 @@ struct BlockReleaseTarget {
     virtual void reserved1() = 0;
     virtual void reserved2() = 0;
     virtual void reserved3() = 0;
-    virtual void release(void* data, uint32_t bytes) = 0;
+    virtual void bufFree(void* data, uint32_t bytes) = 0;
 };
 
 // A block with a data pointer and a count whose high bit marks it released.
@@ -3966,7 +3966,7 @@ void hkArrayBase_hkQsTransformf_clearAndDeallocate(OwnedBlock* block, BlockRelea
     block->field08 = 0;
     int count = block->count;
     if (count >= 0) {
-        alloc->release(block->data, (count & 0x3fffffff) * 48);
+        alloc->bufFree(block->data, (count & 0x3fffffff) * 48);
     }
     block->data = nullptr;
     block->count = (int)0x80000000;
@@ -4659,7 +4659,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -4673,7 +4673,7 @@ void hkArray_float_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buff
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -4688,7 +4688,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -4710,7 +4710,7 @@ void BufferStub::hkArray_clearAndDeallocate_hkbAnimationBindingWithTriggers()
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -4795,7 +4795,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Deallocate(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -4830,7 +4830,7 @@ void hkArray_clearAndDeallocate_hkbAssetBundle(PointerArray* array)
     array->size = 0;
     if (array->capacity >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
     array->capacity = (int32_t)0x80000000;
@@ -5676,7 +5676,7 @@ public:
     virtual ~hkaSkeleton();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -5702,7 +5702,7 @@ void hkRefPtr_hkaSkeleton_setAndDontIncrementRefCount(hkaSkeleton** slot, hkaSke
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }
@@ -5717,7 +5717,7 @@ public:
     virtual ~hkaSkeletonMapper();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -5743,7 +5743,7 @@ void hkRefPtr_hkaSkeletonMapper_setAndDontIncrementRefCount(hkaSkeletonMapper** 
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -5757,7 +5757,7 @@ public:
     virtual ~hkbCharacterSetup();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -5783,7 +5783,7 @@ void hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount(hkbCharacterSetup** 
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -5797,7 +5797,7 @@ public:
     virtual ~hkTask();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -5823,7 +5823,7 @@ void hkRefPtr_hkTask_setAndDontIncrementRefCount(hkTask** slot, hkTask* object)
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -5837,7 +5837,7 @@ public:
     virtual ~hkbAnimationBindingSet();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -5863,7 +5863,7 @@ void hkRefPtr_hkbAnimationBindingSet_setAndDontIncrementRefCount(hkbAnimationBin
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -5877,7 +5877,7 @@ public:
     virtual ~hkbBehaviorGraph();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -5903,7 +5903,7 @@ void hkRefPtr_hkbBehaviorGraph_setAndDontIncrementRefCount(hkbBehaviorGraph** sl
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -5971,7 +5971,7 @@ public:
     virtual ~hkbSymbolIdMap();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -5997,7 +5997,7 @@ void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(hkbSymbolIdMap** slot, 
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -6736,7 +6736,7 @@ struct INISettingCollection
 {
     virtual void Destroy();
     virtual void Register(INISetting* setting);
-    virtual void Unregister(INISetting* setting);
+    virtual void Remove(INISetting* setting);
 };
 
 extern const void* SettingT_INISettingCollection_vftable[];
@@ -6750,7 +6750,7 @@ void atexit_fBoneLODDistanceScaleS()
 {
     fBoneLODDistanceScaleS.vtable = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Unregister(&fBoneLODDistanceScaleS);
+    SettingT_INISettingCollection_pCollection->Remove(&fBoneLODDistanceScaleS);
     Setting_dtor(&fBoneLODDistanceScaleS);
 }
 }   // namespace ns_atexit_fBoneLODDistanceScaleS

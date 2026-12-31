@@ -114,7 +114,7 @@ public:
     virtual void Seek() throw();
     virtual void GetPosition() throw();
     virtual void GetBufferInfo() throw();
-    virtual size_t Read(void* buffer, size_t size) throw();
+    virtual size_t DoRead(void* buffer, size_t size) throw();
 
     uint64_t bytesRead;
 };
@@ -258,7 +258,7 @@ void NiIntegerExtraData::NiIntegerExtraData_LoadBinary(NiStream& kStream) throw(
 {
     NiExtraData::LoadBinary(kStream);
     NiBinaryStream* reader = kStream.binary;
-    reader->bytesRead += reader->Read(&value, 4);
+    reader->bytesRead += reader->DoRead(&value, 4);
 }
 }   // namespace ns_NiIntegerExtraData_LoadBinary
 

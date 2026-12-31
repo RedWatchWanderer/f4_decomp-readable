@@ -899,7 +899,7 @@ public:
     virtual void GetAllocatedVideoMemoryBytes() = 0;
     virtual void RenderAO() = 0;
     virtual void PreCreateRTs() = 0;
-    virtual void Shutdown() = 0;
+    virtual void Release() = 0;
 };
 
 // Renderer creation settings (only the NVAPI flag is read here).  src: reasoned
@@ -1048,7 +1048,7 @@ void BSGraphics::Renderer::Shutdown()
     }
     NVGodrays::Shutdown();
     if (NVHBAO_pAOContext) {
-        NVHBAO_pAOContext->Shutdown();
+        NVHBAO_pAOContext->Release();
     }
     delete Data.unk08;
     Data.unk08 = 0;
@@ -6187,7 +6187,7 @@ public:
 	virtual void V12();
 	virtual void V13();
 	virtual void V14();
-	virtual void V15(ID3D11Buffer*, unsigned int);
+	virtual void Unmap(ID3D11Buffer*, unsigned int);
 };
 
 class ID3D11Buffer
@@ -6218,7 +6218,7 @@ void Renderer::ReleaseTriShapeDataAccess(TriShapeDataAccess* apTSDA)
 	{
 	v0->V2();
 	}
-	BSGraphics_pImmediateContext->V15(apTSDA->p8, 0);
+	BSGraphics_pImmediateContext->Unmap(apTSDA->p8, 0);
 	apTSDA->p8->V2();
 	LeaveCriticalSection(&k2590);
 	}
@@ -8426,7 +8426,7 @@ struct ID3D11View
 	virtual void GetPrivateData();
 	virtual void SetPrivateData();
 	virtual void SetPrivateDataInterface();
-	virtual void Acquire(IUnknown** a_out);
+	virtual void GetResource(IUnknown** a_out);
 };
 
 void BSGraphics_SaveD3D11TextureToFile(IUnknown* a_handle, void* a_data, uint32_t a_index, bool a_flag1, bool a_flag2);
@@ -8439,7 +8439,7 @@ struct Renderer
 void Renderer::BSGraphics_Renderer_SaveTextureToFile(ID3D11View** apTexture, void* apFilename, uint32_t eFormat, bool abSaveAlphaChannel, bool abNoConversion)
 {
 	IUnknown* ptex;
-	(*apTexture)->Acquire(&ptex);
+	(*apTexture)->GetResource(&ptex);
 	BSGraphics_SaveD3D11TextureToFile(ptex, apFilename, eFormat, abSaveAlphaChannel, abNoConversion);
 	ptex->Release();
 }

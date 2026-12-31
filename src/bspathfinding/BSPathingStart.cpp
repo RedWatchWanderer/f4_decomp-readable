@@ -11,7 +11,7 @@ void BSPathingLocation_Write(void* object, void* target);
 
 struct BSPathingStreamWrite {
     virtual void Unused0();
-    virtual void Apply(float value);
+    virtual void DoWrite(float value);
 };
 
 // Runs BSPathingLocation_Write for the object and the target, then hands the object's float at +0x30 to the target's second
@@ -19,7 +19,7 @@ struct BSPathingStreamWrite {
 void BSPathingStart_Write(char* object, BSPathingStreamWrite& arStream)
 {
     BSPathingLocation_Write(object, &arStream);
-    arStream.Apply(*reinterpret_cast<float*>(object + 0x30));
+    arStream.DoWrite(*reinterpret_cast<float*>(object + 0x30));
 }
 
 // @f4 0x1425620e0  bspathfinding/BSPathingStart.cpp:33
@@ -27,7 +27,7 @@ void BSPathingLocation_Read(void* object, void* target);
 
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void Apply(void* member);
+    virtual void DoRead(void* member);
 };
 
 // Runs BSPathingLocation_Read for the object and the target, then hands the object's member at +0x30 to the target's second
@@ -35,5 +35,5 @@ struct BSPathingStreamRead {
 void BSPathingStart_Read(char* object, BSPathingStreamRead& arStream)
 {
     BSPathingLocation_Read(object, &arStream);
-    arStream.Apply(object + 0x30);
+    arStream.DoRead(object + 0x30);
 }

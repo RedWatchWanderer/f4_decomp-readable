@@ -26,14 +26,14 @@ enum MusicStatus
 struct BSIMusicTrack
 {
     virtual void ReservedSlot0();
-    virtual void Update();
+    virtual void DoUpdate();
     virtual void ReservedSlot2();
     virtual void ReservedSlot3();
     virtual void ReservedSlot4();
     virtual void ReservedSlot5();
     virtual void ReservedSlot6();
     virtual void ReservedSlot7();
-    virtual MusicStatus GetStatus();
+    virtual MusicStatus GetMusicStatus();
 };
 
 struct BGSMusicType
@@ -66,7 +66,7 @@ void BGSMusicType::BGSMusicType_DoUpdate()
     }
 
     if (status != MusicStopping && status != MusicStopped &&
-        tracks[currentTrack]->GetStatus() == MusicStopped)
+        tracks[currentTrack]->GetMusicStatus() == MusicStopped)
     {
         if ((reinterpret_cast<const uint8_t&>(uiFlags) & repeatFlag) == 0)
         {
@@ -80,10 +80,10 @@ void BGSMusicType::BGSMusicType_DoUpdate()
     }
     else if (status == MusicStopping)
     {
-        status = tracks[currentTrack]->GetStatus();
+        status = tracks[currentTrack]->GetMusicStatus();
     }
 
-    tracks[currentTrack]->Update();
+    tracks[currentTrack]->DoUpdate();
 }
 }   // namespace ns_BGSMusicType_DoUpdate
 
@@ -269,7 +269,7 @@ public:
     virtual void Unk006();
     virtual void Unk007();
     virtual void Unk008();
-    virtual void Unk009();    virtual void Run(); // 0x50
+    virtual void Unk009();    virtual void DoClearDucking(); // 0x50
 };
 
 // Reasoned: runs the item at the cursor (0x14) when it is in range (items at 0x30, count at 0x40).
@@ -288,7 +288,7 @@ struct BGSMusicType_DoClearDucking_List
 void BGSMusicType_DoClearDucking_List::BGSMusicType_DoClearDucking()
 {
     if (cursor < count)
-        items[cursor]->Run();
+        items[cursor]->DoClearDucking();
 }
 
 // @f4 0x1404bb830  shared/tesforms/gameplay/BGSMusicType.cpp:48

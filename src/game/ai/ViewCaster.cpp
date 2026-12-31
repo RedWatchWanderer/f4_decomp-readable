@@ -4624,7 +4624,7 @@ struct Object;
 struct Object
 {
     virtual void vf0();
-    virtual void vf1(void*);
+    virtual void Add(void*);
 };
 
 extern Object* SettingT_INISettingCollection_pCollection;
@@ -4642,7 +4642,7 @@ void init_fMaxActivateHeadingDiff_G()
     int value = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection(DEG_180_ViewCaster);
-    SettingT_INISettingCollection_pCollection->vf1(fMaxActivateHeadingDiff_G);
+    SettingT_INISettingCollection_pCollection->Add(fMaxActivateHeadingDiff_G);
     etMemContextS = value;
     atexit_atonexit(atexit_fMaxActivateHeadingDiff_G);
 }
@@ -4675,7 +4675,7 @@ struct Object;
 struct Object
 {
     virtual void vf0();
-    virtual void vf1(void*);
+    virtual void Add(void*);
 };
 
 extern Object* SettingT_INISettingCollection_pCollection;
@@ -4694,7 +4694,7 @@ void init_fMinTerminalActivateDotProduct()
     int value = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->vf1(fMinTerminalActivateDotProduct);
+    SettingT_INISettingCollection_pCollection->Add(fMinTerminalActivateDotProduct);
     etMemContextS = value;
     atexit_atonexit(atexit_fMinTerminalActivateDotProduct);
 }
@@ -4847,7 +4847,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -4859,7 +4859,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -4895,7 +4895,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -4907,7 +4907,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

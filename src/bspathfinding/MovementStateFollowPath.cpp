@@ -553,7 +553,7 @@ public:
     virtual ~IMovementQueryTweener();
     virtual void GetTransform();
     virtual void GetCCTransform();
-    virtual void GetDelta(NiPoint3& arTranslation, float& arHeading) const = 0;
+    virtual void GetSpeeds(NiPoint3& arTranslation, float& arHeading) const = 0;
 };
 
 // src: PC_PDB_2019 (IMovementControllerRegisterInterface, reduced; slot 3 looks an interface up by its id)
@@ -612,7 +612,7 @@ void MovementStateFollowPath::DoGetRotationSpeed(NiPoint3& arOutRotationSpeed) c
         {
             NiPoint3 dummy = NiPoint3_ZERO;
             float ftweenRotSpeed = 0.0f;
-            pqueryTweener->GetDelta(dummy, ftweenRotSpeed);
+            pqueryTweener->GetSpeeds(dummy, ftweenRotSpeed);
             NiPoint3 rotationSpeed;
             pBaseTransform->DoGetRotationSpeed(rotationSpeed);
             arOutRotationSpeed.x = rotationSpeed.x;

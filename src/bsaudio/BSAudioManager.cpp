@@ -3935,7 +3935,7 @@ struct BSISoundCategory {
     virtual void SetCategoryFrequency() = 0;
     virtual void GetCategoryAttenuation() = 0;
     virtual void SetCategoryAttenuation() = 0;
-    virtual bool shouldNotify() = 0;
+    virtual bool CategoryPaused() = 0;
 };
 
 // The second argument of the target.  vtable slot 14 (offset 0x70) is invoked.
@@ -3955,7 +3955,7 @@ struct BSGameSound {
     virtual void Copy() = 0;
     virtual void UpdateEmitterPosition() = 0;
     virtual void Update() = 0;
-    virtual void onUpdate() = 0;
+    virtual void DoApplyFrequency() = 0;
 
     uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68;
@@ -3990,9 +3990,9 @@ void BSAudioManager::DoStartPlayback(BSGameSound& arSound) {
     BSGameSound_SetVolume(&arSound, arSound.fCurrentVolume);
     if (!BSAudioManager_SyncedPlaybackManager_HandlePlayStart(&SyncManager, &arSound)) {
         BSGameSound_CalcInitialFrequency(&arSound);
-        arSound.onUpdate();
+        arSound.DoApplyFrequency();
         BSGameSound_Play(&arSound);
-        if (arSound.pCategory && arSound.pCategory->shouldNotify()) {
+        if (arSound.pCategory && arSound.pCategory->CategoryPaused()) {
             BSGameSound_Pause(&arSound, true);
         }
     }
@@ -4424,7 +4424,7 @@ struct Sys_x { char pad[0x20c]; unsigned char flags; };
 extern Sys_x* tManagerInstanceS;
 struct BSAudioDataSrcBase { virtual void v0(); virtual void GetStorageSize(); char pad[4]; unsigned int flags; };
 struct BSGameSound {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual bool s5();
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual bool SyncOpen();
     char pad[0x60]; BSAudioDataSrcBase* inner;
 };
 namespace { class AudioLoadTask { public: virtual void r0(); char pad[0x58]; BSGameSound* src; }; }
@@ -4432,7 +4432,7 @@ class AudioLoadForPlaybackTask : public AudioLoadTask { public: virtual void Run
 void AudioLoadForPlaybackTask::Run() {
     MemoryContextScope scope(0x2f);
     if (tManagerInstanceS->flags & 1) {
-        if (src->s5()) {
+        if (src->SyncOpen()) {
             BSAudioDataSrcBase* i = src->inner;
             if (i && (i->flags & 0x3000000))
                 i->GetStorageSize();
@@ -5462,7 +5462,7 @@ struct BSISoundCategory {
     virtual void SetCategoryMute();
     virtual void GetMinFrequencyMult();
     virtual void GetBlockSpeedChange();
-    virtual bool Check() = 0;  // vtable +0x70
+    virtual bool GetSkipOPMOverrides() = 0;  // vtable +0x70
 };
 
 // An object with an optional part at +0x70.  src: reasoned name
@@ -5476,7 +5476,7 @@ struct Owner {
 // True when there is a part and it says yes.
 bool Owner::GetSkipsOPMOverride() const
 {
-    return part && part->Check();
+    return part && part->GetSkipOPMOverrides();
 }
 }   // namespace ns_GetSkipsOPMOverride
 
@@ -16034,7 +16034,7 @@ extern "C" bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_ca
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_NiAVObject {
 struct NiRefObject {
     virtual void unk00();
-    virtual void Release();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -16056,7 +16056,7 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_NiAVObje
         holder->object = incoming;
         if (current != 0) {
             if (_InterlockedDecrement(&current->m_uiRefCount) == 0) {
-                current->Release();
+                current->DeleteThis();
             }
         }
     }

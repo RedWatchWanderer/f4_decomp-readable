@@ -317,7 +317,7 @@ struct NiObject {
     virtual void IsMultiBoundNode();
     virtual void IsGeometry();
     virtual void IsTriStrips();
-    virtual BSMeshLODTriShape* GetTarget();
+    virtual BSMeshLODTriShape* IsTriShape();
 };
 
 void BSMeshCombiner_AddLODTriShape(Handler* handler, BSMeshLODTriShape* target, uint8_t mode, void* arg);
@@ -331,7 +331,7 @@ struct Captures {
 };
 
 int BSMeshCombiner_lambda_3b1d1956_operator_call(Captures* c, NiObject* apGeometry) {
-    BSMeshLODTriShape* target = apGeometry->GetTarget();
+    BSMeshLODTriShape* target = apGeometry->IsTriShape();
     if (target) {
         if (target->ucType == 5)
             BSMeshCombiner_AddLODTriShape(*c->handler, target, *c->mode, *c->arg);
@@ -1164,11 +1164,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -1186,9 +1186,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(NiAVObject* apAVObject,
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSMeshCombiner_lambda_3b1d1956_operator_call(visitor, pgeom);
-        } else if (Node* pnode = apAVObject->AsNode()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == 1)

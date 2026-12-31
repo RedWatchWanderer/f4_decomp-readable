@@ -1188,7 +1188,7 @@ void* DeletehclAntiPinchConstraintInstanceData(void* object, uint32_t flags) {
 // Clears the count and returns owned storage through the allocator.
 struct MemoryInterface {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
- virtual void returnStorage(void*, int);
+ virtual void bufFree(void*, int);
 };
 struct Buffer {
  void* storage; int used; int capacityFlags;
@@ -1196,7 +1196,7 @@ struct Buffer {
 };
 void Buffer::hkArrayBase_clearAndDeallocate_hkEnum(MemoryInterface& memory) throw() {
  used=0;
- if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*1);
+ if((capacityFlags&0x80000000)==0) memory.bufFree(storage,(capacityFlags&0x3fffffff)*1);
  storage=0; capacityFlags=0x80000000;
 }
 

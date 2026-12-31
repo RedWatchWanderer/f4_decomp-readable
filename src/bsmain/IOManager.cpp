@@ -2635,7 +2635,7 @@ public:
     virtual void Unk00();
     virtual void GetDescription();
     virtual void Unk10();
-    virtual void Run();
+    virtual void Finish();
     uint64_t iKey;
     uint8_t unk10[0x24];
     uint32_t eState;
@@ -2656,7 +2656,7 @@ bool IOManager_UnscheduleTask(IOManager* manager, IOTask* job);
 void IOManager::IOManager_FinishTask(IOTask* apTask)
 {
     apTask->eState = BS_TASK_STATE_FINISHED;
-    apTask->Run();
+    apTask->Finish();
     apTask->eState = BS_TASK_STATE_COMPLETED;
     if (IOManager_UnscheduleTask(this, apTask)) {
         uint64_t key = apTask->iKey;
@@ -2804,13 +2804,13 @@ class Task {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
+    virtual void Run();
 };
 
 // src: reasoned; runs vtable slot 2 and returns true. Name unknown.
 bool IOTask_TryCompleteTask(Task* task)
 {
-    task->Slot02();
+    task->Run();
     return true;
 }
 

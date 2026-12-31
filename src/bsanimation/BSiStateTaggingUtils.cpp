@@ -250,7 +250,7 @@ public:
     virtual ~BSiStateTaggingStateListener();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -276,7 +276,7 @@ void hkRefPtr_BSiStateTaggingStateListener_setAndDontIncrementRefCount(BSiStateT
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }

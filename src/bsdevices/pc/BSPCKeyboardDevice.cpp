@@ -10,14 +10,14 @@ struct vc0 {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void s5();
+    virtual void ClearInputState();
 };
 
 
 void BSPCKeyboardDevice_Initialize(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s5();
+    ((vc0*)((__int64)(self)))->ClearInputState();
     return;
 }
 

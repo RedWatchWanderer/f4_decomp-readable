@@ -335,15 +335,15 @@ struct BSPathingStreamRead {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void Transfer(void* value);
+    virtual void DoRead(void* value);
 };
 
 // Passes the record's three 16-bit values through the stream's seventh virtual function, one after the other.
 void BSNavmeshBounds_NavMeshBoundsTriangle_Read(uint16_t* values, BSPathingStreamRead& aStream)
 {
-    aStream.Transfer(values);
-    aStream.Transfer(values + 1);
-    aStream.Transfer(values + 2);
+    aStream.DoRead(values);
+    aStream.DoRead(values + 1);
+    aStream.DoRead(values + 2);
 }
 }   // namespace ns_BSNavmeshBounds_NavMeshBoundsTriangle_Read
 
@@ -2435,15 +2435,15 @@ struct BSPathingStreamRead {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void Transfer(void* value);
+    virtual void DoRead(void* value);
 };
 
 // Passes the three 16-bit values through the stream's seventh virtual function; answers true.
 bool BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Read(BSPathingStreamRead* arStream, uint16_t* arVal)
 {
-    arStream->Transfer(arVal);
-    arStream->Transfer(arVal + 1);
-    arStream->Transfer(arVal + 2);
+    arStream->DoRead(arVal);
+    arStream->DoRead(arVal + 1);
+    arStream->DoRead(arVal + 2);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Read
@@ -2597,15 +2597,15 @@ struct BSPathingStreamWrite {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void WriteUInt16(uint16_t value);
+    virtual void DoWrite(uint16_t value);
 };
 
 // Sends each of the three 16-bit values through the stream's seventh virtual function; answers true.
 bool BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Write(BSPathingStreamWrite* arStream, const uint16_t* arVal)
 {
-    arStream->WriteUInt16(arVal[0]);
-    arStream->WriteUInt16(arVal[1]);
-    arStream->WriteUInt16(arVal[2]);
+    arStream->DoWrite(arVal[0]);
+    arStream->DoWrite(arVal[1]);
+    arStream->DoWrite(arVal[2]);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Write

@@ -851,7 +851,7 @@ void BGSAIWorldLocationPrimitive_dtor(void* self)
 // @f4 0x14000a300
 struct RefObj_a300 {
     virtual void vfunc0();
-    virtual void vfunc1();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -868,7 +868,7 @@ void BSPointerHandleManager_Entry_dtor(Holder_a300* self)
     long n = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
     if ((n & 0x3ff) != 0)
         return;
-    ref->vfunc1();
+    ref->DeleteThis();
 }
 
 // @f4 0x14000a330  bspathfinding/BSPathfind.h:124
@@ -953,7 +953,7 @@ BSHandleRefObjectPtr& BSHandleRefObjectPtr::operator=(BSHandleRefObject* newObje
 // @f4 0x14000a3b0  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct Ref3b0 {
     virtual void f0() {}
-    virtual void f1() {}
+    virtual void DeleteThis() {}
     long refcount;
 };
 
@@ -979,7 +979,7 @@ Holder3b0* NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(H
     Ref3b0* r = &old->ref;
     long n = _InterlockedDecrement(&r->refcount);
     if ((n & 0x3ff) == 0)
-        r->f1();
+        r->DeleteThis();
     return self;
 }
 
@@ -1744,7 +1744,7 @@ void* NiPoint4_QXMVector(const float* source, float* destination)
 // @f4 0x14000b0b0  gamebryo/corelibs/nimain/nismartpointer.h:82
 struct RefObj_b0b0 {
     virtual void vfunc0();
-    virtual void vfunc1();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -1755,7 +1755,7 @@ void NiPointer_BSHandleRefObject_Release(void* unused, RefObj_b0b0* obj)
     long n = _InterlockedExchangeAdd(&obj->refCount, -1) - 1;
     if ((n & 0x3ff) != 0)
         return;
-    obj->vfunc1();
+    obj->DeleteThis();
 }
 
 // @f4 0x14000b0e0  gamebryo/corelibs/nimain/nismartpointer.h:82

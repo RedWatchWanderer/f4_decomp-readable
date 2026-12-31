@@ -720,7 +720,7 @@ public:
     virtual void PathUnk_014();
     virtual void PathUnk_015();
     virtual void PathUnk_016();
-    virtual BSPathingRequest* QPathingRequest();
+    virtual BSPathingRequest* GetRequest();
 
     unsigned int uiRequestID;                           // +0x010
     unsigned int eState;                                // +0x014
@@ -1410,7 +1410,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
                                       fGoalRadius,
                                       kFlags);
                     NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, pPath);
-                    spPath->QPathingRequest()->kGoal.SetPointToFace(rTargetLocation,
+                    spPath->GetRequest()->kGoal.SetPointToFace(rTargetLocation,
                                                                     DEG_1_CombatBehaviorChargingMovement * fCombatAngleTolerance_uValue_str);
                     spPath->Search();
                     spAimController = new CombatDisableAimController(

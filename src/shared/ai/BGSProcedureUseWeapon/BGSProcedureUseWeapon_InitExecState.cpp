@@ -179,8 +179,8 @@ public:
     virtual void GetObjectA();
     virtual void GetAcquireType();
     virtual void IsValidTarget();
-    virtual bool HasNextTarget() const;
-    virtual void AdvanceTarget();
+    virtual bool GetHasFurtherTargets() const;
+    virtual void AdvanceToNextTarget();
 };
 struct IPackageData { virtual ~IPackageData(); unsigned flags; PackageTarget *target; };
 struct BGSPackageDataTarget : IAITarget, IPackageData {};
@@ -229,8 +229,8 @@ void BGSProcedureUseWeapon::InitExecState(BGSProcessContext &arContext) const {
     rexecState.attackTarget = pattackItem->GetTargetHandle(targContext);
     NiPointer<TESObjectREFR> spattackTarget;
     RefManager::GetSmartPointer(rexecState.attackTarget, spattackTarget);
-    while (!spattackTarget && pattackItem->HasNextTarget()) {
-        pattackItem->AdvanceTarget();
+    while (!spattackTarget && pattackItem->GetHasFurtherTargets()) {
+        pattackItem->AdvanceToNextTarget();
         rexecState.attackTarget = pattackItem->GetTargetHandle(targContext);
         RefManager::GetSmartPointer(rexecState.attackTarget, spattackTarget);
     }

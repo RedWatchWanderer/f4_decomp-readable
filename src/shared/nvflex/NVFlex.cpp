@@ -1375,7 +1375,7 @@ void NVFlex_SpawnExplosionEventArray::Clear(bool abFreeMemory)
 namespace ns_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_Create {
 struct DebrisInstanceManager {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     uint32_t refCount;
 };
@@ -1403,7 +1403,7 @@ DebrisInstanceManager* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_
             _InterlockedIncrement(&created->refCount);
         NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance = created;
         if (previous && _InterlockedDecrement(&previous->refCount) == 0)
-            previous->unk08();
+            previous->DeleteThis();
     }
 
     return NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;

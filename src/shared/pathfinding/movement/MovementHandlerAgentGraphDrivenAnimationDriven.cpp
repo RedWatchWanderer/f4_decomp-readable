@@ -83,7 +83,7 @@ public:
     virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
     virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
     virtual void IsMagicItem(); virtual void IsWater(); virtual void V50();
-    virtual TESObjectREFR* AsReference();
+    virtual TESObjectREFR* IsReference();
 
     static TESForm* GetFormByNumericID(uint32_t id);
 };
@@ -92,7 +92,7 @@ class IMovementMotionDrivenControl {
 public:
     virtual void V0(); virtual void SetAnimationDriven(); virtual void SetMotionDriven(); virtual void SetAnimationDrivenAllowRotation();
     virtual void GetMotionDriven(); virtual void GetAnimationDriven(); virtual void GetAllowRotation(); virtual void GetGraphDriven();
-    virtual void Reset(uint32_t arg);
+    virtual void SetAnimationDrivenMotionFeedbackAllowed(uint32_t arg);
 };
 
 class IMovementControllerRegisterInterface {
@@ -125,14 +125,14 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_Activate(MovementHandlerAgen
     if (self->container28) {
         IMovementMotionDrivenControl* pmotionControl = self->container28->Find(IMovementMotionDrivenControl_TypeString);
         if (pmotionControl) {
-            pmotionControl->Reset(0);
+            pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(0);
             self->state20 = 1;
         }
     }
     uint32_t formId = self->provider->GetFormID();
     TESForm* prefrForm = TESForm::GetFormByNumericID(formId);
     TESObjectREFR* prefr = nullptr;
-    self->handle30 = (prefrForm && (prefr = prefrForm->AsReference()) != nullptr)
+    self->handle30 = (prefrForm && (prefr = prefrForm->IsReference()) != nullptr)
                          ? static_cast<BSUntypedPointerHandle<21, 5>>(prefr->GetHandle())
                          : BSUntypedPointerHandle_21_5_hNull;
 }
@@ -153,7 +153,7 @@ public:
     virtual void GetAnimationDriven();
     virtual void GetAllowRotation();
     virtual void GetGraphDriven();
-    virtual void SetActive(bool active);
+    virtual void SetAnimationDrivenMotionFeedbackAllowed(bool active);
 };
 
 class IMovementControllerRegisterInterface {
@@ -176,7 +176,7 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate(MovementHandlerAg
         if (handler->graph) {
             IMovementMotionDrivenControl* pmotionControl = handler->graph->FindControl(&IMovementMotionDrivenControl_TypeString);
             if (pmotionControl)
-                pmotionControl->SetActive(true);
+                pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(true);
         }
     }
     handler->mode = 0;
@@ -311,7 +311,7 @@ public:
     virtual void GetAnimationDriven();
     virtual void GetAllowRotation();
     virtual void GetGraphDriven();
-    virtual void SetEnabled(bool abEnabled);
+    virtual void SetAnimationDrivenMotionFeedbackAllowed(bool abEnabled);
 };
 
 // Where a movement agent registers with its controller.  src: RTTI (IMovementControllerRegisterInterface)
@@ -376,7 +376,7 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::LoadGame(BSPathingStreamRea
     if (State.eTransitionState != 1 && pRegisterInterface) {
         IMovementMotionDrivenControl* pmotionControl = pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString);
         if (pmotionControl) {
-            pmotionControl->SetEnabled(true);
+            pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(true);
         }
     }
 }
@@ -484,14 +484,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDriven(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

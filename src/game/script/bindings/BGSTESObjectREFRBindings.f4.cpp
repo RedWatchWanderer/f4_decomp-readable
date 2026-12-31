@@ -174,7 +174,7 @@ struct IVirtualMachine
 	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
 	virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
 	virtual void v38(); virtual void v39(); virtual void v3A(); virtual void v3B();
-	virtual void TraceError(const ScriptErrorMessage& a_message, unsigned int a_stack, int a_severity);
+	virtual void PostCachedErrorToLogger(const ScriptErrorMessage& a_message, unsigned int a_stack, int a_severity);
 };
 
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
@@ -215,7 +215,7 @@ void ActorValueInfo::GameScript_LogOPError(const char* asError, IVirtualMachine*
 	char smessageBuffer[256];
 	FormatTextBuffer(smessageBuffer, 256, "Actor Value \"%s\" %s.", snameBuffer, serrorBuffer);
 	CachedErrorMessageText message(smessageBuffer);
-	apVM->TraceError(message, auiStackID, 2);
+	apVM->PostCachedErrorToLogger(message, auiStackID, 2);
 }
 }   // namespace ns_GameScript_LogOPError
 
@@ -5454,7 +5454,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -5468,7 +5468,7 @@ bool GameScript_mem_ObjectReference_Activate(BSScript::IVirtualMachine* apVM, un
     bool bResult = false;
     if (!arg1)
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Action ref cannot be None"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Action ref cannot be None"), auiStackID, BSScript::Severity_Error);
     }
     else
     {
@@ -5930,7 +5930,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -5977,7 +5977,7 @@ bool GameScript_mem_ObjectReference_AttachMod(BSScript::IVirtualMachine* apVM, u
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot attach None mod"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot attach None mod"), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -6052,7 +6052,7 @@ public:
     virtual void vfn10();
     virtual void vfn11();
     virtual void vfn12();
-    virtual void SetChanged(uint32_t auiFlags);
+    virtual void AddChange(uint32_t auiFlags);
 
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
@@ -6105,7 +6105,7 @@ namespace
 // src: PC_PDB_2019 0x141403e00
 void mem_ObjectReference_BlockActivation(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, bool arg1, bool arg2)
 {
-    apSelf->SetChanged(0x80000000u);
+    apSelf->AddChange(0x80000000u);
     apSelf->spExtraList.ptr->SetExtraFlag(kExtraFlag_BlockActivate, arg1);
     apSelf->spExtraList.ptr->SetExtraFlag(kExtraFlag_BlockActivatePlayerOnly, arg2);
     PickRefStateChangedEvent event;
@@ -6615,7 +6615,7 @@ namespace BSScript
         VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
         VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
         VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48)
-        virtual bool ReturnLatentResult(unsigned int auiStackID, const Variable& arResult);   // +0x188
+        virtual bool ReturnFromLatent(unsigned int auiStackID, const Variable& arResult);   // +0x188
     };
 }
 
@@ -6873,7 +6873,7 @@ bool DisableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IV
             ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
             atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
         }
-        apVM->ReturnLatentResult(auiStackID, BSScript_Variable_QNoneValue_noneVar);
+        apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
     }
     return bResult;
 }
@@ -7116,7 +7116,7 @@ namespace BSScript
         VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
         VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
         VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48)
-        virtual bool ReturnLatentResult(unsigned int auiStackID, const Variable& arResult);   // +0x188
+        virtual bool ReturnFromLatent(unsigned int auiStackID, const Variable& arResult);   // +0x188
     };
 }
 
@@ -7358,7 +7358,7 @@ bool EnableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IVi
             ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
             atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
         }
-        apVM->ReturnLatentResult(auiStackID, BSScript_Variable_QNoneValue_noneVar);
+        apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
     }
     return bResult;
 }
@@ -8869,7 +8869,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -8890,7 +8890,7 @@ bool GameScript_mem_ObjectReference_HasDirectLOS(BSScript::IVirtualMachine* apVM
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot request LOS to a None object"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot request LOS to a None object"), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -9277,7 +9277,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -9297,7 +9297,7 @@ bool mem_ObjectReference_HasKeyword(BSScript::IVirtualMachine* apVM, unsigned in
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check for a None keyword"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check for a None keyword"), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -9436,7 +9436,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -9465,7 +9465,7 @@ bool mem_ObjectReference_HasKeywordInFormList(BSScript::IVirtualMachine* apVM, u
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check for keywords in a None form list"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check for keywords in a None form list"), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -13042,7 +13042,7 @@ public:
     virtual void v30() = 0; virtual void v31() = 0; virtual void v32() = 0; virtual void v33() = 0;
     virtual void v34() = 0; virtual void v35() = 0; virtual void v36() = 0; virtual void v37() = 0;
     virtual void v38() = 0; virtual void v39() = 0; virtual void v3a() = 0; virtual void v3b() = 0;
-    virtual void TraceStack(const ICachedErrorMessage& arMsg, uint32_t auiStackID, uint32_t aeSeverity) = 0;
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMsg, uint32_t auiStackID, uint32_t aeSeverity) = 0;
 };
 
 }
@@ -13061,7 +13061,7 @@ void mem_ObjectReference_RecalculateResources(BSScript::IVirtualMachine* apVM, u
     else
     {
         BSScript::Internal::CachedErrorMessageImpl<const char*> msg(str_Only_Workshop_references_can_Recalculate);
-        apVM->TraceStack(msg, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(msg, auiStackID, 2);
     }
 }
 }
@@ -13853,7 +13853,7 @@ public:
     virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
     virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
     virtual void v60();
-    virtual void PostError(const ICachedErrorMessage& msg, ErrorLogger::Severity sev);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& msg, ErrorLogger::Severity sev);
 };
 }
 
@@ -13891,7 +13891,7 @@ void GameScript_mem_ObjectReference_RemoveMod(BSScript::IVirtualMachine* apVM, u
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> msg("Cannot remove None mod");
-        apVM->PostError(msg, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(msg, BSScript::ErrorLogger::kError);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_RemoveMod
@@ -15899,7 +15899,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -15927,7 +15927,7 @@ void mem_ObjectReference_SplineTranslateTo(BSScript::IVirtualMachine* apVM, unsi
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_setup_moving_reference_because), auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_setup_moving_reference_because), auiStackID, BSScript::ErrorLogger::kError);
         TESObjectREFR_Events::SendTranslationEvent(spself, TESObjectREFRTranslationEvent::TRANSLATION_FAILED);
     }
 }
@@ -18567,7 +18567,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -18642,11 +18642,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x7e, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x7e, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_BGSScene(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_BGSScene(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -18706,7 +18706,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -18781,11 +18781,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x6a, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x6a, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_BGSEncounterZone(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_BGSEncounterZone(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -18984,7 +18984,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -19059,11 +19059,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x2f, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x2f, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESKey(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_TESKey(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -19123,7 +19123,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -19198,11 +19198,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x3f, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x3f, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESObjectCELL(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_TESObjectCELL(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -19262,7 +19262,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -19337,11 +19337,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x65, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x65, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_BGSVoiceType(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_BGSVoiceType(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -19401,7 +19401,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -19476,11 +19476,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x4a, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x4a, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESWorldSpace(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_TESWorldSpace(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -19540,7 +19540,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -19615,11 +19615,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x5, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x5, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_BGSLocationRefType(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_BGSLocationRefType(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -42306,7 +42306,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -42502,7 +42502,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -42756,7 +42756,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -42952,7 +42952,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -43478,7 +43478,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -43674,7 +43674,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -43929,7 +43929,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -44125,7 +44125,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -44447,7 +44447,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -44643,7 +44643,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -44965,7 +44965,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -45161,7 +45161,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -46759,7 +46759,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -46955,7 +46955,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -51309,7 +51309,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -51505,7 +51505,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -53997,7 +53997,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -54193,7 +54193,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -55791,7 +55791,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -55987,7 +55987,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -57137,7 +57137,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -57333,7 +57333,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -57587,7 +57587,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -57783,7 +57783,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -58933,7 +58933,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -59129,7 +59129,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -61173,7 +61173,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -61369,7 +61369,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;
@@ -61623,7 +61623,7 @@ namespace GameScript {
 
 struct IHandleReader {
     virtual ~IHandleReader();
-    virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
+    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
 class FormOrInventoryObj {
@@ -61819,7 +61819,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
         const uint8_t uMask = uIsObject;
         if ((uIsObject & uMask) != 0) {
             Object* pObj = arSelf.AsObjectReference().get();
-            if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
+            if (pObj && BSScript_Object_pHandlePolicy->HandleIsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
                 if (pObj2) {
                     VMRefHandle h;

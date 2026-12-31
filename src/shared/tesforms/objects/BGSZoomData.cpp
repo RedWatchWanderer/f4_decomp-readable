@@ -101,14 +101,14 @@ struct vc0 {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void s8();
+    virtual void ClearData();
 };
 
 
 void BGSZoomData_InitializeData(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s8();
+    ((vc0*)((__int64)(self)))->ClearData();
     return;
 }
 

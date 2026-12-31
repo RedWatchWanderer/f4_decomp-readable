@@ -10,7 +10,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -26,7 +26,7 @@ int init_UI3DSceneManager_fBookLight2DiffuseColorB()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&UI3DSceneManager_fBookLight2DiffuseColorB);
+	SettingT_INISettingCollection_pCollection->Add(&UI3DSceneManager_fBookLight2DiffuseColorB);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fBookLight2DiffuseColorB_Interface);
 }
@@ -82,7 +82,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -98,7 +98,7 @@ int init_UI3DSceneManager_fBookLight2DimmerValue()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&UI3DSceneManager_fBookLight2DimmerValue);
+	SettingT_INISettingCollection_pCollection->Add(&UI3DSceneManager_fBookLight2DimmerValue);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fBookLight2DimmerValue_Interface);
 }
@@ -133,7 +133,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -149,7 +149,7 @@ int init_UI3DSceneManager_fBookLight2X()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&UI3DSceneManager_fBookLight2X);
+	SettingT_INISettingCollection_pCollection->Add(&UI3DSceneManager_fBookLight2X);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fBookLight2X_Interface);
 }
@@ -182,7 +182,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -198,7 +198,7 @@ int init_UI3DSceneManager_fBookLight2Z()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&UI3DSceneManager_fBookLight2Z);
+	SettingT_INISettingCollection_pCollection->Add(&UI3DSceneManager_fBookLight2Z);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fBookLight2Z_Interface);
 }

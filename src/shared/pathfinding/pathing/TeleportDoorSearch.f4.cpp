@@ -52,7 +52,7 @@ public:
     virtual void GetType();
     virtual void Unk10();
     virtual void Unk18();
-    virtual bool CheckDoor(const BSTSmartPointer<PathingDoor>& aspDoor);
+    virtual bool CanTraverse(const BSTSmartPointer<PathingDoor>& aspDoor);
 };
 
 struct TeleportDoorSearch
@@ -74,7 +74,7 @@ bool TeleportDoorSearchClosure::TeleportDoorSearch_lambda_61c32295_operator_call
     {
         BSPathfindingTemporary<PathingDoor> pathingDoor(aID);
         BSTSmartPointer<PathingDoor> sppathingDoor(&pathingDoor);
-        bResult = pSearch->pChecker->CheckDoor(sppathingDoor);
+        bResult = pSearch->pChecker->CanTraverse(sppathingDoor);
     }
     return bResult;
 }

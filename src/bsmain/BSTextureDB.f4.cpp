@@ -2079,7 +2079,7 @@ public:
     virtual void UnknownVirtual00();
     virtual void UnknownVirtual08();
     virtual void UnknownVirtual10();
-    virtual unsigned long long GetSize();     // guess
+    virtual unsigned long long DoGetKey();     // guess
 };
 
 namespace BSResource {
@@ -2180,7 +2180,7 @@ bool BSResource::Streamer<BSResource::TextureHandle, 1024>::Request(Entry<NiPoin
         new (&CArgsA[static_cast<unsigned int>(pRequest - Queue.aEntries)]) CArgs(arArgs);
 
         unsigned int uiID = _InterlockedIncrement(&IDGen);
-        unsigned long long uiSize = apEntry->pStream ? apEntry->pStream->GetSize() : 0;
+        unsigned long long uiSize = apEntry->pStream ? apEntry->pStream->DoGetKey() : 0;
 
         pRequest->pEntry = apEntry;
         pRequest->uiUnknown30 = 0;

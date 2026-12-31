@@ -508,7 +508,7 @@ public:
     virtual void VirtualSlot02();
     virtual void VirtualSlot03();
     virtual void VirtualSlot04();
-    virtual void Activate();
+    virtual void Update();
 
     // src: Gamebryo (NiPointer user operator new is the game heap)
     void* operator new(size_t stSize) { return AllocateDefaultAlignedBytes(stSize); }
@@ -552,7 +552,7 @@ void CombatBehaviorContextChargingMovement::ProcessEvent(const CombatActorHitEve
         {
             spPriorityTarget = new CombatTargetSelectorPreferred(CombatBehaviorController_pCurrentThread->pTreeData->pCombatController,
                                                                  reinterpret_cast<TargetSource*>(arEvent.pAttacker), 3);
-            spPriorityTarget->Activate();
+            spPriorityTarget->Update();
         }
     }
 }
@@ -1518,7 +1518,7 @@ struct Actor {
     virtual void SlotBD();
     virtual void SlotBE();
     virtual void SlotBF();
-    virtual bool Check(int mode);
+    virtual bool IsDead(int mode);
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
@@ -1549,7 +1549,7 @@ bool CombatBehaviorContextChargingMovement::CheckMoveTarget()
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &spmoveTarget);
     Actor* held = spmoveTarget.ref;
     bool result;
-    if (held && !held->Check(0))
+    if (held && !held->IsDead(0))
         result = true;
     else
         result = false;
@@ -3651,7 +3651,7 @@ struct Stream;
 
 struct NiRefObject {
     virtual void Dummy0();
-    virtual void Destroy();     // slot 1
+    virtual void DeleteThis();     // slot 1
     volatile long refCount;     // 0x08
 };
 
@@ -3670,7 +3670,7 @@ struct Ref {
             _InterlockedIncrement(&n->refCount);
         p = n;
         if (old && AtomicDecrement(&old->refCount) == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
 };
 
@@ -12100,7 +12100,7 @@ public:
     virtual void AddNode();
     virtual void AddGoalNode();
     virtual void Search();
-    virtual void SetTypeId(uint32_t id);  // 08 (reasoned name)
+    virtual void GetGoalPolicy(uint32_t id);  // 08 (reasoned name)
 };
 
 // src: STRING "CombatPathingGoalPolicyCharge" (the type name looked up once and cached); reasoned name for the rest. Gives the policy the
@@ -12114,7 +12114,7 @@ void CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyCharge(CombatNavme
         BSCRC32_GenerateCRC_char_ForceCaseMode(&id, "CombatPathingGoalPolicyCharge", 0, 0);
         CombatPathingGoalPolicyCharge_GetClassType_uiclassType = id;
     }
-    policy->SetTypeId(CombatPathingGoalPolicyCharge_GetClassType_uiclassType);
+    policy->GetGoalPolicy(CombatPathingGoalPolicyCharge_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyCharge
 
@@ -12136,7 +12136,7 @@ public:
     virtual void AddNode();
     virtual void AddGoalNode();
     virtual void Search();
-    virtual void SetTypeId(uint32_t id);  // 08 (reasoned name)
+    virtual void GetGoalPolicy(uint32_t id);  // 08 (reasoned name)
 };
 
 // src: STRING "CombatPathingGoalPolicyWithdraw" (the type name looked up once and cached); reasoned name for the rest. Gives the policy the
@@ -12150,7 +12150,7 @@ void CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyWithdraw(CombatNav
         BSCRC32_GenerateCRC_char_ForceCaseMode(&id, "CombatPathingGoalPolicyWithdraw", 0, 0);
         CombatPathingGoalPolicyWithdraw_GetClassType_uiclassType = id;
     }
-    policy->SetTypeId(CombatPathingGoalPolicyWithdraw_GetClassType_uiclassType);
+    policy->GetGoalPolicy(CombatPathingGoalPolicyWithdraw_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyWithdraw
 
@@ -12547,7 +12547,7 @@ public:
     virtual void AddGoalNode();
     virtual void Search();
     virtual void GetGoalPolicy();
-    virtual void SetTypeId(uint32_t id);  // 09 (reasoned name)
+    virtual void GetSearchPolicy(uint32_t id);  // 09 (reasoned name)
 };
 
 // src: STRING "CombatPathingSearchPolicyCharge" (the type name looked up once and cached); reasoned name for the rest. Gives the policy the
@@ -12561,7 +12561,7 @@ void CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyCharge(CombatN
         BSCRC32_GenerateCRC_char_ForceCaseMode(&id, "CombatPathingSearchPolicyCharge", 0, 0);
         CombatPathingSearchPolicyCharge_GetClassType_uiclassType = id;
     }
-    policy->SetTypeId(CombatPathingSearchPolicyCharge_GetClassType_uiclassType);
+    policy->GetSearchPolicy(CombatPathingSearchPolicyCharge_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyCharge
 
@@ -12584,7 +12584,7 @@ public:
     virtual void AddGoalNode();
     virtual void Search();
     virtual void GetGoalPolicy();
-    virtual void SetTypeId(uint32_t id);  // 09 (reasoned name)
+    virtual void GetSearchPolicy(uint32_t id);  // 09 (reasoned name)
 };
 
 // src: STRING "CombatPathingSearchPolicyWithdraw" (the type name looked up once and cached); reasoned name for the rest. Gives the policy the
@@ -12598,7 +12598,7 @@ void CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyWithdraw(Comba
         BSCRC32_GenerateCRC_char_ForceCaseMode(&id, "CombatPathingSearchPolicyWithdraw", 0, 0);
         CombatPathingSearchPolicyWithdraw_GetClassType_uiclassType = id;
     }
-    policy->SetTypeId(CombatPathingSearchPolicyWithdraw_GetClassType_uiclassType);
+    policy->GetSearchPolicy(CombatPathingSearchPolicyWithdraw_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyWithdraw
 
@@ -17843,7 +17843,7 @@ public:
     virtual void v5();
     virtual void v6();
     virtual void v7();
-    virtual bool v8(CombatNavmeshSearch* apSearch);
+    virtual bool SetupSearch(CombatNavmeshSearch* apSearch);
 
     void SetSpeed(float afSpeed) {
         speed = afSpeed;
@@ -17969,7 +17969,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyTun
     CombatPathBuilder* apBuilder,
     const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest)
     : CombatNavmeshSearch(apBuilder, arspRequest) {
-    if (!request->v8(this)) {
+    if (!request->SetupSearch(this)) {
         state = 2;
     }
     CombatPathingGoalPolicyCharge::Setup(this);

@@ -178,7 +178,7 @@ struct Target
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(Param* param);
+    virtual void CreateCompatibleImage(Param* param);
 };
 
 void Scaleform_GFx_ImageCreator_CreateImage(Holder* holder, SourceData* source, Target* target)
@@ -189,7 +189,7 @@ void Scaleform_GFx_ImageCreator_CreateImage(Holder* holder, SourceData* source, 
     param.unk18 = 0;
     param.unk10 = holder->unk18;
     param.unk20 = (source->unk14 == 3) ? 9 : 0;
-    target->unk60(&param);
+    target->CreateCompatibleImage(&param);
 }
 
 // @f4 0x1422fd360  Scaleform/gfx/GFx_ImageCreator.cpp:53

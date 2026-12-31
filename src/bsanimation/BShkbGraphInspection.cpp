@@ -930,8 +930,8 @@ struct VirtualObject {
   virtual void U08();
   virtual void U10();
   virtual void U18();
-  virtual uint32_t Slot20(uint32_t value);
-  virtual uint32_t Slot28(uint32_t value);
+  virtual uint32_t getExternal(uint32_t value);
+  virtual uint32_t getInternal(uint32_t value);
 };
 
 uint32_t hkbUtils_convertInternalIdToInternalId(VirtualObject *first, VirtualObject *second,
@@ -940,10 +940,10 @@ uint32_t hkbUtils_convertInternalIdToInternalId(VirtualObject *first, VirtualObj
     return value;
   }
   if (first) {
-    value = first->Slot20(value);
+    value = first->getExternal(value);
   }
   if (second) {
-    value = second->Slot28(value);
+    value = second->getInternal(value);
   }
   return value;
 }

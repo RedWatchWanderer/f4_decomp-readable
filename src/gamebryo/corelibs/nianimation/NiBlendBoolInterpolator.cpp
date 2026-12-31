@@ -389,7 +389,7 @@ public:
     virtual void Unk2B();
     virtual void Unk2C();
     virtual void Unk2D();
-    virtual void Unk2E();  // 170
+    virtual void IsBoolValueSupported();  // 170
 };
 
 struct Object_141c316a0 {
@@ -400,7 +400,7 @@ struct Object_141c316a0 {
 
 void Object_141c316a0::NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object)
 {
-    a_object->Unk2E();
+    a_object->IsBoolValueSupported();
 }
 
 // @f4 0x141c318b0  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:169

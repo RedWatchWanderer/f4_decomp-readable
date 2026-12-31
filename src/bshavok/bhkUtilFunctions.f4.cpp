@@ -109,7 +109,7 @@ public:
     virtual void SetGroup();
     virtual void IsNiControllerManager();
     virtual void CreateUniqueSystem();
-    virtual void RemoveBodiesFromWorld(const hkArrayBase<hknpBodyId>& arBodyIds);
+    virtual void RemoveSubSystemFromWorld(const hkArrayBase<hknpBodyId>& arBodyIds);
 };
 
 class NiAVObject;
@@ -242,7 +242,7 @@ bool bhkUtilFunctions::RemovePhysicsSubSystemFromWorld(NiAVObject& ar3d)
                 bhkWorld* pWorld = bhkNPCollisionObject_GetWorld(pCollisionObj);
                 hknpWorld* pNpWorld = pWorld ? pWorld->pNpWorld : 0;
                 bhkWorldLockGuard kLock(pNpWorld, 1);
-                pCollisionObj->pSystem->RemoveBodiesFromWorld(bodyIdA);
+                pCollisionObj->pSystem->RemoveSubSystemFromWorld(bodyIdA);
             }
 
             bResult = true;

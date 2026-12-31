@@ -441,7 +441,7 @@ struct NiObjectNET
 {
     virtual void slot0();
     virtual void DeleteThis();
-    virtual TypeInfo* GetType();
+    virtual TypeInfo* GetRTTI();
 };
 struct BSEffectShaderPropertyColorController
 {
@@ -451,7 +451,7 @@ bool BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorControlle
 {
     if (pkTarget)
     {
-        const TypeInfo* type = pkTarget->GetType();
+        const TypeInfo* type = pkTarget->GetRTTI();
         if (type)
         {
             do

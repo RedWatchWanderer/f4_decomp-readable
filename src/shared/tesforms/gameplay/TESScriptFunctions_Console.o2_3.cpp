@@ -271,10 +271,10 @@ struct NamedObject {
     virtual void Remove();
     virtual void WriteSetting();
     virtual void ReadSetting();
-    virtual bool Begin(bool flag);
-    virtual void End();
+    virtual bool Open(bool flag);
+    virtual void Close();
     virtual void ReadSettingsFromProfile();
-    virtual bool Run();
+    virtual bool WriteSettings();
 
     char name[0x104];
 };
@@ -286,10 +286,10 @@ bool SettingCollection_Setting_WriteSettingsToFile(NamedObject* self, const char
     } else {
         self->name[0] = 0;
     }
-    bool bres = self->Begin(true);
+    bool bres = self->Open(true);
     if (bres) {
-        bres = self->Run();
-        self->End();
+        bres = self->WriteSettings();
+        self->Close();
     }
     return bres;
 }

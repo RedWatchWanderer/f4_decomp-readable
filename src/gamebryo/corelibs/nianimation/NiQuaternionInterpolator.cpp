@@ -182,7 +182,7 @@ public:
     virtual void RegisterSaveObject();
     virtual void ChangeObject();
     virtual void GetLinkIDFromObject();
-    virtual void WriteInterpolatorData(const void* data);
+    virtual void SaveLinkID(const void* data);
 };
 
 class NiRotData;
@@ -200,7 +200,7 @@ void NiQuaternionInterpolator_SaveBinary(NiQuaternionInterpolator* interpolator,
 {
     NiKeyBasedInterpolator_SaveBinary(interpolator, &kStream);
     NiQuaternion_SaveBinary(interpolator->rotation, &kStream);
-    kStream.WriteInterpolatorData(interpolator->m_spQuaternionData);
+    kStream.SaveLinkID(interpolator->m_spQuaternionData);
 }
 }   // namespace ns_NiQuaternionInterpolator_SaveBinary
 

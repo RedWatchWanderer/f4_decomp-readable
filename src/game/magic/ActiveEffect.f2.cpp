@@ -592,11 +592,11 @@ public:
     virtual void Unk320();
     virtual void Unk328();
     virtual void Unk330();
-    virtual unsigned int Unk338();
+    virtual unsigned int GetSpellType();
     virtual void Unk340();
-    virtual int Unk348();
+    virtual int GetCastingType();
     virtual void Unk350();
-    virtual int Unk358();
+    virtual int GetDelivery();
 };
 
 // The innermost object reached through the effect's offset 0x50; only its flag word matters.
@@ -670,9 +670,9 @@ bool ActiveEffect::OnAdd()
     Unk038(0.0f, true);
 
     bool bcasterMaintained;
-    if (unk48->Unk348() == 2)
+    if (unk48->GetCastingType() == 2)
     {
-        if (unk48->Unk358() == 0 || unk48->Unk358() == 4)
+        if (unk48->GetDelivery() == 0 || unk48->GetDelivery() == 4)
             bcasterMaintained = true;
         else
             bcasterMaintained = false;
@@ -682,9 +682,9 @@ bool ActiveEffect::OnAdd()
         bcasterMaintained = false;
     }
 
-    unsigned int kind = unk48->Unk338();
+    unsigned int kind = unk48->GetSpellType();
     bool bpermanent = (kind == 1 || kind == 4 || kind == 10)
-        || (bcasterMaintained && (unk48->Unk358() != 0 || 0.0f == unk7C))
+        || (bcasterMaintained && (unk48->GetDelivery() != 0 || 0.0f == unk7C))
         || (((unsigned char)(unk50->unk10->unk70 >> 0x19) & 1) != 0);
 
     if (bcasterMaintained)

@@ -784,7 +784,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual ChildObject* unk20();
+    virtual ChildObject* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -873,7 +873,7 @@ checkFlag:
     }
 
     {
-        ChildObject* children = apObject->unk20();
+        ChildObject* children = apObject->IsNode();
         if (children == 0)
             goto done;
         if (apEffectShaderData != 0)
@@ -927,7 +927,7 @@ struct NiAVObject {
     virtual void* DeleteThis() {}
     virtual void* GetRTTI() {}
     virtual void* slot3() {}
-    virtual NiNode* IsNode_2() { return nullptr; }   // slot 4, vtable +0x20
+    virtual NiNode* IsNode() { return nullptr; }   // slot 4, vtable +0x20
     virtual void* IsSwitchNode() {}
     virtual void* IsFadeNode() {}
     virtual void* IsMultiBoundNode() {}
@@ -977,7 +977,7 @@ void TESEffectShader::StopEffectShader(NiAVObject* apObject,
         pShader->pEffectData = nullptr;
         BSShaderProperty_ClearRenderPasses(pShader);
     } else {
-        NiNode* pNode = apObject->IsNode_2();
+        NiNode* pNode = apObject->IsNode();
         if (pNode == nullptr)
             return;
         if (apEffectShaderData != nullptr) {

@@ -805,7 +805,7 @@ struct CombatPath {
   virtual void Start();
   virtual void Resume();
   virtual void Slot8();
-  virtual bool GetEndLocation(BSPathingLocation &arLocation);
+  virtual bool GetPathDestination(BSPathingLocation &arLocation);
   long refCount;
   unsigned handleFlags, hActor, eState, eLastState;
   bool Running() const { return eState >= 1 && eState <= 4; }
@@ -845,7 +845,7 @@ void CombatBehaviorEvadeThreat::Update() {
       pThread->SetFailed(true);
       pThread->Ascend();
     } else if (spPath->Running()) {
-      if (!pAttacker->IsMovementAnimationDriven() && spPath->GetEndLocation(destination)) {
+      if (!pAttacker->IsMovementAnimationDriven() && spPath->GetPathDestination(destination)) {
         float fDistance = fCombatEvadeRestartPathDistance_uValue_str;
         if (!(CombatUtilities::CalculateDistanceSquared(pAttacker, destination.Location) >= fDistance * fDistance)) {
           RestartInterruptedPath(destination.Location);
@@ -1838,7 +1838,7 @@ public:
     virtual void RequestVirtual05();
     virtual void RequestVirtual06();
     virtual void RequestVirtual07();
-    virtual bool InitializeSearch(CombatNavmeshSearch* apSearch);
+    virtual bool SetupSearch(CombatNavmeshSearch* apSearch);
 };
 
 class CombatNavmeshSearch
@@ -1886,7 +1886,7 @@ public:
     CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest>& arspRequest)
         : CombatNavmeshSearch(apBuilder, arspRequest)
     {
-        if (!spRequest->InitializeSearch(this))
+        if (!spRequest->SetupSearch(this))
             eSearchState = 2;
         GoalPolicy::Setup(this);
         SearchPolicy::Setup(this);

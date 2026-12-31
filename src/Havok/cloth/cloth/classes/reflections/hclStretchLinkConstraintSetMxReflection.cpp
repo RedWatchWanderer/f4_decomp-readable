@@ -324,7 +324,7 @@ struct Allocator
     virtual void slot1();
     virtual void slot2();
     virtual void slot3();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -338,7 +338,7 @@ void Array::hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate(
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }

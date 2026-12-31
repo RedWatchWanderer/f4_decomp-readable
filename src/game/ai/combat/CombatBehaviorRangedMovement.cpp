@@ -868,7 +868,7 @@ public:
 	virtual void GetObjectType();
 	virtual void SaveGame();
 	virtual void LoadGame();
-	virtual void Notify();  // slot 5
+	virtual void Update();  // slot 5
 
 	uint64_t unk08;   // 08
 	uint32_t hActor;   // 10
@@ -892,7 +892,7 @@ struct CombatBehaviorAdjustRange
 
 void CombatBehaviorAdjustRange::CombatBehaviorAdjustRange_Update()
 {
-	object->Notify();
+	object->Update();
 	uint32_t index = object->state - 1;
 	if (index > 3 || CombatBehavior_CheckTargetChanged(index))
 		CombatBehaviorController_pCurrentThread->CombatBehaviorThread_Ascend();
@@ -4178,7 +4178,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -4211,7 +4211,7 @@ LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement(Lay
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;

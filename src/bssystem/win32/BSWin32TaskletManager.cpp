@@ -14328,9 +14328,9 @@ class BSWin32TaskletGroupData;
 class BSWin32TaskletData {
 public:
     virtual ~BSWin32TaskletData();
-    virtual bool ReadyToRun();
-    virtual void Run();
-    virtual void Release();
+    virtual bool OnStartup();
+    virtual void Process();
+    virtual void OnComplete();
 
     bool bRequeue;
     BSWin32TaskletGroupData* pGroupData;
@@ -14401,16 +14401,16 @@ void BSWin32TaskletManager::ProcessTasklet(BSWin32TaskletGroupData* apGroupData,
         if (apGroupData && apGroupData != pGroupData) {
             pTaskData->bRequeue = true;
         } else if (!pGroupData->bCancelled) {
-            if (!pTaskData->bCheckReady || pTaskData->ReadyToRun()) {
+            if (!pTaskData->bCheckReady || pTaskData->OnStartup()) {
                 pTaskData->bCheckReady = false;
-                pTaskData->Run();
+                pTaskData->Process();
             }
         }
 
         if (pTaskData->bRequeue && !pGroupData->bCancelled) {
             QueueTaskData(*pTaskData);
         } else {
-            pTaskData->Release();
+            pTaskData->OnComplete();
             pTaskData->pGroupData = NULL;
             _mm_mfence();
             _InterlockedExchange(&pTaskData->lState, 0);

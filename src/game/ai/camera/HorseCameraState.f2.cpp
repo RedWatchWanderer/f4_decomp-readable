@@ -23,7 +23,7 @@ struct IDEvent
 {
     virtual void unk00() = 0;
     virtual void HasIDCode() = 0;
-    virtual uint64_t* GetName() = 0;
+    virtual uint64_t* QUserEvent() = 0;
 };
 
 
@@ -55,7 +55,7 @@ void HorseCameraState::HandleEvent(const ButtonEvent* apEvent)
             atexit_atonexit(&atexit_UserEvents_QTogglePOV_TogglePOVStr);
         }
 
-        uint64_t* eventName = ((IDEvent*)apEvent)->GetName();
+        uint64_t* eventName = ((IDEvent*)apEvent)->QUserEvent();
         if (*eventName == *(uint64_t*)UserEvents_QTogglePOV_TogglePOVStr)
         {
             if (((fields::HorseCameraState *)apEvent)->AnimationRotation_m_fW == 0.0f &&

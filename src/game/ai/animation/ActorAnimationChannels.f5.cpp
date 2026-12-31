@@ -10,7 +10,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -26,7 +26,7 @@ int init_fControllerIronSightMultSC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fControllerIronSightMultSC);
+	SettingT_INISettingCollection_pCollection->Add(&fControllerIronSightMultSC);
 	etMemContextS = saved;
 	return atexit_atonexit(atexit_fControllerIronSightMultSC);
 }
@@ -61,7 +61,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -77,7 +77,7 @@ int init_fControllerXOffsetSC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fControllerXOffsetSC);
+	SettingT_INISettingCollection_pCollection->Add(&fControllerXOffsetSC);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fControllerXOffset_Animation);
 }
@@ -133,7 +133,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -149,7 +149,7 @@ int init_fControllerYOffsetSC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fControllerYOffsetSC);
+	SettingT_INISettingCollection_pCollection->Add(&fControllerYOffsetSC);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fControllerYOffset_Animation);
 }
@@ -184,7 +184,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -200,7 +200,7 @@ int init_fDirectionDeadZoneS()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fDirectionDeadZoneS);
+	SettingT_INISettingCollection_pCollection->Add(&fDirectionDeadZoneS);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fDirectionDeadZone);
 }
@@ -214,7 +214,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -230,7 +230,7 @@ int init_fDirectionSmoothedAccelerationSC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fDirectionSmoothedAccelerationSC);
+	SettingT_INISettingCollection_pCollection->Add(&fDirectionSmoothedAccelerationSC);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fDirectionSmoothedAcceleration_Animation);
 }
@@ -326,7 +326,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -342,7 +342,7 @@ int init_fRotationSpeedDeltaSmoothedMaxSpeedSC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fRotationSpeedDeltaSmoothedMaxSpeedSC);
+	SettingT_INISettingCollection_pCollection->Add(&fRotationSpeedDeltaSmoothedMaxSpeedSC);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fRotationSpeedDeltaSmoothedMaxSpeed_Animation);
 }

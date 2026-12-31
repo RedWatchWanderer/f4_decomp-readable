@@ -125,7 +125,7 @@ extern const void* IMovementQueryDesiredDeltas_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
+    virtual void RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementHandlerAgentStorePlannerOutput's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
@@ -134,7 +134,7 @@ void MovementHandlerAgentStorePlannerOutput_RegisterWithController(MovementHandl
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = &arRegisterInterface;
-    arRegisterInterface.Find(&IMovementQueryDesiredDeltas_TypeString, bytes + 0x20);
+    arRegisterInterface.RegisterInterface(&IMovementQueryDesiredDeltas_TypeString, bytes + 0x20);
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_RegisterWithController
 
@@ -149,7 +149,7 @@ struct IMovementControllerRegisterInterface {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Remove(const void* const* id);
+    virtual void UnregisterInterface(const void* const* id);
 };
 
 // src: RTTI (slot 10 of MovementHandlerAgentStorePlannerOutput's vtable); the function's name is not known. Withdraws the interface IMovementQueryDesiredDeltas_TypeString from the
@@ -158,7 +158,7 @@ void MovementHandlerAgentStorePlannerOutput_UnregisterWithController(MovementHan
 {
     IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x60);
     if (registry) {
-        registry->Remove(&IMovementQueryDesiredDeltas_TypeString);
+        registry->UnregisterInterface(&IMovementQueryDesiredDeltas_TypeString);
         registry = 0;
     }
 }
@@ -397,7 +397,7 @@ namespace ns_MovementHandlerAgentStorePlannerOutput_SaveGame {
 class BSPathingStreamWrite {
 public:
     virtual void Entry00();
-    virtual void WriteFloat(float value);
+    virtual void DoWrite(float value);
 };
 
 struct MovementHandlerAgentStorePlannerOutput {
@@ -415,13 +415,13 @@ struct MovementHandlerAgentStorePlannerOutput {
 
 void MovementHandlerAgentStorePlannerOutput_SaveGame(const MovementHandlerAgentStorePlannerOutput* self, BSPathingStreamWrite& arStream)
 {
-    arStream.WriteFloat(self->State_Translation_EulerAngles_x);
-    arStream.WriteFloat(self->State_Translation_EulerAngles_y);
-    arStream.WriteFloat(self->State_Translation_EulerAngles_z);
-    arStream.WriteFloat(self->State_Translation_fSpeed);
-    arStream.WriteFloat(self->State_Angle_x);
-    arStream.WriteFloat(self->State_Angle_y);
-    arStream.WriteFloat(self->State_Angle_z);
+    arStream.DoWrite(self->State_Translation_EulerAngles_x);
+    arStream.DoWrite(self->State_Translation_EulerAngles_y);
+    arStream.DoWrite(self->State_Translation_EulerAngles_z);
+    arStream.DoWrite(self->State_Translation_fSpeed);
+    arStream.DoWrite(self->State_Angle_x);
+    arStream.DoWrite(self->State_Angle_y);
+    arStream.DoWrite(self->State_Angle_z);
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_SaveGame
 
@@ -430,7 +430,7 @@ class Stream
 {
 public:
     virtual void v00();
-    virtual void Value(void* value);
+    virtual void DoRead(void* value);
 };
 
 struct Output
@@ -452,14 +452,14 @@ struct Output
 void Output::MovementHandlerAgentStorePlannerOutput_LoadGame(Stream* stream)
 {
     struct V3 { float x, y, z; } v; float w;
-    stream->Value(&v.x);
-    stream->Value(&v.y);
-    stream->Value(&v.z);
-    stream->Value(&w);
+    stream->DoRead(&v.x);
+    stream->DoRead(&v.y);
+    stream->DoRead(&v.z);
+    stream->DoRead(&w);
     a = v.x; b = v.y; c = v.z; d = w;
-    stream->Value(&e);
-    stream->Value(&f);
-    stream->Value(&g);
+    stream->DoRead(&e);
+    stream->DoRead(&f);
+    stream->DoRead(&g);
 }
 
 // @f4 0x142550e80  bssystem/bstcreatefactory.h:124

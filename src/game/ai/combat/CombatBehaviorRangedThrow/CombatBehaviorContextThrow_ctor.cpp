@@ -503,8 +503,8 @@ public:
     virtual int GetObjectType() const;
     virtual void SaveGame(BGSSaveGameBuffer* apBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer* apBuffer);
-    virtual float QMinRange() const;
-    virtual float QAimVariance() const;
+    virtual float GetMinRange() const;
+    virtual float GetMaxRange() const;
 
     BGSObjectInstance QItem() const { return Item; }
 
@@ -708,7 +708,7 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
             CombatController* const pAimCombatController =
                 CombatBehaviorAccessors::GetCombatController();
             pAimController = new (pStorage) CombatProjectileAimController(pAimCombatController,
-                pprojectile, Weapon, 0, apEquippedItem->QAimVariance(),
+                pprojectile, Weapon, 0, apEquippedItem->GetMaxRange(),
                 CombatAimController::PRIORITY_DEFAULT);
         }
         else
@@ -746,7 +746,7 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
         spAimController.m_pObject->fFireTime = fFireSeconds / fAttackSpeed;
 
         const float fShortestRange = fCombatRangedThrowMinimumRange_uValue_str;
-        const float fMinRange = apEquippedItem->QMinRange();
+        const float fMinRange = apEquippedItem->GetMinRange();
         spAimController.m_pObject->Range.fMinRange =
             fMinRange > fShortestRange ? fMinRange : fShortestRange;
 

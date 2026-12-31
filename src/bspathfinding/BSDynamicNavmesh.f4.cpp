@@ -1107,7 +1107,7 @@ class BSNavmesh
 {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t QFormID() const;   // 0x08
+    virtual uint32_t QNavmeshID() const;   // 0x08
 };
 
 // src: PC_PDB_2019 (NavMesh: the form part up to 0x28, then BSNavmesh; only that base is modelled)
@@ -1167,7 +1167,7 @@ void DynamicNavmesh::ApplyActivePrecutsToNavmesh(const BSTSmartPointer<NavMesh>&
 {
     MemoryContextScope kContext(0x4a);
     BSAutoLock<BSSpinLock> kLock(kUpdatePrecutLock);
-    const uint32_t uiFormID = arspNavmesh->kNavmesh.QFormID();
+    const uint32_t uiFormID = arspNavmesh->kNavmesh.QNavmeshID();
     BSTArray<uint32_t, BSTArrayHeapAllocator>& rArray = NewNavmeshesToPrecutA;
     uint32_t uiIndex = 0xFFFFFFFF;
     const uint32_t uiSize = rArray.size;

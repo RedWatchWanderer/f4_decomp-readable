@@ -359,13 +359,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase
 
@@ -591,7 +591,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Slot03();
-    virtual NiNode* AsNode();
+    virtual NiNode* IsNode();
 
     uint8_t pad08[0xf8];
     struct CollisionObject* collisionObject;  // 0x100
@@ -625,7 +625,7 @@ struct CollisionObject
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* GetBody();
+    virtual void* IsbhkNPCollisionObject();
 
     uint8_t pad08[0x10];
     uint16_t flags;  // 0x18
@@ -651,9 +651,9 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* apAVObject
     if (apAVObject)
     {
         CollisionObject* pcolObj = apAVObject->collisionObject;
-        if (pcolObj && pcolObj->GetBody())
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
             pcolObj->flags |= 0x40;
-        NiNode* pnode = apAVObject->AsNode();
+        NiNode* pnode = apAVObject->IsNode();
         if (pnode)
         {
             uint32_t icount = pnode->childCount;

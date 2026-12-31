@@ -488,7 +488,7 @@ public:
     virtual void UnknownVirtual70();
     virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
     virtual void UnknownVirtual80();
-    virtual CombatPathingRequest* UnknownVirtual88();   // returns the path's pathing request
+    virtual CombatPathingRequest* GetRequest();   // returns the path's pathing request
 };
 
 extern CombatBlackboardKey<AITimer> CombatTunnelPathRestrictTimerKey;
@@ -508,7 +508,7 @@ public:
 void CombatTunnelPathController::Init(CombatPath* apPath)
 {
     CombatHandlePtr<Actor> spactor(hActor);
-    CombatPathingRequest* pRequest = apPath->UnknownVirtual88();
+    CombatPathingRequest* pRequest = apPath->GetRequest();
     pRequest->uiFlags |= 0xA0000;
     uint32_t uiMode;
     if (spactor && spactor->pCombatController && !spactor->pCombatController->pCombatBlackboard->GetValue(CombatTunnelPathRestrictTimerKey).IsExpired())
@@ -1006,7 +1006,7 @@ public:
   virtual void slot14();
   virtual void SetAccelerationDecelerationMult();
   virtual void GetPathRequest();
-  virtual CombatPathingRequest *GetPathingRequest();
+  virtual CombatPathingRequest *GetRequest();
   char pathState[12];
   unsigned eState;
   void Restart();
@@ -1076,7 +1076,7 @@ void CombatTunnelPathController::Update(CombatPath *apPath) {
         UpdateTimer.Start(fCombatPathingTunnelControllerUpdateTime_uValue_str);
     }
   }
-  CombatPathingRequest *prequest = apPath->GetPathingRequest();
+  CombatPathingRequest *prequest = apPath->GetRequest();
   if (prequest->GetSearchType() == 2) {
     CombatHandlePtr<Actor> spactor(hActor);
     unsigned mode;

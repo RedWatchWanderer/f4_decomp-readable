@@ -26,9 +26,9 @@ class hkbProjectAssetManager;
 struct BSIRagdollDriverSingleton
 {
     virtual void slot0() = 0;
-    virtual void mirrorPose(const hkbContext& context, hkQsTransformf* pose, int numBones) = 0;
+    virtual void TransformWorldSpacePoseToCharacterWorldSpaceImpl(const hkbContext& context, hkQsTransformf* pose, int numBones) = 0;
     virtual void TransformCharacterWorldSpacePoseToWorldSpaceImpl() = 0;
-    virtual hkInt16 mirrorBoneIndex(const hkbContext& context, hkInt16 boneIndex) = 0;
+    virtual hkInt16 GetRagdollBoneIndexImpl(const hkbContext& context, hkInt16 boneIndex) = 0;
 };
 
 extern "C" BSIRagdollDriverSingleton* BSIRagdollDriverSingleton_pInstanceS;
@@ -272,19 +272,19 @@ void hkbRagdollDriver::extractRagdollPoseInternal(
     if (poseMatchingBone0 == -1)
     {
         hkInt16 b = m_worldFromModelModeDataInternal.m_poseMatchingBone0;
-        if (BSIRagdollDriverSingleton_pInstanceS) b = BSIRagdollDriverSingleton_pInstanceS->mirrorBoneIndex(context, b);
+        if (BSIRagdollDriverSingleton_pInstanceS) b = BSIRagdollDriverSingleton_pInstanceS->GetRagdollBoneIndexImpl(context, b);
         poseMatchingBone0 = b;
     }
     if (poseMatchingBone1 == -1)
     {
         hkInt16 b = m_worldFromModelModeDataInternal.m_poseMatchingBone1;
-        if (BSIRagdollDriverSingleton_pInstanceS) b = BSIRagdollDriverSingleton_pInstanceS->mirrorBoneIndex(context, b);
+        if (BSIRagdollDriverSingleton_pInstanceS) b = BSIRagdollDriverSingleton_pInstanceS->GetRagdollBoneIndexImpl(context, b);
         poseMatchingBone1 = b;
     }
     if (poseMatchingBone2 == -1)
     {
         hkInt16 b = m_worldFromModelModeDataInternal.m_poseMatchingBone2;
-        if (BSIRagdollDriverSingleton_pInstanceS) b = BSIRagdollDriverSingleton_pInstanceS->mirrorBoneIndex(context, b);
+        if (BSIRagdollDriverSingleton_pInstanceS) b = BSIRagdollDriverSingleton_pInstanceS->GetRagdollBoneIndexImpl(context, b);
         poseMatchingBone2 = b;
     }
 
@@ -302,7 +302,7 @@ void hkbRagdollDriver::extractRagdollPoseInternal(
     }
     if (BSIRagdollDriverSingleton_pInstanceS)
     {
-        BSIRagdollDriverSingleton_pInstanceS->mirrorPose(context, ragdollPoseWS, numRagdollBones);
+        BSIRagdollDriverSingleton_pInstanceS->TransformWorldSpacePoseToCharacterWorldSpaceImpl(context, ragdollPoseWS, numRagdollBones);
     }
 
     if (computeWorldFromModel &&
@@ -346,7 +346,7 @@ void hkbRagdollDriver::extractRagdollPoseInternal(
         }
         if (BSIRagdollDriverSingleton_pInstanceS)
         {
-            BSIRagdollDriverSingleton_pInstanceS->mirrorPose(context, &rootTransform, 1);
+            BSIRagdollDriverSingleton_pInstanceS->TransformWorldSpacePoseToCharacterWorldSpaceImpl(context, &rootTransform, 1);
         }
         hkVector4f s;
         s.setAll(scale0);

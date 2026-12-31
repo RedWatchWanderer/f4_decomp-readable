@@ -1136,7 +1136,7 @@ public:
     virtual void Unk28();
     virtual void Unk30();
     virtual void Unk38();
-    virtual void Unk40(bool* value);
+    virtual void DoRead(bool* value);
 };
 
 void MovementArbiter_GetTypeFromSaveType(bool value, BSFixedString* string);
@@ -1259,7 +1259,7 @@ int Unknown::LoadArbiter_operator_call(BSPathingStreamRead* arReadBuffer)
     BSFixedString arbiterType;
     BSFixedString_ctor(&arbiterType);
     bool ucarbiterType;
-    arReadBuffer->Unk40(&ucarbiterType);
+    arReadBuffer->DoRead(&ucarbiterType);
     MovementArbiter_GetTypeFromSaveType(ucarbiterType, &arbiterType);
     Unknown_Ptr sparbiter;
     if (!MovementControllerAI_GetMovementArbiter(unk00, &arbiterType, &sparbiter)) {

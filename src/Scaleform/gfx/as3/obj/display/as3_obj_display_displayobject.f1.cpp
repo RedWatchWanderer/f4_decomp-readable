@@ -2910,7 +2910,7 @@ class DispObjStandIn
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void* GetParentLike();     // slot 2
+    virtual void* GetMatrix();     // slot 2
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
@@ -2991,7 +2991,7 @@ void Stage::widthGet(double& result)
 {
     RectF rect;
     DispObjStandIn* obj = pDispObj;
-    obj->GetBounds(&rect, obj->GetParentLike());
+    obj->GetBounds(&rect, obj->GetMatrix());
     result = (double)(rect.x2 - rect.x1) * 0.05;
 }
 

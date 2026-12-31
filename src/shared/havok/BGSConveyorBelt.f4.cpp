@@ -671,7 +671,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk8b();
-    virtual Process* GetProcess();
+    virtual Process* Get3D();
 };
 
 struct ConveyorBelt;
@@ -692,7 +692,7 @@ struct ConveyorBelt {
 // Runs the query against the actor's item (1 = continue, 2 = done).
 uint32_t ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor) {
     uint32_t result = 1;
-    Process* process = actor->GetProcess();
+    Process* process = actor->Get3D();
     if (process) {
         BSFlattenedBoneRef refData;
         refData.iBone = -1;

@@ -63,7 +63,7 @@ public:
     virtual void Unk08();
     virtual void Begin();                                                    // slot 9 (+0x48)
     virtual void End();                                                      // slot 10 (+0x50)
-    virtual void GetNextState(BSTSmartPointer<TESCameraState>& arNextState); // slot 11 (+0x58)
+    virtual void Update(BSTSmartPointer<TESCameraState>& arNextState); // slot 11 (+0x58)
 
     uint64_t uiUnk08;   // 0x8
     long iRefCount;     // 0x10
@@ -136,7 +136,7 @@ void TESCamera::Update()
 {
     if (spCurrentState && bEnabled) {
         BSTSmartPointer<TESCameraState> spnextState;
-        spCurrentState->GetNextState(spnextState);
+        spCurrentState->Update(spnextState);
         if (spnextState)
             SetState(spnextState);
     }

@@ -78,14 +78,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSGameScriptFragmentEventHandler_lambda_f0f42286_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -99,14 +99,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSGameScriptFragmentEventHandler_lambda_f0f42286_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1859,7 +1859,7 @@ struct IVirtualMachine
     virtual void GetErrorLogger();
     virtual void slot_198();
     virtual void slot_1a0();
-    virtual Registry* slot_1a8();
+    virtual Registry* GetObjectBindPolicy();
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
@@ -1874,7 +1874,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandl
     if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
         }
     }
     if (shared) {
@@ -1910,13 +1910,13 @@ class IObjectHandlePolicy
 {
 public:
     virtual void Unk00();
-    virtual bool IsValid(uint32_t id, void* entry);
+    virtual bool HandleIsType(uint32_t id, void* entry);
     virtual void GetHandleType();
     virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
-    virtual void* GetDefault();
-    virtual void* Lookup(uint32_t type, void* key);
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t type, void* key);
 };
 
 class IVirtualMachine
@@ -1934,7 +1934,7 @@ public:
     virtual void Unk48();
     virtual void Unk50();
     virtual void Unk58();
-    virtual bool Resolve(uint64_t* key, uint32_t* id);
+    virtual bool GetTypeIDForScriptObject(uint64_t* key, uint32_t* id);
     virtual void GetScriptObjectsWithATypeID();
     virtual void GetParentNativeType();
     virtual void TypeIsValid();
@@ -1975,7 +1975,7 @@ public:
     virtual void GetErrorLogger();
     virtual void Unk198();
     virtual void Unk1A0();
-    virtual void* GetTarget();
+    virtual void* GetObjectBindPolicy();
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* target, Owner* owner, void* entry);
@@ -1990,11 +1990,11 @@ void BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(
         _InterlockedIncrement(&object->uiRefCount);
     }
 
-    if (arVM->Resolve(&object->sName, &id))
+    if (arVM->GetTypeIDForScriptObject(&object->sName, &id))
     {
-        void* entry = akHandlePolicy->Lookup(0x52, akCObj);
-        if (akHandlePolicy->IsValid(id, entry) || entry == akHandlePolicy->GetDefault())
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), owner, entry);
+        void* entry = akHandlePolicy->GetHandleForObject(0x52, akCObj);
+        if (akHandlePolicy->HandleIsType(id, entry) || entry == akHandlePolicy->EmptyHandle())
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, entry);
     }
 
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
@@ -2146,13 +2146,13 @@ struct PayloadLink {
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
 struct IObjectHandlePolicy {
     virtual void vm00();
-    virtual bool vm01(int id, void* payload);   // +0x08
+    virtual bool HandleIsType(int id, void* payload);   // +0x08
     virtual void vm02();
     virtual void vm03();
     virtual void vm04();
     virtual void vm05();
-    virtual void* vm06();                        // +0x30
-    virtual void* vm07(int kind, void* key);     // +0x38
+    virtual void* EmptyHandle();                        // +0x30
+    virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
@@ -2170,7 +2170,7 @@ struct IVirtualMachine {
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
-    virtual bool vm12(void* value, int* id);     // +0x60
+    virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
     virtual void vm13();
     virtual void vm14();
     virtual void vm15();
@@ -2211,7 +2211,7 @@ struct IVirtualMachine {
     virtual void vm50();
     virtual void vm51();
     virtual void vm52();
-    virtual void* vm53();                        // +0x1a8
+    virtual void* GetObjectBindPolicy();                        // +0x1a8
 };
 
 extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** owner, void* handle);
@@ -2228,10 +2228,10 @@ void BSScript_Internal_BindCObject_BGSRefAlias(PayloadLink** self, void* akCObj,
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->sName, &id)) {
-        void* handle = akHandlePolicy->vm07(0xa1, akCObj);
-        if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+        void* handle = akHandlePolicy->GetHandleForObject(0xa1, akCObj);
+        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }
 

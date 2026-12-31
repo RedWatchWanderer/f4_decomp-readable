@@ -6915,7 +6915,7 @@ public:
     virtual void OnDetach();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void Visit(void* context);
+    virtual void OnFinishLoadGame(void* context);
 
     InitActionI* upNext;
 };
@@ -6923,7 +6923,7 @@ public:
 void ExtraInitActions::FinishLoadGame(void* arRef)
 {
     for (InitActionI* e = upHead; e != nullptr; e = e->upNext)
-        e->Visit(arRef);
+        e->OnFinishLoadGame(arRef);
 }
 }   // namespace ns_ExtraInitActions_FinishLoadGame
 

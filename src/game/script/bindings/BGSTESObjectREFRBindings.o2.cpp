@@ -12495,7 +12495,7 @@ struct RefrOrInventoryObj {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
+    virtual bool HandleIsType(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
@@ -12551,7 +12551,7 @@ bool CallStub(
     bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
-        valid = ptr && BSScript_Object_pHandlePolicy->IsValidHandle(0x40, BSScript_Object_GetHandle(ptr));
+        valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
     }
     if (valid) {
         void* ptr2 = *BSScript_Variable_AsObjectReference(&arSelf);
@@ -13038,7 +13038,7 @@ struct RefrOrInventoryObj {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
+    virtual bool HandleIsType(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
@@ -13096,7 +13096,7 @@ bool CallStub(
     bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
-        valid = ptr && BSScript_Object_pHandlePolicy->IsValidHandle(0x40, BSScript_Object_GetHandle(ptr));
+        valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
     }
     if (valid) {
         void* ptr2 = *BSScript_Variable_AsObjectReference(&arSelf);
@@ -13773,7 +13773,7 @@ struct RefrOrInventoryObj {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
+    virtual bool HandleIsType(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
@@ -13831,7 +13831,7 @@ bool CallStub(
     bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
-        valid = ptr && BSScript_Object_pHandlePolicy->IsValidHandle(0x40, BSScript_Object_GetHandle(ptr));
+        valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
     }
     if (valid) {
         void* ptr2 = *BSScript_Variable_AsObjectReference(&arSelf);
@@ -13864,7 +13864,7 @@ struct RefrOrInv {
 
 struct Policy {
     virtual void v0();
-    virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
+    virtual bool HandleIsType(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
@@ -13922,7 +13922,7 @@ bool CallStub(
     bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
-        valid = ptr && BSScript_Object_pHandlePolicy->IsValidHandle(0x40, BSScript_Object_GetHandle(ptr));
+        valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
     }
     if (valid) {
         void* ptr2 = *BSScript_Variable_AsObjectReference(&arSelf);
@@ -14306,7 +14306,7 @@ struct RefrOrInventoryObj {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
+    virtual bool HandleIsType(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
@@ -14363,7 +14363,7 @@ bool CallStub(
     bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
-        valid = ptr && BSScript_Object_pHandlePolicy->IsValidHandle(0x40, BSScript_Object_GetHandle(ptr));
+        valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
     }
     if (valid) {
         void* ptr2 = *BSScript_Variable_AsObjectReference(&arSelf);
@@ -14396,7 +14396,7 @@ struct RefrOrInv {
 
 struct Policy {
     virtual void v0();
-    virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
+    virtual bool HandleIsType(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
@@ -14454,7 +14454,7 @@ bool CallStub(
     bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
-        valid = ptr && BSScript_Object_pHandlePolicy->IsValidHandle(0x40, BSScript_Object_GetHandle(ptr));
+        valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
     }
     if (valid) {
         void* ptr2 = *BSScript_Variable_AsObjectReference(&arSelf);

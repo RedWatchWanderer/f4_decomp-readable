@@ -3375,7 +3375,7 @@ public:
 };
 struct IAnimationGraphManagerHolder {
     virtual ~IAnimationGraphManagerHolder();
-    virtual bool NotifyAnimationGraph(const BSFixedString&);
+    virtual bool NotifyAnimationGraphImpl(const BSFixedString&);
 };
 class Actor : public TESObjectREFR { public: IAnimationGraphManagerHolder graph; };
 struct Adjustment {
@@ -3439,7 +3439,7 @@ void AIProcess::RunQueuedAnimationActionAndAdjustments(Actor& arActor) {
                 if (item.isVariable) {
                     if (item.isFloat) IAnimationGraphManagerHolder_SetGraphVariable_float(&arActor.graph,item.name,item.value.f);
                     else IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor.graph,item.name,item.value.i);
-                } else if (bAllowQueuedEventsSentS_uValue_str) arActor.graph.NotifyAnimationGraph(item.name);
+                } else if (bAllowQueuedEventsSentS_uValue_str) arActor.graph.NotifyAnimationGraphImpl(item.name);
             }
         }
         for (unsigned i=0;i<pHigh->queuedActions.size;++i) {
@@ -4033,7 +4033,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual void* vf140();
+    virtual void* Get3D();
 };
 
 extern void* pPlayer_2;
@@ -4068,7 +4068,7 @@ bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apActor, Object3* apTal
                                 if (sub->DoGetSitSleepState() != 7)
                                 {
                                     TESObjectREFR* obj = (TESObjectREFR*)apTalkToActor;
-                                    if (obj->vf140() != 0)
+                                    if (obj->Get3D() != 0)
                                     {
                                         if (Actor_ShouldTalkTo(apTalkToActor, apActor) != 0)
                                         {
@@ -4555,7 +4555,7 @@ struct Actor
     virtual void GetAllowPromoteToPersistent();
     virtual void DoesFloat();
     virtual void CheckForCurrentAliasPackage();
-    virtual void* GetCurrentTarget();         // 0x2e0
+    virtual void* GetCurrentScene();         // 0x2e0
     virtual void SetCurrentScene();
     virtual void UpdateInDialogue();
     virtual void GetExclusiveBranch();
@@ -4717,7 +4717,7 @@ struct Actor
     virtual void UpdateAlpha();
     virtual void SetAlpha();
     virtual void GetAlpha();
-    virtual bool IsBusy();                    // 0x7f0
+    virtual bool IsInCombat();                    // 0x7f0
 };
 
 struct HighProcessData
@@ -4760,12 +4760,12 @@ bool AIProcess::AIProcess_CheckIfThereSomeoneTalkWith(Actor* apActor)
     if (data)
     {
         Object* ppack = AIProcess_GetPackageThatIsRunning_2();
-        if (ppack && !TESPackage_IsInterruptPackage(ppack) && !Actor_ShouldSkipFallOutBehavior(apActor, FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS) && !apActor->IsBusy())
+        if (ppack && !TESPackage_IsInterruptPackage(ppack) && !Actor_ShouldSkipFallOutBehavior(apActor, FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS) && !apActor->IsInCombat())
         {
             Manager* manager = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             uint32_t handle;
             if (!manager->ProcessLists_IsInRandomDialogueActorList(Actor_GetActorHandle(apActor, &handle)) &&
-                data->timer <= 0.0f && data->target == -1 && !apActor->GetCurrentTarget())
+                data->timer <= 0.0f && data->target == -1 && !apActor->GetCurrentScene())
             {
                 manager = BSTSingletonSDMBase_pinstanceS_ProcessLists;
                 manager->ProcessLists_InsertRandomDialogueActorList(Actor_GetActorHandle(apActor, &handle));
@@ -6263,7 +6263,7 @@ struct VObject {
     virtual void Unk_30();
     virtual void Unk_31();
     virtual void Unk_32();
-    virtual __int64 Unk_33();
+    virtual __int64 IsReference();
 };
 struct VObject2 {
     virtual void Unk_00();
@@ -6317,7 +6317,7 @@ struct VObject2 {
     virtual void Unk_30();
     virtual void Unk_31();
     virtual void Unk_32();
-    virtual __int64 Unk_33();
+    virtual __int64 IsReference();
 };
 struct VObject3 {
     virtual void Unk_00();
@@ -6371,7 +6371,7 @@ struct VObject3 {
     virtual void Unk_30();
     virtual void Unk_31();
     virtual void Unk_32();
-    virtual __int64 Unk_33();
+    virtual __int64 IsReference();
 };
 
 extern unsigned char BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager[];
@@ -6391,7 +6391,7 @@ void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 valu
     if (ptr != 0) {
         ptr2 = *(__int64*)(ptr + 0x560);
         if (ptr2 != 0) {
-            ptr3 = ((VObject*)ptr2)->Unk_33();
+            ptr3 = ((VObject*)ptr2)->IsReference();
             if (ptr3 != 0) {
                 ExtraDataList_SetExtraFlag(*(__int64*)(ptr3 + 0x100), (unsigned int)(0 + 2), 0);
                 BGSDynamicPersistenceManager_DemoteReference(*(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, ptr3, value2, 0);
@@ -6400,11 +6400,11 @@ void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 valu
         *(__int64*)((char*)*(__int64 *)&((fields::AIProcess *)obj)->pHigh + 0x560) = value;
         ptr4 = *(__int64*)((char*)*(__int64 *)&((fields::AIProcess *)obj)->pHigh + 0x560);
         if (ptr4 != 0) {
-            if (((VObject2*)ptr4)->Unk_33() != 0) {
+            if (((VObject2*)ptr4)->IsReference() != 0) {
                 ptr5 = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
                 value3 = *(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
                 ptr6 = *(__int64*)(ptr5 + 0x560);
-                BGSDynamicPersistenceManager_PromoteReference(value3, ((VObject3*)ptr6)->Unk_33(), value2);
+                BGSDynamicPersistenceManager_PromoteReference(value3, ((VObject3*)ptr6)->IsReference(), value2);
             }
         }
     }

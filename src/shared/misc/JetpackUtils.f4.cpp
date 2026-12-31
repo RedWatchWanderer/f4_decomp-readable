@@ -13,7 +13,7 @@ void SettingT_GameSettingCollection_InitCollection();
 class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
-    virtual void AddSetting(Setting* setting);
+    virtual void Add(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -52,7 +52,7 @@ SettingT<GameSettingCollection>::SettingT(const char* settingName, bool initial)
     value.b = initial;
     ContextScope context(0x63);
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->AddSetting(this);
+    SettingT_GameSettingCollection_pCollection->Add(this);
 }
 }   // namespace ns_SettingT_GameSettingCollection_ctor_bool
 

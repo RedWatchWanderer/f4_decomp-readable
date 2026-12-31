@@ -1597,7 +1597,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void v50();
-    virtual void* v51();   // 0x198
+    virtual void* IsReference();   // 0x198
 };
 
 // Stand-in for the item collection forwarded through to the callee.
@@ -1614,7 +1614,7 @@ void NavMeshObstacleManager_GatherObstaclesForReferenceID(uint32_t aRefID, bool 
     TESForm* pform = TESForm_GetFormByNumericID(aRefID);
     if (pform == 0)
         return;
-    void* target = pform->v51();
+    void* target = pform->IsReference();
     if (target == 0)
         return;
     NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(target, abGatherAll, arOUTspObstaclesA);
@@ -8586,7 +8586,7 @@ RefCell42a* NiPointer_BSNavmeshObstacleCoverData_operator_assign(RefCell42a* sel
 // The second virtual method is invoked when the refcount drops to zero.
 struct RefCountedObject {
     virtual void unusedVirtual();
-    virtual void release();
+    virtual void DeleteThis();
     volatile long refCount;  // offset 8
 };
 
@@ -8607,7 +8607,7 @@ RefCountedHandle& RefCountedHandle::NiPointer_BSNavmeshReferenceObstacleArray_op
     this->object = newObject;
     if (ptmp) {
         if (_InterlockedDecrement(&ptmp->refCount) == 0)
-            ptmp->release();
+            ptmp->DeleteThis();
     }
     return *this;
 }
@@ -12153,7 +12153,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -12165,7 +12165,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -12201,7 +12201,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -12213,7 +12213,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

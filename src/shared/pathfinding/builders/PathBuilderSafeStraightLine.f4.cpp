@@ -41,7 +41,7 @@ struct SharedBlockRef {
 };
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    virtual uint32_t GetTypeId();
+    virtual uint32_t GetType();
     int32_t uiRefCount;
 };
 
@@ -57,7 +57,7 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(CountedRef* target,
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestSafeStraightLine(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
     bool handled;
-    if (request.object != 0 && request.object->GetTypeId() == PathingRequestSafeStraightLine_GetClassType()) {
+    if (request.object != 0 && request.object->GetType() == PathingRequestSafeStraightLine_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)

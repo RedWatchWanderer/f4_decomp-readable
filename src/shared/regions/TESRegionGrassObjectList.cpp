@@ -108,8 +108,8 @@ class TESRegionGrassObject {
 public:
   virtual ~TESRegionGrassObject();
   virtual void GetID();
-  virtual TESForm *GetObject() const;
-  virtual TESForm *GetParent() const;
+  virtual TESForm *GetObjectA() const;
+  virtual TESForm *GetParentTexture() const;
 };
 
 template <> class BSSimpleList<TESRegionGrassObject *> {
@@ -163,10 +163,10 @@ public:
 bool TESRegionGrassObjectList::RemoveTOL(TESRegionGrassObject *apObject) {
   if (!apObject)
     return false;
-  if (apObject->GetObject()) {
+  if (apObject->GetObjectA()) {
     TESRegionGrassObject *pFound =
-        Find(apObject->GetObject()->formID,
-             apObject->GetParent() ? apObject->GetParent()->formID : -1);
+        Find(apObject->GetObjectA()->formID,
+             apObject->GetParentTexture() ? apObject->GetParentTexture()->formID : -1);
     if (pFound) {
       Remove(pFound);
       --iCount;
@@ -358,7 +358,7 @@ struct TESRegionGrassObject
 {
     virtual void Destroy(uint32_t flags);
     virtual void Reset();
-    virtual SampleData* GetData();
+    virtual SampleData* GetObjectA();
     virtual bool IsReady() const;
     virtual uint32_t GetSampleCount() const;
     virtual Sample* GetSample(uint32_t index);
@@ -415,7 +415,7 @@ void TESRegionGrassObjectList::TESRegionGrassObjectList_MergeLists(float afPrior
         TESRegionGrassObject* provider = pcurrent->value;
         if (!provider)
             break;
-        if (provider->GetData())
+        if (provider->GetObjectA())
         {
             Sample* pobjCopy = pcurrent->value->GetSample(0);
             if (pobjCopy && !Contains(&samples, pobjCopy))

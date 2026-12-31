@@ -143,13 +143,13 @@ struct Block
     virtual void unkd0() = 0;
     virtual void unkd8() = 0;
     virtual void unke0() = 0;
-    virtual bool baseIsCausingRadDamage() = 0;
+    virtual bool ShouldModifyOnUpdate() = 0;
     virtual void unkf0() = 0;
     virtual void unkf8() = 0;
     virtual void unk100() = 0;
     virtual void unk108() = 0;
-    virtual void* getSecondaryActorValue() = 0;
-    virtual float getSecondaryAVWeight() = 0;
+    virtual void* GetAdditionalActorValue() = 0;
+    virtual float GetSecondaryAVWeight() = 0;
 
     uint8_t pad08[0x90];
     void* primaryActorValue;
@@ -174,18 +174,18 @@ bool DualValueModifierEffect_IsCausingRadDamage(Block* effect)
 
     Record* setting = ActiveEffect_QEffectSetting(effect);
     if (((uint8_t)(setting->flags >> 10) & 1) == 0) {
-        float weight = effect->getSecondaryAVWeight() * ActiveEffect_GetMagnitude(effect);
+        float weight = effect->GetSecondaryAVWeight() * ActiveEffect_GetMagnitude(effect);
         if (weight <= 0.0f)
             goto fail;
     }
 
     Object& av2 = BSTSingletonImplicit_ActorValue_QInstance();
     void* current = av2.currentActorValue;
-    if (effect->getSecondaryActorValue() != current)
+    if (effect->GetAdditionalActorValue() != current)
         goto fail;
 
 checkBase:
-    if (!effect->baseIsCausingRadDamage())
+    if (!effect->ShouldModifyOnUpdate())
         goto fail;
     return true;
 

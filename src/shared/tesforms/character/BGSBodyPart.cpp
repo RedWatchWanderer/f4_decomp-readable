@@ -704,7 +704,7 @@ public:
     virtual void InitComponent();
     virtual void Slot5();
     virtual void Slot6();
-    virtual void* GetResource();    // 0x38
+    virtual void* GetModel();    // 0x38
     uint8_t state[8];               // 0x8
 };
 
@@ -737,7 +737,7 @@ struct BGSBodyPart
 void BGSBodyPart::BGSBodyPart_TestHavokLayer()
 {
     if (BSFixedString_QLength(provider.state))
-        BGSDebris_TestHavokLayer_char(provider.GetResource());
+        BGSDebris_TestHavokLayer_char(provider.GetModel());
     if (Data_pExplosionGenericDebris)
         BGSDebris_TestHavokLayer(Data_pExplosionGenericDebris);
     if (Data_pExplosion)
@@ -899,7 +899,7 @@ public:
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
     virtual void IsBoundObject();
-    virtual int32_t GetKind();  // slot 47
+    virtual int32_t GetType();  // slot 47
 
     void* GetParent() const { return *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(this) + 0xb8); }
 };
@@ -925,7 +925,7 @@ struct ReferenceCollector {
 };
 
 int32_t ReferenceCollector::BGSBodyPart_lambda_7b2d1e90_operator_call(TESObjectREFR* reference) {
-    if (reference->GetKind() == 9) {
+    if (reference->GetType() == 9) {
         TESObjectREFR* candidate = reference;
         if (ReferenceEffect_GetTargetActor(reference) == *baseForm && reference->GetParent() == holder->GetParent())
             results->BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront(&candidate);
@@ -1002,11 +1002,11 @@ struct BSGeometry {
     virtual void PostAttachUpdate() = 0;
     virtual void OnVisible() = 0;
     virtual void UpdatePropertyControllers() = 0;
-    virtual void* getList() = 0;
+    virtual void* GetSegmentData() = 0;
 };
 int BGSBodyPart_lambda_472c18a3_operator_call(unsigned char** holder, BSGeometry* apGeometry)
 {
-    void* pseg = apGeometry->getList();
+    void* pseg = apGeometry->GetSegmentData();
     if (pseg) {
         unsigned int uisegmentIndex = 0;
         if (BSGeometrySegmentData_GetNumSegments(pseg) == 0) return BSVisit::SkipChildren;
@@ -1090,7 +1090,7 @@ struct BSGeometry {
     virtual void PostAttachUpdate();
     virtual void OnVisible();
     virtual void UpdatePropertyControllers();
-    virtual WorkList* getWorkList();
+    virtual WorkList* GetSegmentData();
 };
 
 struct Context {
@@ -1102,7 +1102,7 @@ struct Context {
 
 int BGSBodyPart_lambda_74dd28ad_operator_call(Context* context, BSGeometry* apGeometry)
 {
-    WorkList* pseg = apGeometry->getWorkList();
+    WorkList* pseg = apGeometry->GetSegmentData();
     if (pseg != 0) {
         for (uint32_t uisegmentIndex = 0; uisegmentIndex < BSGeometrySegmentData_GetNumSegments(pseg); ++uisegmentIndex) {
             uint32_t uisubSegmentCount = BSGeometrySegmentData_GetSubSegmentCount(pseg, uisegmentIndex);
@@ -1361,11 +1361,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -1383,9 +1383,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BGSBodyPart_lambda_472c18a3_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -1411,11 +1411,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -1433,9 +1433,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_692286e6(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BGSBodyPart_lambda_692286e6_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -1461,11 +1461,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -1483,9 +1483,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BGSBodyPart_lambda_74dd28ad_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -1511,11 +1511,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -1533,9 +1533,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BGSBodyPart_lambda_85893f47_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

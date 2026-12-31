@@ -1018,13 +1018,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->Op(apValue, auiNumEls);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, auiNumEls);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator
 
@@ -1038,13 +1038,13 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual void DoRead();
-	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStream* os, const void* pValue, unsigned int uiNumEls)
 {
-	os->m_uiAbsoluteCurrentPos += os->Op(pValue, uiNumEls);
+	os->m_uiAbsoluteCurrentPos += os->DoWrite(pValue, uiNumEls);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator
 

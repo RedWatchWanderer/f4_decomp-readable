@@ -304,8 +304,8 @@ struct BSLookAtModifierBoneData {
 };
 struct BSILookAtModifierSingleton {
     virtual ~BSILookAtModifierSingleton();
-    virtual void GetTarget(const hkbContext&, hkBool&, hkVector4f&);
-    virtual void UpdateTarget(const hkbContext&, hkVector4f&);
+    virtual void GetTargetInfoImpl(const hkbContext&, hkBool&, hkVector4f&);
+    virtual void TransformTargetLocationToCharacterWorldSpaceImpl(const hkbContext&, hkVector4f&);
 };
 extern BSILookAtModifierSingleton* BSILookAtModifierSingleton_pInstanceS;
 namespace BSCustomUtils { float CalcTimeDeltaAdjustedGain(float, float); }
@@ -344,7 +344,7 @@ void BSLookAtModifier::update(const hkbContext& context, float timestep) {
     switch (m_target) {
     case 0: m_curTargetLocation = m_targetLocation; m_curLookAtTarget = true; break;
     case 1:
-        if (BSILookAtModifierSingleton_pInstanceS) BSILookAtModifierSingleton_pInstanceS->GetTarget(context, m_curLookAtTarget, m_curTargetLocation);
+        if (BSILookAtModifierSingleton_pInstanceS) BSILookAtModifierSingleton_pInstanceS->GetTargetInfoImpl(context, m_curLookAtTarget, m_curTargetLocation);
         break;
     case 2: m_curTargetLocation.set(m_lookAtCameraX, m_lookAtCameraY, m_lookAtCameraZ); m_curLookAtTarget = true; break;
     }
@@ -352,7 +352,7 @@ void BSLookAtModifier::update(const hkbContext& context, float timestep) {
     m_lookActive = m_curLookAtTarget;
     if (m_curLookAtTarget != m_prevLookAtTarget) ResetGains();
     if (m_curLookAtTarget) {
-        if (BSILookAtModifierSingleton_pInstanceS) BSILookAtModifierSingleton_pInstanceS->UpdateTarget(context, m_curTargetLocation);
+        if (BSILookAtModifierSingleton_pInstanceS) BSILookAtModifierSingleton_pInstanceS->TransformTargetLocationToCharacterWorldSpaceImpl(context, m_curTargetLocation);
         if (!m_modificationActive) {
             m_modificationActive = true;
             for (int i=0; i<m_bones.getSize(); ++i) m_bones[i].Reset();

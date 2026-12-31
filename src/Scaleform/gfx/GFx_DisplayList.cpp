@@ -264,14 +264,14 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_dtor_DepthToIndexMapElem(Object* apArg1)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m0);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_DepthToIndexMapElem
 
@@ -308,14 +308,14 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayData_dtor_DepthToIndexMapElem(Object* apArg1)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m0);
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_DepthToIndexMapElem
 
@@ -352,14 +352,14 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_DepthToIndexMapElem(Object* apArg1)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m0);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_DepthToIndexMapElem
 
@@ -560,7 +560,7 @@ public:
     virtual void vf37();
     virtual void SetFilters(Render::FilterSet* filters);
     virtual void vf39();
-    virtual void SetVisibleFlag(bool visible);
+    virtual void SetVisible(bool visible);
     virtual void vf3B();
     virtual void vf3C();
     virtual void vf3D();
@@ -646,7 +646,7 @@ void DisplayList::AddDisplayObject(DisplayObjectBase* owner, const CharPosInfo& 
     ch->SetBlendMode(pos.BlendMode);
     ch->SetFilters(pos.pFilters);
     if (pos.HasVisibility())
-        ch->SetVisibleFlag(pos.Visible != 0);
+        ch->SetVisible(pos.Visible != 0);
 
     ModId++;
     AddEntryAtIndex(owner, index, ch);

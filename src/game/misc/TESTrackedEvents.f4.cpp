@@ -40,7 +40,7 @@ public:
     virtual void Unk06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial();
     virtual void LoadEdit(); virtual void CreateDuplicateForm();
     // src: reasoned name (virtual slot 0d; called with 1 right after a flag of the form is set)
-    virtual void SetFormFlagChanged(uint32_t auiValue);
+    virtual void AddChange(uint32_t auiValue);
 
     TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
@@ -212,7 +212,7 @@ namespace
                     // Count it in the misc stats once and mark the chest as counted.
                     MiscStatManager::Increment(TESTrackedEvents_strChestsLooted, true);
                     spchest->formFlags |= 0x10000;
-                    spchest->SetFormFlagChanged(1);
+                    spchest->AddChange(1);
                 }
             }
         }

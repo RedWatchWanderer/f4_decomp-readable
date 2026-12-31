@@ -12,7 +12,7 @@ struct hkBuiltinTypeRegistry {
     virtual void v1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual const hkTypeInfoRegistry* getLoadedObjectRegistry() const;
+    virtual const hkTypeInfoRegistry* getTypeInfoRegistry() const;
     virtual const hkClassNameRegistry* getClassNameRegistry() const;
 };
 
@@ -104,7 +104,7 @@ extern "C" void* hkNativePackfileUtils_load_2(const void* packfileData, int pack
         (PackfileObjectEntry*)((char*)outBuffer + offset), 0, outBufferSize - offset);
 
     if (!userRegistry) {
-        userRegistry = hkSingleton_hkBuiltinTypeRegistry_s_instance->getLoadedObjectRegistry();
+        userRegistry = hkSingleton_hkBuiltinTypeRegistry_s_instance->getTypeInfoRegistry();
     }
     const hkClassNameRegistry* classReg = hkSingleton_hkBuiltinTypeRegistry_s_instance->getClassNameRegistry();
     outBuffer->m_pad28 = 0;

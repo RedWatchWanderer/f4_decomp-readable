@@ -790,7 +790,7 @@ struct Child
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual Node* unknown010();
+    virtual Node* GetRTTI();
 };
 
 struct Object
@@ -812,7 +812,7 @@ bool NiLookAtController_TargetIsRequiredType(Object* object)
     Child* child = object->unknown038;
     if (child == nullptr)
         return false;
-    Node* node = child->unknown010();
+    Node* node = child->GetRTTI();
     if (node == nullptr)
         return false;
     do

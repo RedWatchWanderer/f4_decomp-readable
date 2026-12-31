@@ -273,7 +273,7 @@ struct Item
 	virtual void Unk01();
 	virtual void Unk02();
 	virtual void Unk03();
-	virtual void TakeOver(Item* a_previous);
+	virtual void SetNext(Item* a_previous);
 };
 
 struct ItemSlot
@@ -297,7 +297,7 @@ struct ItemSlot
 void ItemSlot::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback(Item* apFactory)
 {
 	if (item)
-		apFactory->TakeOver(item);
+		apFactory->SetNext(item);
 	item = apFactory;
 }
 

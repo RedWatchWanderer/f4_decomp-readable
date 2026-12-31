@@ -45,7 +45,7 @@ public:
 class BSNavmesh {
 public:
   virtual ~BSNavmesh() throw();
-  virtual unsigned GetID() const;
+  virtual unsigned QNavmeshID() const;
   volatile long refs;
   void Release() throw() {
     if (!_InterlockedDecrement(&refs))
@@ -209,7 +209,7 @@ bool NavMeshSearchLOS::BuildNodePath(
   const BSFastNavmeshTriLocation &startNode = StartNode;
   void *node =
       AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode(this,
-                    (startNode.mesh->GetID() << 16) |
+                    (startNode.mesh->QNavmeshID() << 16) |
                         static_cast<unsigned __int64>(startNode.triangle),
                     startNode, 0, h);
   if (!start)
@@ -344,7 +344,7 @@ struct Point { volatile float x; volatile float y; volatile float z; };
 
 struct vc0 {
     virtual void s0();
-    virtual int s1();
+    virtual int QNavmeshID();
 };
 
 extern "C" char BSPathingLOSMap_GetAt(__int64, int, int);
@@ -415,7 +415,7 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
     v1006 = (__int64)((__int64)(apNode));
     v1007 = (__int64)(*(__int64*)((char*)(v1005)));
     v1008 = (__int64)(*(__int64*)((char*)(v1004) + 400));
-    v1013 = (int)((vc0*)(v1005))->s1();
+    v1013 = (int)((vc0*)(v1005))->QNavmeshID();
     v1022 = (unsigned int)(*(unsigned short*)((char*)(v1006) + 16));
     v1023 = (__int64)(v1008);
     v1024 = (unsigned int)(v1013);

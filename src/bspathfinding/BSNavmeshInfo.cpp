@@ -476,13 +476,13 @@ class Writer
 {
 public:
     virtual void unk00();
-    virtual void unk08(uint32_t* value);
+    virtual void FixupNumericID(uint32_t* value);
 };
 
 void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_unsigned_int(Writer* arVisitor, uint32_t* aInOutArray, uint16_t ausSize)
 {
     for (uint32_t i = 0; i < ausSize; ++i)
-        arVisitor->unk08(&aInOutArray[i]);
+        arVisitor->FixupNumericID(&aInOutArray[i]);
 }
 
 // @f4 0x14250f1e0  bspathfinding/bspathingnumericidvisitorhelper.h:62
@@ -630,23 +630,23 @@ struct Stream_140250f390 {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(uint32_t count);
+    virtual void DoWrite(uint32_t count);
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58(uint32_t value);
+    virtual void DoWriteNumericID(uint32_t value);
 };
 
 bool BSPathingStreamWrite_WriteNumericIDArray_BSScrapArrayAllocator(Stream_140250f390* stream, Source_140250f390* source)
 {
     uint32_t isize = source->count;
-    stream->unk20(isize);
+    stream->DoWrite(isize);
     for (uint32_t i = 0; i < isize; i++)
     {
-        stream->unk58(source->values[i]);
+        stream->DoWriteNumericID(source->values[i]);
     }
     return true;
 }

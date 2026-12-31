@@ -2146,7 +2146,7 @@ class CheckLineOfSightFilter
 {
 public:
     virtual void Unk00();
-    virtual bool Validate(const BSFastNavmeshEdgeLocation& arEdge, const BSFastNavmeshEdgeHandle& arMatch);
+    virtual bool CanCrossEdge(const BSFastNavmeshEdgeLocation& arEdge, const BSFastNavmeshEdgeHandle& arMatch);
 };
 
 struct CheckLineOfSightFilterAdapter
@@ -2155,7 +2155,7 @@ struct CheckLineOfSightFilterAdapter
 
     bool operator()(const BSFastNavmeshEdgeLocation& arEdge, const BSFastNavmeshEdgeHandle& arMatch)
     {
-        return !pValidator || pValidator->Validate(arEdge, arMatch);
+        return !pValidator || pValidator->CanCrossEdge(arEdge, arMatch);
     }
 };
 

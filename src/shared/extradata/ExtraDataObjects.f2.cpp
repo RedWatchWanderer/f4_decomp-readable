@@ -381,7 +381,7 @@ struct NiObject {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual __int64 s6();
+    virtual __int64 IsFadeNode();
 };
 
 extern unsigned char real_3f800000[];
@@ -413,7 +413,7 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(__int64 self)
                   __int64 v1002_in1 = v1002;
                   __int64& v1001_in1 = v1001;
                   v1004_in1 = (__int64)(*(__int64*)((char*)(v1002_in1)));
-                  v1001_in1 = (__int64)((NiObject*)(v1002_in1))->s6();
+                  v1001_in1 = (__int64)((NiObject*)(v1002_in1))->IsFadeNode();
               }
             if (v1001 != (__int64)0) {
                 v1017 = (__int64)(*(__int64*)((char*)(v1001) + 264));

@@ -834,7 +834,7 @@ public:
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel();
-    virtual TESActorBase* GetActorBase() throw();
+    virtual TESActorBase* GetVisualsRace() throw();
 };
 
 
@@ -867,9 +867,9 @@ STAGGER_MAGNITUDE CombatFormulas::CalcStagger(ActorValueOwner* apAttacker, Actor
 {
     Actor* pattackerActor = ActorFromOwner(apAttacker);
     Actor* ptargetActor = ActorFromOwner(apTarget);
-    int attackerLevel = pattackerActor ? pattackerActor->GetActorBase()->iLevel : 1;
+    int attackerLevel = pattackerActor ? pattackerActor->GetVisualsRace()->iLevel : 1;
     aiStaggerMagnitude += attackerLevel;
-    int targetLevel = ptargetActor ? ptargetActor->GetActorBase()->iLevel : 1;
+    int targetLevel = ptargetActor ? ptargetActor->GetVisualsRace()->iLevel : 1;
     float ftempMagnitude = (float)(aiStaggerMagnitude - targetLevel);
     BGSObjectInstance attackerInstance((TESForm*)pattackerActor, 0);
     BGSObjectInstance targetInstance((TESForm*)ptargetActor, 0);

@@ -4240,12 +4240,12 @@ struct CharStream
     virtual void Vf3();
     virtual void Vf4();
     virtual void Vf5();
-    virtual unsigned long long WriteBytes(const void* data, unsigned long long byteCount);
+    virtual unsigned long long DoWrite(const void* data, unsigned long long byteCount);
     unsigned long long position;
 };
 void NiBinaryStreamSave_unsigned_short(CharStream* os, const unsigned short* pValue, unsigned int uiNumEls)
 {
-    unsigned long long written = os->WriteBytes(pValue, uiNumEls * 2u);
+    unsigned long long written = os->DoWrite(pValue, uiNumEls * 2u);
     os->position += written;
 }
 

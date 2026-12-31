@@ -258,7 +258,7 @@ public:
     virtual void vtbl46() = 0;
     virtual void vtbl47() = 0;
 
-    virtual void UpdateData(NiUpdateData* apData, unsigned int uiFlags);  // 48
+    virtual void UpdateDownwardPass(NiUpdateData* apData, unsigned int uiFlags);  // 48
 
     void* pad8[5];      // 0x08
     int   iState0;      // 0x30
@@ -351,7 +351,7 @@ void NiParticleMeshes::UpdateWorldData(NiUpdateData* apData)
         _mm_and_ps(_mm_load_ss(&fAccumMagnitude),
                    _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
     pkParticlesContainer->m_kLocal_m_fScale = fMag;
-    pkParticlesContainer->UpdateData(apData, 0);
+    pkParticlesContainer->UpdateDownwardPass(apData, 0);
 }
 }   // namespace ns_NiParticleMeshes_UpdateWorldData
 

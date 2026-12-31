@@ -3173,7 +3173,7 @@ public:
     virtual void Unk50();
     virtual void Unk58();
     virtual void Unk60();
-    virtual void Refresh(int32_t mode);
+    virtual void AddChange(int32_t mode);
 
     uint32_t unk08;
     uint32_t unk0C;
@@ -3192,7 +3192,7 @@ void TESForm_SetVATSTargetOverride(FlagOwner* owner, bool abVal)
             owner->unkBit26 = 1;
         else
             owner->unkBit26 = 0;
-        owner->Refresh(1);
+        owner->AddChange(1);
     }
 }
 
@@ -4495,7 +4495,7 @@ class IFormFactory
 public:
     virtual ~IFormFactory();
     virtual unsigned int GetFormType();
-    virtual const char* GetName();
+    virtual const char* GetFormName();
 };
 
 extern bool bFormFactoriesInitialized;
@@ -4516,7 +4516,7 @@ namespace
         {
             if (pFormFactoriesA[i])
             {
-                const char* pformName = pFormFactoriesA[i]->GetName();
+                const char* pformName = pFormFactoriesA[i]->GetFormName();
                 if (pformName && _stricmp(apName, pformName) == 0)
                 {
                     presult = pFormFactoriesA[i];
@@ -8003,12 +8003,12 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetObjectType() = 0;
 };
 
 uint32_t ObjectTypeFinder_VisitFactory(uint64_t self, uint64_t arFactory)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arFactory)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arFactory)->GetObjectType();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if (!(static_cast<uint32_t>(callResult1) != value3)) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = arFactory;

@@ -339,7 +339,7 @@ public:
 	virtual void ShouldBackgroundClone();
 	virtual void IsReadyForAttach();
 	virtual void V139();
-	virtual unsigned __int64 V140();
+	virtual unsigned __int64 Get3D();
 };
 
 struct Local8
@@ -352,7 +352,7 @@ void BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(unsigned __in
 void BeamProjectile_Handle3DLoaded(BeamProjectile* apThis)
 {
 	Local8 kLocal8;
-	unsigned __int64 r0 = apThis->V140();
+	unsigned __int64 r0 = apThis->Get3D();
 	kLocal8.p0 = apThis;
 	BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(r0, &kLocal8);
 }
@@ -1117,11 +1117,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v03();
-    virtual NiNode* GetAsNiNode();
+    virtual NiNode* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSGeometry* GetAsBSGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 
 class NiNode : public NiAVObject
@@ -1183,14 +1183,14 @@ BSVisitControl TraverseScenegraphGeometries<ScaleBeamUtil::UpdateGeometryBoundFu
     BSVisitControl econtrol = kContinue;
     if (apAVObject)
     {
-        BSGeometry* pgeom = apAVObject->GetAsBSGeometry();
+        BSGeometry* pgeom = apAVObject->IsGeometry();
         if (pgeom)
         {
             econtrol = visitor(pgeom);
         }
         else
         {
-            NiNode* node = apAVObject->GetAsNiNode();
+            NiNode* node = apAVObject->IsNode();
             if (node)
             {
                 unsigned int icount = node->m_kChildren_count;
@@ -1306,7 +1306,7 @@ struct NodeTarget {
 
 struct Node {
     virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03();
-    virtual Node* GetRoot();            // vtable +0x20
+    virtual Node* IsNode();            // vtable +0x20
     uint8_t pad[0x120];
     Child** children;                   // +0x128
     uint8_t pad2[2];
@@ -1325,7 +1325,7 @@ int BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(Node* ap3D, Co
 {
     int result = 0;
     if (ap3D) {
-        Node* pnode = ap3D->GetRoot();
+        Node* pnode = ap3D->IsNode();
         if (pnode) {
             NodeTarget* target = (NodeTarget*)NiObjectNET_GetController(pnode, BSProceduralLightningController_ms_RTTI);
             if (target) {

@@ -5238,7 +5238,7 @@ public:
     virtual void CheckValid();
     virtual void PrintDebugText();
     virtual void UpdateRequest();
-    virtual bool CanSearch(CombatNavmeshSearch* apSearch) const = 0;
+    virtual bool SetupSearch(CombatNavmeshSearch* apSearch) const = 0;
 
     uint64_t unk08;
     NiPoint3 kStartLocation;
@@ -5565,7 +5565,7 @@ template <>
 CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest)
     : CombatNavmeshSearch(apBuilder, arspRequest)
 {
-    if (!spRequest->CanSearch(this))
+    if (!spRequest->SetupSearch(this))
         eSearchState = 2;
     CombatPathingGoalPolicyWithdraw::Setup(this);
     pContext->spSolution->bRequestGoalUnused = true;
@@ -8153,7 +8153,7 @@ public:
   virtual void Slot11();
   virtual void Slot12();
   virtual void DoReadPathingRequest();
-  virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
+  virtual void DoReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
 class PathingStreamLoadGame : public BSPathingStreamRead {
@@ -8212,7 +8212,7 @@ void CombatSharedPathT<CombatCoveredPath>::LoadGame(BGSLoadGameBuffer *apLoadGam
   CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
   PathingStreamLoadGame stream(apLoadGameBuffer);
   BSPathingStreamRead &rStream = stream;
-  rStream.ReadPathingSolution(spPath);
+  rStream.DoReadPathingSolution(spPath);
   spMeetPartnerPath = static_cast<CombatPath *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
   spPartnerPath = static_cast<CombatPath *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
   spPartnerFollowPath = static_cast<CombatPath *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
@@ -8263,7 +8263,7 @@ public:
   virtual void Slot11();
   virtual void Slot12();
   virtual void DoReadPathingRequest();
-  virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
+  virtual void DoReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
 class PathingStreamLoadGame : public BSPathingStreamRead {
@@ -8316,7 +8316,7 @@ void CombatSharedPathT<CombatPath>::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer
   CombatPath_LoadGame(this, apLoadGameBuffer);
   PathingStreamLoadGame stream(apLoadGameBuffer);
   BSPathingStreamRead &rStream = stream;
-  rStream.ReadPathingSolution(spPath);
+  rStream.DoReadPathingSolution(spPath);
   spMeetPartnerPath = static_cast<CombatPath *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
   spPartnerPath = static_cast<CombatPath *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
   spPartnerFollowPath = static_cast<CombatPath *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));

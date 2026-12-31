@@ -190,7 +190,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetFileName();  // 58
+    virtual const char* GetFormEditorID();  // 58
 };
 
 // What the source points at: the named object at +0x08.
@@ -229,9 +229,9 @@ ArgsType* BGSBtrDB_DBTraits_ArgsType_ctor(ArgsType* streams, BGSTerrainNode* apN
     streams->second = NULL;
     TESWorldSpace* pworldSpace = apNode->pManager->pWorld;
     char name[0x104];
-    BGSTerrainUtils_BuildDiffuseTextureFileName(name, sizeof(name), pworldSpace->GetFileName(), asCellX, asCellY, aiLevel);
+    BGSTerrainUtils_BuildDiffuseTextureFileName(name, sizeof(name), pworldSpace->GetFormEditorID(), asCellX, asCellY, aiLevel);
     BSTextureDB_Request_char(name, &streams->pNode, true, NULL, 3, 0, false, true, false);
-    BGSTerrainUtils_BuildNormalTextureFileName(name, sizeof(name), pworldSpace->GetFileName(), asCellX, asCellY, aiLevel);
+    BGSTerrainUtils_BuildNormalTextureFileName(name, sizeof(name), pworldSpace->GetFormEditorID(), asCellX, asCellY, aiLevel);
     BSTextureDB_Request_char(name, &streams->second, true, NULL, 3, 0, false, false, false);
     return streams;
 }
@@ -699,7 +699,7 @@ struct TESWorldSpace
     virtual void BelongsInGroup() = 0;
     virtual void CreateGroupData() = 0;
     virtual void GetFormEditorIDLength() = 0;
-    virtual void* obtain() = 0;
+    virtual void* GetFormEditorID() = 0;
 };
 
 struct BGSTerrainManager
@@ -797,7 +797,7 @@ int32_t BGSBtrDB::Demand(Context* arResult, BGSTerrainNode* apNode,
 
     BGSTerrainManager* holder = req->pManager;
     TESWorldSpace* target = holder->pWorld;
-    void* resource = target->obtain();
+    void* resource = target->GetFormEditorID();
 
     ParseState state;
     BGSTerrainUtils_BuildMeshFileName(state.buffer, 0x104, resource, a4, asCellY, fl);
@@ -1429,7 +1429,7 @@ public:
     virtual void VirtualFunction05();
     virtual void VirtualFunction06();
     virtual void VirtualFunction07();
-    virtual NiAVObject* VirtualFunction08();   // returns the object as the type water LOD removal takes
+    virtual NiAVObject* IsGeometry();   // returns the object as the type water LOD removal takes
     virtual void VirtualFunction09();
     virtual void VirtualFunction10();
     virtual void VirtualFunction11();
@@ -1557,7 +1557,7 @@ void BGSTerrainChunk::Detach()
     }
     if (spWaterNode && bWaterAttached) {
         for (uint32_t i = 0; i < spWaterNode->childCount; ++i) {
-            NiAVObject* water = spWaterNode->children[i]->VirtualFunction08();
+            NiAVObject* water = spWaterNode->children[i]->IsGeometry();
             BSTSingletonSDMBase_pinstanceS_TESWaterSystem->RemoveLODWater(water, BGSTerrainManager_spWaterNode, spWaterNode);
         }
         bAttached = false;
@@ -1581,7 +1581,7 @@ struct EntryData {
 struct Entry {
     virtual void Method0();
     virtual void Method1();
-    virtual TypeInfo* GetType();
+    virtual TypeInfo* GetRTTI();
     void* field08; void* field10; void* field18; void* field20;
     void* field28; void* field30; void* field38; void* field40;
     void* field48; void* field50; EntryData* data;
@@ -1636,7 +1636,7 @@ void* BGSTerrainChunk::GetTexture(int aTexType)
     Owner* owner = this->owner;
     if (owner) {
         Entry* psp = owner->entry;
-        if (psp && psp->GetType() == &BSLightingShaderProperty_ms_RTTI) {
+        if (psp && psp->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
             if (aTexType == ::BGSTerrainChunk::CHUNK_TEXTURE_DIFFUSE)
                 return psp->data->first;
             return psp->data->second;
@@ -5096,7 +5096,7 @@ extern const char str_4u_s_02f[];
 struct Node
 {
     virtual void Dummy00();
-    virtual void Release();             // slot 1
+    virtual void DeleteThis();             // slot 1
     uint32_t refCount;                      // 0x08
     char pad0c[4];
     char name[0x5c];                    // 0x10
@@ -5142,7 +5142,7 @@ int Logger2::BGSBtrDB_OutputModelInfoFunctor_operator_call(void* unused, Outer**
             NiBinaryStream_PutS(target, text);
     }
     if (AtomicDecrement((long*)&node->refCount) == 0)
-        node->Release();
+        node->DeleteThis();
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSBtrDB_OutputModelInfoFunctor_operator_call
@@ -6130,7 +6130,7 @@ struct Stream {
     virtual void DoStartTaggedPrioritizedRead();
     virtual void DoWaitTags();
     virtual void DoPrefetchAll();
-    virtual bool Matches(BSFixedString* name);
+    virtual bool DoGetName(BSFixedString* name);
 
     uint32_t uiTotalSize;
     uint32_t uiFlags;
@@ -6165,7 +6165,7 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtrDB(void* first, const char* apNameT
         BSFixedString streamName;
         BSFixedString_ctor(&streamName);
         if (apNameText == nullptr || *apNameText == 0) {
-            if (pcurr->Matches(&streamName)) {
+            if (pcurr->DoGetName(&streamName)) {
                 apNameText = BSFixedString_QString(&streamName);
             }
         }

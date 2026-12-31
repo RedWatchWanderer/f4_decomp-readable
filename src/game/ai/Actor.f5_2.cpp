@@ -3155,7 +3155,7 @@ public:
     virtual void SetVampireFeed();
     virtual void InitiateVampireFeedPackage();
     virtual void InitiateCannibalPackage();
-    virtual float Heading();
+    virtual float GetEyeHeading();
     virtual void GetEyeAngles();
     virtual void GetEyeVector();
     virtual void SetRefraction();
@@ -3372,7 +3372,7 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
         float angle = 0.0f;
         if (delta.x != 0.0f || delta.y != 0.0f) {
             float direction = NiPoint3_GetZAngleFromVector(&delta);
-            angle = fabsf(GetAngleDelta_BGSProcedureActivate(this->Heading(), direction));
+            angle = fabsf(GetAngleDelta_BGSProcedureActivate(this->GetEyeHeading(), direction));
         }
         if (angle >= afFOV * 0.5f)
             return ACTOR_LOS_NONE;

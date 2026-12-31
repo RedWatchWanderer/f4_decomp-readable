@@ -707,7 +707,7 @@ public:
     virtual void bhkNPCollisionObjectSlot061();
     virtual void bhkNPCollisionObjectSlot062();
     virtual void bhkNPCollisionObjectSlot063();
-    virtual bhkWorld* GetbhkWorld() const;
+    virtual bhkWorld* GetWorldImpl() const;
 
     CFilter GetCollisionFilterInfo() const;
 };
@@ -1046,7 +1046,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
     float factorToCameraDistSqr = SqrLength3(DirectX::XMVectorSubtract(arActor.data.Location, ToVector(Main_WorldRootCamera()->kWorldTranslate)));
     bool bVisible = (!pFadeNode || pFadeNode->ShouldUpdate(Main_WorldRootCamera(), 0.8f)) && pcon && !pcon->GetFlagBit(18);
 
-    bhkWorld* pWorld = pcon ? pcon->GetbhkWorld() : 0;
+    bhkWorld* pWorld = pcon ? pcon->GetWorldImpl() : 0;
     bool bKeepOnNavmesh = pcon && pcon->GetFlagBit(17);
 
     if (NavMeshMovement_bUseNavMeshForMovement_uValue_str && pcon && pWorld)

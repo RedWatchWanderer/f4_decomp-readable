@@ -503,7 +503,7 @@ public:
     virtual void VirtualSlot48();
     virtual void VirtualSlot49();
     virtual void VirtualSlot50();
-    virtual TESObjectREFR* AsReference();  // slot 51
+    virtual TESObjectREFR* IsReference();  // slot 51
 
     bool IsTemporary() const { return (iFormFlags >> 14) & 1; }
 
@@ -699,7 +699,7 @@ bool BGSSaveLoadGame::ShouldUnloadForm(TESForm* apForm)
 {
     if (apForm->IsTemporary())
         return false;
-    TESObjectREFR* pref = apForm->AsReference();
+    TESObjectREFR* pref = apForm->IsReference();
     if (pref)
     {
         if (pref->IsProjectile() && !pref->IsLoadedFromFile())
@@ -862,7 +862,7 @@ struct TESForm
     virtual void S48();
     virtual void S49();
     virtual void S50();
-    virtual void* GetP();
+    virtual void* IsReference();
     char pad[0x10 - 8];
     uint32_t iFormFlags;
     uint32_t iFormID;
@@ -893,7 +893,7 @@ bool BGSSaveLoadGame::BGSSaveLoadGame_ShouldAddChanges(TESForm* apForm, bool abF
         {
             if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, id))
             {
-                void* pref = apForm->GetP();
+                void* pref = apForm->IsReference();
                 if (!pref)
                     return false;
                 if (!TESObjectREFR_GetRefPersists(pref))
@@ -1335,7 +1335,7 @@ struct TESForm {
     virtual void* IsMagicItem();
     virtual void* IsWater();
     virtual void* unk190();
-    virtual void* unk198();
+    virtual void* IsReference();
 };
 
 struct SubObject {
@@ -1347,7 +1347,7 @@ void* BGSSaveLoadGame_DeleteForm(BGSSaveLoadGame* unused, TESForm* arg)
 {
     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
 
-    SubObject* pref = (SubObject*)arg->unk198();
+    SubObject* pref = (SubObject*)arg->IsReference();
 
     if (pref != 0) {
         if (TESObjectREFR_GetPersistFlagValue(pref) && (TESObjectREFR_GetTemporarilyPersistent(pref) || TESForm_IsCreated(pref)))
@@ -3176,7 +3176,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Unk32();
-    virtual void* GetCombatGroup();
+    virtual void* IsReference();
 };
 
 struct ActorEntry {
@@ -3216,7 +3216,7 @@ void BGSConstructedForms::BGSConstructedForms_ForEach_LoadReconstructedFormFunct
     for (uint32_t i = 0; i < 3; ++i) {
         ActorEntryArray& list = lists[i];
         for (ActorEntry* it = list.begin(), *last = list.end(); it != last; ++it) {
-            if (arFunctor->pCell && it->actor->GetCombatGroup()) {
+            if (arFunctor->pCell && it->actor->IsReference()) {
                 TESObjectCELL_AddReference_TESObjectCELL_Reference(arFunctor->pCell, it->actor, 0);
             }
             BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(pSaveLoadGame, it->actor, arFunctor->rBuffer);
@@ -4199,7 +4199,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Slot50();
-    virtual void* AsReference();
+    virtual void* IsReference();
     char pad08[0x1a - 0x08];
     unsigned char formType;                 // 0x1a
 };
@@ -4226,7 +4226,7 @@ SaveForm::SaveForm(unsigned int aiFormID, const BGSFormChanges& arChanges)
         TESForm* pform = TESForm::GetFormByNumericID(aiFormID);
         if (pform) {
             unsigned int type = pform->formType;
-            uiType = type + (pform->AsReference() ? 0x9f : 0);
+            uiType = type + (pform->IsReference() ? 0x9f : 0);
             return;
         }
     }
@@ -4741,7 +4741,7 @@ struct TESForm
     virtual void d48();
     virtual void d49();
     virtual void d50();
-    virtual void* GetThing();
+    virtual void* IsReference();
 };
 
 struct Arg
@@ -4753,7 +4753,7 @@ int LoadReconstructedFormFunctor_operator_call(Handler* self, Arg* arFormData)
 {
     if (self->a)
     {
-        if (arFormData->obj->GetThing())
+        if (arFormData->obj->IsReference())
             TESObjectCELL_AddReference_TESObjectCELL_Reference(self->a, arFormData->obj, 0);
     }
     BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(pSaveLoadGame, arFormData->obj, self->b);

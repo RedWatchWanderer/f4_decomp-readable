@@ -221,7 +221,7 @@ extern const void* IMovementSetPathFollowing_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
+    virtual void RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Keeps the
@@ -230,8 +230,8 @@ void MovementAgentPathFollowerVirtual_RegisterWithController(MovementAgentPathFo
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x58) = &arRegisterInterface;
-    arRegisterInterface.Find(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
-    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x58))->Find(&IMovementSetPathFollowing_TypeString, bytes + 0x30);
+    arRegisterInterface.RegisterInterface(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
+    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x58))->RegisterInterface(&IMovementSetPathFollowing_TypeString, bytes + 0x30);
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_RegisterWithController
 
@@ -247,7 +247,7 @@ struct IMovementControllerRegisterInterface {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Remove(const void* const* id);
+    virtual void UnregisterInterface(const void* const* id);
 };
 
 // src: RTTI (slot 10 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Withdraws its
@@ -256,8 +256,8 @@ void MovementAgentPathFollowerVirtual_UnregisterWithController(MovementAgentPath
 {
     IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x58);
     if (registry) {
-        registry->Remove(&IMovementQueryPathFollowing_TypeString);
-        registry->Remove(&IMovementSetPathFollowing_TypeString);
+        registry->UnregisterInterface(&IMovementQueryPathFollowing_TypeString);
+        registry->UnregisterInterface(&IMovementSetPathFollowing_TypeString);
         registry = 0;
     }
 }
@@ -313,12 +313,12 @@ unsigned char MovementAgentPathFollowerVirtual_QClassAgentSaveType() { return 14
 struct Virtual2
 {
 	virtual void F0();
-	virtual void F1();
+	virtual void GetAgentType();
 };
 
 void MovementAgentPathFollowerVirtual_GetPlannerAgentType(char* apThis)
 {
-	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
+	reinterpret_cast<Virtual2*>(apThis - 0x18)->GetAgentType();
 }
 
 // @f4 0x142542a60  bspathfinding/MovementAgentPathFollowerVirtual.cpp:178
@@ -796,14 +796,14 @@ struct vc0 {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void s4();
+    virtual void IsPathing();
 };
 
 
 void MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s4();
+    ((vc0*)((__int64)(self)))->IsPathing();
     return;
 }
 
@@ -939,7 +939,7 @@ struct BSPathingStreamWrite {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void WriteUInt32(uint32_t value);
+    virtual void DoWrite(uint32_t value);
     virtual void Unused5();
     virtual void Unused6();
     virtual void Unused7();
@@ -947,8 +947,8 @@ struct BSPathingStreamWrite {
     virtual void Unused9();
     virtual void Unused10();
     virtual void Unused11();
-    virtual void WriteFirst(void* value);
-    virtual void WriteSecond(void* value);
+    virtual void DoWritePathingRequest(void* value);
+    virtual void DoWritePathingSolution(void* value);
 };
 
 // src: RTTI (slot 11 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Writes the 32-bit
@@ -956,9 +956,9 @@ struct BSPathingStreamWrite {
 void MovementAgentPathFollowerVirtual_SaveGame(MovementAgentPathFollowerVirtual* object, BSPathingStreamWrite* arStream)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    arStream->WriteUInt32(*reinterpret_cast<uint32_t*>(bytes + 0x40));
-    arStream->WriteFirst(bytes + 0x48);
-    arStream->WriteSecond(bytes + 0x50);
+    arStream->DoWrite(*reinterpret_cast<uint32_t*>(bytes + 0x40));
+    arStream->DoWritePathingRequest(bytes + 0x48);
+    arStream->DoWritePathingSolution(bytes + 0x50);
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_SaveGame
 
@@ -970,7 +970,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_34 {
 public:
@@ -1013,7 +1013,7 @@ typedef uint64_t (*MemberCallback_5e)(uint64_t);
 uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
-    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value351 = outputValue1;
     *reinterpret_cast<uint32_t*>(self + 0x40) = value351;
     reinterpret_cast<DispatchInterface_34*>(arStream)->DoReadPathingRequest(self + 0x48);
@@ -1041,14 +1041,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerVirtual(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

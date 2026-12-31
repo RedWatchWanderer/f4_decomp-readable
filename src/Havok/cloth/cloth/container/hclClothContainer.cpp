@@ -158,7 +158,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Deallocate(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -193,7 +193,7 @@ void hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor(PointerArray* a
     array->size = 0;
     if (array->capacity >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
     array->capacity = (int32_t)0x80000000;
@@ -219,7 +219,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Deallocate(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -254,7 +254,7 @@ void hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor(PointerArray* 
     array->size = 0;
     if (array->capacity >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
     array->capacity = (int32_t)0x80000000;
@@ -441,7 +441,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void BufFree(void* data, int bytes);   // 0x20
+    virtual void bufFree(void* data, int bytes);   // 0x20
 };
 
 struct Array
@@ -467,7 +467,7 @@ void Array::hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAlloca
     }
     size = 0;
     if (capacityAndFlags >= 0)
-        alloc->BufFree(data, (capacityAndFlags & 0x3fffffff) * 8);
+        alloc->bufFree(data, (capacityAndFlags & 0x3fffffff) * 8);
     data = 0;
     capacityAndFlags = 0x80000000;
 }
@@ -720,7 +720,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Deallocate(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -755,7 +755,7 @@ void hkArray_clearAndDeallocate_hclClothData(PointerArray* array)
     array->size = 0;
     if (array->capacity >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
     array->capacity = (int32_t)0x80000000;
@@ -781,7 +781,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Deallocate(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -816,7 +816,7 @@ void hkArray_clearAndDeallocate_hclCollidable(PointerArray* array)
     array->size = 0;
     if (array->capacity >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
     array->capacity = (int32_t)0x80000000;

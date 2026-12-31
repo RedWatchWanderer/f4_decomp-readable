@@ -165,7 +165,7 @@ struct NiObject
     virtual void DeleteThis() = 0;
     virtual void GetRTTI() = 0;
     virtual void unk18() = 0;
-    virtual NiNode* unk20() = 0;
+    virtual NiNode* IsNode() = 0;
 };
 
 struct ObjectBase
@@ -213,7 +213,7 @@ uint8_t RagDollData_CountRagDollBones(NiNode* apNode)
         NiObject* entry = apNode->m_kChildren_m_pBase[i];
         if (entry != 0)
         {
-            NiNode* pnode = entry->unk20();
+            NiNode* pnode = entry->IsNode();
             if (pnode != 0)
                 iretval += RagDollData_CountRagDollBones(pnode);
         }
@@ -984,7 +984,7 @@ struct ObjectSource {
     virtual void Reserved1();
     virtual void Reserved2();
     virtual void Reserved3();
-    virtual bool TakeObject(RefCountedObject** object);
+    virtual bool GetAnimationGraphManagerImpl(RefCountedObject** object);
 };
 
 void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(RefCountedObject* object, void* context);
@@ -993,7 +993,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(RefCountedO
 void IAnimationGraphManagerHolder_ForEachAnimationGraph_HasRagdollFunctor(ObjectSource* source, void* context)
 {
     RefCountedObject* object = nullptr;
-    if (source->TakeObject(&object)) {
+    if (source->GetAnimationGraphManagerImpl(&object)) {
         BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(object, context);
     }
     if (object != nullptr) {
@@ -1099,7 +1099,7 @@ struct NiAVObject
     virtual void DeleteThis() throw();
     virtual const SceneRTTI* GetRTTI() const;
     virtual const NiNode* AsNodeConst() const;
-    virtual NiNode* AsNode();
+    virtual NiNode* IsNode();
 
     long m_uiRefCount;
     const char* m_kName;
@@ -1165,7 +1165,7 @@ VisitResult BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(NiAVObject* ap
         if (pcolObj && pcolObj->dispatch->GetPhysicsObject(pcolObj))
             bhkNPCollisionObject_ForceNoSync(pcolObj);
 
-        NiNode* node = apAVObject->AsNode();
+        NiNode* node = apAVObject->IsNode();
         if (node)
         {
             const uint32_t icount = node->m_kChildren.firstFreeEntry;

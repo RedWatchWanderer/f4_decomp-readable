@@ -1945,7 +1945,7 @@ struct IVirtualMachine
     virtual void V48();
     virtual void V49();
     virtual void V50();
-    virtual IObjectHandlePolicy* Get198();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 struct Pair
@@ -1982,7 +1982,7 @@ void ObjectBindPolicy::BSScript_ObjectBindPolicy_ClearAllBoundInfo()
     ScopedMemoryContext memoryContext(0x16);
     Get30();
     BSAutoLock guard(&lock);
-    void* result = holder->Get198()->Get30();
+    void* result = holder->GetObjectHandlePolicy()->Get30();
     Pair kclearInfoFunctor;
     kclearInfoFunctor.first = field10;
     kclearInfoFunctor.second = result;
@@ -3062,7 +3062,7 @@ public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
-    virtual bool Forward(BSStorage* source, void** out);   // 0x18
+    virtual bool ReadHandle(BSStorage* source, void** out);   // 0x18
 };
 
 bool BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* akStorage, IHandleReaderWriter* akHandleReaderWriter, uint16_t ausReadHandleVersion, void** arhHandle)
@@ -3081,7 +3081,7 @@ bool BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* akStorage, IHandleRea
     }
     else
     {
-        result = akHandleReaderWriter->Forward(akStorage, arhHandle);
+        result = akHandleReaderWriter->ReadHandle(akStorage, arhHandle);
     }
     return result;
 }

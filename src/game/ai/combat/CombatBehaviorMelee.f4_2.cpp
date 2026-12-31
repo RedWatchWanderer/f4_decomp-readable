@@ -155,7 +155,7 @@ namespace ns_BSTArray_Add_CombatAttackData_BGSAttackData {
 struct BGSAttackData
 {
     virtual void Unk00();
-    virtual void Release();         // slot 1
+    virtual void DeleteThis();         // slot 1
     volatile long refCount;         // 0x08
 };
 
@@ -173,7 +173,7 @@ struct SmartPointer_141169130
         BGSAttackData* p = pointer;
         if (p) {
             if (_InterlockedDecrement(&p->refCount) == 0)
-                p->Release();
+                p->DeleteThis();
         }
     }
 

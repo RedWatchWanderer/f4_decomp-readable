@@ -595,7 +595,7 @@ public:
     virtual void ReleaseRefs();
     virtual void* GetSourceBehaviorGraph() const;
     virtual TESActionData* Clone() const;
-    virtual bool Process();
+    virtual bool DoIt();
 };
 
 class RefrInteraction : public SyncQueueObj {
@@ -641,7 +641,7 @@ bool PassengerInteraction::EndInteractionImpl(TESActionData& arActionData, bool 
         if (GetTargetAsActor(spmount)) {
             if (spactor == TESObjectREFR_pPlayerRefr)
                 VertibirdMenu::OnEndFastTravel();
-            bResult = arActionData.Process();
+            bResult = arActionData.DoIt();
             if (spmount->QMovementControllerNPC().pObject)
                 spmount->QMovementControllerNPC().pObject->SetAIDriven();
             if (abInstant || !bResult) {

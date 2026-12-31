@@ -491,7 +491,7 @@ uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChi
 class Counted {
 public:
     virtual void Slot00();
-    virtual void Release();
+    virtual void DeleteThis();
     volatile long refCount;  // 08
 };
 
@@ -502,7 +502,7 @@ void BSParticleSystemManager_SetAt_NiPointer(void* unused0, void* unused1, void*
     if (object) {
         *aspAVObject = 0;
         if (_InterlockedDecrement(&object->refCount) == 0) {
-            object->Release();
+            object->DeleteThis();
         }
     }
 }
@@ -2113,7 +2113,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetMarkerState(bool state);  // slot 45
+    virtual void SetAppCulled(bool state);  // slot 45
 
     void* unk08;
     BSFixedString m_kName;  // 0x10
@@ -2135,7 +2135,7 @@ uint32_t MarkerVisitor::CullChildMarkersFunctor_operator_call_BSParticleSystemMa
         if (name && *name &&
             (BSstristr_BGSModelMaterialSwap(name, "EditorMarker") || BSstristr_BGSModelMaterialSwap(name, "LRTMarker") ||
              BSstristr_BGSModelMaterialSwap(name, "AnimInteractionMarker") || BSstristr_BGSModelMaterialSwap(name, "FurnitureMarker")))
-            apObject->SetMarkerState(state);
+            apObject->SetAppCulled(state);
     }
     return BSVisit::Continue;
 }

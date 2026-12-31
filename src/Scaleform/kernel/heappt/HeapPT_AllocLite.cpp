@@ -2137,7 +2137,7 @@ public:
     };
 
     virtual void unused();
-    virtual void visit(HeapSegment* pSegment, DualTNode const* pNode, unsigned long long size, Category cat);
+    virtual void Visit(HeapSegment* pSegment, DualTNode const* pNode, unsigned long long size, Category cat);
 };
 
 class HeapSegment {
@@ -2171,7 +2171,7 @@ void AllocLite::visitTree(DualTNode const* root, HeapSegment* seg, MemVisitor* v
         do {
             seg->DataSize = pNode->ParentSeg->m_used;
             seg->pData = (unsigned char*)pNode->ParentSeg->m_data;
-            visitor->visit(seg, pNode, pNode->Size << MinShift, cat);
+            visitor->Visit(seg, pNode, pNode->Size << MinShift, cat);
             pNode = (DualTNode const*)pNode->m_pNext;
         } while (pNode != root);
 

@@ -4304,7 +4304,7 @@ public:
     virtual void VirtualSlot159();
     virtual void VirtualSlot160();
     virtual void VirtualSlot161();
-    virtual const BSTSmartPointer<BipedAnim>& Actor_GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
     virtual void VirtualSlot163();
     virtual void VirtualSlot164();
     virtual void VirtualSlot165();
@@ -4398,7 +4398,7 @@ bool ArrowAttachHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 {
     BGSEquipIndex equipIndex = arPayload.QLength() == 0 ? arActor.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(0, 0))
                                                         : BGSEquipIndex(atoi(arPayload.QString()));
-    arActor.AttachArrow(arActor.Actor_GetBiped(), equipIndex);
+    arActor.AttachArrow(arActor.GetBiped(), equipIndex);
     arActor.SetAttackState(equipIndex, ATTACK_STATE_BOW_ATTACHED);
     return true;
 }
@@ -4661,7 +4661,7 @@ public:
     virtual void VirtualSlot159();
     virtual void VirtualSlot160();
     virtual void VirtualSlot161();
-    virtual const BSTSmartPointer<BipedAnim>& Actor_GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
     virtual void VirtualSlot163();
     virtual void VirtualSlot164();
     virtual void VirtualSlot165();
@@ -4759,7 +4759,7 @@ bool ArrowDetachHandler::executeHandler(Actor& arActor, const BSFixedString& arP
                                                         : BGSEquipIndex(atoi(arPayload.QString()));
     if (arActor.GetAttackState(equipIndex) >= ATTACK_STATE_BOW_ATTACHED)
     {
-        arActor.DetachArrow(arActor.Actor_GetBiped(), equipIndex);
+        arActor.DetachArrow(arActor.GetBiped(), equipIndex);
         arActor.SetAttackState(equipIndex, ATTACK_STATE_NONE);
     }
     return true;
@@ -9004,7 +9004,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual NiAVObject* v140();
+    virtual NiAVObject* Get3D();
 
     uint8_t unk008[0xc8];
     uint8_t unk0D0[8];   // D0
@@ -9025,7 +9025,7 @@ bool ExecuteHandler(PlayerFastEquipSoundHandler* handler, Actor& arActor, const 
         void* sound = weapon.owner ? weapon.owner->sound : weapon.item->sound;
         if (sound) {
             TESObjectREFR* view = reinterpret_cast<TESObjectREFR*>(&arActor);
-            BGSAudio_PlayOneShot_BGSSoundDescriptorForm(sound, 0, view->unk0D0, view->v140());
+            BGSAudio_PlayOneShot_BGSSoundDescriptorForm(sound, 0, view->unk0D0, view->Get3D());
         }
     }
     FastEquipRefCounted* owner = weapon.owner;
@@ -9090,7 +9090,7 @@ public:
     virtual void Slot18();
     virtual void Slot19();
     virtual void Slot20();
-    virtual bool GetGraphVariableImplBool(const BSFixedString& name, bool& value);  // slot 21
+    virtual bool GetGraphVariableImpl(const BSFixedString& name, bool& value);  // slot 21
 };
 
 // src: modding community (Actor: its IAnimationGraphManagerHolder base at +0x48); the 4-bit state at bits 14-17 of
@@ -9119,7 +9119,7 @@ bool ExecuteHandler(UpdateSightedHandler* handler, Actor& actor, const BSFixedSt
 {
     ActorSightedView* view = reinterpret_cast<ActorSightedView*>(&actor);
     bool isSighted;
-    if (view->graphHolder.GetGraphVariableImplBool(FixedStrings_strSyncSightedState, isSighted)) {
+    if (view->graphHolder.GetGraphVariableImpl(FixedStrings_strSyncSightedState, isSighted)) {
         if (IsSighted(view) != isSighted) {
             if (isSighted) {
                 Actor_PerformAction_uint(&actor, 0x6E, 0);
@@ -9740,7 +9740,7 @@ struct TESObjectREFR {
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Slot8B();
-    virtual void* GetContext();
+    virtual void* Get3D();
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
@@ -9866,7 +9866,7 @@ int32_t AnimationEventHandlers_lambda_88f31714_operator_call(Holder* self, Pair*
         if (GetHandle(arEquippedWeapon)) {
             TESObjectREFR* owner = self->owner;
             NiPoint3A* sub = &owner->data_Location;
-            BGSAudio_PlayOneShot_BGSSoundDescriptorForm(GetHandle(arEquippedWeapon), 0, sub, owner->GetContext());
+            BGSAudio_PlayOneShot_BGSSoundDescriptorForm(GetHandle(arEquippedWeapon), 0, sub, owner->Get3D());
         }
     }
     return BSContainer::Continue;

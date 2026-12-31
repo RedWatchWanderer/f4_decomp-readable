@@ -3288,7 +3288,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(Object6*);
+    virtual void Free(Object6*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3330,7 +3330,7 @@ void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* pentry,
         {
             goto L_a8;
         }
-        Scaleform_Memory_pGlobalHeap->vf12(sub2);
+        Scaleform_Memory_pGlobalHeap->Free(sub2);
         L_a8: ;
     }
     else

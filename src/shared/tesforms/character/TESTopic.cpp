@@ -367,7 +367,7 @@ struct TESForm {
     virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
     virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
     virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void v40(); virtual void SetDelete(bool);
+    virtual void v40(); virtual void SetAltered(bool);
 };
 struct TESTopic {
     void* vt; char pad[8]; unsigned int flags; char pad2[0x2c]; TESForm* owner;
@@ -377,7 +377,7 @@ struct TESTopic {
 void TESTopic::SetAltered(bool abVal) {
     unsigned int f = flags;
     if (!(static_cast<unsigned char>(f >> 14) & 1) && abVal && (static_cast<unsigned char>(f >> 3) & 1) && owner)
-        owner->SetDelete(true);
+        owner->SetAltered(true);
     TESForm_SetAltered(abVal);
 }
 }   // namespace ns_TESTopic_SetAltered
@@ -1308,7 +1308,7 @@ struct TESTopic_ResetTopics_Sub {
     virtual void TESTopic_ResetTopics_vf38();
     virtual void TESTopic_ResetTopics_vf39();
     virtual void TESTopic_ResetTopics_vf40();
-    virtual void TESTopic_ResetTopics_vf41(uint32_t arg);
+    virtual void SetAltered(uint32_t arg);
 };
 
 struct TESTopic_ResetTopics_Obj {
@@ -1325,7 +1325,7 @@ extern "C" void TESTopic_ResetTopics(TESTopic_ResetTopics_Obj* self)
     self->flags &= 0xFF000000U;
     for (uint32_t i = 0; i < self->count; ++i) {
         TESTopic_ResetTopics_Sub* item = self->items[i];
-        item->TESTopic_ResetTopics_vf41(0);
+        item->SetAltered(0);
     }
 }
 
@@ -1583,14 +1583,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int TESTopic_lambda_8de6e4b6_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1605,14 +1605,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int TESTopic_lambda_8de6e4b6_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -1707,7 +1707,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetSortName() const;   // slot 58
+    virtual const char* GetFormEditorID() const;   // slot 58
 
     uint32_t GetKind() const { return kind; }
 
@@ -1720,7 +1720,7 @@ int CompareForms(const TESTopic* apForm1, const TESTopic* apForm2)
     uint32_t uipri1 = apForm1->GetKind();
     uint32_t uipri2 = apForm2->GetKind();
     if (uipri1 == uipri2)
-        return _stricmp(apForm1->GetSortName(), apForm2->GetSortName());
+        return _stricmp(apForm1->GetFormEditorID(), apForm2->GetFormEditorID());
     return uipri2 > uipri1 ? 1 : -1;
 }
 }   // namespace ns_QuickSortTopicCompareByPriority
@@ -4366,7 +4366,7 @@ namespace ns_init_sDefaultPlayerAddressDisplayMiss {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4381,7 +4381,7 @@ int RegisterSDefaultPlayerAddressDisplayMiss() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sDefaultPlayerAddressDisplayMiss);
+    SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressDisplayMiss);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMiss);
 }
@@ -4392,7 +4392,7 @@ namespace ns_init_sDefaultPlayerAddressDisplayMr {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4407,7 +4407,7 @@ int RegisterSDefaultPlayerAddressDisplayMr() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sDefaultPlayerAddressDisplayMr);
+    SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressDisplayMr);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMr);
 }
@@ -4424,7 +4424,7 @@ class Registry
 {
 public:
     virtual void Unk_00();
-    virtual void Register(void* a_entry);
+    virtual void Add(void* a_entry);
 };
 
 extern Registry* SettingT_GameSettingCollection_pCollection;
@@ -4439,7 +4439,7 @@ int init_sDefaultPlayerAddressFileMiss()
     unsigned int saved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sDefaultPlayerAddressFileMiss);
+    SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressFileMiss);
     etMemContextS = saved;
     return atexit_atonexit(atexit_sDefaultPlayerAddressFileMiss);
 }
@@ -4450,7 +4450,7 @@ namespace ns_init_sDefaultPlayerAddressFileMr {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4465,7 +4465,7 @@ int RegisterSDefaultPlayerAddressFileMr() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sDefaultPlayerAddressFileMr);
+    SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressFileMr);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sDefaultPlayerAddressFileMr);
 }

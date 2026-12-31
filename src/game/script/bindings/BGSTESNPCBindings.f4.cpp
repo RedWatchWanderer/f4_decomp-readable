@@ -294,7 +294,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -369,11 +369,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x5e, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x5e, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_BGSListForm(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_BGSListForm(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {

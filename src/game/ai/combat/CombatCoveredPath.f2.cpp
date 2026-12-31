@@ -225,7 +225,7 @@ struct vc0 {
     virtual void s14();
     virtual void s15();
     virtual void s16();
-    virtual __int64 s17();
+    virtual __int64 GetRequest();
 };
 
 extern unsigned char fCombatCoveredPathAimDistance_uValue_str[];
@@ -320,7 +320,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; __int64 CombatCoveredPath_Calcu
     v1008 = (__int64)((__int64)(a2));
     v1009 = (__int64)((__int64)(a1));
     v1010 = (__int64)(*(__int64*)((char*)(v1007)));
-    v1015 = (__int64)((vc0*)(v1007))->s17();
+    v1015 = (__int64)((vc0*)(v1007))->GetRequest();
     v1024 = (__int64)(v1015);
     v1025 = (__int64)(*(__int64*)((char*)(v1015) + 360));
     v1026 = (unsigned int)(*(int*)((char*)(v1025) + 76));
@@ -1414,7 +1414,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshEdgeHandle {
@@ -1521,7 +1521,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyTu
         fCost = 0.0f;
     }
     float fParentCost = apParentNode->fCost;
-    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
@@ -1565,7 +1565,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshEdgeHandle {
@@ -1660,7 +1660,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyCo
         fCost = 0.0f;
     }
     float fParentCost = apParentNode->fCost;
-    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
@@ -1704,7 +1704,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshEdgeHandle {
@@ -1799,7 +1799,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicySt
         fCost = 0.0f;
     }
     float fParentCost = apParentNode->fCost;
-    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
@@ -1823,7 +1823,7 @@ extern float fCombatPathingAddNodeMaxCost_uValue_str;
 struct BSNavmesh
 {
     virtual void Unk00();
-    virtual int GetID();
+    virtual int QNavmeshID();
 };
 
 struct CombatNavmeshSearchNode
@@ -1896,7 +1896,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyStandard_CombatPathingS
     else if (!(cost >= 0.0f))
         cost = 0.0f;
     float base = apParentNode->cost;
-    unsigned int id = arNode->pNavMesh->GetID();
+    unsigned int id = arNode->pNavMesh->QNavmeshID();
     unsigned int uikey = arNode->usTriangle | (id << 16);
     float gx = arNode->x - self->goalX;
     float gy = arNode->y - self->goalY;
@@ -1922,7 +1922,7 @@ extern float fCombatPathingAddNodeMaxCost_uValue_str;
 struct BSNavmesh
 {
     virtual void Unk00();
-    virtual int GetID();
+    virtual int QNavmeshID();
 };
 
 struct CombatNavmeshSearchNode
@@ -1991,7 +1991,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyStandard_CombatPathingS
     else if (!(cost >= 0.0f))
         cost = 0.0f;
     float base = apParentNode->cost;
-    unsigned int id = arNode->pNavMesh->GetID();
+    unsigned int id = arNode->pNavMesh->QNavmeshID();
     unsigned int uikey = arNode->usTriangle | (id << 16);
     float gx = arNode->x - self->goalX;
     float gy = arNode->y - self->goalY;

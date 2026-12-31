@@ -277,7 +277,7 @@ public:
     virtual void Unk2F();
     virtual void Unk30();
     virtual void Unk31();
-    virtual void Unk32();  // 190
+    virtual void IsColorAValueSupported();  // 190
 };
 
 struct Object_141c31e60 {
@@ -288,7 +288,7 @@ struct Object_141c31e60 {
 
 void Object_141c31e60::NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_141c31e60* a_object)
 {
-    a_object->Unk32();
+    a_object->IsColorAValueSupported();
 }
 
 // @f4 0x141c32190  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:156

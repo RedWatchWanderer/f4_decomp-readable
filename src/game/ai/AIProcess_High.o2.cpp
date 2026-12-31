@@ -1907,7 +1907,7 @@ struct TESObjectREFR {
     virtual void s137();
     virtual void s138();
     virtual void s139();
-    virtual __int64 s140();
+    virtual __int64 Get3D();
 };
 struct NiObject {
     virtual void s0();
@@ -1922,7 +1922,7 @@ struct NiObject {
 };
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc4 {
     virtual void s0();
@@ -1971,7 +1971,7 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
             } else {
                 (*(__int64*)((char*)(v1007)));
                 v1053 = (__int64)(v1007);
-                v1043 = (__int64)((TESObjectREFR*)(v1053))->s140();
+                v1043 = (__int64)((TESObjectREFR*)(v1053))->Get3D();
             }
             objectByName = (__int64)BSUtilities_GetObjectByName((__int64)(v1043), (__int64)(v1036 + (__int64)368), true, true);
             if (objectByName != (__int64)0) {
@@ -1999,7 +1999,7 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
             t25 = (int)_InterlockedDecrement((long*)(t23));
             if (t25 == (int)0) {
                 (*(__int64*)((char*)(v1097)));
-                ((NiRefObject*)(v1097))->s1();
+                ((NiRefObject*)(v1097))->DeleteThis();
             }
         }
     }
@@ -3987,7 +3987,7 @@ public:
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool IsCommandedActor(bool abFlag) const;
+    virtual bool IsDead(bool abFlag) const;
 
     bool IsProcessingTresPassAlarm();
 
@@ -4006,7 +4006,7 @@ namespace {
 bool CheckShouldCallTrespassAlarm(Actor* apOwner, Actor* apTarget)
 {
     return !(apTarget == pPlayer_2 && apOwner->IsBit26()) && apTarget->IsBit12()
-        && !apTarget->IsCommandedActor(false) && !apOwner->IsProcessingTresPassAlarm();
+        && !apTarget->IsDead(false) && !apOwner->IsProcessingTresPassAlarm();
 }
 }
 
@@ -6971,7 +6971,7 @@ struct IAnimationGraphManagerHolder {
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool Resolve(BSAnimationGraphManager** result);
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** result);
 };
 
 struct TESObjectREFR {
@@ -7004,7 +7004,7 @@ void BoundAnimationData_ForEachEvent_lambda_2b9d4475(NameList* list, TESObjectRE
         if (_strnicmp(name, prefix, BSFixedString_QLength(&FixedStrings_strAnimObjLoad)) != 0)
             continue;
         BSAnimationGraphManager* object = 0;
-        if ((*arfunctor)->resolver.Resolve(&object)) {
+        if ((*arfunctor)->resolver.GetAnimationGraphManagerImpl(&object)) {
             BGSAnimationSystemUtils_NotifySinksAnimEvent(&object, BSFixedString_QString(&FixedStrings_strAnimObjLoad), dot + 1, *arfunctor);
             BGSAnimationSystemUtils_NotifySinksAnimEvent(&object, BSFixedString_QString(&FixedStrings_strAnimObjDraw), dot + 1, *arfunctor);
         }
@@ -12791,7 +12791,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -12803,7 +12803,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -12839,7 +12839,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -12851,7 +12851,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

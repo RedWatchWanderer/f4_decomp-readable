@@ -21,7 +21,7 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Register(uint32_t formType, const char* name);    // 0x38
+    virtual void RegisterObjectType(uint32_t formType, const char* name);    // 0x38
 };
 
 struct RegistrarContext
@@ -34,7 +34,7 @@ struct RegistrarContext
 // Registers form type 0x32 as "Holotape".
 void RegistrarContext::GameScript_BindBGSNoteTypeToScript()
 {
-    registry->Register(0x32, "Holotape");
+    registry->RegisterObjectType(0x32, "Holotape");
 }
 
 // @f4 0x1413b1770  bsmain/BSQueuedResourceCollection.h:216

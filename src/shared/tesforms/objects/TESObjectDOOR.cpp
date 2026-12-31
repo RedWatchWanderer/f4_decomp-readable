@@ -1364,7 +1364,7 @@ public:
 	virtual void ShouldBackgroundClone();
 	virtual void IsReadyForAttach();
 	virtual void V139();
-	virtual unsigned __int64 V140();
+	virtual unsigned __int64 Get3D();
 	char pad08[0xc];
 	unsigned int iFormID;
 	char pad18[0xc8];
@@ -1409,7 +1409,7 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, TESObjectREFR* apItemActivate
 	}
 	}
 	}
-	unsigned __int64 r3 = apItemActivated->V140();
+	unsigned __int64 r3 = apItemActivated->Get3D();
 	unsigned __int64 v1;
 	v1 = r3;
 	if (r3)
@@ -7260,7 +7260,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -7272,7 +7272,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

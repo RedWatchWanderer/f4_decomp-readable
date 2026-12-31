@@ -5,7 +5,7 @@
 // @f4 0x1429b2910  shared/misc/LipSynchAnim.cpp:221
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -23,7 +23,7 @@ int init_fDialogueHeadRollExaggeration() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&fDialogueHeadRollExaggeration);
+    SettingT_INISettingCollection_pCollection->Add(&fDialogueHeadRollExaggeration);
     etMemContextS = prev;
     return atexit_atonexit(atexit_fDialogueHeadRollExaggeration);
 }

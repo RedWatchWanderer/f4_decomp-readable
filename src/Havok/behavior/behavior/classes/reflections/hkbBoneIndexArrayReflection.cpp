@@ -82,7 +82,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern LocalObject hkContainerHeapAllocator_s_alloc;
@@ -104,7 +104,7 @@ void hkbBoneIndexArray_dtor(Object2* object)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
         LocalObject* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(object->data, bytes);
+        allocator->bufFree(object->data, bytes);
     }
     object->data = 0;
     object->count = static_cast<int32_t>(0x80000000u);

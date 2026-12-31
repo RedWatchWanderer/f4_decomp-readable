@@ -221,7 +221,7 @@ public:
     virtual void InitDefaultWornImpl();
     virtual void HasKeywordHelper();
     virtual void IsMissileProjectile();
-    virtual bool IsProjectile() const;
+    virtual bool IsGrenadeProjectile() const;
     virtual void IsFlameProjectile();
     virtual void IsBeamProjectile();
     virtual void IsFogProjectile();
@@ -232,7 +232,7 @@ public:
     virtual void UpdateImpl();
     virtual void ProcessImpacts();
     virtual void Update3D();
-    virtual bool IsLiveGrenade() const;
+    virtual bool IsMine() const;
 };
 
 // src: PC_PDB_2019 (Projectile)
@@ -290,7 +290,7 @@ struct ExplosiveIndicatorCollector
 
 ForEachResult ExplosiveIndicatorCollector::operator()(TESObjectREFR* const& apRef) const
 {
-    if (!apRef || !apRef->IsProjectile())
+    if (!apRef || !apRef->IsGrenadeProjectile())
         return kContinue;
     const Projectile* pProjectile = static_cast<const Projectile*>(apRef);
     if (pProjectile->IsDestroyed() || pProjectile->IsDisarmed())
@@ -312,7 +312,7 @@ ForEachResult ExplosiveIndicatorCollector::operator()(TESObjectREFR* const& apRe
     float theta = 0.0f;
     if (distSquared != 0.0f)
         theta = -atan2f(fY, fX) - fPlayerHeading;
-    BSTArray_Add_HUDExplosiveIndicatorData(kIndicators, pProjectile->IsLiveGrenade() ? EIT_Grenade : EIT_Explosive, distSquared, theta);
+    BSTArray_Add_HUDExplosiveIndicatorData(kIndicators, pProjectile->IsMine() ? EIT_Grenade : EIT_Explosive, distSquared, theta);
     return kContinue;
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_e0dea8c4_operator_call

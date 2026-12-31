@@ -261,7 +261,7 @@ class UIMessage
 public:
     virtual void v0();
     virtual void v1();
-    virtual nsWS_Caravan::MessageData* GetData();
+    virtual nsWS_Caravan::MessageData* QData();
     uint64_t Menu;
     uint32_t eType;
 };
@@ -406,7 +406,7 @@ UI_MESSAGE_RESULTS Workshop_CaravanMenu::ProcessMessage(UIMessage& arMessage)
     {
     case UIMT_SHOW:
     {
-        CurrData.CopyData(arMessage.GetData());
+        CurrData.CopyData(arMessage.QData());
         menuObj.Invoke("onShowMenu");
 
         if (strlen(confirmStr.c_str()) == 0)

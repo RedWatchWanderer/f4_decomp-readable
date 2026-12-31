@@ -485,7 +485,7 @@ struct Visitor
 {
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Visit(void* object);
+    virtual void OnDetach(void* object);
 };
 
 struct ObjectHolder
@@ -496,7 +496,7 @@ struct ObjectHolder
 // Hands the held object to the visitor; always reports success.
 bool BGSConveyorBelt_lambda_583494ea_operator_call(ObjectHolder* holder, Visitor* arAction)
 {
-    arAction->Visit(holder->object);
+    arAction->OnDetach(holder->object);
     return true;
 }
 
@@ -841,7 +841,7 @@ struct NiAVObject
     virtual void DeleteThis() = 0;
     virtual void GetRTTI() = 0;
     virtual void Unknown03() = 0;
-    virtual NiNode* IsNode_2() = 0;
+    virtual NiNode* IsNode() = 0;
 
     char pad08[0xF8];
     NiCollisionObject* m_spCollisionObject; // 0x100
@@ -898,7 +898,7 @@ BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(NiAVObject*
                 visitor(*world, *npObject, nullptr);
         }
 
-        NiNode* node = apAVObject->IsNode_2();
+        NiNode* node = apAVObject->IsNode();
         if (node != nullptr)
         {
             unsigned int icount = node->m_usSize;
@@ -2116,7 +2116,7 @@ struct TESObjectREFR {
 class ConveyorBelt {
 public:
     virtual void VFunc0();
-    virtual void Process(TESObjectREFR* target);
+    virtual void OnInit(TESObjectREFR* target);
 };
 
 static inline bool HasFlag(TESObjectREFR* target)
@@ -2131,7 +2131,7 @@ static inline bool HasFlag(TESObjectREFR* target)
 void BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame(ConveyorBelt* handler, TESObjectREFR& arReference)
 {
     if (HasFlag(&arReference)) {
-        handler->Process(&arReference);
+        handler->OnInit(&arReference);
     }
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame
@@ -2566,7 +2566,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void unk458();
-    virtual void* unk460();
+    virtual void* Get3D();
 };
 
 struct ConveyorBelt
@@ -2594,7 +2594,7 @@ void ConveyorBelt::SetOn(TESObjectREFR* arReference, bool aOn)
     if (spSurfVel == 0)
         return;
 
-    void* p3d = arReference->unk460();
+    void* p3d = arReference->Get3D();
     if (p3d == 0)
         return;
 

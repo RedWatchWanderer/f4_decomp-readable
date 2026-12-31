@@ -61,7 +61,7 @@ class BSNavmesh
 {
 public:
     virtual ~BSNavmesh();
-    virtual unsigned int GetNavmeshID() const;
+    virtual unsigned int QNavmeshID() const;
 
     // Q14: the centre of a triangle, the mean of its three vertices
     void GetTriangleCenter(unsigned short ausTriangle, NiPoint3& arCenter) const
@@ -117,7 +117,7 @@ struct BSFastNavmeshTriHandle
     unsigned short usTriangle;
 
     // Q14: the search-node key of a triangle: the navmesh id above the triangle index
-    unsigned __int64 GetKey() const { return (pNavMesh->GetNavmeshID() << 16) | static_cast<unsigned __int64>(usTriangle); }
+    unsigned __int64 GetKey() const { return (pNavMesh->QNavmeshID() << 16) | static_cast<unsigned __int64>(usTriangle); }
 };
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle

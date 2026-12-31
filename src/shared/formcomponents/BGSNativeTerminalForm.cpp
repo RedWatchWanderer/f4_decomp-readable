@@ -31,14 +31,14 @@ struct vc0 {
     virtual void s0();
     virtual void s1();
     virtual void s2();
-    virtual void s3();
+    virtual void ClearDataComponent();
 };
 
 
 void BGSNativeTerminalForm_InitializeDataComponent(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s3();
+    ((vc0*)((__int64)(self)))->ClearDataComponent();
     return;
 }
 

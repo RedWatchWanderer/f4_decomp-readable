@@ -630,7 +630,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -642,7 +642,7 @@ struct Array {
 void Array::hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -676,7 +676,7 @@ struct hkMemoryAllocator
     virtual void* AllocateBuffer(int32_t& bytes);
     virtual void Free(void* address, int32_t bytes);
     virtual void Reserve(int32_t bytes);
-    virtual void FreeBuffer(void* address, int32_t bytes);
+    virtual void bufFree(void* address, int32_t bytes);
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
@@ -696,7 +696,7 @@ void HandleArray::hkArray_clearAndDeallocate_hkTrackerTypeTreeNode()
     if (capacity >= 0)
     {
         hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->FreeBuffer(entries, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(*entries)));
+        allocator->bufFree(entries, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(*entries)));
     }
     entries = 0;
     capacityAndFlags = INT_MIN;

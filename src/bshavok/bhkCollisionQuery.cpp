@@ -104,7 +104,7 @@ extern void* pBusyWaitSema;  // the current instance
 struct hkMemoryAllocator {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void BlockFree(void* block, int size);
+    virtual void blockFree(void* block, int size);
 };
 
 void hkSemaphore_dtor(void* object);
@@ -117,7 +117,7 @@ void bhkCollisionQuery_KillSDM()
     if (instance) {
         hkSemaphore_dtor(instance);
         char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->BlockFree(instance, 8);
+        (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockFree(instance, 8);
     }
     pBusyWaitSema = 0;
 }
@@ -2418,7 +2418,7 @@ struct hkMemoryAllocator
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
-    virtual void BufferFree(void* memory, int32_t bytes);
+    virtual void bufFree(void* memory, int32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2439,7 +2439,7 @@ void SolverArray::hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor()
     if (capacity >= 0)
     {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->BufferFree(entries, (capacity & 0x3fffffff) * sizeof(hknpRayCastQuery));
+        heap->bufFree(entries, (capacity & 0x3fffffff) * sizeof(hknpRayCastQuery));
     }
     entries = 0;
     capacityAndFlags = INT32_MIN;
@@ -2560,7 +2560,7 @@ struct hkMemoryAllocator
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
-    virtual void BufferFree(void* memory, int32_t bytes);
+    virtual void bufFree(void* memory, int32_t bytes);
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2599,7 +2599,7 @@ void ScratchArray::hkLocalArray_hknpShape_dtor()
     if (capacity >= 0)
     {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->BufferFree(blocks, (capacity & 0x3fffffff) * sizeof(uint64_t));
+        heap->bufFree(blocks, (capacity & 0x3fffffff) * sizeof(uint64_t));
     }
     blocks = 0;
     capacityAndFlags = INT32_MIN;
@@ -2891,7 +2891,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -2901,7 +2901,7 @@ void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloc
     if (count >= 0)
     {
         uint32_t numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, numBytes);
+        alloc->bufFree(buffer->data, numBytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2954,7 +2954,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 struct Elem
@@ -2978,7 +2978,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
 	m_size = 0;
 	if (m_capacityAndFlags >= 0)
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
 }
@@ -4399,7 +4399,7 @@ extern __declspec(thread) int32_t etMemContextS;
 struct SettingCollectionBase
 {
 	virtual void Unk00();
-	virtual void AddSetting(void* a_setting);
+	virtual void Add(void* a_setting);
 };
 
 extern SettingCollectionBase* SettingT_INISettingCollection_pCollection;
@@ -4420,7 +4420,7 @@ void init_bDrawVDBClosestResults()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->AddSetting(&bDrawVDBClosestResults);
+	SettingT_INISettingCollection_pCollection->Add(&bDrawVDBClosestResults);
 	etMemContextS = saved;
 	atexit_atonexit(atexit_bDrawVDBClosestResults);
 }

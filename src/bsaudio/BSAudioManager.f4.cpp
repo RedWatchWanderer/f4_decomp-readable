@@ -3325,7 +3325,7 @@ public:
 
     virtual ~BSISoundDescriptor();
     virtual void VirtualFunction01();
-    virtual bool Resolve(BSScrapArray<Resolution>& arResolutions, ExtraResolutionData* apExtra) const;
+    virtual bool DoMultiResolve(BSScrapArray<Resolution>& arResolutions, ExtraResolutionData* apExtra) const;
 };
 
 // src: PC_PDB_2019 (class and member names; reasoned size)
@@ -3416,7 +3416,7 @@ bool BSAudioManager::GetMultisoundHandle(BSSoundHandle& arHandle, const BSISound
 {
     bool bResult = false;
     BSScrapArray<BSISoundDescriptor::Resolution> resolutionA;
-    if (arDesc.Resolve(resolutionA, apData)) {
+    if (arDesc.DoMultiResolve(resolutionA, apData)) {
         BSMultisound* pnewSound = new BSMultisound(resolutionA, afDistance, auiUsageFlags);
         unsigned int uiMasterID = pnewSound->QMasterID();
         bResult = true;
@@ -3664,7 +3664,7 @@ class BSAudioDataSrcBase
 {
 public:
     virtual ~BSAudioDataSrcBase();
-    virtual void Open() throw();
+    virtual void GetStorageSize() throw();
 
     uint32_t uiRefCount;                    // 08
     uint32_t uiFlags;                       // 0C
@@ -3679,7 +3679,7 @@ public:
     virtual void IsSeeking();
     virtual void GetCurrentPlaybackPosition();
     virtual void PriorityTest();
-    virtual bool CanCache() throw();
+    virtual bool SyncOpen() throw();
 
     uint8_t aBaseData[0x48 - 8];
     uint32_t uiFileID;                      // 48
@@ -3751,11 +3751,11 @@ void AudioLoadToCacheTask::Run()
     MemoryContextScope kScope(0x2f);
     if (tManagerInstanceS->ucFlags & 1)
     {
-        if (!tManagerInstanceS->IsInCache(((unsigned __int64)pSound->uiDirID << 32) | pSound->uiFileID) && pSound->CanCache())
+        if (!tManagerInstanceS->IsInCache(((unsigned __int64)pSound->uiDirID << 32) | pSound->uiFileID) && pSound->SyncOpen())
         {
             BSAudioDataSrcBase* pStream = pSound->pStream;
             if (pStream && (pStream->uiFlags & 0x3000000))
-                pStream->Open();
+                pStream->GetStorageSize();
             tManagerInstanceS->AddToCache(pSound);
         }
     }

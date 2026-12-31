@@ -511,7 +511,7 @@ class UIMessage
 public:
     virtual ~UIMessage();
     virtual IUIMessageData* GetEventData() const;
-    virtual IUIMessageData* GetData() const;
+    virtual IUIMessageData* QData() const;
 
     BSFixedString menuName;
     UI_MESSAGE_TYPE type;
@@ -793,8 +793,8 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
         }
         break;
     case kShow:
-        if (message.GetData()) {
-            const BSUIMessageData* data = static_cast<const BSUIMessageData*>(message.GetData());
+        if (message.QData()) {
+            const BSUIMessageData* data = static_cast<const BSUIMessageData*>(message.QData());
             const SleepWaitMenuData* sleepWaitData = static_cast<const SleepWaitMenuData*>(data->payload);
             bed = sleepWaitData->bed;
             sleeping = sleepWaitData->sleeping;

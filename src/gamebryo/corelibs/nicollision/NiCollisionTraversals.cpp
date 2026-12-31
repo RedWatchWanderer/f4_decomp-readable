@@ -255,7 +255,7 @@ struct Node {
     virtual void DeleteThis() = 0;
     virtual void GetRTTI() = 0;
     virtual void vf3() = 0;
-    virtual void* vf4() = 0;   // vtable +0x20
+    virtual void* IsNode() = 0;   // vtable +0x20
     virtual void IsSwitchNode() = 0;
     virtual void IsFadeNode() = 0;
     virtual void IsMultiBoundNode() = 0;
@@ -290,7 +290,7 @@ void NiCollisionTraversals_CreateWorldVertices(Node* pkObj)
         }
     }
 
-    void* q = p->vf4();
+    void* q = p->IsNode();
     if (q) {
         if (i < p->count) {
             do {
@@ -316,7 +316,7 @@ struct Node
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
 
     char pad[0x100 - 8];
     void* extra;
@@ -332,7 +332,7 @@ void NiCollisionTraversals_UpdateWorldVertices(Node* pkObj)
         return;
     if (pkObj->extra)
         NiCollisionData_UpdateWorldVertices(pkObj->extra);
-    if (pkObj->AsNode())
+    if (pkObj->IsNode())
     {
         for (uint32_t uiI = 0; uiI < pkObj->count; ++uiI)
         {
@@ -348,21 +348,21 @@ void NiCollisionTraversals_UpdateWorldVertices(Node* pkObj)
 namespace ns_NiCollisionTraversals_DestroyWorldVertices {
 // src: FNV bhkRigidBody traversal; target direct property operation.
 struct Property{void NiCollisionData_DestroyWorldVertices();};
-struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
-void NiCollisionTraversals_DestroyWorldVertices(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldVertices();if(pkObj->AsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI)if(pkObj->children[uiI])NiCollisionTraversals_DestroyWorldVertices(pkObj->children[uiI]);}}
+struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* IsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
+void NiCollisionTraversals_DestroyWorldVertices(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldVertices();if(pkObj->IsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI)if(pkObj->children[uiI])NiCollisionTraversals_DestroyWorldVertices(pkObj->children[uiI]);}}
 }   // namespace ns_NiCollisionTraversals_DestroyWorldVertices
 
 // @f4 0x141bdc760  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:337
 namespace ns_NiCollisionTraversals_UpdateWorldNormals {
-struct Property{void NiCollisionData_UpdateWorldNormals();};struct Object{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Object** children;unsigned short capacity,count;};void NiCollisionTraversals_UpdateWorldNormals(Object* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_UpdateWorldNormals();if(pkObj->AsNode()){for(unsigned i=0;i<pkObj->count;++i){Object* child=pkObj->children[i];if(child)NiCollisionTraversals_UpdateWorldNormals(child);}}}
+struct Property{void NiCollisionData_UpdateWorldNormals();};struct Object{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void* IsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Object** children;unsigned short capacity,count;};void NiCollisionTraversals_UpdateWorldNormals(Object* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_UpdateWorldNormals();if(pkObj->IsNode()){for(unsigned i=0;i<pkObj->count;++i){Object* child=pkObj->children[i];if(child)NiCollisionTraversals_UpdateWorldNormals(child);}}}
 }   // namespace ns_NiCollisionTraversals_UpdateWorldNormals
 
 // @f4 0x141bdc7e0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:362
 namespace ns_NiCollisionTraversals_DestroyWorldNormals {
 // src: FNV bhkRigidBody traversal; target direct property operation.
 struct Property{void NiCollisionData_DestroyWorldNormals();};
-struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
-void NiCollisionTraversals_DestroyWorldNormals(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldNormals();if(pkObj->AsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI)if(pkObj->children[uiI])NiCollisionTraversals_DestroyWorldNormals(pkObj->children[uiI]);}}
+struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* IsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
+void NiCollisionTraversals_DestroyWorldNormals(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldNormals();if(pkObj->IsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI)if(pkObj->children[uiI])NiCollisionTraversals_DestroyWorldNormals(pkObj->children[uiI]);}}
 }   // namespace ns_NiCollisionTraversals_DestroyWorldNormals
 
 // @f4 0x141bdc860  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1240
@@ -452,7 +452,7 @@ public:
 	virtual void unk_v01();
 	virtual void unk_v02();
 	virtual void unk_v03();
-	virtual NiAVObject* GetNode();
+	virtual NiAVObject* IsNode();
 
 	unsigned char unk_0008[0x100 - 0x08];
 	NiCollisionData* m_pkCollisionData;   // 0x100
@@ -586,7 +586,7 @@ int NiCollisionTraversals::TestPropagateCollisions(float fDeltaTime, NiCollision
 	{
 		bool bPropagate;
 		NiAVObject* pkObj1 = kRecord0.GetAVObject();
-		if (!pkObj1 || !pkObj1->GetNode())
+		if (!pkObj1 || !pkObj1->IsNode())
 		{
 			return NiCollisionGroup::CONTINUE_COLLISIONS;
 		}
@@ -3073,7 +3073,7 @@ struct Key;
 struct IFindIntersections
 {
     virtual ~IFindIntersections();
-    virtual bool Matches(const Key* key);
+    virtual bool TestApplies(const Key* key);
     long references;
 };
 struct EntryArray
@@ -3103,7 +3103,7 @@ struct FindApplicableTest
     uint32_t Visit(IFindIntersections* const& slot)
     {
         uint32_t result = 1;
-        if (slot->Matches(pNode))
+        if (slot->TestApplies(pNode))
         {
             Select(slot);
             result = 0;

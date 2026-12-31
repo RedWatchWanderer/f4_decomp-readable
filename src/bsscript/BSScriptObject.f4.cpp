@@ -121,7 +121,7 @@ public:
     virtual void V34(); virtual void V35(); virtual void V36(); virtual void GetSavePatcherInterface();
     virtual void RegisterForLogEvent(); virtual void UnregisterForLogEvent(); virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent();
     virtual void V3c();
-    virtual void PostError(ErrorText& error, int severity);   // +0x1e8
+    virtual void PostCachedErrorToLogger(ErrorText& error, int severity);   // +0x1e8
 };
 
 class IObjectHandlePolicy {
@@ -130,7 +130,7 @@ public:
     virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle(); virtual void GetHandleForObject();
     virtual void HasParent(); virtual void GetParentHandle(); virtual void GetHandleScriptsMovedFrom(); virtual void GetSaveRemappedHandle();
     virtual void GetObjectForHandle(); virtual void PersistHandle(); virtual void ReleaseHandle();
-    virtual void GetTypeName(uint64_t handle, BSFixedString* out);   // +0x78
+    virtual void ConvertHandleToString(uint64_t handle, BSFixedString* out);   // +0x78
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -215,10 +215,10 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
         ContextSlot context(0x12);
         {
             CachedString_BSFixedString_ctor typeName;
-            BSScript_Object_pHandlePolicy->GetTypeName(handle, &typeName.str);
+            BSScript_Object_pHandlePolicy->ConvertHandleToString(handle, &typeName.str);
             FormatTextBuffer(serrorText, 0x400, str_Failed_to_write_basic_script_data_for_s, BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
             ErrorText error(serrorText);
-            akVM->PostError(error, 2);
+            akVM->PostCachedErrorToLogger(error, 2);
         }
         context.Restore();
     }
@@ -230,12 +230,12 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
             result = result && BSScript_Variable_WriteVariable(&variables[i], &stream, akSaveLoadInterface);
             if (!result) {
                 CachedString_BSFixedString_ctor typeName;
-                BSScript_Object_pHandlePolicy->GetTypeName(handle, &typeName.str);
+                BSScript_Object_pHandlePolicy->ConvertHandleToString(handle, &typeName.str);
                 BSFixedString varName(str_unknown_variable);
                 BSScript_ObjectTypeInfo_GetNameForVariable(type, &varName, i);
                 FormatTextBuffer(serrorText, 0x400, str_Failed_to_write_variable_s_on_script_s_a, BSFixedString_QString(&varName), BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
                 ErrorText error(serrorText);
-                akVM->PostError(error, 2);
+                akVM->PostCachedErrorToLogger(error, 2);
             }
         }
     }

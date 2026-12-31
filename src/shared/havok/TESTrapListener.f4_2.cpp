@@ -94,7 +94,7 @@ public:
     VSLOT10(0) VSLOT10(1) VSLOT10(2) VSLOT10(3) VSLOT10(4) VSLOT10(5) VSLOT10(6)
     VSLOT10(7) VSLOT10(8) VSLOT10(9) VSLOT10(10) VSLOT10(11) VSLOT10(12) VSLOT10(13)
     VSLOT(140) VSLOT(141) VSLOT(142) VSLOT(143)
-    virtual TESActorBaseData* GetActorBaseData() const;
+    virtual TESActorBaseData* GetVisualsRace() const;
     VSLOT(145) VSLOT(146) VSLOT(147) VSLOT(148) VSLOT(149)
     VSLOT10(15) VSLOT10(16) VSLOT10(17)
     VSLOT(180) VSLOT(181) VSLOT(182) VSLOT(183) VSLOT(184) VSLOT(185) VSLOT(186) VSLOT(187) VSLOT(188) VSLOT(189) VSLOT(190)
@@ -326,7 +326,7 @@ void ActiveTriggers::BodyInTrigger(const hknpBody& arHitBody, NiPointer<TESObjec
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(htriggeredRef, sptriggered);
             TESObjectREFR_Events::SendTriggerEnter(arspTriggerRef, sptriggered);
         }
-        if (pactor && pactor->GetActorBaseData()->iLevel >= 2)
+        if (pactor && pactor->GetVisualsRace()->iLevel >= 2)
         {
             BGSDestructibleObjectForm* pdestruct = BGSDestructibleObjectForm::GetDestructionForm(arspTriggerRef->GetObjectReference());
             if (pdestruct && pdestruct->pData && (pdestruct->pData->cFlags & 2) > 0)

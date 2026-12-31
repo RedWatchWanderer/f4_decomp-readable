@@ -130,7 +130,7 @@ public:
     virtual void GuaranteeTimeRange();
     virtual void InterpolatorIsCorrectType();
     virtual void InterpTargetIsCorrectType();
-    virtual void ReadIntensity(float* value);
+    virtual void GetTargetFloatValue(float* value);
 };
 
 class NiInterpolator {
@@ -146,7 +146,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned int*);
 NiInterpolator* NiFloatInterpController_CreatePoseInterpolator(NiFloatInterpController* controller)
 {
     float intensity;
-    controller->ReadIntensity(&intensity);
+    controller->GetTargetFloatValue(&intensity);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

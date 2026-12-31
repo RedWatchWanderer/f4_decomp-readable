@@ -1121,7 +1121,7 @@ public:
     virtual void FinishSearch();
     virtual void FinishedPath();
     virtual void FinishedSearch();
-    virtual void Abandon(CombatPathBuilder* builder);
+    virtual void FinishedBuilding(CombatPathBuilder* builder);
 };
 
 struct BSPathingLocation
@@ -1183,7 +1183,7 @@ bool CombatPathBuilder::BuildPath()
             Finish();
 
         if (eState != kStateFailed)
-            spRequest->Abandon(this);
+            spRequest->FinishedBuilding(this);
     }
 
     return eState == kStateDone;
@@ -2335,7 +2335,7 @@ struct CombatPathBuilder
     virtual float LocalUnk00();
     virtual float LocalUnk08();
     virtual float CheckSearchFinished();
-    virtual float getRadius();
+    virtual float GetGoalRadius();
 
     uint8_t unk08[0x10];
     BSPathingLocation start;
@@ -2391,7 +2391,7 @@ void CombatPathBuilderStandard_ValidateStartAndGoal(CombatPathBuilder* builder)
         {
             if (CombatPathBuilder_FindCloseEdges(builder, goal, fCombatPathingGoalRayCastPathDistance_uValue_str, &edgeArray))
             {
-                float radius = builder->getRadius();
+                float radius = builder->GetGoalRadius();
                 if (!CombatPathBuilder_FindCloseLocation_BSScrapArray(builder, &builder->point, radius, &builder->start, &edgeArray, goal))
                 {
                     if (!CombatRayCastPath_BuildPath_BSScrapArray_BSNavmeshEdgeLocation_BSPathingLocation(&builder->raycast2, &edgeArray, goal))
@@ -2600,7 +2600,7 @@ public:
   virtual void AddStartNodes();
   virtual void AddNode();
   virtual void AddGoalNode();
-  virtual unsigned GetSearchResult();
+  virtual unsigned Search();
   char searchData[0x168 - 8];
   CombatPathBuilder *pBuilder;
   CombatPathingRequest *spRequest;
@@ -2658,7 +2658,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
     unsigned eResult = 2;
     NavmeshLock.Lock();
     if (CreateSearch()) {
-      eResult = spSearch->GetSearchResult();
+      eResult = spSearch->Search();
       if (eResult == 2) {
         if (spSearch->NodeArray.GetSize() >= 2) {
           if (!CheckGoalRadius(spSearch->NodeArray.Last().Location)) {

@@ -1164,7 +1164,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1180,7 +1180,7 @@ void Scaleform_HashSet_dtor_ushort_FixedSizeHash(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -1255,7 +1255,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Func11();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1294,7 +1294,7 @@ void Scaleform_HashSet_dtor_GlyphKeyType(WideTableOwner* owner)
         }
         if (owner->data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+            Scaleform_Memory_pGlobalHeap->Free(owner->data);
         }
         owner->data = 0;
     }
@@ -1335,7 +1335,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1351,7 +1351,7 @@ void Scaleform_HashSetBase_dtor_ushort_AllocatorGH(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -1376,7 +1376,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Func11();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1415,7 +1415,7 @@ void Scaleform_HashSetBase_dtor_FontCompactor_ContourKeyType(WideTableOwner* own
         }
         if (owner->data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+            Scaleform_Memory_pGlobalHeap->Free(owner->data);
         }
         owner->data = 0;
     }
@@ -1501,7 +1501,7 @@ public:
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern const char Scaleform_GFx_FontCompactor_vftable;
@@ -1560,7 +1560,7 @@ struct TableRef18
             if (table)
             {
                 MemoryHeap* manager = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
-                manager->unk60(table);
+                manager->Free(table);
             }
             table = 0;
         }
@@ -1585,7 +1585,7 @@ struct TableRef20
             if (table)
             {
                 MemoryHeap* manager = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
-                manager->unk60(table);
+                manager->Free(table);
             }
             table = 0;
         }
@@ -1704,7 +1704,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1714,7 +1714,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontCompactor(void* apThis,
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontCompactor
@@ -1736,7 +1736,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1746,7 +1746,7 @@ void* Scaleform_GFx_FontCompactor_scalar_deleting_dtor(void* apThis, unsigned in
 {
 	Scaleform_GFx_FontCompactor_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_scalar_deleting_dtor
@@ -2460,7 +2460,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2476,7 +2476,7 @@ void Scaleform_HashSetBase_Clear_ushort_AllocatorGH(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -2501,7 +2501,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Realloc();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2540,7 +2540,7 @@ void Scaleform_HashSetBase_Clear_FontCompactor_ContourKeyType(WideTableOwner* ow
         }
         if (owner->data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+            Scaleform_Memory_pGlobalHeap->Free(owner->data);
         }
         owner->data = 0;
     }
@@ -2566,7 +2566,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Func11();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2605,7 +2605,7 @@ void Scaleform_HashSetBase_Clear_GlyphKeyType(WideTableOwner* owner)
         }
         if (owner->data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+            Scaleform_Memory_pGlobalHeap->Free(owner->data);
         }
         owner->data = 0;
     }
@@ -2645,7 +2645,7 @@ public:
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 class HandleManager;
@@ -2702,7 +2702,7 @@ void FontCompactor::Clear()
         if (this->table)
         {
             HandleManager* manager = Scaleform_Memory_pGlobalHeap;
-            ((MemoryHeap*)manager)->unk60(this->table);
+            ((MemoryHeap*)manager)->Free(this->table);
         }
         this->table = 0;
     }
@@ -2734,7 +2734,7 @@ public:
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* block);   // gives a block back
+    virtual void Free(void* block);   // gives a block back
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // the global heap
@@ -2742,7 +2742,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // the global heap
 inline void FreeBlock(void* block)
 {
     if (block)
-        Scaleform_Memory_pGlobalHeap->unknown060(block);
+        Scaleform_Memory_pGlobalHeap->Free(block);
 }
 
 struct PagedArray
@@ -2790,7 +2790,7 @@ struct MemoryHeap {
     virtual void Fn09();
     virtual void Fn0A();
     virtual void Fn0B();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2809,12 +2809,12 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType(PointerStack* stack)
         void** item = &stack->data[stack->count - 1];
         while (stack->count--) {
             if (*item) {
-                Scaleform_Memory_pGlobalHeap->Deallocate(*item);
+                Scaleform_Memory_pGlobalHeap->Free(*item);
             }
             --item;
         }
         if (stack->data) {
-            Scaleform_Memory_pGlobalHeap->Deallocate(stack->data);
+            Scaleform_Memory_pGlobalHeap->Free(stack->data);
         }
     }
     stack->unk18 = 0;
@@ -4456,8 +4456,8 @@ struct MemoryHeap {
     virtual void AddRef();
     virtual void Release();
     virtual void Slot9();
-    virtual void* Allocate(size_t size, uint32_t* flags);
-    virtual void* Reallocate(void* block, size_t size);
+    virtual void* Alloc(size_t size, uint32_t* flags);
+    virtual void* Realloc(void* block, size_t size);
 };
 struct BlockTable {
     uint64_t field_00;
@@ -4472,7 +4472,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 static inline void* AllocateBlock()
 {
     uint32_t flags = 0x105;
-    return Scaleform_Memory_pGlobalHeap->Allocate(0x200, &flags);
+    return Scaleform_Memory_pGlobalHeap->Alloc(0x200, &flags);
 }
 
 // Appends a freshly allocated block at the given index, growing the table first when needed.
@@ -4481,7 +4481,7 @@ void Scaleform_ArrayPagedBase_allocatePage_ContourType(BlockTable* table, size_t
     if (nb >= table->capacity) {
         void** grown;
         if (table->blocks) {
-            grown = static_cast<void**>(Scaleform_Memory_pGlobalHeap->Reallocate(table->blocks, table->capacity * 8 + 0x200));
+            grown = static_cast<void**>(Scaleform_Memory_pGlobalHeap->Realloc(table->blocks, table->capacity * 8 + 0x200));
         } else {
             grown = static_cast<void**>(AllocateBlock());
         }
@@ -4506,8 +4506,8 @@ struct MemoryHeap {
     virtual void AddRef();
     virtual void Release();
     virtual void Slot9();
-    virtual void* Allocate(size_t size, uint32_t* flags);
-    virtual void* Reallocate(void* block, size_t size);
+    virtual void* Alloc(size_t size, uint32_t* flags);
+    virtual void* Realloc(void* block, size_t size);
 };
 struct BlockTable {
     uint64_t field_00;
@@ -4522,7 +4522,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 static inline void* AllocateBlock()
 {
     uint32_t flags = 0x105;
-    return Scaleform_Memory_pGlobalHeap->Allocate(0x200, &flags);
+    return Scaleform_Memory_pGlobalHeap->Alloc(0x200, &flags);
 }
 
 // Appends a freshly allocated block at the given index, growing the table first when needed.
@@ -4531,7 +4531,7 @@ void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(BlockTable* table, size
     if (nb >= table->capacity) {
         void** grown;
         if (table->blocks) {
-            grown = static_cast<void**>(Scaleform_Memory_pGlobalHeap->Reallocate(table->blocks, table->capacity * 8 + 0x200));
+            grown = static_cast<void**>(Scaleform_Memory_pGlobalHeap->Realloc(table->blocks, table->capacity * 8 + 0x200));
         } else {
             grown = static_cast<void**>(AllocateBlock());
         }
@@ -4556,8 +4556,8 @@ struct MemoryHeap {
     virtual void Slot7();
     virtual void Slot8();
     virtual void Slot9();
-    virtual void* Allocate(size_t size, uint32_t* flags);
-    virtual void* Reallocate(void* block, size_t size);
+    virtual void* Alloc(size_t size, uint32_t* flags);
+    virtual void* Realloc(void* block, size_t size);
 };
 struct BlockTable {
     uint64_t field_00;
@@ -4572,7 +4572,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 static inline void* AllocateBlock()
 {
     uint32_t flags = 0x105;
-    return Scaleform_Memory_pGlobalHeap->Allocate(0x200, &flags);
+    return Scaleform_Memory_pGlobalHeap->Alloc(0x200, &flags);
 }
 
 // Appends a freshly allocated block at the given index, growing the table first when needed.
@@ -4581,7 +4581,7 @@ void Scaleform_ArrayPagedBase_allocatePage_KerningPairType(BlockTable* table, si
     if (nb >= table->capacity) {
         void** grown;
         if (table->blocks) {
-            grown = static_cast<void**>(Scaleform_Memory_pGlobalHeap->Reallocate(table->blocks, table->capacity * 8 + 0x200));
+            grown = static_cast<void**>(Scaleform_Memory_pGlobalHeap->Realloc(table->blocks, table->capacity * 8 + 0x200));
         } else {
             grown = static_cast<void**>(AllocateBlock());
         }

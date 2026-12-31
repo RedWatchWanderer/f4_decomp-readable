@@ -284,12 +284,12 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t QIsLooping() = 0;
 };
 
 uint64_t BGSSceneActionPackage_EndAction(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface14059bf50_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface14059bf50_c*>(self)->QIsLooping();
     if (static_cast<uint8_t>(callResult1) != 0) {
         return callResult1;
     }
@@ -761,14 +761,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSSceneActionPackage_lambda_8ed7416c_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -782,14 +782,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSSceneActionPackage_lambda_8ed7416c_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

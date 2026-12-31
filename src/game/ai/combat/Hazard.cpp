@@ -708,7 +708,7 @@ class HazardCell;
 class NiAVObject {
 public:
     virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03();
-    virtual void* v04();
+    virtual void* IsNode();
 };
 
 // src: RTTI (.?AVHazard@@, a TESObjectREFR); fields from this function; slot 140 gives its 3D node
@@ -855,7 +855,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual NiAVObject* v140();
+    virtual NiAVObject* Get3D();
 
     uint8_t unk008[0xb0];
     TESObjectCELL* pParentCell;          // B8 (its cell data)
@@ -878,9 +878,9 @@ void BSPortalGraph_DetachAlwaysRenderChild(HazardCell* cell, NiAVObject* node); 
 void Hazard_Release3DRelatedData(Hazard* hazard)
 {
     TESObjectREFR_Release3DRelatedData(hazard);
-    NiAVObject* p3d = hazard->v140();
+    NiAVObject* p3d = hazard->Get3D();
     if (p3d) {
-        void* pNode = p3d->v04();
+        void* pNode = p3d->IsNode();
         if (pNode && TESObjectREFR_HasAddonFlags(pNode)) {
             TESObjectREFR_RemoveMasterParticleAddonNodes(pNode);
         }

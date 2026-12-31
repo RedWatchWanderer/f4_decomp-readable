@@ -3668,7 +3668,7 @@ public:
     virtual void Add();
     virtual void Remove();
     virtual void WriteSetting();
-    virtual bool Test(SettingRef* apSetting);
+    virtual bool ReadSetting(SettingRef* apSetting);
 };
 
 struct SettingEntry
@@ -3707,7 +3707,7 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_8070c6ed(const Sett
                     return result;
             }
             if (entry->value)
-                *arFunctor.pResult &= arFunctor.pTester->Test(entry->value);
+                *arFunctor.pResult &= arFunctor.pTester->ReadSetting(entry->value);
             ++entry;
             ++child;
         } while (--uientry);
@@ -3725,14 +3725,14 @@ public:
     virtual void Unknown0();
     virtual void Add();
     virtual void Remove();
-    virtual bool Check(void* key);
+    virtual bool WriteSetting(void* key);
 };
 
 // Visits keys and keeps whether all of them passed the checker.
 struct AllKeysPass {
     uint32_t operator()(void* key) const
     {
-        *result &= checker->Check(key);
+        *result &= checker->WriteSetting(key);
         return 1;
     }
 
@@ -4760,7 +4760,7 @@ namespace ns_SettingT_GameSettingCollection_ctor_uint {
 class SettingRegistry {
 public:
     virtual void Slot0() = 0;
-    virtual void Register(void* setting) = 0;
+    virtual void Add(void* setting) = 0;
 };
 
 extern SettingRegistry* SettingT_GameSettingCollection_pCollection;
@@ -4788,7 +4788,7 @@ SettingT<T>::SettingT(const char* settingName, int32_t settingType)
     uint32_t previous = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(this);
+    SettingT_GameSettingCollection_pCollection->Add(this);
     etMemContextS = previous;
 }
 
@@ -9006,14 +9006,14 @@ struct IMovementState {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void s5();
+    virtual void DoGetMovementSpeed();
 };
 
 
 void IMovementState_GetMovementSpeed(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->s5();
+    ((IMovementState*)((__int64)(self)))->DoGetMovementSpeed();
     return;
 }
 }   // namespace ns_IMovementState_GetMovementSpeed
@@ -11965,18 +11965,18 @@ struct MovementParameters {
 class BSPathingStreamWrite {
 public:
     virtual void a() {}
-    virtual void set(float v) {}
+    virtual void DoWrite(float v) {}
 };
 
 void MovementParameters_Write(const MovementParameters* self, BSPathingStreamWrite& arStream)
 {
-    arStream.set(self->f1c);
-    arStream.set(self->f20);
-    arStream.set(self->f24);
-    arStream.set(self->f10);
-    arStream.set(self->f14);
-    arStream.set(self->f18);
-    arStream.set(self->f28);
+    arStream.DoWrite(self->f1c);
+    arStream.DoWrite(self->f20);
+    arStream.DoWrite(self->f24);
+    arStream.DoWrite(self->f10);
+    arStream.DoWrite(self->f14);
+    arStream.DoWrite(self->f18);
+    arStream.DoWrite(self->f28);
 }
 }   // namespace ns_MovementParameters_Write
 
@@ -12002,7 +12002,7 @@ public:
     virtual void a() {}
     virtual void b() {}
     virtual void c() {}
-    virtual bool check(void* p) { return false; }
+    virtual bool WriteSetting(void* p) { return false; }
 };
 
 struct S : Iface {
@@ -12017,7 +12017,7 @@ bool SettingCollectionList_Setting_WriteSettings(S* self)
     if (bres) {
         Node* pcur = &self->first;
         while (pcur) {
-            bres = (uint8_t)(bres & self->check(pcur->payload));
+            bres = (uint8_t)(bres & self->WriteSetting(pcur->payload));
             pcur = pcur->next;
         }
     }

@@ -42,7 +42,7 @@ class IDEvent
 public:
     virtual void Slot0();
     virtual void HasIDCode();
-    virtual const BSFixedString* GetUserEvent() const;
+    virtual const BSFixedString* QUserEvent() const;
 
     unsigned int device;            // 0x08
     unsigned int _DeviceID;             // 0x0C
@@ -682,7 +682,7 @@ void ScopeMenu::HandleEvent(const ButtonEvent* apEvent)
         atexit(atexit_UserEvents_QSteady_SteadyStr);
     }
 
-    if (apEvent->GetUserEvent()->pData == UserEvents_QSteady_SteadyStr.pData)
+    if (apEvent->QUserEvent()->pData == UserEvents_QSteady_SteadyStr.pData)
     {
         pPlayer_2->StopCurrentDialogue(false);
         if (apEvent->fValue == 0.0f || apEvent->fHeldDownSecs != 0.0f)

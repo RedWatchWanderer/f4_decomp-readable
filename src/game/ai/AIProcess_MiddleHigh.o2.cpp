@@ -1596,7 +1596,7 @@ namespace ns_DamageRootNodeSetter_operator_call {
 struct NiObject
 {
     virtual void v0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v3();
-    virtual void* Get();    // 0x20
+    virtual void* IsNode();    // 0x20
 };
 
 struct Obj
@@ -1628,7 +1628,7 @@ bool Owner::DamageRootNodeSetter_operator_call(Obj* arPart)
     void* value;
     NiObject* pavObj;
     if (BGSBodyPart_IsDamageable(arPart) && BSFixedString_QString(arPart) && (pavObj = BSUtilities_GetObjectByName(ctx, arPart, true, true)) != 0)
-        value = pavObj->Get();
+        value = pavObj->IsNode();
     else
         value = 0;
     table->entries[arPart->slot] = value;

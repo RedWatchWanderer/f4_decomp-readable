@@ -68,10 +68,10 @@ public:
     virtual void R171(); virtual void R172(); virtual void R173(); virtual void R174(); virtual void R175(); virtual void R176(); virtual void R177(); virtual void R178(); virtual void R179(); virtual void R180();
     virtual void R181(); virtual void R182(); virtual void R183(); virtual void R184(); virtual void R185(); virtual void R186(); virtual void R187(); virtual void R188(); virtual void R189(); virtual void R190();
     virtual void R191();
-    virtual bool IsActivationBlocked(bool abIgnoreLocked);
+    virtual bool IsDead(bool abIgnoreLocked);
     virtual void R193(); virtual void R194(); virtual void R195(); virtual void R196(); virtual void R197(); virtual void R198(); virtual void R199(); virtual void R200(); virtual void R201(); virtual void R202();
     virtual void R203(); virtual void R204();
-    virtual void UseFurniture(TESObjectREFR* apFurniture, unsigned int auiMarker);
+    virtual void PutActorInChairBedQuick(TESObjectREFR* apFurniture, unsigned int auiMarker);
     virtual void R206(); virtual void R207(); virtual void R208(); virtual void R209(); virtual void R210(); virtual void R211(); virtual void R212(); virtual void R213(); virtual void R214(); virtual void R215();
     virtual void R216(); virtual void R217(); virtual void R218(); virtual void R219(); virtual void R220(); virtual void R221(); virtual void R222(); virtual void R223(); virtual void R224(); virtual void R225();
     virtual void R226(); virtual void R227(); virtual void R228(); virtual void R229(); virtual void R230(); virtual void R231(); virtual void R232(); virtual void R233(); virtual void R234(); virtual void R235();
@@ -79,7 +79,7 @@ public:
     virtual void R246(); virtual void R247(); virtual void R248();
     virtual void InterruptSitSleep();
     virtual void R250(); virtual void R251(); virtual void R252(); virtual void R253();
-    virtual bool IsFlyingOrLanding();
+    virtual bool IsInCombat();
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;   // 0x10
     uint32_t iFormID;   // 0x14
@@ -934,7 +934,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
   if (!sptarget ||
     sptarget->IsDeleted() ||
     (sptarget->IsInitiallyDisabled() && !bShouldExitPA) ||
-    (sptarget->pObjectReference == pActivateObject && sptarget->IsActivationBlocked(true)))
+    (sptarget->pObjectReference == pActivateObject && sptarget->IsDead(true)))
   {
     arContext.SetNodeFailed();
   }
@@ -1252,7 +1252,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
             }
           }
         }
-        if (pactor->IsFlyingOrLanding()) {
+        if (pactor->IsInCombat()) {
           ActorState_DoSetMoveMode(&pactor->actorState, 0x80);
         } else if (bUseMaxSpeed) {
           uint16_t mode = ActorState_GetMoveModeForMaxSpeed(&pactor->actorState, pactorPack->ucPreferredSpeed);
@@ -1376,7 +1376,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                   pactor->actorState.SetSitSleepState(0);
                   AIProcess_SetFurniture(pprocess, *pactor, htarget);
                   AIProcess_SetTarget(pprocess, pactor, htarget);
-                  pactor->UseFurniture(sptarget, uiMarker);
+                  pactor->PutActorInChairBedQuick(sptarget, uiMarker);
                 }
               } else if (uiSitSleep == 3 || uiSitSleep == 7) {
                 if (spcurrentFurniture != sptarget) {

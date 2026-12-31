@@ -254,13 +254,13 @@ struct Object
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
-    virtual void vf18();
+    virtual void PlayImpl();
 };
 
 
 void BSNullImplGameSound_StartSyncedPlaybackImpl(Object* apArg1)
 {
-    apArg1->vf18();
+    apArg1->PlayImpl();
 }
 
 // @f4 0x141af53f0  bsaudio/BSNullImplGameSound.cpp:55
@@ -286,13 +286,13 @@ public:
     virtual void Slot17();
     virtual void Slot18();
     virtual void Slot19();
-    virtual void Slot20(bool flag);
+    virtual void StopImpl(bool flag);
 };
 
 // src: reasoned; vtable slot 20 with true. Name unknown.
 void BSNullImplGameSound_StopSyncedPlaybackImpl(Voice* voice)
 {
-    voice->Slot20(true);
+    voice->StopImpl(true);
 }
 
 // @f4 0x141af5410  bsaudio/BSNullImplGameSound.cpp:79

@@ -254,7 +254,7 @@ virtual void RegisterFixedString();
 virtual void RegisterSaveObject();
 virtual void ChangeObject();
 virtual void GetLinkIDFromObject();
-virtual void RegisterObject(void*);
+virtual void SaveLinkID(void*);
 void* field8;
 void* field10;
 void* field18;
@@ -373,7 +373,7 @@ NiBinaryStream* m_pkIstr;
 NiBinaryStream* m_pkOstr;void NiStream_SaveFixedString(const void*);};
 struct Name {void* data;};struct Transform {void* field0;void* field8;void* field10;void* field18;void NiQuatTransform_SaveBinary(NiStream*);};
 struct NiLookAtInterpolator {void* field0;void* field8;void* field10;unsigned short flags,field1a;unsigned field1c;void* target;Name name;Transform transform;void* children[3];void NiInterpolator_SaveBinary(NiStream*);void NiLookAtInterpolator_SaveBinary(NiStream*);};
-void NiLookAtInterpolator::NiLookAtInterpolator_SaveBinary(NiStream* kStream){NiInterpolator_SaveBinary(kStream);kStream->m_pkOstr->BinaryWrite(&flags,sizeof(flags));kStream->RegisterObject(target);kStream->NiStream_SaveFixedString(&name);transform.NiQuatTransform_SaveBinary(kStream);for(unsigned i=0;i<3;++i)kStream->RegisterObject(children[i]);}
+void NiLookAtInterpolator::NiLookAtInterpolator_SaveBinary(NiStream* kStream){NiInterpolator_SaveBinary(kStream);kStream->m_pkOstr->BinaryWrite(&flags,sizeof(flags));kStream->SaveLinkID(target);kStream->NiStream_SaveFixedString(&name);transform.NiQuatTransform_SaveBinary(kStream);for(unsigned i=0;i<3;++i)kStream->SaveLinkID(children[i]);}
 }   // namespace ns_NiLookAtInterpolator_SaveBinary
 
 // @f4 0x141c3e3e0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:416
@@ -834,13 +834,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtInterpolator(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtInterpolator
 

@@ -75,9 +75,9 @@ struct hkbEventProperty {
 class BSIPassByTargetTriggerModifierSingleton {
 public:
     virtual ~BSIPassByTargetTriggerModifierSingleton();
-    virtual bool isActive(const hkbContext &);
-    virtual void getActorPosition(const hkbContext &, hkVector4f &, const hkVector4f &);
-    virtual void getMovementDirection(const hkbContext &, hkVector4f &);
+    virtual bool GetEnabledImpl(const hkbContext &);
+    virtual void GetInfoImpl(const hkbContext &, hkVector4f &, const hkVector4f &);
+    virtual void GetMovementDirectionImpl(const hkbContext &, hkVector4f &);
 };
 extern BSIPassByTargetTriggerModifierSingleton *BSIPassByTargetTriggerModifierSingleton_pInstanceS;
 
@@ -94,15 +94,15 @@ public:
 // src: PC_PDB_2019 0x141f71770
 void BSPassByTargetTriggerModifier::modify(const hkbContext &context, hkbGeneratorOutput &inOut) {
     hkMonitorStream::getInstance().timer("TtBSPassByTargetTriggerModifier");
-    if (BSIPassByTargetTriggerModifierSingleton_pInstanceS && BSIPassByTargetTriggerModifierSingleton_pInstanceS->isActive(context)) {
+    if (BSIPassByTargetTriggerModifierSingleton_pInstanceS && BSIPassByTargetTriggerModifierSingleton_pInstanceS->GetEnabledImpl(context)) {
         hkVector4f actorPosition;
         if (BSIPassByTargetTriggerModifierSingleton_pInstanceS)
-            BSIPassByTargetTriggerModifierSingleton_pInstanceS->getActorPosition(context, actorPosition, m_targetPosition);
+            BSIPassByTargetTriggerModifierSingleton_pInstanceS->GetInfoImpl(context, actorPosition, m_targetPosition);
         hkVector4f toTarget;
         toTarget.setSub(m_targetPosition, actorPosition);
         if (toTarget.normalizeWithLength<3>().getReal() < m_radius) {
             if (BSIPassByTargetTriggerModifierSingleton_pInstanceS)
-                BSIPassByTargetTriggerModifierSingleton_pInstanceS->getMovementDirection(context, m_movementDirection);
+                BSIPassByTargetTriggerModifierSingleton_pInstanceS->GetMovementDirectionImpl(context, m_movementDirection);
             m_movementDirection.normalize<3>();
             hkBool passed = m_movementDirection.dot<3>(toTarget).getReal() < 0.0f;
             if (passed && !m_targetPassed && m_triggerEvent.m_id != -1) {

@@ -15,7 +15,7 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 struct CombatBehaviorResource {
     virtual void destroy();
-    virtual void release();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -41,6 +41,6 @@ void CombatBehaviorAcquireResource_dtor(CombatBehaviorAcquireResource* self)
     CombatBehaviorResource* resource = self->spResource;
     if (resource) {
         if (_InterlockedDecrement(&resource->refCount) == 0)
-            resource->release();
+            resource->DeleteThis();
     }
 }

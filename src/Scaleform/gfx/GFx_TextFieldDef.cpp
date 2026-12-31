@@ -1038,7 +1038,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1049,13 +1049,13 @@ TextKeyMap* Scaleform_GFx_TextKeyMap_scalar_deleting_dtor(TextKeyMap* apArg1, in
 {
     if (apArg1->m18 != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m18);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1->m18);
     }
     apArg1->m0 = Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }

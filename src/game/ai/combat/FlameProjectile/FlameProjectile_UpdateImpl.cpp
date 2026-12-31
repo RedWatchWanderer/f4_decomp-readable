@@ -192,7 +192,7 @@ public:
 class NiAVObject {
 public:
     virtual void VSlot000(); virtual void VSlot001(); virtual void VSlot002(); virtual void VSlot003();
-    virtual NiNode* AsNode();
+    virtual NiNode* IsNode();
     virtual void VSlot005(); virtual void VSlot006(); virtual void VSlot007(); virtual void VSlot008(); virtual void VSlot009();
     virtual void VSlot010(); virtual void VSlot011(); virtual void VSlot012(); virtual void VSlot013(); virtual void VSlot014();
     virtual void VSlot015(); virtual void VSlot016(); virtual void VSlot017(); virtual void VSlot018(); virtual void VSlot019();
@@ -221,7 +221,7 @@ public:
     virtual void VSlot042();
     virtual void VSlot043();
     virtual void VSlot044();
-    virtual void VSlot045(bool b);
+    virtual void SetAppCulled(bool b);
     uint64_t unk08;
     uint64_t m_kName_pData;
     uint64_t m_spControllers_m_pObject;
@@ -415,11 +415,11 @@ void FlameProjectile::UpdateImpl(float afDelta)
     }
     if (node) {
         if (fExpirationTimer == 0.0f) {
-            TESObjectREFR_AddMasterParticleAddonNodes(node->AsNode(), false);
-            node->VSlot045(false);
+            TESObjectREFR_AddMasterParticleAddonNodes(node->IsNode(), false);
+            node->SetAppCulled(false);
         } else if (fExpirationTimer > 0.3f) {
-            node->VSlot045(true);
-            TESObjectREFR_RemoveMasterParticleAddonNodes(node->AsNode());
+            node->SetAppCulled(true);
+            TESObjectREFR_RemoveMasterParticleAddonNodes(node->IsNode());
         }
     }
     afDelta += fExpirationTimer;

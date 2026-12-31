@@ -1297,7 +1297,7 @@ public:
     virtual void RequestVirtual05();
     virtual void RequestVirtual06();
     virtual void RequestVirtual07();
-    virtual bool InitializeSearch(CombatNavmeshSearch* apSearch);
+    virtual bool SetupSearch(CombatNavmeshSearch* apSearch);
 };
 
 class CombatNavmeshSearch
@@ -1351,7 +1351,7 @@ public:
     CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest>& arspRequest)
         : CombatNavmeshSearch(apBuilder, arspRequest)
     {
-        if (!spRequest->InitializeSearch(this))
+        if (!spRequest->SetupSearch(this))
             eSearchState = 2;
         GoalPolicy::Setup(this);
         SearchPolicy::Setup(this);
@@ -1397,7 +1397,7 @@ public:
     virtual void RequestVirtual05();
     virtual void RequestVirtual06();
     virtual void RequestVirtual07();
-    virtual bool InitializeSearch(CombatNavmeshSearch* apSearch);
+    virtual bool SetupSearch(CombatNavmeshSearch* apSearch);
 };
 
 class CombatNavmeshSearch
@@ -1445,7 +1445,7 @@ public:
     CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest>& arspRequest)
         : CombatNavmeshSearch(apBuilder, arspRequest)
     {
-        if (!spRequest->InitializeSearch(this))
+        if (!spRequest->SetupSearch(this))
             eSearchState = 2;
         GoalPolicy::Setup(this);
         SearchPolicy::Setup(this);

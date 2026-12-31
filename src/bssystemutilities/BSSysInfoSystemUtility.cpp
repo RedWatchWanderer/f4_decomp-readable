@@ -26,14 +26,14 @@ void BSSysInfoSystemUtility_dtor(void* self)
 // @f4 0x14292cf90  bssystemutilities/BSSysInfoSystemUtility.cpp:94
 struct vc0 {
     virtual void s0();
-    virtual void s1();
+    virtual void DoInitialize();
 };
 
 
 void BSSysInfoSystemUtility_Initialize(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s1();
+    ((vc0*)((__int64)(self)))->DoInitialize();
     return;
 }
 

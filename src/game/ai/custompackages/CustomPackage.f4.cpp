@@ -92,7 +92,7 @@ struct TESPackage
     virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void Unk50(); virtual void Unk51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
-    virtual const char* GetName();           // 0x1d0
+    virtual const char* GetFormEditorID();           // 0x1d0
 
     char pad08[0x0c];
     uint32_t iFormID;                         // 0x14
@@ -156,7 +156,7 @@ void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFor
     if (actor && !TESForm_IsCreated(ppack) && !TESCustomPackageData_IsVersionCurrent(actor, isavedVersion))
     {
         uint32_t formID = ppack->iFormID;
-        SaveGameWarning_char(&str_Resetting_out_of_date_exec_state_data_fr, ppack->GetName(), formID);
+        SaveGameWarning_char(&str_Resetting_out_of_date_exec_state_data_fr, ppack->GetFormEditorID(), formID);
         BGSProcedureTreeExecStateFactory_DestroySafe(pProcedureExecState);
         pProcedureExecState = 0;
         Detach(ppack);

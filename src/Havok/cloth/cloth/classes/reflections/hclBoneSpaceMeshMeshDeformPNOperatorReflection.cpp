@@ -169,7 +169,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN_Buffer {
@@ -185,7 +185,7 @@ void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN(hkArray_dtor_hclBone
 {
     buffer->used = 0;
     if (buffer->capacity >= 0) {
-        ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(buffer->data, (buffer->capacity & 0x3fffffff) * 512);
+        ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(buffer->data, (buffer->capacity & 0x3fffffff) * 512);
     }
     buffer->data = 0;
     buffer->capacity = 0x80000000;
@@ -259,7 +259,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* memory, int32_t bytes);
+    virtual void bufFree(void* memory, int32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -281,7 +281,7 @@ void EntryArray::hkArray_dtor_ThreeBlendEntryBlock()
     count = 0;
     if (capacity >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Free(entries, (capacity & 0x3fffffff) * entrySize);
+        allocator->bufFree(entries, (capacity & 0x3fffffff) * entrySize);
     }
     entries = nullptr;
     capacityAndFlags = INT_MIN;
@@ -296,7 +296,7 @@ struct hkMemoryAllocator
     virtual void* Allocate(uint32_t bytes);
     virtual void Reset();
     virtual void Trim();
-    virtual void Release(void* memory, uint32_t bytes);
+    virtual void bufFree(void* memory, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -313,7 +313,7 @@ struct ScratchArray
 inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
 {
     hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-    allocator->Release(buffer, bytes);
+    allocator->bufFree(buffer, bytes);
 }
 
 void ScratchArray::hkArray_dtor_hclBoneSpaceDeformer_TwoBlendEntryBlock()
@@ -452,7 +452,7 @@ namespace ns_hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallo
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
  virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
- virtual void returnStorage(void*, int);
+ virtual void bufFree(void*, int);
 };
 struct Buffer {
  void* storage; int used; int capacityFlags;
@@ -460,7 +460,7 @@ struct Buffer {
 };
 void Buffer::hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& alloc) {
  used=0;
- if((capacityFlags&0x80000000)==0) alloc.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
+ if((capacityFlags&0x80000000)==0) alloc.bufFree(storage,(capacityFlags&0x3fffffff)*48);
  storage=0; capacityFlags=0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate
@@ -507,7 +507,7 @@ struct BlockAllocator {
     virtual void AllocateBlocks();
     virtual void GetAllocatedSize();
     virtual void ResizeBlock();
-    virtual void FreeBlock(void* entries, uint32_t bytes);
+    virtual void bufFree(void* entries, uint32_t bytes);
 };
 
 struct BlockArray {
@@ -523,7 +523,7 @@ void BlockArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPN_clearAndD
     const int32_t capacity = capacityAndFlags;
     size = 0;
     if (capacity >= 0)
-        allocator->FreeBlock(entries, (capacity & 0x3fffffff) * 512u);
+        allocator->bufFree(entries, (capacity & 0x3fffffff) * 512u);
     entries = 0;
     capacityAndFlags = INT32_MIN;
 }
@@ -536,7 +536,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     OneBlendEntryBlock* data;
@@ -548,7 +548,7 @@ struct Array {
 void Array::hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(OneBlendEntryBlock));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(OneBlendEntryBlock));
     data = 0;
     capacity = 0x80000000;
 }
@@ -563,7 +563,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -578,7 +578,7 @@ void Array::hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallo
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ThreeBlendEntryBlock));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(ThreeBlendEntryBlock));
     data = 0;
     capacity = 0x80000000;
 }
@@ -589,7 +589,7 @@ namespace ns_hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDealloc
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
  virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
- virtual void returnStorage(void*, int);
+ virtual void bufFree(void*, int);
 };
 struct Buffer {
  void* storage; int used; int capacityFlags;
@@ -597,7 +597,7 @@ struct Buffer {
 };
 void Buffer::hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& alloc) {
  used=0;
- if((capacityFlags&0x80000000)==0) alloc.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
+ if((capacityFlags&0x80000000)==0) alloc.bufFree(storage,(capacityFlags&0x3fffffff)*48);
  storage=0; capacityFlags=0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate

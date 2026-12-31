@@ -130,7 +130,7 @@ class MovementTweenerAgentTargetPosAndVel;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual uint32_t GetValue();
+    virtual uint32_t DoGetNumericID();
 };
 
 // src: RTTI (slot 6 of MovementTweenerAgentTargetPosAndVel's vtable); the function's name is not known. Caches the value the object at +0x10
@@ -138,7 +138,7 @@ struct IMovementState {
 void MovementTweenerAgentTargetPosAndVel_Activate(MovementTweenerAgentTargetPosAndVel* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x7C) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x7C) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->DoGetNumericID();
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_Activate
 
@@ -185,7 +185,7 @@ struct BSPathingStreamRead
 	virtual void slot07() = 0;
 	virtual void slot08() = 0;
 	virtual void slot09() = 0;
-	virtual void DoRead_11(bool* value) = 0;
+	virtual void DoRead(bool* value) = 0;
 };
 
 // src: PDB 1.10.155
@@ -223,7 +223,7 @@ void MovementTweenerAgentTargetPosAndVel::Init(BSPathingStreamRead& arInitStream
 	fStartTimeRotate = 0.0f;
 	fEndTimeRotate = 0.0f;
 	fClipTime = 0.0f;
-	arInitStream.DoRead_11(&UpdateToFaceTarget);
+	arInitStream.DoRead(&UpdateToFaceTarget);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_Init
 
@@ -236,7 +236,7 @@ extern const void* IMovementQueryTweenerState_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
+    virtual void RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementTweenerAgentTargetPosAndVel's vtable); the function's name is not known. Keeps the registry at +0x98 and asks it
@@ -245,8 +245,8 @@ void MovementTweenerAgentTargetPosAndVel_RegisterWithController(MovementTweenerA
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x98) = &arRegisterInterface;
-    arRegisterInterface.Find(&IMovementSetCorrectionData_TypeString, bytes + 0x20);
-    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x98))->Find(&IMovementQueryTweenerState_TypeString, bytes + 0x28);
+    arRegisterInterface.RegisterInterface(&IMovementSetCorrectionData_TypeString, bytes + 0x20);
+    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x98))->RegisterInterface(&IMovementQueryTweenerState_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_RegisterWithController
 
@@ -711,7 +711,7 @@ class IMovementQueryAnimDeltas {
 public:
     virtual ~IMovementQueryAnimDeltas() {}
     virtual void GetLastAnimDeltas() = 0;
-    virtual void GetAnimDeltas(float time, NiPoint3A& outDelta, NiPoint3A& outRotDelta) = 0;  // +0x10
+    virtual void GetRemainingDeltas(float time, NiPoint3A& outDelta, NiPoint3A& outRotDelta) = 0;  // +0x10
 };
 
 class IMovementState {
@@ -776,7 +776,7 @@ void MovementTweenerAgentTargetPosAndVel::GetCorrectionLocations(
     if (reg) {
         void* const pqueryAnimDeltas = reg->GetController(&IMovementQueryAnimDeltas_TypeString);
         if (pqueryAnimDeltas) {
-            static_cast<IMovementQueryAnimDeltas*>(pqueryAnimDeltas)->GetAnimDeltas(
+            static_cast<IMovementQueryAnimDeltas*>(pqueryAnimDeltas)->GetRemainingDeltas(
                 fClipTime - State.f24, remainingAnimDelta, remainingAnimRotDelta);
         }
     }

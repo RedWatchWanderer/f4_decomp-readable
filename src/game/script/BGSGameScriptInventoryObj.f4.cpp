@@ -34,14 +34,14 @@ struct TESForm {
     virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
     virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
     virtual void IsMagicItem(); virtual void IsWater(); virtual void v50();
-    virtual TESForm* GetContainer();
+    virtual TESForm* IsReference();
     uint8_t pad08[0x0c];
     uint32_t iFormID;
 };
 struct FormOrInventoryObj {
     TESForm* pForm;
     uint16_t uiUniqueId;
-    TESForm* GetContainer() const { return (uiUniqueId != 0) ? pForm->GetContainer() : 0; }
+    TESForm* GetContainer() const { return (uiUniqueId != 0) ? pForm->IsReference() : 0; }
 };
 struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

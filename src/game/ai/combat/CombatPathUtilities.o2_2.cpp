@@ -7502,14 +7502,14 @@ struct Handler {
     virtual void slot_0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
 
@@ -8490,7 +8490,7 @@ void* CombatPathingRequestGeneric_ctor_CombatPathUtilities_2(void* mem);
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     virtual void GetType();
-    virtual void Attach(CombatPathingRequest* other);
+    virtual void CopyTo(CombatPathingRequest* other);
     long uiRefCount;
 };
 
@@ -8517,7 +8517,7 @@ CombatPathingRequest* AttachNewChild(Ptr* self) {
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1e8, 0, false);
     CombatPathingRequest* obj = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatPathUtilities_2(mem) : 0;
-    self->ptr->Attach(obj);
+    self->ptr->CopyTo(obj);
     return self->Assign(obj);
 }
 }   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow
@@ -8615,7 +8615,7 @@ void* CombatPathingRequestMultiGoal_ctor(void* mem);
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     virtual void GetType();
-    virtual void Attach(CombatPathingRequest* other);
+    virtual void CopyTo(CombatPathingRequest* other);
     long uiRefCount;
 };
 
@@ -8642,7 +8642,7 @@ CombatPathingRequest* AttachNewChild(Ptr* self) {
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1a0, 0, false);
     CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestMultiGoal_ctor(mem) : 0;
-    self->ptr->Attach(pnewRequest);
+    self->ptr->CopyTo(pnewRequest);
     return self->Assign(pnewRequest);
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_CloneRequest

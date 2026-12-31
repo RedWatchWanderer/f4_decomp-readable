@@ -137,7 +137,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetEditorID();
+    virtual const char* GetFormEditorID();
 };
 
 class BGSTerrainManager {
@@ -181,11 +181,11 @@ BGSBtoDB::DBTraits::ArgsType::ArgsType(BGSTerrainNode* apNode, short asCellX, sh
     TESWorldSpace* pworldSpace = apNode->pManager->pWorldSpace;
     char name[260];
 
-    BGSTerrainUtils_BuildObjectDiffuseTextureAtlasFileName(name, 260, pworldSpace->GetEditorID());
+    BGSTerrainUtils_BuildObjectDiffuseTextureAtlasFileName(name, 260, pworldSpace->GetFormEditorID());
     BSTextureDB::Request(name, Diffuse, true, false, 3, 0, false, true, false);
-    BGSTerrainUtils_BuildObjectNormalTextureAtlasFileName(name, 260, pworldSpace->GetEditorID());
+    BGSTerrainUtils_BuildObjectNormalTextureAtlasFileName(name, 260, pworldSpace->GetFormEditorID());
     BSTextureDB::Request(name, Normal, true, false, 3, 0, false, false, false);
-    BGSTerrainUtils::BuildObjectSpecTextureAtlasFileName(name, 260, pworldSpace->GetEditorID());
+    BGSTerrainUtils::BuildObjectSpecTextureAtlasFileName(name, 260, pworldSpace->GetFormEditorID());
     BSTextureDB::Request(name, Specular, true, false, 3, 0, false, false, false);
 }
 }   // namespace ns_BGSBtoDB_DBTraits_ArgsType_ctor
@@ -411,7 +411,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetFileName();  // 58
+    virtual const char* GetFormEditorID();  // 58
 };
 
 // What the request's source points at: the named object at +0x08.
@@ -460,7 +460,7 @@ void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObje
 uint32_t BGSBtoDB_Request(A7490Owner* arResult, BGSTerrainNode* apNode, int aiLevel, short asCellX, short asCellY)
 {
     char name[0x104];
-    BGSTerrainUtils_BuildObjectMeshFileName(name, sizeof(name), apNode->pManager->pWorld->GetFileName(), asCellX, asCellY, aiLevel);
+    BGSTerrainUtils_BuildObjectMeshFileName(name, sizeof(name), apNode->pManager->pWorld->GetFormEditorID(), asCellX, asCellY, aiLevel);
     A7490Manager* manager = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     A7490Request request;
     void* built = BGSBtoDB_DBTraits_ArgsType_ctor(&request, apNode, asCellX, asCellY);
@@ -4486,7 +4486,7 @@ public:
     virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound();
     virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate();
     virtual void PostAttachUpdate(); virtual void OnVisible(); virtual void UpdatePropertyControllers();
-    virtual BSSubIndexTriShape* Resolve();                 // 0x1d8
+    virtual BSSubIndexTriShape* GetSegmentData();                 // 0x1d8
 
     char pad08[0x3d - 8];
     uint8_t flag;                   // 0x3d
@@ -4512,7 +4512,7 @@ int BGSBtoDB_DisableBlockVisibilityFunctor_operator_call(void* a, void* b, Owner
         BSSubIndexTriShape* w = i < holder->node->count ? holder->node->children[i]->GetNode()->children[0]->Next() : 0;
         BSSubIndexTriShape* pmesh = w->Next();
         if (pmesh)
-            pmesh->Resolve()->flag = 0;
+            pmesh->GetSegmentData()->flag = 0;
     }
     return BSContainer::Continue;
 }
@@ -4784,7 +4784,7 @@ public:
     virtual void Unk04();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
-    virtual Geometry* GetAsGeometry();
+    virtual Geometry* IsMultiBoundNode();
 };
 
 struct GeometryObject {
@@ -4828,7 +4828,7 @@ uint32_t ModelVisitor::BGSBtoDB_UpdateMultiBoundVisibilityFunctor_operator_call(
         ChildNode* pnode = pblock->node;
         if (BGSTerrainNode_CheckNodeIntersectsViewFrustum2D(pblock->model) && pnode) {
             for (uint32_t i = 0; i < pnode->childCount; ++i) {
-                Geometry* pmbnode = pnode->children[i]->GetAsGeometry();
+                Geometry* pmbnode = pnode->children[i]->IsMultiBoundNode();
                 if (pmbnode) {
                     reinterpret_cast<GeometryObject*>(pmbnode)->runtime->data->flags = 0;
                     ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(BSShaderManager_St, pmbnode, params, context);
@@ -5775,7 +5775,7 @@ struct Stream {
     virtual void DoStartTaggedPrioritizedRead();
     virtual void DoWaitTags();
     virtual void DoPrefetchAll();
-    virtual bool Matches(BSFixedString* name);
+    virtual bool DoGetName(BSFixedString* name);
 
     uint32_t uiTotalSize;
     uint32_t uiFlags;
@@ -5810,7 +5810,7 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtoDB(void* first, const char* apNameT
         BSFixedString streamName;
         BSFixedString_ctor(&streamName);
         if (apNameText == nullptr || *apNameText == 0) {
-            if (pcurr->Matches(&streamName)) {
+            if (pcurr->DoGetName(&streamName)) {
                 apNameText = BSFixedString_QString(&streamName);
             }
         }

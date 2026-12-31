@@ -100,7 +100,7 @@ class PathingStreamLoadGame_GetDynamicDataVersionNumber_Check
 {
 public:
     virtual void Unk00();
-    virtual bool Passes(); // 0x08
+    virtual bool GetVersion(); // 0x08
 };
 
 // Reasoned: the check at 0x08, as 0 or 1.
@@ -114,7 +114,7 @@ struct PathingStreamLoadGame_GetDynamicDataVersionNumber_Owner
 
 uint32_t PathingStreamLoadGame_GetDynamicDataVersionNumber_Owner::PathingStreamLoadGame_GetDynamicDataVersionNumber()
 {
-    return check->Passes();
+    return check->GetVersion();
 }
 
 // @f4 0x140f3fb10  game/ai/movement/PathingStreamSaveLoadGame.cpp:68
@@ -1174,7 +1174,7 @@ class DispatchInterface_21 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t SelectIdleResultIncRef() = 0;
 };
 
 uint64_t BSTTuple_ctor_IMovementPlayIdleResult(uint64_t self, uint64_t arFirst, uint64_t arSecond)
@@ -1187,7 +1187,7 @@ uint64_t BSTTuple_ctor_IMovementPlayIdleResult(uint64_t self, uint64_t arFirst, 
     if (value5 == 0) {
         return self;
     }
-    reinterpret_cast<DispatchInterface_21*>(value5)->Invoke();
+    reinterpret_cast<DispatchInterface_21*>(value5)->SelectIdleResultIncRef();
     return self;
 }
 
@@ -1233,7 +1233,7 @@ public:
     virtual ~IMovementPlayIdleResult();
     virtual void GetResult() = 0;
     virtual unsigned IncRef() = 0;
-    virtual unsigned DecRef() = 0;
+    virtual unsigned SelectIdleResultDecRef() = 0;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1256,7 +1256,7 @@ const IdleResultPtr& IdleResultPtr::operator=(const IdleResultPtr& aRhs) {
         if (next)
             next->IncRef();
         pPtr = next;
-        if (previous && previous->DecRef() == 0)
+        if (previous && previous->SelectIdleResultDecRef() == 0)
             delete previous;
     }
     return *this;
@@ -1348,14 +1348,14 @@ void* BSPathingStreamWrite::PathingStreamSaveGame_scalar_deleting_dtor(unsigned 
 struct Self {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void Notify();
+    virtual void SelectIdleResultIncRef();
 };
 
 // Calls the object's third virtual function when the object is not null; returns the object.
 Self* BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Acquire(Self* apPtr)
 {
     if (apPtr) {
-        apPtr->Notify();
+        apPtr->SelectIdleResultIncRef();
     }
     return apPtr;
 }
@@ -1538,7 +1538,7 @@ struct IMovementPlayIdleResult
     virtual ~IMovementPlayIdleResult();
     virtual void ReservedReferenceOperation();
     virtual uint32_t AddReference();
-    virtual uint32_t RemoveReference();
+    virtual uint32_t SelectIdleResultDecRef();
 };
 
 struct Reference
@@ -1553,7 +1553,7 @@ struct Reference
             if (replacement)
                 replacement->AddReference();
             object = replacement;
-            if (previous && !previous->RemoveReference())
+            if (previous && !previous->SelectIdleResultDecRef())
                 delete previous;
         }
     }
@@ -2187,8 +2187,8 @@ struct IMovementPlayIdleResult
 {
     virtual ~IMovementPlayIdleResult() throw();
     virtual void Dispose() throw();
-    virtual void AddRef() throw();
-    virtual uint32_t Release() throw();
+    virtual void SelectIdleResultIncRef() throw();
+    virtual uint32_t SelectIdleResultDecRef() throw();
 };
 
 struct ValuePointer
@@ -2198,7 +2198,7 @@ struct ValuePointer
     ValuePointer(const ValuePointer& other) throw() : object(other.object)
     {
         if (object)
-            object->AddRef();
+            object->SelectIdleResultIncRef();
     }
 
     ~ValuePointer() throw();
@@ -2209,9 +2209,9 @@ struct ValuePointer
         if (replacement != previous)
         {
             if (replacement)
-                replacement->AddRef();
+                replacement->SelectIdleResultIncRef();
             object = replacement;
-            if (previous && previous->Release() == 0)
+            if (previous && previous->SelectIdleResultDecRef() == 0)
                 delete previous;
         }
     }
@@ -2271,29 +2271,29 @@ public:
     virtual void unknown008();
     virtual void unknown010();
     virtual void unknown018();
-    virtual void unknown020(uint32_t value);   // writes a 32-bit value
+    virtual void DoWrite(uint32_t value);   // writes a 32-bit value
 };
 
 class SavedObject
 {
 public:
     virtual void unknown000();
-    virtual uint32_t unknown008();             // the object's type
+    virtual uint32_t GetType();             // the object's type
     virtual void unknown010();
-    virtual void unknown018(SaveStream& stream);   // writes the object
+    virtual void Write(SaveStream& stream);   // writes the object
 };
 
 bool BSTPathingFactoryManager_Write_BSPathingRequest(SaveStream& stream, SavedObject* const& object)
 {
     if (object)
     {
-        uint32_t type = object->unknown008();
-        stream.unknown020(type);
-        object->unknown018(stream);
+        uint32_t type = object->GetType();
+        stream.DoWrite(type);
+        object->Write(stream);
     }
     else
     {
-        stream.unknown020(0);
+        stream.DoWrite(0);
     }
     return true;
 }

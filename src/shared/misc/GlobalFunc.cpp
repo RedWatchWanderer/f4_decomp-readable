@@ -773,7 +773,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk10();
-    virtual NiNode* unk18();
+    virtual NiNode* IsNode();
 
     NiTimeController* GetController(const NiRTTI* apRTTI) const;  // src: PC_PDB_2019 0x141b97e00
 };
@@ -802,7 +802,7 @@ NiTimeController* FindFirstNiTimeControllerRecurse(NiAVObject* apObject)
     {
         return ptimeController;
     }
-    NiNode* pnode = apObject->unk18();
+    NiNode* pnode = apObject->IsNode();
     if (pnode)
     {
         for (unsigned int i = 0; i < pnode->m_usSize && !ptimeController; ++i)
@@ -1157,7 +1157,7 @@ struct BSShaderProperty {
     virtual void ClarifyShader();
     virtual void GetBaseTexture();
     virtual void GetWaterFogPassList();
-    virtual bool IsEnabled();         // 0x1d8
+    virtual bool AcceptsEffectData();         // 0x1d8
     char pad08[0x50 - 8];
     BSEffectShaderData* pEffectData;           // 0x50
 };
@@ -1182,7 +1182,7 @@ struct Functor {
 int Functor::GlobalFunc_lambda_96f0f7dd_operator_call(Actor* apGeometry)
 {
     BSShaderProperty* pshaderprop = apGeometry->user;
-    if (pshaderprop && pshaderprop->IsEnabled()) {
+    if (pshaderprop && pshaderprop->AcceptsEffectData()) {
         BSEffectShaderData* typeRef = pshaderprop->pEffectData;
         if (!typeRef || typeRef->spBaseTexture == BSGraphics_gState_pDefaultTextureWhite_m_pObject) {
             if (!*block) {
@@ -1357,7 +1357,7 @@ public:
     virtual void ClarifyShader();
     virtual void GetBaseTexture();
     virtual void GetWaterFogPassList();
-    virtual bool Check();            // 0x1d8
+    virtual bool AcceptsEffectData();            // 0x1d8
     char pad08[0x2c - 8];
     int32_t iLastRenderPassState;                    // 0x2c
     char pad30[0x50 - 0x30];
@@ -1378,7 +1378,7 @@ public:
 int BSGeometry::GlobalFunc_lambda_986b3433_helper_func_cdecl()
 {
     BSShaderProperty* c = child;
-    if (c && c->Check())
+    if (c && c->AcceptsEffectData())
     {
         BSEffectShaderData* s = c->pEffectData;
         if (s && s->spBaseTexture == BSGraphics_gState_pDefaultTextureWhite_m_pObject)
@@ -1416,7 +1416,7 @@ extern "C" void* BSFixedString_QString(void* object);
 struct NiAVObject {
     virtual void* first();
     virtual void* second();
-    virtual TypeDescriptor* getTypeChain();
+    virtual TypeDescriptor* GetRTTI();
     char reserved[8];
     void* m_kName;
 };
@@ -1441,7 +1441,7 @@ void GetCollisionObjectIndex(bhkNPCollisionObject* apCollision, ObjectRecData* a
     if (arData->flags & 2) {
         NiAVObject* holder = apCollision->m_pkSceneObject;
         if (holder != nullptr) {
-            TypeDescriptor* node = holder->getTypeChain();
+            TypeDescriptor* node = holder->GetRTTI();
             while (node != nullptr) {
                 if (node == &BSFadeNode_ms_RTTI)
                     return;
@@ -1478,7 +1478,7 @@ struct OwnerObject
 {
     virtual void Reserved0();
     virtual void DeleteThis();
-    virtual TypeNode* GetTypeChain();
+    virtual TypeNode* GetRTTI();
 
     uint64_t reserved;
     uint64_t category;
@@ -1517,7 +1517,7 @@ void Candidate::GetCollisionObjectByIndex(ObjectRecData* arData)
     {
         if (owner)
         {
-            for (TypeNode* node = owner->GetTypeChain(); node; node = node->next)
+            for (TypeNode* node = owner->GetRTTI(); node; node = node->next)
             {
                 if (node == &BSFadeNode_ms_RTTI)
                 {
@@ -1733,7 +1733,7 @@ struct NiAVObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Collection* Unk20();
+    virtual Collection* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -1777,7 +1777,7 @@ bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject* apRoot, NiAVObject* apOb
         }
     }
 
-    Collection* pnode = apRoot->Unk20();
+    Collection* pnode = apRoot->IsNode();
     if (!pnode)
         return false;
 
@@ -1812,7 +1812,7 @@ public:
   virtual void Pad7();
   virtual void Pad8();
   virtual void Pad9();
-  virtual BSGeometry *IsGeometry();
+  virtual BSGeometry *IsTriShape();
   void *pad08;
 };
 
@@ -1853,7 +1853,7 @@ bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject *apRoot, BSShaderProperty
                                             bool abIgnoreDecals, bool abRestrictToBlocks, bool abIgnoreSkinnedDecals)
 {
   if (apRoot) {
-    BSGeometry *pGeom = apRoot->IsGeometry();
+    BSGeometry *pGeom = apRoot->IsTriShape();
     if (pGeom) {
       BSShaderProperty *pProp =
           (pGeom->shaderProperty && pGeom->shaderProperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) ||
@@ -1905,13 +1905,13 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void slot_18();
-    virtual SceneNodeChildren* GetChildren();
+    virtual SceneNodeChildren* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
     virtual void IsGeometry();
     virtual void IsTriStrips();
-    virtual void* GetShape();
+    virtual void* IsTriShape();
 
     void* field_08;
     BSFixedString m_kName;
@@ -1921,7 +1921,7 @@ NiAVObject* RecurseAndGetGeometryByIndexInSceneGraph(NiAVObject* apRoot, int* ar
 {
     if (!apRoot)
         return 0;
-    if (apRoot->GetShape()) {
+    if (apRoot->IsTriShape()) {
         if (abIgnoreDecals) {
             if (!BSFixedString_QString(&apRoot->m_kName) || strncmp(BSFixedString_QString(&apRoot->m_kName), "Decal", 5) == 0)
                 goto children;
@@ -1939,7 +1939,7 @@ NiAVObject* RecurseAndGetGeometryByIndexInSceneGraph(NiAVObject* apRoot, int* ar
         --*ariIndex;
     }
 children:
-    SceneNodeChildren* pnode = apRoot->GetChildren();
+    SceneNodeChildren* pnode = apRoot->IsNode();
     if (pnode) {
         for (unsigned i = 0; i < pnode->childCount; ++i) {
             NiAVObject* child = pnode->children[i];
@@ -2306,11 +2306,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -2328,9 +2328,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = GlobalFunc_lambda_96f0f7dd_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -2356,11 +2356,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -2378,9 +2378,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_986b3433(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
+        if (Leaf* leaf = apAVObject->IsGeometry()) {
             result = GlobalFunc_lambda_986b3433_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -2406,11 +2406,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -2428,9 +2428,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = GlobalFunc_lambda_f103ab6d_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -3381,7 +3381,7 @@ public:
 	virtual void AttachChild();
 	virtual void InsertChildAt();
 	virtual void V60();
-	virtual void V61(NiAVObject*);
+	virtual void DetachChild(NiAVObject*);
 };
 
 extern unsigned char bLoadMarkers_uValue_str;
@@ -3409,7 +3409,7 @@ unsigned int EditorMarkerRemover_operator_call(void*, NiAVObject* apObject)
 	NiNode* p282 = apObject->m_pkParent;
 	if (p282)
 	{
-	p282->V61(apObject);
+	p282->DetachChild(apObject);
 	}
 	return BSVisit::SkipChildren;
 	}
@@ -3798,7 +3798,7 @@ extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t bAlpha)
 struct RefCountedObject
 {
     virtual void unk00();
-    virtual void unk08() = 0;
+    virtual void DeleteThis() = 0;
 
     long refCount;
     uint32_t unk0c;
@@ -3823,7 +3823,7 @@ void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, RefCountedObject
         holder->target = apTex;
 
         if (previous != nullptr && _InterlockedDecrement(&previous->refCount) == 0)
-            previous->unk08();
+            previous->DeleteThis();
     }
 }
 

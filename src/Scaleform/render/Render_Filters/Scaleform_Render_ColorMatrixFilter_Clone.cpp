@@ -28,7 +28,7 @@ public:
     virtual void ph4(); virtual void ph5(); virtual void ph6(); virtual void ph7();
     virtual void ph8(); virtual void ph9(); virtual void ph10(); virtual void ph11();
     virtual void ph12(); virtual void ph13(); virtual void ph14();
-    virtual MemoryHeap* GetHeapByAddress(const void* addr);
+    virtual MemoryHeap* GetAllocHeap(const void* addr);
 };
 
 class RefCountImplCore
@@ -62,7 +62,7 @@ public:
 Filter* ColorMatrixFilter::Clone(MemoryHeap* heap) const
 {
     if (!heap)
-        heap = Scaleform_Memory_pGlobalHeap->GetHeapByAddress(this);
+        heap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
 
     ColorMatrixFilter* newFilter = new (heap->Alloc(sizeof(ColorMatrixFilter), 0)) ColorMatrixFilter();
     if (newFilter)

@@ -1296,14 +1296,14 @@ struct vc0 {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void s6();
+    virtual void GetType();
 };
 
 
 void BSIMusicTrack_GetTrackType(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s6();
+    ((vc0*)((__int64)(self)))->GetType();
     return;
 }
 

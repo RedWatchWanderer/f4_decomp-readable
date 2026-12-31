@@ -23,7 +23,7 @@ struct NiPoint3 {
 class NiBoundingVolume
 {
 public:
-    virtual void Init(void* owner);
+    virtual void LoadBinary(void* owner);
 };
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
@@ -50,7 +50,7 @@ NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* stream)
     } else {
         pBV = nullptr;
     }
-    pBV->Init(stream);
+    pBV->LoadBinary(stream);
     return pBV;
 }
 }   // namespace ns_NiCapsuleBV_CreateFromStream

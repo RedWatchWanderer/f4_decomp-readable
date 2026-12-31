@@ -14575,11 +14575,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -14597,9 +14597,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = Workshop_lambda_0ea8e36a_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -14680,7 +14680,7 @@ public:
     virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
     virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* IsNPCollisionObject();     // slot 25
+    virtual void* IsbhkNPCollisionObject();     // slot 25
     virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
     virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
@@ -14727,7 +14727,7 @@ template <class F> BSVisitControl TraverseScenegraphNPCollision(NiAVObject* apAV
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->spCollisionObject;
-        if (pcolObj && pcolObj->IsNPCollisionObject())
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
             econtrol = visitor(pcolObj);
         NiNode* pNode = apAVObject->IsNode();
         if (pNode)
@@ -14890,7 +14890,7 @@ struct NiObject
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual BhkNPCollisionObject* IsBhkNPCollisionObject();
+    virtual BhkNPCollisionObject* IsbhkNPCollisionObject();
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
@@ -14971,7 +14971,7 @@ TraversalResult BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(NiAVObject
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->collisionObject;
-        if (pcolObj && pcolObj->IsBhkNPCollisionObject())
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
         {
             hkAabb bounds;
             bhkNPCollisionObject_GetAabb(pcolObj, &bounds);

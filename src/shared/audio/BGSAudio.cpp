@@ -1494,7 +1494,7 @@ public:
     virtual void IsMagicItem(); virtual void IsWater(); virtual void slot50(); virtual void slot51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag();
     virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
 
-    virtual const char* GetFullName() const;
+    virtual const char* GetFormEditorID() const;
 };
 
 // BSTTuple<unsigned int, const BGSKeyword*>
@@ -1550,7 +1550,7 @@ struct Lambda
 
 int Lambda::BGSAudio_lambda_6c017379_operator_call(const BGSKeyword* apKeyword) const
 {
-    const char* pName = apKeyword->GetFullName();
+    const char* pName = apKeyword->GetFormEditorID();
     const unsigned char* pDigit = reinterpret_cast<const unsigned char*>(
         pName ? pName : reinterpret_cast<const char*>(&str_empty));
 
@@ -4362,7 +4362,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -4374,7 +4374,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -4410,7 +4410,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -4422,7 +4422,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -4458,7 +4458,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -4470,7 +4470,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -4622,7 +4622,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -4634,7 +4634,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -4670,7 +4670,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -4682,7 +4682,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

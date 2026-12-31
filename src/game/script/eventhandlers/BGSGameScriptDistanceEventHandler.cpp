@@ -38,14 +38,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSGameScriptDistanceEventHandler_lambda_a734f8ba_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -59,14 +59,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSGameScriptDistanceEventHandler_lambda_a734f8ba_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -463,12 +463,12 @@ namespace ns_GameScript_DistanceEventHandler_ValidDistanceObject {
 struct IObjectHandlePolicy
 {
     virtual void v0();
-    virtual bool Query(uint32_t code, void* arg);   // 0x08
+    virtual bool HandleIsType(uint32_t code, void* arg);   // 0x08
     virtual void a0();
     virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
-    virtual void* GetTarget();                      // 0x30
+    virtual void* EmptyHandle();                      // 0x30
 };
 
 struct IVirtualMachine
@@ -524,7 +524,7 @@ struct IVirtualMachine
     virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent();
     virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy* GetInner();            // 0x198
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();            // 0x198
 };
 
 struct DistanceEventHandler
@@ -537,10 +537,10 @@ struct DistanceEventHandler
 
 bool DistanceEventHandler::GameScript_DistanceEventHandler_ValidDistanceObject(void* ahObj)
 {
-    IObjectHandlePolicy* rhandlePolicy = mid->GetInner();
-    bool different = ahObj != rhandlePolicy->GetTarget();
+    IObjectHandlePolicy* rhandlePolicy = mid->GetObjectHandlePolicy();
+    bool different = ahObj != rhandlePolicy->EmptyHandle();
     if (different)
-        different = rhandlePolicy->Query(0x40, ahObj) || rhandlePolicy->Query(0xa1, ahObj);
+        different = rhandlePolicy->HandleIsType(0x40, ahObj) || rhandlePolicy->HandleIsType(0xa1, ahObj);
     return different;
 }
 }   // namespace ns_GameScript_DistanceEventHandler_ValidDistanceObject
@@ -1501,7 +1501,7 @@ struct IVirtualMachine
     virtual void GetErrorLogger();
     virtual void slot_198();
     virtual void slot_1a0();
-    virtual Registry* slot_1a8();
+    virtual Registry* GetObjectBindPolicy();
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
@@ -1516,7 +1516,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptDistanceEventHandl
     if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
         }
     }
     if (shared) {

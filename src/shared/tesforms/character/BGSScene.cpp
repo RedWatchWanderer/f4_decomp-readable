@@ -1277,7 +1277,7 @@ public:
     virtual void SetOnLocalMap();
     virtual void GetIgnoredBySandbox();
     virtual void SetDelete();
-    virtual void SetActive(bool active);
+    virtual void SetAltered(bool active);
 };
 
 class TESObjectREFR {
@@ -1296,7 +1296,7 @@ void TESForm_SetAltered(TESObjectREFR* ref, bool enable);
 // Activates the controller when enabling a persistent, not disabled reference, then applies the change.
 void BGSScene_SetAltered(TESObjectREFR* ref, bool abVal) {
     if (!ref->IsDisabled() && abVal && ref->IsPersistent() && ref->controller) {
-        ref->controller->SetActive(true);
+        ref->controller->SetAltered(true);
     }
     TESForm_SetAltered(ref, abVal);
 }
@@ -2970,7 +2970,7 @@ public:
     virtual void Copy();
     virtual void QIsLooping();
     virtual void QFaceHeadTrackTarget();
-    virtual uint32_t GetType();   // slot 8
+    virtual uint32_t GetActionType();   // slot 8
 };
 
 class BGSSceneActionPlayerDialogue : public BGSSceneAction
@@ -3010,7 +3010,7 @@ void BGSScene::ResetSpeechChallengeInfos()
     for (; it != last; ++it)
     {
         BGSSceneAction* action = *it;
-        if (action->GetType() == 3)
+        if (action->GetActionType() == 3)
             static_cast<BGSSceneActionPlayerDialogue*>(action)->ResetSpeechChallengeInfo();
     }
 }
@@ -3891,7 +3891,7 @@ public:
     virtual void EndAction(BGSScene*);
     virtual void UpdateAction(BGSScene*);
     virtual void ResetActionData(BGSScene*);
-    virtual SCENE_ACTION_TYPE GetType() const;
+    virtual SCENE_ACTION_TYPE GetActionType() const;
     virtual void LoadGame(BGSScene*, BGSLoadFormBuffer*);
     virtual void SaveGame(BGSSaveFormBuffer*);
     virtual void InitLoadGame(BGSScene*, BGSLoadFormBuffer*);
@@ -4014,7 +4014,7 @@ void BGSScene::SetInputActionsScene()
     do
     {
         BGSSceneAction* action = *current;
-        if (action->GetType() == kPlayerDialogue)
+        if (action->GetActionType() == kPlayerDialogue)
         {
             const uint8_t status = action->status;
             if ((status & BGSSceneAction::kRunning) && !(status & BGSSceneAction::kComplete))
@@ -4517,7 +4517,7 @@ struct Node
     virtual void Copy();
     virtual void QIsLooping();
     virtual void QFaceHeadTrackTarget();
-    virtual int GetType();
+    virtual int GetActionType();
     virtual void QActionCanEnd();
     virtual void IsPackageActive();
     virtual void LoadGame();
@@ -4525,7 +4525,7 @@ struct Node
     virtual void Revert();
     virtual void InitLoadGame();
     virtual void ResetActionData();
-    virtual void OnReject();
+    virtual void SetInput();
 
     uint8_t pad08[8];
     uint32_t iFlags;
@@ -4548,7 +4548,7 @@ extern bool BGSSceneAction_GetInPhaseRange(Node* node, uint32_t value);
 int Visitor::BGSScene_SetInputActionsFunctor_operator_call(Node* apAction)
 {
     uint8_t bcontinue = 1;
-    if (apAction->GetType() == 3)
+    if (apAction->GetActionType() == 3)
     {
         if ((bcontinue & apAction->unk14) && !(apAction->unk14 & 2) &&
             (!(bcontinue & static_cast<uint8_t>(apAction->iFlags >> 25)) || !apAction->unk98))
@@ -4563,7 +4563,7 @@ int Visitor::BGSScene_SetInputActionsFunctor_operator_call(Node* apAction)
     }
     else if (apAction->unk14 & 1)
     {
-        apAction->OnReject();
+        apAction->SetInput();
     }
     return bcontinue != 0;
 }
@@ -4760,7 +4760,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t IsPackageActive(uint64_t, uint64_t, uint64_t) = 0;
 };
 
 bool BGSScene_IsScenePackageActionActiveFunctor_operator_call(uint64_t arg1, uint64_t apAction)
@@ -4772,7 +4772,7 @@ bool BGSScene_IsScenePackageActionActiveFunctor_operator_call(uint64_t arg1, uin
             const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
             const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1);
-            const uint64_t callResult401 = reinterpret_cast<DispatchInterface_28*>(apAction)->Invoke(value341, value301, value261);
+            const uint64_t callResult401 = reinterpret_cast<DispatchInterface_28*>(apAction)->IsPackageActive(value341, value301, value261);
             *reinterpret_cast<uint8_t*>(arg1 + 0x10) = static_cast<uint8_t>(callResult401);
         }
     }
@@ -4975,7 +4975,7 @@ public:
     virtual void Copy();
     virtual void QIsLooping();
     virtual void QFaceHeadTrackTarget();
-    virtual int GetKind();      // 0x40
+    virtual int GetActionType();      // 0x40
 
     uint32_t id;                // 0x08
     char pad0c[8];
@@ -5001,7 +5001,7 @@ Result* TESQuest_GetAliasedRef(void* source, Result* out, int index);
 
 int Closure::BGSScene_SetSoundForRadioActionFunctor_operator_call(Item* item)
 {
-    if (item && item->GetKind() == 6 && (item->flags & 1) && !(item->flags & 2))
+    if (item && item->GetActionType() == 6 && (item->flags & 1) && !(item->flags & 2))
     {
         Result tmp1;
         Result tmp2;
@@ -5031,7 +5031,7 @@ public:
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t QActionCanEnd() = 0;
 };
 
 uint32_t BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call(uint64_t arg1, uint64_t apAction)
@@ -5040,7 +5040,7 @@ uint32_t BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call(uint
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         if (!(apAction == value1)) {
             const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apAction);
-            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(apAction)->Invoke();
+            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(apAction)->QActionCanEnd();
             if (!(static_cast<uint8_t>(callResult1) != 0)) {
                 const uint8_t value4 = *reinterpret_cast<const uint8_t*>(apAction + 0x14);
                 if (!((value4 & 2) != 0)) {
@@ -5071,14 +5071,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSScene_lambda_df2cd6fd_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -5092,14 +5092,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSScene_lambda_df2cd6fd_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -6485,7 +6485,7 @@ public:
     virtual bool IsComplete();
     virtual void QFaceHeadTrackTarget();
     virtual void GetActionType();
-    virtual bool IsIgnoredForPhase();
+    virtual bool QActionCanEnd();
 
     uint32_t uiID;
     uint16_t usStartPhase;
@@ -6503,7 +6503,7 @@ public:
     public:
         BSContainer::ForEachResult operator()(BGSSceneAction* apAction)
         {
-            if (apAction && apAction != pAction && !apAction->IsIgnoredForPhase() &&
+            if (apAction && apAction != pAction && !apAction->QActionCanEnd() &&
                 !(apAction->cStatus & BGSSceneAction::kStatus_Incomplete) && pAction->usEndPhase == apAction->usEndPhase) {
                 bOnlyAction = false;
             }
@@ -11427,7 +11427,7 @@ struct Handler58
 	virtual void V1();
 	virtual void V2();
 	virtual void V3();
-	virtual void TakeOver(Handler58* a_previous);
+	virtual void SetNext(Handler58* a_previous);
 };
 
 struct Owner58
@@ -11449,7 +11449,7 @@ struct Owner58
 void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_SceneResultsCallBack(Owner58* a_this, Handler58* apFactory)
 {
 	if (a_this->current) {
-		apFactory->TakeOver(a_this->current);
+		apFactory->SetNext(a_this->current);
 	}
 	a_this->current = apFactory;
 }

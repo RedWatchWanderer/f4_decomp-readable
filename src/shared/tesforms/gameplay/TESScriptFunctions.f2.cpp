@@ -266,7 +266,7 @@ public:
     virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround(); virtual void DetachHavok();
     virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData(); virtual void Set3D();
     virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void vf458();
-    virtual NiAVObject* GetCurrent3D(); // 460
+    virtual NiAVObject* Get3D(); // 460
 };
 
 // stand-in: the console log
@@ -282,8 +282,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_AddFlames_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    if (apRefObject && apRefObject->GetCurrent3D()) {
-        NiAVObject* pav = apRefObject->GetCurrent3D();
+    if (apRefObject && apRefObject->Get3D()) {
+        NiAVObject* pav = apRefObject->Get3D();
         NiNode* pnode = 0;
         if (pav)
             pnode = pav->IsNode();
@@ -1312,7 +1312,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool PassesCollectTest() const;  // slot 0x2e (reasoned name: the visitor keeps the forms it accepts)
+    virtual bool IsBoundObject() const;  // slot 0x2e (reasoned name: the visitor keeps the forms it accepts)
 };
 
 class FormQuery;
@@ -1334,7 +1334,7 @@ public:
 // else 0.0; stops the walk once something was found.
 uint32_t FindQueriedFormVisitor::CheckFlagFunctor_operator_call(TESForm* apForm)
 {
-    TESForm* pobject = apForm->PassesCollectTest() ? apForm : 0;
+    TESForm* pobject = apForm->IsBoundObject() ? apForm : 0;
     FormQuery* target = query;
     void* active = enabled;
     float* out = result;

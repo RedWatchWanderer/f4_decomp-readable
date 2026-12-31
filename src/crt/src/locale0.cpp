@@ -26,7 +26,7 @@ struct Resource
 {
     virtual void Release(int flags);
     virtual void _Incref();
-    virtual Resource* GetOwned();
+    virtual Resource* _Decref();
 };
 
 struct Holder
@@ -37,7 +37,7 @@ struct Holder
 
 void std_Fac_node_dtor(Holder* apHolder, Tag)
 {
-    Resource* owned = apHolder->inner->GetOwned();
+    Resource* owned = apHolder->inner->_Decref();
     if (owned != nullptr)
     {
         owned->Release(1);

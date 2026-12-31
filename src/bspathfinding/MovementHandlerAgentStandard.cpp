@@ -311,8 +311,8 @@ public:
     virtual void RetrieveIdleData();
     virtual void PlayIdle();
     virtual void StopIdle();
-    virtual void Activate();
-    virtual bool IsReady();
+    virtual void FlushIdle();
+    virtual bool IsWaitingForIdle();
 };
 
 class IMovementControllerRegisterInterface
@@ -370,10 +370,10 @@ void MovementHandlerAgentStandard::Init(BSPathingStreamRead& arInitStream)
     if (state == 2 || state == 3) {
         IMovementSelectIdle* pselectIdle;
         if (provider && (pselectIdle = provider->QueryInterface(&IMovementSelectIdle_TypeString)) != 0) {
-            if (state == 3 && !pselectIdle->IsReady())
+            if (state == 3 && !pselectIdle->IsWaitingForIdle())
                 state = 2;
             if (state == 2 && bmotionDriven)
-                pselectIdle->Activate();
+                pselectIdle->FlushIdle();
         } else {
             state = 0;
         }
@@ -955,14 +955,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentStandard_STATE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }
@@ -1440,7 +1440,7 @@ extern RegistryEntry bAttemptMovementTransitionAnimationsS;
 struct Registry
 {
     virtual void Clear() = 0;
-    virtual void Register(RegistryEntry* entry) = 0;
+    virtual void Add(RegistryEntry* entry) = 0;
 };
 extern Registry* SettingT_INISettingCollection_pCollection;
 
@@ -1465,7 +1465,7 @@ int init_bAttemptMovementTransitionAnimationsS()
     AllocationContextScope context;
     context.Enter(0x63);
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&bAttemptMovementTransitionAnimationsS);
+    SettingT_INISettingCollection_pCollection->Add(&bAttemptMovementTransitionAnimationsS);
     context.Leave();
     return atexit_atonexit(atexit_bAttemptMovementTransitionAnimationsS);
 }

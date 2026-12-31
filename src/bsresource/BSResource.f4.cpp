@@ -539,7 +539,7 @@ struct Location
     virtual void VFunc4() {}
     virtual void VFunc5() {}
     virtual void VFunc6() {}
-    virtual uint32_t VFunc7(void*, uint64_t, uint64_t) { return 0; }
+    virtual uint32_t DoGetInfo(void*, uint64_t, uint64_t) { return 0; }
 };
 
 struct Entry
@@ -581,7 +581,7 @@ uint32_t GlobalLocations::Traverse(void* apPath, GetInfoFunctor* arFunctor)
     uint32_t result = 1;
     for (Entry* pcurr = m_o20; pcurr && result; pcurr = pcurr->m_o0)
     {
-        result = pcurr->m_o8->VFunc7(apPath, arFunctor->m_o0, arFunctor->m_o8);
+        result = pcurr->m_o8->DoGetInfo(apPath, arFunctor->m_o0, arFunctor->m_o8);
     }
     return result;
 }
@@ -1214,7 +1214,7 @@ struct Location {
     virtual void vf28();
     virtual void vf30();
     virtual void vf38();
-    virtual uint32_t vf40(void* a);
+    virtual uint32_t DoDelete(void* a);
 };
 
 struct Entry {
@@ -1234,7 +1234,7 @@ uint32_t GlobalLocations::DoDelete(void* apPath) {
     LockGuard guard(&lock);
     uint32_t ok = 1;
     for (Entry* n = head; n && ok; n = n->pNext) {
-        ok = n->elem->vf40(apPath);
+        ok = n->elem->DoDelete(apPath);
     }
     return ok;
 }
@@ -1278,7 +1278,7 @@ public:
     virtual void v03();
     virtual void v04();
     virtual void v05();
-    virtual uint32_t ProcessEvent(void* event, void* source, void* extra);
+    virtual uint32_t DoGetInfo(void* event, void* source, void* extra);
 };
 
 struct Entry {
@@ -1300,7 +1300,7 @@ uint32_t GlobalLocations::BSResource_GlobalLocations_DoGetInfo_Location(void* ap
     LockGuard guard(&lock);
     uint32_t result = 1;
     for (Entry* node = sinks; node && result; node = node->pNext) {
-        result = node->sink->ProcessEvent(apPath, arResult, arpLocation);
+        result = node->sink->DoGetInfo(apPath, arResult, arpLocation);
     }
     return result;
 }
@@ -1328,7 +1328,7 @@ struct Location {
     virtual void vf20();
     virtual void vf28();
     virtual void vf30();
-    virtual uint32_t vf38(void* a, void* b, void* c);
+    virtual uint32_t DoGetInfo(void* a, void* b, void* c);
 };
 
 struct Entry {
@@ -1348,7 +1348,7 @@ uint32_t GlobalLocations::DoGetInfo(void* apPath, void* arResult, void* apTraver
     LockGuard guard(&lock);
     uint32_t ok = 1;
     for (Entry* n = head; n && ok; n = n->pNext) {
-        ok = n->pLocation->vf38(apPath, arResult, apTraverser);
+        ok = n->pLocation->DoGetInfo(apPath, arResult, apTraverser);
     }
     return ok;
 }
@@ -1362,7 +1362,7 @@ namespace ns_BSResource_GlobalLocations_DoMount {
 struct Location
 {
 	virtual void vf00();
-	virtual int Mount();
+	virtual int DoMount();
 	bool mounted;  // 08
 };
 
@@ -1394,7 +1394,7 @@ int GlobalLocations::BSResource_GlobalLocations_DoMount()
 	for (LocationNode* node = pending; node; node = *link) {
 		Location* item = node->item;
 		if (!item->mounted) {
-			if (item->Mount() == 0) {
+			if (item->DoMount() == 0) {
 				item->mounted = true;
 			} else {
 				*link = node->next;
@@ -1431,7 +1431,7 @@ struct Location {
     virtual void vf10();
     virtual void vf18();
     virtual void vf20();
-    virtual uint32_t vf28(void* a, void* b);
+    virtual uint32_t DoTraversePrefix(void* a, void* b);
 };
 
 struct Entry {
@@ -1451,7 +1451,7 @@ uint32_t GlobalLocations::DoTraversePrefix(void* apPrefix, void* arTraverser) {
     LockGuard guard(&lock);
     uint32_t ok = 1;
     for (Entry* n = pHead; n && ok; n = n->next) {
-        ok = n->elem->vf28(apPrefix, arTraverser);
+        ok = n->elem->DoTraversePrefix(apPrefix, arTraverser);
     }
     return ok;
 }
@@ -1491,7 +1491,7 @@ class Location
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Update();
+    virtual void DoUnmount();
     char state;
 };
 
@@ -1520,7 +1520,7 @@ void GlobalLocations::BSResource_GlobalLocations_DoUnmount()
     {
         Location* loc = pcurr->location;
         if (loc->state)
-            loc->Update();
+            loc->DoUnmount();
     }
 }
 }   // namespace ns_BSResource_GlobalLocations_DoUnmount
@@ -1580,7 +1580,7 @@ void GlobalLocations::FlushPendingMounts() {
 namespace ns_BSResource_GlobalLocations_Insert {
 struct Location {
     virtual void V0();
-    virtual int32_t V8();
+    virtual int32_t DoMount();
     uint8_t m08;
 };
 
@@ -1652,7 +1652,7 @@ void GlobalLocations::Insert(Location* apLocation, uint32_t auiPriority) {
         }
     }
     if (!apLocation->m08) {
-        if (!apLocation->V8()) {
+        if (!apLocation->DoMount()) {
             apLocation->m08 = 1;
         } else {
             insertPos = &tail;

@@ -307,7 +307,7 @@ public:
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(uint64_t value);
+    virtual void Free(uint64_t value);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -315,7 +315,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayData_dtor_LineBuffer(const uint64_t& source)
 {
     uint64_t value = source;
-    Scaleform_Memory_pGlobalHeap->unknown060(value);
+    Scaleform_Memory_pGlobalHeap->Free(value);
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_LineBuffer
 
@@ -336,7 +336,7 @@ public:
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(uint64_t value);
+    virtual void Free(uint64_t value);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -344,7 +344,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_LineBuffer(const uint64_t& source)
 {
     uint64_t value = source;
-    Scaleform_Memory_pGlobalHeap->unknown060(value);
+    Scaleform_Memory_pGlobalHeap->Free(value);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_LineBuffer
 
@@ -365,7 +365,7 @@ public:
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(uint64_t value);
+    virtual void Free(uint64_t value);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -373,7 +373,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayLH_dtor_LineBuffer(const uint64_t& source)
 {
     uint64_t value = source;
-    Scaleform_Memory_pGlobalHeap->unknown060(value);
+    Scaleform_Memory_pGlobalHeap->Free(value);
 }
 }   // namespace ns_Scaleform_ArrayLH_dtor_LineBuffer
 
@@ -695,7 +695,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -716,7 +716,7 @@ void Scaleform_ArrayBase_Clear_LineBuffer(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;

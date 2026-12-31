@@ -1760,7 +1760,7 @@ public:
   virtual void SaveGame() throw();
   virtual void LoadGame() throw();
   virtual void Update() throw();
-  virtual void Start() throw();
+  virtual void Queue() throw();
   virtual void v7() throw();
   virtual void v8() throw();
   virtual void v9() throw();
@@ -1809,7 +1809,7 @@ void CombatBehaviorCoverPairedRush::Enter() {
   CombatPathRequest *request = spPath.ptr->GetRequest();
   request->bA = false;
   request->bB = true;
-  spPath.ptr->Start();
+  spPath.ptr->Queue();
 }
 }   // namespace ns_CombatBehaviorCoverPairedRush_Enter
 
@@ -2897,7 +2897,7 @@ public:
 	virtual void LoadGame();
 	virtual void vf05();
 	virtual void vf06();
-	virtual bool vf07(const ActorStance& arStance, const NiPoint3& arLocation);   // +0x38
+	virtual bool CheckAim(const ActorStance& arStance, const NiPoint3& arLocation);   // +0x38
 
 	bool QFlag(uint32_t n) const { return (Flags >> n) & 1; }
 
@@ -3026,7 +3026,7 @@ void CombatBehaviorChangeCoverStance::Enter()
 			if (spattacker.pPointer->GetStanceHeight(ActorStance(eNewStance, false, bdirection)) > 0.0f
 				&& CombatCoverUtilities::CheckCoverAngle(pContext->pCoverLocation->kEdge, pContext->pCoverLocation->kLocation, kTargetLocation, eNewStance != ACTOR_STANCE_3, !bdirection, 0.0f)
 				&& ((eNewStance == pContext->pCoverLocation->eStance && bdirection != pContext->pCoverLocation->QFlag(3))
-					|| paimController->vf07(ActorStance(eNewStance, true, bdirection), pContext->pCoverLocation->kLocation))
+					|| paimController->CheckAim(ActorStance(eNewStance, true, bdirection), pContext->pCoverLocation->kLocation))
 				&& eNewStance != ACTOR_STANCE_6)
 			{
 				CombatBehaviorContextChild_GetContext_CombatBehaviorContextCover()->ChangeCoverStance(eNewStance, bdirection);
@@ -4461,7 +4461,7 @@ struct SmartPtr {
 
 struct CombatCoverSearch {
     virtual void V0();
-    virtual void ReleaseThis();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -4476,7 +4476,7 @@ struct SmartPtr2 {
     }
     ~SmartPtr2() {
         if (ptr && _InterlockedDecrement(&ptr->m_uiRefCount) == 0) {
-            ptr->ReleaseThis();
+            ptr->DeleteThis();
         }
     }
 };

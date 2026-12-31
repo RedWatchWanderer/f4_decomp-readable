@@ -558,7 +558,7 @@ class TESRegionData
 public:
 	virtual void Unk00();
 	virtual void LoadRegionData();
-	virtual void OnFormInit(TESForm* a_form);  // 10
+	virtual void Initialize(TESForm* a_form);  // 10
 };
 
 struct TESRegionDataList
@@ -1122,7 +1122,7 @@ void TESRegion::TESRegion_InitItemImpl()
 			resolved->SetHasBorderRegion(true);
 	}
 	for (TESRegionDataList* node = pDataList; node && node->m_item; node = node->m_pkNext)
-		node->m_item->OnFormInit(this);
+		node->m_item->Initialize(this);
 	TESForm_SetInitialized(true);
 }
 }   // namespace ns_TESRegion_InitItemImpl

@@ -240,7 +240,7 @@ void RefHolder140::BSMultiBoundNode_SetMultiBound(NiRefObject* apMultiBound)
 struct RefCounted
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long refCount;
 };
 
@@ -261,7 +261,7 @@ void BSMultiBound_SetShape(Holder* holder, RefCounted* apShape)
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->refCount) == 0)
-                previous->unknown008();
+                previous->DeleteThis();
         }
     }
 }

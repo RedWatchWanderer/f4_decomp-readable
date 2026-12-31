@@ -2787,7 +2787,7 @@ struct RecordBucket {
 };
 
 struct RecordVisitor {
-    virtual uint32_t Visit(void* record) = 0;
+    virtual uint32_t ForEachOperator(void* record) = 0;
 };
 
 // src: Fallout 4 1.10.163 x64
@@ -2803,7 +2803,7 @@ void VisitRecordBuckets(RecordBucket* buckets, RecordVisitor** visitor)
             if (result != 1)
                 break;
 
-            result = (*visitor)->Visit(
+            result = (*visitor)->ForEachOperator(
                 static_cast<uint8_t*>(current.allocator.data) +
                 static_cast<size_t>(index) * 0x70);
         }
@@ -4439,7 +4439,7 @@ struct Bucket {
 
 class BucketVisitor {
 public:
-    virtual int Visit(BucketEntry* entry) = 0;
+    virtual int ForEachOperator(BucketEntry* entry) = 0;
 };
 
 // src: supplied Fallout 4 1.10.163 disassembly
@@ -4451,7 +4451,7 @@ int VisitBuckets(Bucket* buckets, BucketVisitor* visitor)
             if (result != 1)
                 break;
 
-            result = visitor->Visit(
+            result = visitor->ForEachOperator(
                 static_cast<BucketEntry*>(buckets[bucket].allocator.data) + index);
         }
     }

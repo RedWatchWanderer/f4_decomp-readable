@@ -1781,7 +1781,7 @@ struct IVMSaveLoadInterface {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual __int64 s8(__int64);
+    virtual __int64 GetSaveHandleForObject(__int64);
 };
 
 int BSStorage_PrepareStreamBuffer(__int64, int);
@@ -1820,7 +1820,7 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, 
         v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
         v1008 = (__int64)(*(__int64*)((char*)((__int64)(apObj))));
         v1009 = (__int64)(*(__int64*)((char*)(v1007)));
-        v1014 = (__int64)((IVMSaveLoadInterface*)(v1007))->s8((__int64)(v1008));
+        v1014 = (__int64)((IVMSaveLoadInterface*)(v1007))->GetSaveHandleForObject((__int64)(v1008));
         v1023 = (__int64)(*(__int64*)((char*)(v1006) + 8));
         v_lh0 = (__int64)(v1014);
         if ((unsigned char)*(unsigned char*)((char*)(v1023) + 24) != (unsigned char)(v1005)) {

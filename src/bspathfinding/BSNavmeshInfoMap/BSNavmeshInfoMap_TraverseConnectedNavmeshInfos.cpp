@@ -120,12 +120,12 @@ public:
     virtual void IsOpening();
     virtual void IsClosing();
     virtual void GetThisSideDoorLoc();
-    virtual bool GetLocation(BSPathingLocation& arLocation) const;
+    virtual bool GetOtherSideDoorLoc(BSPathingLocation& arLocation) const;
     virtual void GetThisSideHeading();
     virtual void GetOtherSideHeading();
     virtual void GetApproachDistance();
     virtual void GetAdditionalPathingCost();
-    virtual bool GetMatchingDoor(BSTSmartPointer<BSPathingDoor>& arspDoor) const;
+    virtual bool GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& arspDoor) const;
     virtual bool IsSameDoor(const BSTSmartPointer<BSPathingDoor>& arspDoor) const;
     virtual void PrintDebugText(char* apBuffer, unsigned int auiMaxSize) const;
 
@@ -228,8 +228,8 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(const BSNavmeshInfo& arStar
                 BSTSmartPointer<BSPathingDoor> spmatchingDoor;
                 BSPathingLocation matchingDoorLoc;
                 BSPathingLocation_ctor(&matchingDoorLoc);
-                if (spdoor && spdoor->GetLocation(matchingDoorLoc) &&
-                    spdoor->GetMatchingDoor(spmatchingDoor) && BSPathingLocation_ResolveNavMeshInfoOnly(&matchingDoorLoc)) {
+                if (spdoor && spdoor->GetOtherSideDoorLoc(matchingDoorLoc) &&
+                    spdoor->GetOtherSideDoor(spmatchingDoor) && BSPathingLocation_ResolveNavMeshInfoOnly(&matchingDoorLoc)) {
                     const BSNavmeshInfo* pconnected = BSPathingLocation_GetBestNavMeshInfo(&matchingDoorLoc);
                     if (pconnected) {
                         if (arVisitor.VisitDoor(pinfo, spdoor, spmatchingDoor, pconnected) == 1)

@@ -243,7 +243,7 @@ void MemoryManager_Deallocate(void* pool, void* ptr, int flags) throw();
 struct PathingRequest
 {
     virtual void* DeleteThis(unsigned int flags) throw();
-    virtual int GetTypeID() const throw();
+    virtual int GetType() const throw();
     volatile long refCount;
 };
 
@@ -310,7 +310,7 @@ struct ClosePointPathBuilderFactory
 bool ClosePointPathBuilderFactory::BuildPath(const PathingRequestPtr& request, ClosePointPathPtr aspRetSolution) throw()
 {
     bool result;
-    if (request.ptr && request.ptr->GetTypeID() == PathingRequestClosePoint_GetClassType())
+    if (request.ptr && request.ptr->GetType() == PathingRequestClosePoint_GetClassType())
         result = PathBuilderClosePointPath_BuildPath(&builders, ClosePointRequestPtr(static_cast<PathingRequestClosePoint*>(request.ptr)), aspRetSolution);
     else
         result = false;

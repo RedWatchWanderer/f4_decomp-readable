@@ -143,28 +143,28 @@ uint64_t BSPathingLocation_Write(uint64_t);
 class DispatchInterface_24 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_32 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_4a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 
 uint64_t MovementMessageWarpToLocation_Write(uint64_t self, uint64_t arStream)
 {
     BSPathingLocation_Write((self + 16));
     const float value3 = *reinterpret_cast<const float*>(self + 0x40);
-    reinterpret_cast<DispatchInterface_24*>(arStream)->Invoke(value3);
+    reinterpret_cast<DispatchInterface_24*>(arStream)->DoWrite(value3);
     const float value6 = *reinterpret_cast<const float*>(self + 0x44);
-    reinterpret_cast<DispatchInterface_32*>(arStream)->Invoke(value6);
+    reinterpret_cast<DispatchInterface_32*>(arStream)->DoWrite(value6);
     const float value9 = *reinterpret_cast<const float*>(self + 0x48);
-    return reinterpret_cast<DispatchInterface_4a*>(arStream)->Invoke(value9);
+    return reinterpret_cast<DispatchInterface_4a*>(arStream)->DoWrite(value9);
 }
 
 // @f4 0x1425358e0  bspathfinding/MovementMessageWarpToLocation.cpp:84
@@ -172,25 +172,25 @@ uint64_t BSPathingLocation_Read(uint64_t);
 class DispatchInterface_23 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_30 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_47 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 
 uint64_t MovementMessageWarpToLocation_Read(uint64_t self, uint64_t arStream)
 {
     BSPathingLocation_Read((self + 16));
-    reinterpret_cast<DispatchInterface_23*>(arStream)->Invoke(self + 0x40);
-    reinterpret_cast<DispatchInterface_30*>(arStream)->Invoke(self + 0x44);
-    return reinterpret_cast<DispatchInterface_47*>(arStream)->Invoke(self + 0x48);
+    reinterpret_cast<DispatchInterface_23*>(arStream)->DoRead(self + 0x40);
+    reinterpret_cast<DispatchInterface_30*>(arStream)->DoRead(self + 0x44);
+    return reinterpret_cast<DispatchInterface_47*>(arStream)->DoRead(self + 0x48);
 }
 
 // @f4 0x142535940  bspathfinding/MovementMessageWarpToLocation.cpp:93

@@ -258,7 +258,7 @@ public:
     virtual void DoGetEulerAngles();
     virtual void DoGetMovementSpeed();
     virtual void DoGetAnimationSpeed();
-    virtual float GetScale();   // 0x38
+    virtual float DoGetCurrentSpeed();   // 0x38
 };
 
 struct BSAutoWriteLock
@@ -312,7 +312,7 @@ bool MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight_CalculateA
     if (state == 1 && path && path->count > 0)
     {
         IMovementState* owner = *(IMovementState**)((char*)this - 0x30);
-        float desired = owner->GetScale() * afTime + base;
+        float desired = owner->DoGetCurrentSpeed() * afTime + base;
         float limit = segment.BSBezierCurve_QApproximateLength();
         if (!(desired >= limit))
         {

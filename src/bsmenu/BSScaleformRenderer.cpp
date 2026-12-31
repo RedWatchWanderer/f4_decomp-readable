@@ -128,14 +128,14 @@ struct Base {
     virtual void a58();
     virtual void a59();
     virtual void a60();
-    virtual void target();
+    virtual void GetTextureManager();
 };
 struct Obj {
     char m_pad[0x60];
     Base* m_obj;
 };
 
-void BSScaleformRenderer_GetTextureManager(Obj* self) { self->m_obj->target(); }
+void BSScaleformRenderer_GetTextureManager(Obj* self) { self->m_obj->GetTextureManager(); }
 
 // @f4 0x1422e72a0
 namespace ns_SFRenderBufferManager_scalar_deleting_dtor {

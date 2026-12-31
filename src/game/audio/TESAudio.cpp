@@ -1322,7 +1322,7 @@ struct BGSSoundCategory {
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void slot5();
-    virtual unsigned short getAttenuation(unsigned);
+    virtual unsigned short GetCategoryAttenuation(unsigned);
 };
 
 struct AudioCategory {
@@ -1380,9 +1380,9 @@ SoundDebugString TESAudio_GetActiveDuckingTypes()
     BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&result, "\n");
 
     AudioCategory* music = BGSAudio_QFadeFXDuringDialogueSoundCategory();
-    int musicLevel = music ? music->category.getAttenuation(3) : 0;
+    int musicLevel = music ? music->category.GetCategoryAttenuation(3) : 0;
     AudioCategory* tape = BGSAudio_QHolotapeSoundCategory();
-    int tapeLevel = tape ? tape->category.getAttenuation(3) : 0;
+    int tapeLevel = tape ? tape->category.GetCategoryAttenuation(3) : 0;
     unsigned normalLevel = NonHighlightSpeech_usAttenuation_3;
     unsigned highlightedLevel = HighlightSpeech_usAttenuation_3;
     if (normalLevel > 10000u)
@@ -9906,7 +9906,7 @@ struct AudioPrefSetting
 struct UnkSettingCollection
 {
     virtual void Unknown00();
-    virtual void Register(AudioPrefSetting* setting);
+    virtual void Add(AudioPrefSetting* setting);
 };
 
 extern char SettingT_INIPrefSettingCollection_vftable;            // vtable of the setting type (src: RTTI)
@@ -9934,7 +9934,7 @@ AudioPrefSetting* AudioPrefSetting_ctor(AudioPrefSetting* setting)
     int32_t previousContext = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->Register(setting);
+    SettingT_INIPrefSettingCollection_pCollection->Add(setting);
     etMemContextS = previousContext;
 
     BSsprintf_char_uint64(setting->secondName, 0x10, "%s%u%s", AudioPrefSetting_pValPrefixC, AudioPrefSetting_uiCount, AudioPrefSetting_pCategoryNameC);

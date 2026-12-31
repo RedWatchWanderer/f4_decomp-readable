@@ -16,7 +16,7 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Register(uint32_t id, const char* name);
+    virtual void RegisterObjectType(uint32_t id, const char* name);
 };
 
 struct ExplosionRegistrar {
@@ -25,7 +25,7 @@ struct ExplosionRegistrar {
 
 // Registers the "Explosion" entry (id 0x5A) with the registry.
 void GameScript_BindBGSExplosionTypeToScript(ExplosionRegistrar* registrar) {
-    registrar->registry->Register(0x5A, "Explosion");
+    registrar->registry->RegisterObjectType(0x5A, "Explosion");
 }
 
 // @f4 0x142ad6a10  bsscript/bsscriptconstants.h:46

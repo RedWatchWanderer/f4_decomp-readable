@@ -4391,7 +4391,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapEnchantment {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4406,7 +4406,7 @@ int RegisterSPropModNameWeapEnchantment() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapEnchantment);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapEnchantment);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapEnchantment);
 }
@@ -4417,7 +4417,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapcAccuracyBonus {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4432,7 +4432,7 @@ int RegisterSPropModNameWeapcAccuracyBonus() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapcAccuracyBonus);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapcAccuracyBonus);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapcAccuracyBonus);
 }
@@ -4443,7 +4443,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapcNumProjectiles {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4458,7 +4458,7 @@ int RegisterSPropModNameWeapcNumProjectiles() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapcNumProjectiles);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapcNumProjectiles);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapcNumProjectiles);
 }
@@ -4469,7 +4469,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapeHitBehavior {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4484,7 +4484,7 @@ int RegisterSPropModNameWeapeHitBehavior() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapeHitBehavior);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapeHitBehavior);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeHitBehavior);
 }
@@ -4495,7 +4495,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapeSoundLevel {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4510,7 +4510,7 @@ int RegisterSPropModNameWeapeSoundLevel() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapeSoundLevel);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapeSoundLevel);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeSoundLevel);
 }
@@ -4521,7 +4521,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapeStaggerValue {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4536,7 +4536,7 @@ int RegisterSPropModNameWeapeStaggerValue() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapeStaggerValue);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapeStaggerValue);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeStaggerValue);
 }
@@ -4547,7 +4547,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapeType {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4562,7 +4562,7 @@ int RegisterSPropModNameWeapeType() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapeType);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapeType);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeType);
 }
@@ -4573,7 +4573,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelBaseStability {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4588,7 +4588,7 @@ int RegisterSPropModNameWeapfAimModelBaseStability() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelBaseStability);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelBaseStability);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelBaseStability);
 }
@@ -4599,7 +4599,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeDecreasePerSec {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4614,7 +4614,7 @@ int RegisterSPropModNameWeapfAimModelConeDecreasePerSec() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelConeDecreasePerSec);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelConeDecreasePerSec);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeDecreasePerSec);
 }
@@ -4625,7 +4625,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeIncreasePerShot 
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4640,7 +4640,7 @@ int RegisterSPropModNameWeapfAimModelConeIncreasePerShot() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelConeIncreasePerShot);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelConeIncreasePerShot);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeIncreasePerShot);
 }
@@ -4651,7 +4651,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeIronSightsMultip
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4666,7 +4666,7 @@ int RegisterSPropModNameWeapfAimModelConeIronSightsMultiplier() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelConeIronSightsMultiplier);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelConeIronSightsMultiplier);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeIronSightsMultiplier);
 }
@@ -4677,7 +4677,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeSneakMultiplier 
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4692,7 +4692,7 @@ int RegisterSPropModNameWeapfAimModelConeSneakMultiplier() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelConeSneakMultiplier);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelConeSneakMultiplier);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeSneakMultiplier);
 }
@@ -4703,7 +4703,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelMaxConeDegrees {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4718,7 +4718,7 @@ int RegisterSPropModNameWeapfAimModelMaxConeDegrees() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelMaxConeDegrees);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelMaxConeDegrees);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelMaxConeDegrees);
 }
@@ -4729,7 +4729,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelMinConeDegrees {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4744,7 +4744,7 @@ int RegisterSPropModNameWeapfAimModelMinConeDegrees() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelMinConeDegrees);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelMinConeDegrees);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelMinConeDegrees);
 }
@@ -4755,7 +4755,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilArcDeg {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4770,7 +4770,7 @@ int RegisterSPropModNameWeapfAimModelRecoilArcDeg() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelRecoilArcDeg);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilArcDeg);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilArcDeg);
 }
@@ -4781,7 +4781,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilArcRotateDeg {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4796,7 +4796,7 @@ int RegisterSPropModNameWeapfAimModelRecoilArcRotateDeg() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelRecoilArcRotateDeg);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilArcRotateDeg);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilArcRotateDeg);
 }
@@ -4807,7 +4807,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSights
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4822,7 +4822,7 @@ int RegisterSPropModNameWeapfAimModelRecoilDiminishSightsMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSightsMult);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSightsMult);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSightsMult);
 }
@@ -4833,7 +4833,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSpring
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4848,7 +4848,7 @@ int RegisterSPropModNameWeapfAimModelRecoilDiminishSpringForce() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSpringForce);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSpringForce);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSpringForce);
 }
@@ -4859,7 +4859,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilHipMult {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4874,7 +4874,7 @@ int RegisterSPropModNameWeapfAimModelRecoilHipMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelRecoilHipMult);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilHipMult);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilHipMult);
 }
@@ -4885,7 +4885,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilMaxDegPerShot 
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4900,7 +4900,7 @@ int RegisterSPropModNameWeapfAimModelRecoilMaxDegPerShot() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelRecoilMaxDegPerShot);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilMaxDegPerShot);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilMaxDegPerShot);
 }
@@ -4911,7 +4911,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilMinDegPerShot 
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4926,7 +4926,7 @@ int RegisterSPropModNameWeapfAimModelRecoilMinDegPerShot() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAimModelRecoilMinDegPerShot);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilMinDegPerShot);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilMinDegPerShot);
 }
@@ -4938,7 +4938,7 @@ struct Registration;
 struct Registry
 {
     virtual void Clear();
-    virtual void Register(Registration* entry);
+    virtual void Add(Registration* entry);
 };
 
 extern Registry* SettingT_GameSettingCollection_pCollection;
@@ -4954,7 +4954,7 @@ void init_WeaponProperties_sPropModNameWeapfAttackActionPointCost()
     const int32_t previousContext = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(&WeaponProperties_sPropModNameWeapfAttackActionPointCost);
+    SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_sPropModNameWeapfAttackActionPointCost);
     etMemContextS = previousContext;
     atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAttackActionPointCost);
 }
@@ -4965,7 +4965,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAttackDelaySec {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4980,7 +4980,7 @@ int RegisterSPropModNameWeapfAttackDelaySec() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAttackDelaySec);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAttackDelaySec);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAttackDelaySec);
 }
@@ -4991,7 +4991,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfAttackSeconds {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5006,7 +5006,7 @@ int RegisterSPropModNameWeapfAttackSeconds() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfAttackSeconds);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAttackSeconds);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAttackSeconds);
 }
@@ -5017,7 +5017,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfColorRemappingIndex {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5032,7 +5032,7 @@ int RegisterSPropModNameWeapfColorRemappingIndex() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfColorRemappingIndex);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfColorRemappingIndex);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfColorRemappingIndex);
 }
@@ -5043,7 +5043,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfCriticalChargeBonus {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5058,7 +5058,7 @@ int RegisterSPropModNameWeapfCriticalChargeBonus() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfCriticalChargeBonus);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfCriticalChargeBonus);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfCriticalChargeBonus);
 }
@@ -5069,7 +5069,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfCriticalDamageMult {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5084,7 +5084,7 @@ int RegisterSPropModNameWeapfCriticalDamageMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfCriticalDamageMult);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfCriticalDamageMult);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfCriticalDamageMult);
 }
@@ -5095,7 +5095,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfDamageToWeaponMult {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5110,7 +5110,7 @@ int RegisterSPropModNameWeapfDamageToWeaponMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfDamageToWeaponMult);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfDamageToWeaponMult);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfDamageToWeaponMult);
 }
@@ -5121,7 +5121,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfFOVMult {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5136,7 +5136,7 @@ int RegisterSPropModNameWeapfFOVMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfFOVMult);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfFOVMult);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfFOVMult);
 }
@@ -5147,7 +5147,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfFireSeconds {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5162,7 +5162,7 @@ int RegisterSPropModNameWeapfFireSeconds() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfFireSeconds);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfFireSeconds);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfFireSeconds);
 }
@@ -5173,7 +5173,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfFullPowerSeconds {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5188,7 +5188,7 @@ int RegisterSPropModNameWeapfFullPowerSeconds() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfFullPowerSeconds);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfFullPowerSeconds);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfFullPowerSeconds);
 }
@@ -5199,7 +5199,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfMaxRange {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5214,7 +5214,7 @@ int RegisterSPropModNameWeapfMaxRange() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfMaxRange);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfMaxRange);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfMaxRange);
 }
@@ -5225,7 +5225,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfMinPowerPerShot {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5240,7 +5240,7 @@ int RegisterSPropModNameWeapfMinPowerPerShot() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfMinPowerPerShot);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfMinPowerPerShot);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfMinPowerPerShot);
 }
@@ -5251,7 +5251,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfMinRange {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5266,7 +5266,7 @@ int RegisterSPropModNameWeapfMinRange() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfMinRange);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfMinRange);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfMinRange);
 }
@@ -5277,7 +5277,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfOutOfRangeDamageMult {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5292,7 +5292,7 @@ int RegisterSPropModNameWeapfOutOfRangeDamageMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfOutOfRangeDamageMult);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfOutOfRangeDamageMult);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfOutOfRangeDamageMult);
 }
@@ -5303,7 +5303,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfReach {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5318,7 +5318,7 @@ int RegisterSPropModNameWeapfReach() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfReach);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfReach);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfReach);
 }
@@ -5329,7 +5329,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfReloadSpeed {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5344,7 +5344,7 @@ int RegisterSPropModNameWeapfReloadSpeed() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfReloadSpeed);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfReloadSpeed);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfReloadSpeed);
 }
@@ -5379,7 +5379,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfSightedTransitionSeconds {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5394,7 +5394,7 @@ int RegisterSPropModNameWeapfSightedTransitionSeconds() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfSightedTransitionSeconds);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfSightedTransitionSeconds);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfSightedTransitionSeconds);
 }
@@ -5405,7 +5405,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfSoundLevelMult {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5420,7 +5420,7 @@ int RegisterSPropModNameWeapfSoundLevelMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfSoundLevelMult);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfSoundLevelMult);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfSoundLevelMult);
 }
@@ -5431,7 +5431,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfSpeed {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5446,7 +5446,7 @@ int RegisterSPropModNameWeapfSpeed() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfSpeed);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfSpeed);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfSpeed);
 }
@@ -5457,7 +5457,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapfWeight {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5472,7 +5472,7 @@ int RegisterSPropModNameWeapfWeight() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapfWeight);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfWeight);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfWeight);
 }
@@ -5483,7 +5483,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappAmmo {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5498,7 +5498,7 @@ int RegisterSPropModNameWeappAmmo() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappAmmo);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappAmmo);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAmmo);
 }
@@ -5509,7 +5509,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappAttackFailSound {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5524,7 +5524,7 @@ int RegisterSPropModNameWeappAttackFailSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappAttackFailSound);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappAttackFailSound);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackFailSound);
 }
@@ -5535,7 +5535,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappAttackLoop {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5550,7 +5550,7 @@ int RegisterSPropModNameWeappAttackLoop() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappAttackLoop);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappAttackLoop);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackLoop);
 }
@@ -5561,7 +5561,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappAttackSound2D {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5576,7 +5576,7 @@ int RegisterSPropModNameWeappAttackSound2D() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappAttackSound2D);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappAttackSound2D);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackSound2D);
 }
@@ -5587,7 +5587,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappAttackSound {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5602,7 +5602,7 @@ int RegisterSPropModNameWeappAttackSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappAttackSound);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappAttackSound);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackSound);
 }
@@ -5613,7 +5613,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappEffect {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5628,7 +5628,7 @@ int RegisterSPropModNameWeappEffect() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappEffect);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappEffect);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappEffect);
 }
@@ -5639,7 +5639,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappEquipSlot {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5654,7 +5654,7 @@ int RegisterSPropModNameWeappEquipSlot() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappEquipSlot);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappEquipSlot);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappEquipSlot);
 }
@@ -5665,7 +5665,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappEquipSound {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5680,7 +5680,7 @@ int RegisterSPropModNameWeappEquipSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappEquipSound);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappEquipSound);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappEquipSound);
 }
@@ -5691,7 +5691,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappFastEquipSound {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5706,7 +5706,7 @@ int RegisterSPropModNameWeappFastEquipSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappFastEquipSound);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappFastEquipSound);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappFastEquipSound);
 }
@@ -5717,7 +5717,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappIdleSound {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5732,7 +5732,7 @@ int RegisterSPropModNameWeappIdleSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappIdleSound);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappIdleSound);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappIdleSound);
 }
@@ -5743,7 +5743,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappImpactDataSet {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5758,7 +5758,7 @@ int RegisterSPropModNameWeappImpactDataSet() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappImpactDataSet);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappImpactDataSet);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappImpactDataSet);
 }
@@ -5769,7 +5769,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappNPCAddAmmoList {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5784,7 +5784,7 @@ int RegisterSPropModNameWeappNPCAddAmmoList() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappNPCAddAmmoList);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappNPCAddAmmoList);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappNPCAddAmmoList);
 }
@@ -5795,7 +5795,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeappUnEquipSound {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5810,7 +5810,7 @@ int RegisterSPropModNameWeappUnEquipSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeappUnEquipSound);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappUnEquipSound);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappUnEquipSound);
 }
@@ -5821,7 +5821,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapuAimModelConeDecreaseDelayMs 
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5836,7 +5836,7 @@ int RegisterSPropModNameWeapuAimModelConeDecreaseDelayMs() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapuAimModelConeDecreaseDelayMs);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapuAimModelConeDecreaseDelayMs);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapuAimModelConeDecreaseDelayMs);
 }
@@ -5847,7 +5847,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapuAimModelRecoilShotsForRunawa
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5862,7 +5862,7 @@ int RegisterSPropModNameWeapuAimModelRecoilShotsForRunaway() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapuAimModelRecoilShotsForRunaway);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapuAimModelRecoilShotsForRunaway);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapuAimModelRecoilShotsForRunaway);
 }
@@ -5873,7 +5873,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapuiValue {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5888,7 +5888,7 @@ int RegisterSPropModNameWeapuiValue() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapuiValue);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapuiValue);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapuiValue);
 }
@@ -5899,7 +5899,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapusAmmoCapacity {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5914,7 +5914,7 @@ int RegisterSPropModNameWeapusAmmoCapacity() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapusAmmoCapacity);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapusAmmoCapacity);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapusAmmoCapacity);
 }
@@ -5925,7 +5925,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapusAttackDamage {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5940,7 +5940,7 @@ int RegisterSPropModNameWeapusAttackDamage() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapusAttackDamage);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapusAttackDamage);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapusAttackDamage);
 }
@@ -5951,7 +5951,7 @@ namespace ns_init_WeaponProperties_sPropModNameWeapusRank {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5966,7 +5966,7 @@ int RegisterSPropModNameWeapusRank() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(WeaponProperties_sPropModNameWeapusRank);
+    SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapusRank);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapusRank);
 }
@@ -6317,7 +6317,7 @@ class SettingCollection
 public:
     virtual ~SettingCollection();
     virtual void AddSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -6330,7 +6330,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -7857,7 +7857,7 @@ class SettingCollection
 public:
     virtual ~SettingCollection();
     virtual void AddSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -7870,7 +7870,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

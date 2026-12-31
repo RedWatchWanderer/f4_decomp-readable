@@ -688,7 +688,7 @@ class Store {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02(void** result);
+    virtual void GetMemoryStats(void** result);
 };
 
 struct MemoryManager {
@@ -703,7 +703,7 @@ bool MemoryManager::GetCompactingStoreMemoryStats(void** apStats) const
     Store* session = this->session;
     bool bresult = session != 0;
     if (bresult) {
-        session->Slot02(apStats);
+        session->GetMemoryStats(apStats);
     } else {
         *apStats = 0;
     }
@@ -948,7 +948,7 @@ public:
     virtual void GetName();
     virtual void Allocate();
     virtual void Deallocate();
-    virtual bool Matches(void* key);    // 0x50
+    virtual bool PointerInHeap(void* key);    // 0x50
 };
 
 struct MemoryManager
@@ -967,7 +967,7 @@ IMemoryHeap*MemoryManager::GetHeapForPhysicalPointer(void* apMem) const
     {
         if (result)
             break;
-        if (items[i]->Matches(apMem))
+        if (items[i]->PointerInHeap(apMem))
             result = items[i];
     }
     return result;
@@ -1766,13 +1766,13 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05(void** pointer);
+    virtual void DeallocateAlignImpl(void** pointer);
 };
 
 // src: reasoned; frees *pointer through the allocator (slot 5) and clears it. Name unknown.
 void IMemoryStore_DeallocateAlign(Allocator* allocator, void* unused1, void* unused2, void** pointer)
 {
-    allocator->Slot05(pointer);
+    allocator->DeallocateAlignImpl(pointer);
     *pointer = 0;
 }
 

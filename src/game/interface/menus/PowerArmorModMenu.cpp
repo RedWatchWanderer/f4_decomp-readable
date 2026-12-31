@@ -589,7 +589,7 @@ struct PowerArmorModMenu
     virtual void BuildCanceled() = 0;
     virtual void BuildConfirmed() = 0;
     virtual void GetWorkbenchHasInventory() = 0;
-    virtual EquipResult* GetEquipped() = 0;
+    virtual EquipResult* QCurrentModChoiceData() = 0;
 
     unsigned char unk0[0x2e8];
     bool repair;
@@ -597,10 +597,10 @@ struct PowerArmorModMenu
 
 void PowerArmorModMenu_GetBuildConfirmQuestion(PowerArmorModMenu* self, char* apBufferA, unsigned int aBufferLength)
 {
-    EquipResult* equipped = self->GetEquipped();
+    EquipResult* equipped = self->QCurrentModChoiceData();
     if (equipped->item != 0)
     {
-        EquippedItem* item = self->GetEquipped()->item;
+        EquippedItem* item = self->QCurrentModChoiceData()->item;
         TESForm* form = item->form;
         const char* name = TESFullName::GetFullName(form);
         const char* verb = self->repair ? "$$Repair" : "$$Make";
@@ -841,7 +841,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk8B();
-    virtual void Unk8C();  // 460
+    virtual void Get3D();  // 460
 };
 
 struct PowerArmorModMenu {
@@ -947,7 +947,7 @@ struct PowerArmorModMenu {
 
 void PowerArmorModMenu::PowerArmorModMenu_GetCurrent3D()
 {
-    inner->Unk8C();
+    inner->Get3D();
 }
 }   // namespace ns_PowerArmorModMenu_GetCurrent3D
 
@@ -1379,7 +1379,7 @@ public:
     virtual void UnusedSlot25();
     virtual void UnusedSlot26();
     virtual void UnusedSlot27();
-    virtual unsigned int GetSelectionValue(SelectionContext* context);
+    virtual unsigned int GetInventoryEntryEquipState(SelectionContext* context);
 };
 
 void ExamineMenu_PopulateInventoryItemObj(PowerArmorModMenu* menu, const SelectionKey* key) throw();
@@ -1389,7 +1389,7 @@ void PowerArmorModMenu_PopulateInventoryItemObj(PowerArmorModMenu* menu, const S
     Scaleform::GFx::Value* arItemObj) {
     const SelectionKey selected = *ahOwner;
     ExamineMenu_PopulateInventoryItemObj(menu, &selected);
-    Scaleform::GFx::Value value(menu->GetSelectionValue(arEntry));
+    Scaleform::GFx::Value value(menu->GetInventoryEntryEquipState(arEntry));
     arItemObj->SetMember(str_equipState, value);
 }
 }   // namespace ns_PowerArmorModMenu_PopulateInventoryItemObj

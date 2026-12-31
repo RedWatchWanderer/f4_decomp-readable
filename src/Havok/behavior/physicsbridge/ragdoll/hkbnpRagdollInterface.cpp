@@ -1220,13 +1220,13 @@ struct hkMemoryAllocator {
     virtual void unk00();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* allocate(uint32_t* size);
+    virtual void* bufAlloc(uint32_t* size);
 };
 
 void* hkMemoryAllocator_bufAlloc_hkReferencedObject(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
     uint32_t bytes = *reqNumInOut << 3;
-    void* result = allocator->allocate(&bytes);
+    void* result = allocator->bufAlloc(&bytes);
     *reqNumInOut = (int)bytes / 8;
     return result;
 }
@@ -1408,7 +1408,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -1433,7 +1433,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -1446,7 +1446,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -1471,7 +1471,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -1702,7 +1702,7 @@ struct ArrayBlockAllocator
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void Free(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 // An array of pointers whose block comes from an external allocator.
@@ -1722,7 +1722,7 @@ void ExternalPointerArray::hkArrayBase_hkLocalFrame_clearAndDeallocate(ArrayBloc
     size = 0;
     if (static_cast<int32_t>(capacity) >= 0)
     {
-        allocator.Free(data, (capacity & 0x3fffffff) * sizeof(void*));
+        allocator.bufFree(data, (capacity & 0x3fffffff) * sizeof(void*));
     }
     data = NULL;
     capacity = 0x80000000;
@@ -1736,7 +1736,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -1748,7 +1748,7 @@ struct Array {
 void Array::hkArrayBase_hkReferencedObject_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -1979,7 +1979,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -2001,7 +2001,7 @@ void BufferStub::hkArray_hkLocalFrame_hkContainerHeapAllocator_clearAndDeallocat
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -2020,7 +2020,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -2042,7 +2042,7 @@ void BufferStub::hkArray_hkReferencedObject_hkContainerHeapAllocator_clearAndDea
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -2072,7 +2072,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Deallocate(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2107,7 +2107,7 @@ void hkArray_clearAndDeallocate_hkReferencedObject(PointerArray* array)
     array->size = 0;
     if (array->capacity >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
     array->capacity = (int32_t)0x80000000;
@@ -2118,9 +2118,9 @@ void hkArray_clearAndDeallocate_hkReferencedObject(PointerArray* array)
 namespace ns_hkArrayBase_hkReferencedObject_copyFromArray {
 // Reviewed against this target independently: all instructions and virtual slots agree with local matched task-0837. Distinct address-specific target symbol retained.
 // Reference: FNV hkserverprocesshandler.cpp copyFromArray; target has 8-byte elements and returns this.
-struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void* AllocBytes(int*);virtual void Free(void*,int);};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void* bufAlloc(int*);virtual void bufFree(void*,int);};
 struct Array {unsigned __int64* data;int count,capacity;Array& hkArrayBase_hkReferencedObject_copyFromArray(hkMemoryAllocator&,const Array&);};
-Array& Array::hkArrayBase_hkReferencedObject_copyFromArray(hkMemoryAllocator& alloc,const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)alloc.Free(data,(capacity&0x3fffffff)*8);int bytes=a.count*8;data=(unsigned __int64*)alloc.AllocBytes(&bytes);capacity=bytes/8;}int n=a.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
+Array& Array::hkArrayBase_hkReferencedObject_copyFromArray(hkMemoryAllocator& alloc,const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)alloc.bufFree(data,(capacity&0x3fffffff)*8);int bytes=a.count*8;data=(unsigned __int64*)alloc.bufAlloc(&bytes);capacity=bytes/8;}int n=a.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArrayBase_hkReferencedObject_copyFromArray
 
 // @f4 0x141739360  Havok/common/base/container/array/hkarray.h:351
@@ -2417,7 +2417,7 @@ public:
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     uint16_t refCount;    // 0x08
     uint16_t ownerCount;  // 0x0a
@@ -2446,7 +2446,7 @@ void PackedRefPointer::hkRefPtr_hknpRagdoll_setAndDontIncrementRefCount(PackedRe
             newValue = (oldValue & 0xffff0000) | ((oldValue - 1) & 0xffff);
         } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
         if ((newValue & 0xffff) == 0)
-            oldObject->DeleteThis();
+            oldObject->deleteThisReferencedObject();
     }
     object = newObject;
 }

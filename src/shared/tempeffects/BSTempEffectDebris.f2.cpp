@@ -311,7 +311,7 @@ struct NiAVObject
     virtual void pad_1();
     virtual void pad_2();
     virtual void pad_3();
-    virtual NiNode* IsNode_2();
+    virtual NiNode* IsNode();
     char _pad0[0x100];          // 0x08
     unsigned __int64 uiFlags;   // 0x108: NiTFlags<unsigned __int64, NiAVObject>
 };
@@ -447,7 +447,7 @@ bool __fastcall BSTempEffectDebris_Update(BSTempEffectDebris* a_this, float afTi
             NiAVObject* p3d = a_this->Get3D();
             if (p3d != nullptr)
             {
-                NiNode* pNode = p3d->IsNode_2();
+                NiNode* pNode = p3d->IsNode();
                 if (pNode != nullptr)
                     BSShaderUtil_SetMaterialAlpha(pNode, ftimer / fDebrisFadeTime_uValue_str, true);
             }

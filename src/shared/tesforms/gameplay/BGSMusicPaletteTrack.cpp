@@ -1027,7 +1027,7 @@ public:
     virtual void Unk001();
     virtual void Unk002();
     virtual void Unk003();
-    virtual void Set(uint8_t index, float value); // 0x20
+    virtual void DoFinish(uint8_t index, float value); // 0x20
 };
 
 // Reasoned: functor; applies the (index, value) pair to the target; continues.
@@ -1041,7 +1041,7 @@ struct FinishFunctor_operator_call_Functor
 
 int32_t FinishFunctor_operator_call_Functor::FinishFunctor_operator_call(FinishFunctor_operator_call_Target** apTrack)
 {
-    (*apTrack)->Set(index, value);
+    (*apTrack)->DoFinish(index, value);
     return 1;
 }
 
@@ -1722,14 +1722,14 @@ struct BSIMusicTrack {
     virtual void s0();
     virtual void s1();
     virtual void s2();
-    virtual void s3();
+    virtual void DoPause();
 };
 
 
 void BSIMusicTrack_Pause(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSIMusicTrack*)((__int64)(self)))->s3();
+    ((BSIMusicTrack*)((__int64)(self)))->DoPause();
     return;
 }
 }   // namespace ns_BSIMusicTrack_Pause

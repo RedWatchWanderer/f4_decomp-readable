@@ -1223,7 +1223,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetFullName();
+    virtual const char* GetFormEditorID();
 
     uint8_t unk08[0xc];
     uint32_t formID;
@@ -1243,7 +1243,7 @@ struct FormNameCollector {
 uint32_t FormNameCollector::Console_lambda_02321fea_operator_call(TESForm* apForm) {
     if (apForm) {
         uint32_t formID = apForm->formID;
-        const char* name = apForm->GetFullName();
+        const char* name = apForm->GetFormEditorID();
         char ptemp[0x104];
         FormatTextBuffer(ptemp, sizeof(ptemp), "%s%s (%08X)", *first ? str_empty : str_empty_24, name, formID);
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(names, ptemp);
@@ -4477,7 +4477,7 @@ struct IniSetting;
 struct IniSettingCollection
 {
     virtual void Destroy();
-    virtual void Register(IniSetting* setting);
+    virtual void Add(IniSetting* setting);
 };
 
 extern IniSetting sConsoleDefaultINIFile;
@@ -4494,7 +4494,7 @@ void init_sConsoleDefaultINIFile()
     const int32_t previous = etMemContextS;
     *context = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&sConsoleDefaultINIFile);
+    SettingT_INISettingCollection_pCollection->Add(&sConsoleDefaultINIFile);
     *context = previous;
     return atexit_atonexit(atexit_sConsoleDefaultINIFile);
 }
@@ -4910,7 +4910,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -4922,7 +4922,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

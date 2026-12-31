@@ -784,14 +784,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementPathManagerAgentAvoidBox_STATE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }
@@ -1694,20 +1694,20 @@ class Item
 {
 public:
     virtual void v0();
-    virtual uint32_t GetCount();               // 0x08
+    virtual uint32_t GetType();               // 0x08
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual void Save(Stream* stream);   // 0x28
+    virtual void Write(Stream* stream);   // 0x28
 };
 
 bool Stream::BSTPathingFactoryManager_Write_BSPathingLockData(Item** item)
 {
     if (*item)
     {
-        uint32_t count = (*item)->GetCount();
+        uint32_t count = (*item)->GetType();
         WriteCount(count);
-        (*item)->Save(this);
+        (*item)->Write(this);
         return true;
     }
     WriteCount(0);

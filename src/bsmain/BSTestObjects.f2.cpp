@@ -139,7 +139,7 @@ public:
     virtual void FinishStreamingTextureUpgade() {}
     virtual void CreateVertexBuffer() {}
     virtual void DecRefVertexBuffer() {}
-    virtual NiProperty* CreateEffectShaderProperty(bool abFlag1, bool abFlag2);
+    virtual NiProperty* CreateDefaultEffectShaderProperty(bool abFlag1, bool abFlag2);
 };
 
 extern BSShaderResourceManager* IRendererResourceManager_pInstance;
@@ -209,7 +209,7 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arLeftCorner, const NiPoint
 
     BSTriShape* ptrishape = IRendererResourceManager_pInstance->CreateTriShape(
         12, 8, vertices, 0, (apLeftColor || apRightColor) ? colors : 0, indices);
-    NiProperty* pkProp = IRendererResourceManager_pInstance->CreateEffectShaderProperty(false, false);
+    NiProperty* pkProp = IRendererResourceManager_pInstance->CreateDefaultEffectShaderProperty(false, false);
     if (pkProp)
         pkProp->SetupGeometry(ptrishape);
     ptrishape->m_spShaderProperty = pkProp;

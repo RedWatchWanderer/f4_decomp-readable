@@ -23,7 +23,7 @@ struct MemoryHeap
     virtual void GetName();
     virtual void Allocate();
     virtual void Deallocate();
-    virtual void* PointerInHeap(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -89,7 +89,7 @@ struct ClassTraits
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->PointerInHeap(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -144,7 +144,7 @@ struct LocalClass
 
     LocalClass(ClassTraits* classTraits) { Scaleform_GFx_AS3_Class_ctor((ClassCopy*)this, (LocalClassTraits*)classTraits); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->PointerInHeap(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -163,7 +163,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_MakeClassTraits(VM*
 
     TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
-    void* instanceMemory = heap->PointerInHeap(sizeof(InstanceTraits), 0);
+    void* instanceMemory = heap->Alloc(sizeof(InstanceTraits), 0);
     InstanceTraits* instanceTraits = instanceMemory ? Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor((InstanceTraits*)instanceMemory, vm, &Scaleform_GFx_AS3_fl_net_URLStreamCI) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
@@ -820,7 +820,7 @@ struct MemoryHeap
     virtual void GetName();
     virtual void Allocate();
     virtual void Deallocate();
-    virtual void* PointerInHeap(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -859,7 +859,7 @@ struct LocalClassTraits
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_URLVariables_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->PointerInHeap(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -875,7 +875,7 @@ struct LocalInstanceTraits
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->PointerInHeap(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -887,7 +887,7 @@ struct ClassCopy
 
     ClassCopy(LocalClassTraits* classTraits) { Scaleform_GFx_AS3_Class_ctor(this, classTraits); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->PointerInHeap(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -3383,7 +3383,7 @@ struct MemoryHeap
     virtual void GetName();
     virtual void Allocate();
     virtual void Deallocate();
-    virtual void* PointerInHeap(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -3448,7 +3448,7 @@ struct ClassTraitsCopy
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_XMLSocket_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->PointerInHeap(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -3503,7 +3503,7 @@ struct ClassCopy
 
     ClassCopy(ClassTraitsCopy* classTraits) { Scaleform_GFx_AS3_Class_ctor((LocalClass*)this, (LocalClassTraits*)classTraits); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->PointerInHeap(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -3522,7 +3522,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_XMLSocket_MakeClassTraits(VM*
 
     TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
-    void* instanceMemory = heap->PointerInHeap(sizeof(InstanceTraitsCopy), 0);
+    void* instanceMemory = heap->Alloc(sizeof(InstanceTraitsCopy), 0);
     InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(vm), &Scaleform_GFx_AS3_fl_net_XMLSocketCI)) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
@@ -5166,7 +5166,7 @@ struct MemoryHeap
     virtual void GetName();
     virtual void Allocate();
     virtual void Deallocate();
-    virtual void* PointerInHeap(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -5204,7 +5204,7 @@ struct ClassTraitsCopy
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_Socket_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->PointerInHeap(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -5220,7 +5220,7 @@ struct InstanceTraitsCopy
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_net_Socket_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->PointerInHeap(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -5232,7 +5232,7 @@ struct ClassCopy
 
     ClassCopy(ClassTraitsCopy* classTraits) { Scaleform_GFx_AS3_Class_ctor(reinterpret_cast<LocalClass*>(this), reinterpret_cast<LocalClassTraits*>(classTraits)); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->PointerInHeap(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -5649,7 +5649,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -5714,7 +5714,7 @@ struct ClassTraitsCopy
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_FileReference_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -5769,7 +5769,7 @@ struct ClassCopy
 
     ClassCopy(ClassTraitsCopy* classTraits) { Scaleform_GFx_AS3_Class_ctor((LocalClass*)this, (LocalClassTraits*)classTraits); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -5788,7 +5788,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_FileReference_MakeClassTraits
 
     TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
-    void* instanceMemory = heap->unk50(sizeof(InstanceTraitsCopy), 0);
+    void* instanceMemory = heap->Alloc(sizeof(InstanceTraitsCopy), 0);
     InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(vm), &Scaleform_GFx_AS3_fl_net_FileReferenceCI)) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
@@ -7503,7 +7503,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -7568,7 +7568,7 @@ struct ClassTraitsCopy
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_FileReferenceList_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -7623,7 +7623,7 @@ struct ClassCopy
 
     ClassCopy(ClassTraitsCopy* classTraits) { Scaleform_GFx_AS3_Class_ctor((LocalClass*)this, (LocalClassTraits*)classTraits); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -7642,7 +7642,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_FileReferenceList_MakeClassTr
 
     TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
-    void* instanceMemory = heap->unk50(sizeof(InstanceTraitsCopy), 0);
+    void* instanceMemory = heap->Alloc(sizeof(InstanceTraitsCopy), 0);
     InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(vm), &Scaleform_GFx_AS3_fl_net_FileReferenceListCI)) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
@@ -7671,7 +7671,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -7709,7 +7709,7 @@ struct ClassTraits
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestHeader_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -7725,7 +7725,7 @@ struct InstanceTraits
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequestHeader_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -7737,7 +7737,7 @@ struct ClassCopy
 
     ClassCopy(ClassTraits* classTraits) { Scaleform_GFx_AS3_Class_ctor(reinterpret_cast<LocalClass*>(this), reinterpret_cast<LocalClassTraits*>(classTraits)); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -9030,7 +9030,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -9095,7 +9095,7 @@ struct ClassTraits
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyOutput_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -9150,7 +9150,7 @@ struct ClassCopy
 
     ClassCopy(ClassTraits* classTraits) { Scaleform_GFx_AS3_Class_ctor((LocalClass*)this, (LocalClassTraits*)classTraits); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -9169,7 +9169,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyOutput_MakeCl
 
     TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
-    void* instanceMemory = heap->unk50(sizeof(InstanceTraits), 0);
+    void* instanceMemory = heap->Alloc(sizeof(InstanceTraits), 0);
     InstanceTraits* instanceTraits = instanceMemory ? Scaleform_GFx_AS3_InstanceTraits_Interface_ctor((InstanceTraits*)instanceMemory, vm, &Scaleform_GFx_AS3_fl_net_IDynamicPropertyOutputCI) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
@@ -9828,7 +9828,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -9866,7 +9866,7 @@ struct ClassTraitsCopy
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoader_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -9882,7 +9882,7 @@ struct InstanceTraitsCopy
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_net_URLLoader_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -9894,7 +9894,7 @@ struct ClassCopy
 
     ClassCopy(ClassTraitsCopy* classTraits) { Scaleform_GFx_AS3_Class_ctor(reinterpret_cast<LocalClass*>(this), reinterpret_cast<LocalClassTraits*>(classTraits)); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -9940,7 +9940,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -10005,7 +10005,7 @@ struct ClassTraits
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyWriter_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -10060,7 +10060,7 @@ struct ClassCopy
 
     ClassCopy(ClassTraits* classTraits) { Scaleform_GFx_AS3_Class_ctor((LocalClass*)this, (LocalClassTraits*)classTraits); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -10079,7 +10079,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyWriter_MakeCl
 
     TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
-    void* instanceMemory = heap->unk50(sizeof(InstanceTraitsCopy), 0);
+    void* instanceMemory = heap->Alloc(sizeof(InstanceTraitsCopy), 0);
     InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_Interface_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<LocalMachine*>(vm), &Scaleform_GFx_AS3_fl_net_IDynamicPropertyWriterCI)) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 
@@ -10199,7 +10199,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -10237,7 +10237,7 @@ struct ClassTraits
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequest_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -10253,7 +10253,7 @@ struct InstanceTraits
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -10265,7 +10265,7 @@ struct ClassCopy
 
     ClassCopy(ClassTraits* classTraits) { Scaleform_GFx_AS3_Class_ctor(reinterpret_cast<LocalClass*>(this), reinterpret_cast<LocalClassTraits*>(classTraits)); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -10515,7 +10515,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -10580,7 +10580,7 @@ struct ClassTraitsCopy
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_net_LocalConnection_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -10635,7 +10635,7 @@ struct ClassCopy
 
     ClassCopy(ClassTraitsCopy* classTraits) { Scaleform_GFx_AS3_Class_ctor((LocalClass*)this, (LocalClassTraits*)classTraits); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -10654,7 +10654,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_LocalConnection_MakeClassTrai
 
     TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
-    void* instanceMemory = heap->unk50(sizeof(InstanceTraitsCopy), 0);
+    void* instanceMemory = heap->Alloc(sizeof(InstanceTraitsCopy), 0);
     InstanceTraitsCopy* instanceTraits = instanceMemory ? reinterpret_cast<InstanceTraitsCopy*>(Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(reinterpret_cast<InstanceTraits*>((InstanceTraitsCopy*)instanceMemory), reinterpret_cast<Machine*>(vm), &Scaleform_GFx_AS3_fl_net_LocalConnectionCI)) : 0;
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits((LocalClassTraits*)classTraits.pointer, (LocalInstanceTraits*)instanceTraits);
 

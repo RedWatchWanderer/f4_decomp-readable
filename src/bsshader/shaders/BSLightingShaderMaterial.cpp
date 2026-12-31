@@ -1103,7 +1103,7 @@ public:
     virtual void SetGroup();
     virtual void IsNiControllerManager();
     virtual void GetTextureFilenameFS();
-    virtual const char* GetName(uint32_t kind); // slot 41
+    virtual const char* GetTextureFilename(uint32_t kind); // slot 41
 };
 
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* crc, const char* text, uint32_t flags, uint32_t seed); // CRC-32 of a string
@@ -1127,7 +1127,7 @@ uint32_t BSLightingShaderMaterialEnvmap::ComputeCRC32(void* auiUnique, void* aCo
 {
     uint32_t CRC = BSLightingShaderMaterialBase_ComputeCRC32();
     if (envTexture)
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, envTexture->GetName(4), 2, CRC);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, envTexture->GetTextureFilename(4), 2, CRC);
     uint32_t result;
     BSCRC32_GenerateCRC_2(&result, envMapScale, CRC);
     return result;
@@ -1587,7 +1587,7 @@ public:
     virtual void sv39();
     virtual void sv40();
     virtual void sv41();
-    virtual void LoadTexture(TextureHandle* handle, unsigned int index, NiPointer<NiTexture>* out, bool flag) const;
+    virtual void GetTexture(TextureHandle* handle, unsigned int index, NiPointer<NiTexture>* out, bool flag) const;
 };
 
 class BSLightingShaderMaterialBase {
@@ -1629,7 +1629,7 @@ extern NiTexture* BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
 void BSLightingShaderMaterialEnvmap::OnLoadTextureSet(const BSTextureSet* apTextureSet, TextureHandle* apInHandles)
 {
     LoadBaseTextures(apTextureSet, apInHandles);
-    apTextureSet->LoadTexture(&apInHandles[4], 4, &spEnvTexture, true);
+    apTextureSet->GetTexture(&apInHandles[4], 4, &spEnvTexture, true);
     if (spEnvMaskTexture.m_pObject == BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)
         spEnvMaskTexture = 0;
     if (spEnvTexture.m_pObject == BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject)
@@ -2594,7 +2594,7 @@ public:
 	virtual void GetTextureFilenameFS();
 	virtual void GetTextureFilename();
 	virtual void Unk2A(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
-	virtual void Unk2B(int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
+	virtual void GetTexture(int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
 };
 
 // A BSLightingShaderMaterialGlowmap as this method sees it: the base material part (its own method
@@ -2611,7 +2611,7 @@ struct BSLightingShaderMaterialEye : CountedCopyBase
 void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_OnLoadTextureSet(BSTextureSet* apTextureSet)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures(apTextureSet);
-	apTextureSet->Unk2B(4, &m_objectC0, true);
+	apTextureSet->GetTexture(4, &m_objectC0, true);
 }
 }   // namespace ns_BSLightingShaderMaterialEye_OnLoadTextureSet
 
@@ -2715,7 +2715,7 @@ public:
 	virtual void IsNiControllerManager();
 	virtual void GetTextureFilenameFS();
 	virtual void GetTextureFilename();
-	virtual void Unk2A(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
+	virtual void GetTexture(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
 	virtual void Unk2B(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
 };
 
@@ -2744,7 +2744,7 @@ struct BSLightingShaderMaterialEye : CountedCopyBase
 void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_OnLoadTextureSet_BSResource(BSTextureSet* apTextureSet, MaterialTextureNames* apInHandles)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(apTextureSet, apInHandles);
-	apTextureSet->Unk2A(&apInHandles->m_unk20, 4, &m_objectC0, true);
+	apTextureSet->GetTexture(&apInHandles->m_unk20, 4, &m_objectC0, true);
 }
 }   // namespace ns_BSLightingShaderMaterialEye_OnLoadTextureSet_BSResource
 
@@ -3513,7 +3513,7 @@ public:
 	virtual void GetTextureFilenameFS();
 	virtual void GetTextureFilename();
 	virtual void Unk2A(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
-	virtual void Unk2B(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
+	virtual void GetTexture(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
 };
 
 // A BSLightingShaderMaterialParallax as this method sees it: the base material part (its own method
@@ -3530,7 +3530,7 @@ struct BSLightingShaderMaterialGlowmap : CountedCopyBase
 void BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_OnLoadTextureSet(BSTextureSet* apTextureSet)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures(apTextureSet);
-	apTextureSet->Unk2B(2, &m_objectC0, 0);
+	apTextureSet->GetTexture(2, &m_objectC0, 0);
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_OnLoadTextureSet
 
@@ -3634,7 +3634,7 @@ public:
 	virtual void IsNiControllerManager();
 	virtual void GetTextureFilenameFS();
 	virtual void GetTextureFilename();
-	virtual void Unk2A(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
+	virtual void GetTexture(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
 	virtual void Unk2B(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
 };
 
@@ -3663,7 +3663,7 @@ struct BSLightingShaderMaterialGlowmap : CountedCopyBase
 void BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_OnLoadTextureSet_BSResource(BSTextureSet* apTextureSet, MaterialTextureNames* apInHandles)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(apTextureSet, apInHandles);
-	apTextureSet->Unk2A(&apInHandles->m_unk10, 2, &m_objectC0, false);
+	apTextureSet->GetTexture(&apInHandles->m_unk10, 2, &m_objectC0, false);
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_OnLoadTextureSet_BSResource
 
@@ -4383,7 +4383,7 @@ public:
 	virtual void GetTextureFilenameFS();
 	virtual void GetTextureFilename();
 	virtual void Unk2A(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
-	virtual void Unk2B(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
+	virtual void GetTexture(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
 };
 
 // A BSLightingShaderMaterialParallaxOcc as this method sees it: the base material part (its own method
@@ -4400,7 +4400,7 @@ struct BSLightingShaderMaterialParallax : CountedCopyBase
 void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_OnLoadTextureSet(BSTextureSet* apTextureSet)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures(apTextureSet);
-	apTextureSet->Unk2B(3, &m_objectC0, 0);
+	apTextureSet->GetTexture(3, &m_objectC0, 0);
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_OnLoadTextureSet
 
@@ -4504,7 +4504,7 @@ public:
 	virtual void IsNiControllerManager();
 	virtual void GetTextureFilenameFS();
 	virtual void GetTextureFilename();
-	virtual void Unk2A(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
+	virtual void GetTexture(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
 	virtual void Unk2B(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
 };
 
@@ -4533,7 +4533,7 @@ struct BSLightingShaderMaterialParallax : CountedCopyBase
 void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_OnLoadTextureSet_BSResource(BSTextureSet* apTextureSet, MaterialTextureNames* apInHandles)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(apTextureSet, apInHandles);
-	apTextureSet->Unk2A(&apInHandles->m_unk18, 3, &m_objectC0, false);
+	apTextureSet->GetTexture(&apInHandles->m_unk18, 3, &m_objectC0, false);
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_OnLoadTextureSet_BSResource
 
@@ -5430,7 +5430,7 @@ public:
 	virtual void GetTextureFilenameFS();
 	virtual void GetTextureFilename();
 	virtual void Unk2A(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
-	virtual void Unk2B(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
+	virtual void GetTexture(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
 };
 
 // A BSLightingShaderMaterialDismemberment as this method sees it: the base material part (its own method
@@ -5447,7 +5447,7 @@ struct BSLightingShaderMaterialParallaxOcc : CountedCopyBase
 void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet(BSTextureSet* apTextureSet)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures(apTextureSet);
-	apTextureSet->Unk2B(3, &m_objectC0, 0);
+	apTextureSet->GetTexture(3, &m_objectC0, 0);
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet
 
@@ -5551,7 +5551,7 @@ public:
 	virtual void IsNiControllerManager();
 	virtual void GetTextureFilenameFS();
 	virtual void GetTextureFilename();
-	virtual void Unk2A(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
+	virtual void GetTexture(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
 	virtual void Unk2B(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
 };
 
@@ -5580,7 +5580,7 @@ struct BSLightingShaderMaterialParallaxOcc : CountedCopyBase
 void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet_BSResource(BSTextureSet* apTextureSet, MaterialTextureNames* apInHandles)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(apTextureSet, apInHandles);
-	apTextureSet->Unk2A(&apInHandles->m_unk18, 3, &m_objectC0, false);
+	apTextureSet->GetTexture(&apInHandles->m_unk18, 3, &m_objectC0, false);
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet_BSResource
 
@@ -6315,7 +6315,7 @@ public:
 	virtual void GetTextureFilenameFS();
 	virtual void GetTextureFilename();
 	virtual void Unk2A(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
-	virtual void Unk2B(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
+	virtual void GetTexture(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
 };
 
 // A texture as the material sees it: a counted object with a word of flags at +0x18.
@@ -6340,7 +6340,7 @@ struct BSLightingShaderMaterialDismemberment : CountedCopyBase
 void BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismemberment_OnLoadTextureSet(BSTextureSet* apTextureSet)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures(apTextureSet);
-	apTextureSet->Unk2B(3, &m_objectC0, 0);
+	apTextureSet->GetTexture(3, &m_objectC0, 0);
 	if (m_objectC0.m_object) {
 		static_cast<MaterialTexture*>(m_objectC0.m_object)->m_flags18 &= ~0x40;
 	}
@@ -6461,7 +6461,7 @@ public:
 	virtual void IsNiControllerManager();
 	virtual void GetTextureFilenameFS();
 	virtual void GetTextureFilename();
-	virtual void Unk2A(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
+	virtual void GetTexture(void* a_name, int a_slot, NiPointer<NiRefObject>* a_texture, bool a_flag);
 	virtual void Unk2B(int a_slot, NiPointer<NiRefObject>* a_texture, int a_flag);
 };
 
@@ -6498,7 +6498,7 @@ struct BSLightingShaderMaterialDismemberment : CountedCopyBase
 void BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismemberment_OnLoadTextureSet_BSResource(BSTextureSet* apTextureSet, MaterialTextureNames* apInHandles)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(apTextureSet, apInHandles);
-	apTextureSet->Unk2A(&apInHandles->m_unk18, 3, &m_objectC0, false);
+	apTextureSet->GetTexture(&apInHandles->m_unk18, 3, &m_objectC0, false);
 	if (m_objectC0.m_object) {
 		static_cast<MaterialTexture*>(m_objectC0.m_object)->m_flags18 &= ~0x40;
 	}
@@ -9124,7 +9124,7 @@ void BSLightingShaderMaterialBase_CopyMembers(BSLightingShaderMaterialMultiLayer
 struct NiTexture
 {
     virtual void Unknown() = 0;
-    virtual void Release() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
 };
 
@@ -9172,7 +9172,7 @@ static inline void AssignSmartPointer(NiTexture*& apDest, NiTexture* const& arSo
         {
             long count0 = _InterlockedDecrement(&oldPtr->m_uiRefCount);
             if (count0 == 0)
-                oldPtr->Release();
+                oldPtr->DeleteThis();
         }
     }
 }
@@ -9742,7 +9742,7 @@ struct BSTextureSet
     virtual void GetTextureFilenameFS();
     virtual void GetTextureFilename();
     virtual void Slot42();
-    virtual void LoadTexture(uint32_t index, TexturePointer& texture, bool srgb);  // slot 43
+    virtual void GetTexture(uint32_t index, TexturePointer& texture, bool srgb);  // slot 43
 };
 
 // Multi-layer parallax lighting material.
@@ -9759,8 +9759,8 @@ struct BSLightingShaderMaterialMultiLayerParallax
 void BSLightingShaderMaterialMultiLayerParallax::OnLoadTextureSet(BSTextureSet* apTextureSet)
 {
     BSLightingShaderMaterialBase_LoadBaseTextures(this, apTextureSet);
-    apTextureSet->LoadTexture(6, layerTexture, true);
-    apTextureSet->LoadTexture(4, envMaskTexture, true);
+    apTextureSet->GetTexture(6, layerTexture, true);
+    apTextureSet->GetTexture(4, envMaskTexture, true);
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet
 
@@ -9820,7 +9820,7 @@ public:
     virtual void IsNiControllerManager();
     virtual void GetTextureFilenameFS();
     virtual void GetTextureFilename();
-    virtual void LoadTexture(const void* path, int index, NiTexture** texture, bool unk);  // slot 42
+    virtual void GetTexture(const void* path, int index, NiTexture** texture, bool unk);  // slot 42
 };
 
 // src: RTTI (.?AVBSLightingShaderMaterialMultiLayerParallax@@, a BSLightingShaderMaterialBase); fields from this function
@@ -9860,8 +9860,8 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(BSLightingShaderMa
 void BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet_BSResource(BSLightingShaderMaterialMultiLayerParallax* material, BSTextureSet* apTextureSet, MultiLayerTextureSet* apInHandles)
 {
     BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(material, apTextureSet, apInHandles);
-    apTextureSet->LoadTexture(apInHandles->texture6, 6, &material->spLayerTexture, true);
-    apTextureSet->LoadTexture(apInHandles->texture4, 4, &material->spEnvTexture, true);
+    apTextureSet->GetTexture(apInHandles->texture6, 6, &material->spLayerTexture, true);
+    apTextureSet->GetTexture(apInHandles->texture4, 4, &material->spEnvTexture, true);
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet_BSResource
 

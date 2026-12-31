@@ -12427,7 +12427,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -12444,7 +12444,7 @@ void Scaleform_AutoPtr_dtor_fl_events(Object* apArg1)
             apArg1->m8 = 0;
             Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor(&value->m8);
             Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor(value);
-            Scaleform_Memory_pGlobalHeap->vf12(value);
+            Scaleform_Memory_pGlobalHeap->Free(value);
             value2 = value;
         }
         apArg1->m0 = 0;

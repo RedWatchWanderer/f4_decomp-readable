@@ -101,7 +101,7 @@ public:
     virtual void deleteThisReferencedObject();
     virtual void registerVtable();
     virtual void getClassFromVtable();
-    virtual const void* GetClassOf(const void* type);   // +0x30
+    virtual const void* getClassFromVirtualInstance(const void* type);   // +0x30
 };
 
 extern hkVtableClassRegistry* hkSingleton_hkVtableClassRegistry_s_instance;
@@ -117,7 +117,7 @@ public:
 const void* hkRefVariant::getClass() const
 {
     if (m_pType)
-        return hkSingleton_hkVtableClassRegistry_s_instance->GetClassOf(m_pType);
+        return hkSingleton_hkVtableClassRegistry_s_instance->getClassFromVirtualInstance(m_pType);
     return 0;
 }
 }   // namespace ns_hkRefVariant_getClass

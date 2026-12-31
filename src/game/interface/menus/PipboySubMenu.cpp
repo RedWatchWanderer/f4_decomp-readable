@@ -101,7 +101,7 @@ struct PipboySubMenu
 {
     virtual ~PipboySubMenu();
     virtual void Reset();
-    virtual void OnActivate();
+    virtual void UpdateData();
 };
 
 void PipboySubMenu_InvalidateData(PipboySubMenu* object);
@@ -110,7 +110,7 @@ uint32_t PipboySubMenu_ProcessEvent(PipboySubMenu* object)
 {
     if (PipboyDataManager_IsDataAvailable(BSTSingletonSDMBase_pinstanceS_PipboyDataManager))
     {
-        object->OnActivate();
+        object->UpdateData();
         PipboySubMenu_InvalidateData(object);
     }
     return Continue;

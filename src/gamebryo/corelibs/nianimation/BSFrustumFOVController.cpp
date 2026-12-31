@@ -244,7 +244,7 @@ struct Rtti {
 struct NiObjectNET {
     virtual void vf0() = 0;
     virtual void DeleteThis() = 0;
-    virtual Rtti* rtti() = 0;
+    virtual Rtti* GetRTTI() = 0;
 };
 
 extern Rtti NiCamera_ms_RTTI;
@@ -253,7 +253,7 @@ bool BSFrustumFOVController_InterpTargetIsCorrectType(const BSFrustumFOVControll
 {
     if (!pkTarget)
         return false;
-    Rtti* t = pkTarget->rtti();
+    Rtti* t = pkTarget->GetRTTI();
     while (t) {
         if (t == &NiCamera_ms_RTTI)
             return true;

@@ -287,7 +287,7 @@ struct Owner {
     virtual void v59();
     virtual void v60();
     virtual void v61();
-    virtual Inner* GetInner();
+    virtual Inner* GetMeshCache();
 };
 
 struct Source {
@@ -309,7 +309,7 @@ void Scaleform_Render_MeshCache_SetRQCacheInterface(Inner* inner, void* target);
 
 void Scaleform_Render_RenderQueueProcessor_BeginFrame(Self* self)
 {
-    Inner* inner = self->owner->GetInner();
+    Inner* inner = self->owner->GetMeshCache();
     self->count = inner->GetValue();
     Scaleform_Render_MeshCache_SetRQCacheInterface(inner, &self->pad08);
     Source* s = self->source;

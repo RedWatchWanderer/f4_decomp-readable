@@ -270,7 +270,7 @@ public:
 	virtual void InitiateFlee();
 	virtual void InitiateGetUpPackage();
 	virtual void PutCreatedPackage();
-	virtual void UpdateFadeSettings();  // 7D8
+	virtual void UpdateAlpha();  // 7D8
 
 	uint8_t unk008[0x2F8];
 	AIProcess* currentProcess;  // 300
@@ -287,7 +287,7 @@ void GameScript_mem_Actor_SetAlpha(BSScript::IVirtualMachine* apVM, unsigned int
 		if (!arg2)
 			arg1 += 2.0f;
 		apSelf->currentProcess->SetAlphaMult(arg1);
-		apSelf->UpdateFadeSettings();
+		apSelf->UpdateAlpha();
 	} else {
 		GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), str_has_no_AI_process_and_so_cannot_have_its, apVM, auiStackID, BSScript::ErrorLogger::kError);
 	}

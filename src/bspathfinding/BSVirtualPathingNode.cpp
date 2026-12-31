@@ -447,7 +447,7 @@ void BSVirtualPathingNode_UpdateNode(char* object)
 struct Source {
     virtual void Unused0();
     virtual void Unused1();
-    virtual uint32_t GetId();
+    virtual uint32_t GetType();
 };
 
 uint32_t MovementMessageActivateDoor_GetClassType();
@@ -457,7 +457,7 @@ bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* object)
 {
     Source* source = *reinterpret_cast<Source**>(object + 0x30);
     if (source) {
-        uint32_t id = source->GetId();
+        uint32_t id = source->GetType();
         if (id == MovementMessageActivateDoor_GetClassType()) {
             return true;
         }

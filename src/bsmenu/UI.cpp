@@ -2005,7 +2005,7 @@ struct VirtualObject {
     virtual void Slot09() = 0;
     virtual void Slot10() = 0;
     virtual void Slot11() = 0;
-    virtual void Slot12() = 0;
+    virtual void OnRemovedFromMenuStack() = 0;
 };
 
 struct ObjectHandle {
@@ -2014,7 +2014,7 @@ struct ObjectHandle {
 
 int UI_lambda_9442a515_helper_func_cdecl(ObjectHandle* aspMenu, bool* abRemove) {
     VirtualObject* object = aspMenu->object;
-    object->Slot12();
+    object->OnRemovedFromMenuStack();
     *abRemove = true;
     return 1;
 }
@@ -2260,7 +2260,7 @@ struct IMenu
     virtual void AdvanceMovie();
     virtual void PreDisplay();
     virtual void PostDisplay();
-    virtual bool Matches(int kind, void* key); // slot 7
+    virtual bool PassesRenderConditionText(int kind, void* key); // slot 7
 };
 
 // A search functor: sets *found when an item matches the key; returns true to keep searching.
@@ -2274,7 +2274,7 @@ struct Finder
 
 bool Finder::UI_lambda_b9571ee6_operator_call(IMenu* arMenu)
 {
-    if (arMenu->Matches(3, key))
+    if (arMenu->PassesRenderConditionText(3, key))
     {
         *found = true;
     }
@@ -2349,7 +2349,7 @@ public:
     virtual void AdvanceMovie();
     virtual void PreDisplay();
     virtual void PostDisplay();
-    virtual bool Matches(uint32_t type, void* context);
+    virtual bool PassesRenderConditionText(uint32_t type, void* context);
 };
 
 struct NodeLock
@@ -2376,7 +2376,7 @@ struct NodeStateVisitor
 
 int NodeStateVisitor::UI_lambda_98c18928_operator_call(IMenu* arMenu)
 {
-    if (arMenu->Matches(4, context))
+    if (arMenu->PassesRenderConditionText(4, context))
     {
         bool bDisplayEnabled = IMenu_IsMenuDisplayEnabled(arMenu);
         if (bDisplayEnabled)

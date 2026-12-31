@@ -917,7 +917,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -931,7 +931,7 @@ void hkArray_float_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -946,7 +946,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -968,7 +968,7 @@ void BufferStub::hkArray_hkbAnimationBindingWithTriggers_hkContainerHeapAllocato
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -1096,7 +1096,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Deallocate(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1131,7 +1131,7 @@ void hkArray_hkRefPtr_hkbAssetBundle_hkContainerHeapAllocator_dtor(PointerArray*
     array->size = 0;
     if (array->capacity >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
     array->capacity = (int32_t)0x80000000;
@@ -1468,7 +1468,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -1495,7 +1495,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -1554,7 +1554,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -1581,7 +1581,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -1870,7 +1870,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 class Allocator;
@@ -1895,7 +1895,7 @@ void hkbGeneratorOutput_OutputSetup_dtor(OutputSetup* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->Deallocate(buffer->m_enabledTracks_m_storage_m_words_m_data, bytes);
+        allocator->bufFree(buffer->m_enabledTracks_m_storage_m_words_m_data, bytes);
     }
     buffer->m_enabledTracks_m_storage_m_words_m_data = 0;
     buffer->m_enabledTracks_m_storage_m_words_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -4209,14 +4209,14 @@ class Visitor {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02(void* value);
+    virtual void Sync(void* value);
 };
 
 // src: reasoned; passes the held value to slot 2 of the visitor when there is one; returns 1. Name unknown.
 int NonTransControllerSyncFunctor_operator_call(void* const* value, Visitor* apController)
 {
     if (apController) {
-        apController->Slot02(*value);
+        apController->Sync(*value);
     }
     return 1;
 }
@@ -4265,7 +4265,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void Sync();
-    virtual void Init(char* apParams, NiAVObject* apRoot);
+    virtual void FindTarget(char* apParams, NiAVObject* apRoot);
 
     unsigned int uiSource;              // 0x08
     NiRefObject* spTarget;                     // 0x10
@@ -4288,7 +4288,7 @@ BSContainer::ForEachResult NonTransControllerTargetFinder::operator()(BShkNonTra
     {
         BShkNonTransformController::ConstructionInfo cinfo(pSkeleton->m_floatSlots[(int)apController->uiSource]);
         cinfo.pRoot = pRoot;
-        apController->Init(cinfo.Params, cinfo.pRoot);
+        apController->FindTarget(cinfo.Params, cinfo.pRoot);
     }
     return BSContainer::FER_CONTINUE;
 }

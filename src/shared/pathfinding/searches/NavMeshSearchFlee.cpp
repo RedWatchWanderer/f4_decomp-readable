@@ -98,7 +98,7 @@ struct TargetObject : NiRefObject {
 
 struct KeySource {
     virtual void vfunc_00();
-    virtual uint32_t GetKey();
+    virtual uint32_t QNavmeshID();
 };
 
 struct TrackInfo {
@@ -194,7 +194,7 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
         BSPathingAvoidNodeArray_ComputeCenter(tracker->target->parent, &position, &tracker->bound.center);
     }
 
-    uint32_t typeBits = info->source->GetKey() << 16;
+    uint32_t typeBits = info->source->QNavmeshID() << 16;
     uint32_t key = info->id | typeBits;
     void* entry = AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode(tracker, key, info, 0.0f, 0.0f);
     if (!tracker->entry) {

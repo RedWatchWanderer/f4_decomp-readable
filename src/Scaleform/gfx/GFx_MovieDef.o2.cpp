@@ -927,7 +927,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(Object5*);
+    virtual void Free(Object5*);
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -977,7 +977,7 @@ void LoadProcess::ReportProgress(const String& fileURL, const TagInfo& tagInfo, 
 
     Object5* ref = (Object5*)(((uintptr_t)str.m0) & ~(uintptr_t)3);
     if (_InterlockedDecrement(&ref->m8) == 0)
-        Scaleform_Memory_pGlobalHeap->vf12(ref);
+        Scaleform_Memory_pGlobalHeap->Free(ref);
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_ReportProgress
 
@@ -3574,12 +3574,12 @@ struct VObject {
     virtual void Unk_01();
     virtual void Unk_02();
     virtual void Unk_03();
-    virtual __int64 Unk_04(__int64);
+    virtual __int64 GetResourceDataNode(__int64);
 };
 struct VObject2 {
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void Unk_02(__int64, __int64);
+    virtual void AddImageFromResource(__int64, __int64);
 };
 
 extern unsigned char str_forcepack[];
@@ -3596,7 +3596,7 @@ void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64
     __int64 value6;
     unsigned char flag;
     unsigned char flag2;
-    value3 = ((VObject*)*(__int64*)(obj + 8))->Unk_04(value);
+    value3 = ((VObject*)*(__int64*)(obj + 8))->GetResourceDataNode(value);
     ptr = *(__int64*)(obj + 0x10);
     value4 = Scaleform_HashSetBase_findIndex_uint(ptr, value3 + 16);
     if (value4 >= 0) {
@@ -3622,7 +3622,7 @@ void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64
     if (flag == 0) {
         if (flag2 == 0) return;
     }
-    ((VObject2*)*(__int64*)(obj + 8))->Unk_02(value, value2);
+    ((VObject2*)*(__int64*)(obj + 8))->AddImageFromResource(value, value2);
     return;
 }
 

@@ -1751,7 +1751,7 @@ struct PatrolActorPackageData {
 
 struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -1848,7 +1848,7 @@ void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task,
         {
             NiRefObject* counter = &held.ptr->counter;
             if ((_InterlockedDecrement(&counter->m_uiRefCount) & 0x3ff) == 0)
-                counter->unk08();
+                counter->DeleteThis();
         }
     }
 }

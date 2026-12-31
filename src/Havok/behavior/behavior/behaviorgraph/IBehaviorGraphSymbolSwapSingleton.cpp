@@ -15,7 +15,7 @@ struct Manager
     virtual void OnCloneImpl();
     virtual void OnSubBehaviorActivateImpl();
     virtual void OnSubBehaviorDeactivateImpl();
-    virtual uint32_t Adjust(hkbBehaviorGraph* source, hkbBehaviorGraph* target, uint32_t value); // slot 4
+    virtual uint32_t GetExternalEventIDImpl(hkbBehaviorGraph* source, hkbBehaviorGraph* target, uint32_t value); // slot 4
 };
 
 struct hkbSymbolIdMap
@@ -47,7 +47,7 @@ uint32_t hkbBehaviorGraph::IBehaviorGraphSymbolSwapSingleton_GetExternalEventID(
     Manager* manager = IBehaviorGraphSymbolSwapSingleton_pInstance;
     if (manager && m_isActive && this != arLocalTemplate && arLocalTemplate->m_userData)
     {
-        return manager->Adjust(this, arLocalTemplate, aiInternalID);
+        return manager->GetExternalEventIDImpl(this, arLocalTemplate, aiInternalID);
     }
     hkbSymbolIdMap* modifier = arLocalTemplate->m_eventIdMap;
     if (!modifier)

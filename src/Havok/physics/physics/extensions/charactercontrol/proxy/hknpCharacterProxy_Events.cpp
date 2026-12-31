@@ -34,7 +34,7 @@ class hknpCharacterProxyListener : public hkReferencedObject {
 public:
     virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void processConstraintsCallback();
     virtual void contactAddedCallback(); virtual void contactRemovedCallback(); virtual void characterInteractionCallback(); virtual void objectInteractionCallback();
-    virtual void onAdded(hknpCharacterProxy* proxy);
+    virtual void shapeChangedCallback(hknpCharacterProxy* proxy);
 };
 struct hkArrayL {
     hknpCharacterProxyListener** data;
@@ -55,7 +55,7 @@ void hknpCharacterProxy::addListener(hknpCharacterProxyListener* listener)
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, a, 8);
     a->data[a->size++] = listener;
     listener->addReference();
-    listener->onAdded(this);
+    listener->shapeChangedCallback(this);
 }
 }   // namespace ns_hknpCharacterProxy_addListener
 

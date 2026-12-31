@@ -146,7 +146,7 @@ public:
     virtual void GetKnown();
     virtual void GetRandomAnim();
     virtual void GetPlayable();
-    virtual bool IsUsable();
+    virtual bool IsHeadingMarker();
 };
 
 class TESObjectREFR;
@@ -222,7 +222,7 @@ BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius(const NiPointer<TESObje
     fHeight = afRadius > fAIMinLocationHeight_uValue_str ? afRadius : fAIMinLocationHeight_uValue_str;
     TESForm* pBase = aspRef->baseForm;
     bPreferSoftPathing = true;
-    if (pBase->IsUsable() || pBase == pXMarker)
+    if (pBase->IsHeadingMarker() || pBase == pXMarker)
     {
         fRadius = afRadius > fAIMarkerDestinationRadius_uValue_str ? afRadius : fAIMarkerDestinationRadius_uValue_str;
         fAngleTolerance = DEG_TO_RAD_BGSAIWorldLocationRefRadius * fHeadingMarkerAngleTolerance_uValue_str;
@@ -963,7 +963,7 @@ struct BGSAIWorldLocationRefRadius
 struct WorldLocationFactory
 {
     virtual void Slot0();
-    virtual BGSAIWorldLocationRefRadius* Allocate();
+    virtual BGSAIWorldLocationRefRadius* Create();
 };
 
 struct TESBoundObject
@@ -998,7 +998,7 @@ struct TESBoundObject
     virtual void GetKnown();
     virtual void GetRandomAnim();
     virtual void GetPlayable();
-    virtual bool UseDefaultRadius();
+    virtual bool IsHeadingMarker();
 };
 
 struct TESObjectREFR
@@ -1030,7 +1030,7 @@ unsigned char TESObjectREFR_IsFurniture(void*);
 BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(const RefPointer& aspRef, float afRadius)
 {
 
-    BGSAIWorldLocationRefRadius* presult = BGSAIWorldLocationRefRadius_LocFactory->Allocate();
+    BGSAIWorldLocationRefRadius* presult = BGSAIWorldLocationRefRadius_LocFactory->Create();
     Handle handle;
     presult->hRef.value = TESObjectREFR_GetHandle(aspRef.object, &handle)->value;
 
@@ -1040,7 +1040,7 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(const RefPoint
     (&presult->fHeight)[0] = height;
 
     TESBoundObject* pbound = aspRef.object->data_pObjectReference;
-    if (!(!pbound->UseDefaultRadius() && pbound != pXMarker)) {
+    if (!(!pbound->IsHeadingMarker() && pbound != pXMarker)) {
         if (!(afRadius > fAIMarkerDestinationRadius_uValue_str))
             afRadius = fAIMarkerDestinationRadius_uValue_str;
         presult->fRadius = afRadius;
@@ -1121,7 +1121,7 @@ public:
     virtual void UnknownVirtualE0();
     virtual void UnknownVirtualE8();
     // Name is a guess: false in TESForm; TESObjectSTAT returns true for a form flag or one fixed form ID.
-    virtual bool IsLocationMarker() const;
+    virtual bool IsHeadingMarker() const;
 
     TESFileContainer SourceFiles;     // +08
     unsigned int iFormFlags;          // +10
@@ -1210,7 +1210,7 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::Allocate(
     presult->fHeight = afHeight > fAIMinLocationHeight.uValue.f ? afHeight : fAIMinLocationHeight.uValue.f;
 
     TESBoundObject* pbound = aspRef.m_pObject->data.pBaseObject;
-    if (pbound->IsLocationMarker() || pbound == pXMarker)
+    if (pbound->IsHeadingMarker() || pbound == pXMarker)
     {
         presult->fRadius = afRadius > fAIMarkerDestinationRadius.uValue.f ? afRadius : fAIMarkerDestinationRadius.uValue.f;
         presult->fAngleTolerance = fHeadingMarkerAngleTolerance.uValue.f * DEG_TO_RAD;

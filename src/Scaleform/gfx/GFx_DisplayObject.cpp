@@ -706,7 +706,7 @@ struct MemoryHeap {
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60(void* arg) = 0;
+    virtual void Free(void* arg) = 0;
 };
 
 struct TreeNode {
@@ -741,13 +741,13 @@ void Scaleform_GFx_DisplayObjectBase_dtor(DisplayObjectBase* obj)
     obj->unk18 = &Scaleform_GFx_DisplayObjectBase_vftable_LogBase;
 
     if (first)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(first);
 
     if (obj->unk58)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->unk58);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(obj->unk58);
 
     if (obj->unk60)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->unk60);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(obj->unk60);
 
     uint8_t index = obj->selector;
     if (index)
@@ -788,7 +788,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -797,7 +797,7 @@ void Scaleform_NewOverrideBase_322_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x142;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_322_operator_new
 
@@ -936,7 +936,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -947,7 +947,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountWeakSupportImp
     Scaleform_RefCountWeakSupportImpl_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -971,7 +971,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -982,7 +982,7 @@ void* Scaleform_RefCountBaseWeakSupport_scalar_deleting_dtor(void* apArg1, int a
     Scaleform_RefCountWeakSupportImpl_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1006,7 +1006,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1017,7 +1017,7 @@ void* Scaleform_GFx_DisplayObject_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_GFx_DisplayObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1041,7 +1041,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1052,7 +1052,7 @@ void* Scaleform_GFx_DisplayObjectBase_scalar_deleting_dtor(void* apArg1, int apA
     Scaleform_GFx_DisplayObjectBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1083,7 +1083,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1097,7 +1097,7 @@ void* Scaleform_GFx_DisplayObject_ScrollRectInfo_scalar_deleting_dtor(ScrollRect
     }
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -6775,7 +6775,7 @@ struct Resolver
     virtual void unknown028();
     virtual void unknown030();
     virtual void unknown038();
-    virtual DisplayObject* unknown040(const void* handle);
+    virtual DisplayObject* FindTarget(const void* handle);
 };
 
 struct MovieImpl
@@ -6801,7 +6801,7 @@ Scaleform::GFx::DisplayObject* Scaleform_GFx_CharacterHandle_ResolveCharacter(
 {
     if (handle->character != nullptr)
         return handle->character;
-    return proot->resolver->unknown040(&handle->unknown018);
+    return proot->resolver->FindTarget(&handle->unknown018);
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_ResolveCharacter
 
@@ -7143,7 +7143,7 @@ public:
     virtual void slot9() = 0;
     virtual void slot10() = 0;
     virtual void slot11() = 0;
-    virtual void releaseHandle(void* handle) = 0;
+    virtual void Free(void* handle) = 0;
 };
 
 extern DispatchObject* Scaleform_Memory_pGlobalHeap;
@@ -7179,7 +7179,7 @@ void DisplayObject::SetAcceptAnimMoves(bool accept)
         this->flags &= static_cast<unsigned short>(~0x10);
 
     if (allowsAnimMoves(this->movie->state) && accept) {
-        Scaleform_Memory_pGlobalHeap->releaseHandle(this->nameHandle);
+        Scaleform_Memory_pGlobalHeap->Free(this->nameHandle);
         this->nameHandle = 0;
     }
 }
@@ -9261,7 +9261,7 @@ public:
     virtual void vf67();
     virtual void vf68();
     virtual void vf69();
-    virtual bool IsAS3();
+    virtual bool AcceptAnimMovesWith3D();
 };
 
 class ASMovieRootBase {
@@ -9377,7 +9377,7 @@ void DisplayObjectBase::SetZ(double z) {
     if (IsNEGATIVE_INFINITY(z) || IsPOSITIVE_INFINITY(z)) {
         z = 0.0;
     }
-    if (pASRoot && pASRoot->pMovieImpl->IsAS3()) {
+    if (pASRoot && pASRoot->pMovieImpl->AcceptAnimMovesWith3D()) {
         EnsureGeomDataCreated();
     } else {
         SetAcceptAnimMoves(false);
@@ -9467,7 +9467,7 @@ public:
     virtual void Dummy67();
     virtual void Dummy68();
     virtual void Dummy69();
-    virtual bool IsAvm2Enabled();
+    virtual bool AcceptAnimMovesWith3D();
 };
 
 struct ASMovieRootBase
@@ -9578,7 +9578,7 @@ void DisplayObjectBase::SetZScale(double zscale)
 {
     if (IsNaN(zscale) || IsNegInf(zscale) || IsPosInf(zscale))
         return;
-    if (pASRoot && pASRoot->pMovieImpl->IsAvm2Enabled())
+    if (pASRoot && pASRoot->pMovieImpl->AcceptAnimMovesWith3D())
         EnsureGeomDataCreated();
     else
         SetPerspectiveEnabled(false);

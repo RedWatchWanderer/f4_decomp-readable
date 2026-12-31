@@ -988,7 +988,7 @@ struct Actor {
 struct ActorValueOwner {
     virtual void Slot0() {}
     virtual void GetActorValue() {}
-    virtual float GetValue(const void* actorValue) const;
+    virtual float GetPermanentActorValue(const void* actorValue) const;
 };
 
 extern float real_3f800000;
@@ -1000,7 +1000,7 @@ float Actor::GetHealthPercentage(float afValue) const
     const ActorValueOwner* owner =
         reinterpret_cast<const ActorValueOwner*>(reinterpret_cast<const char*>(this) + 0x58);
     const void* healthAV = *reinterpret_cast<void* const*>(singleton + 0xd8);
-    float value = owner->GetValue(healthAV);
+    float value = owner->GetPermanentActorValue(healthAV);
     if (value != 0.0f) {
         return afValue / value;
     }
@@ -1778,7 +1778,7 @@ public:
     virtual void IntegrateStepImpl(); virtual void FinishMoveImpl(); virtual void CheckSupportImpl(); virtual void SetWorldImpl();
     virtual void GetWorldImpl(); virtual void GetBodyIdImpl(); virtual void GetBodyImpl(); virtual void SetShapeImpl();
     virtual void GetVDBAlpha(); virtual void GetCurrentCollisionsImpl();
-    virtual bool RemoveFromCurrentWorld();
+    virtual bool HasPhysicsStepSubscriptionsImpl();
 
     bool TestFlag(unsigned int aiBit) const { return (iFlags >> aiBit) & 1; }
 
@@ -1807,7 +1807,7 @@ bool Actor_SettleActorAtLocation(Actor* self)
     bool bSettled = false;
     if (pcon)
     {
-        bool restoreSubscriptionsAfterSettle = pcon->RemoveFromCurrentWorld();
+        bool restoreSubscriptionsAfterSettle = pcon->HasPhysicsStepSubscriptionsImpl();
         for (int n = 0; n < 100 && !bSettled; ++n)
         {
             Actor_Move(self, real_3c888889, NiPoint3_ZERO, false);
@@ -4874,7 +4874,7 @@ class IMovementQueryState
 {
 public:
     virtual void Unused0();
-    virtual FaceTargetSourceData* GetSourceData();
+    virtual FaceTargetSourceData* QFaceTarget();
 };
 
 class MovementControllerNPC
@@ -4938,7 +4938,7 @@ float Actor::GetLookAtHeading() const
     if (!controller || (pqueryState = controller->GetFaceTargetSource(IMovementQueryState_TypeString)) == nullptr)
         return FLT_MAX;
 
-    FaceTargetSourceData* faceTarget = pqueryState->GetSourceData();
+    FaceTargetSourceData* faceTarget = pqueryState->QFaceTarget();
     if (faceTarget->type == 1)
         return faceTarget->heading;
 

@@ -175,7 +175,7 @@ public:
   virtual void Reset();
   virtual void Finish();
   virtual bool IsReady();
-  virtual void Shutdown();
+  virtual void Uninitialize();
 };
 class Pager : public BSBTreeFile::MemoryPager { unsigned pageState; };
 struct TextureIndex {
@@ -272,7 +272,7 @@ Manager::~Manager() {
     BSTSmartPointer<BSResource::Stream> stream;
     if (Tr.GetStream(i, stream)) stream->Close();
   }
-  pThreadZStream->Shutdown();
+  pThreadZStream->Uninitialize();
   void *buffer = pThreadShadowBuffer;
   MemoryManager::Instance().Deallocate(buffer, false);
   BSResource_UnregisterClearArchiveRegistryEventSink(static_cast<ClearSink *>(this));

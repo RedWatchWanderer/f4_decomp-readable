@@ -230,7 +230,7 @@ public:
 	virtual void SaveGameTest();
 	virtual void GetSaveParentCell();
 	virtual void SetParentCell();
-	virtual bool Check192(bool a_flag);   // slot 192
+	virtual bool IsDead(bool a_flag);   // slot 192
 	virtual void ProcessInWater();
 	virtual void ApplyCurrent();
 	virtual void GetDecalGroup();
@@ -292,7 +292,7 @@ public:
 	virtual void UpdateAlpha();
 	virtual void SetAlpha();
 	virtual void GetAlpha();
-	virtual bool Check254();              // slot 254
+	virtual bool IsInCombat();              // slot 254
 
 	bool IsEscortingPlayer();
 	bool IsDeleted() const { return ((flags >> 5) & 1) != 0; }
@@ -456,7 +456,7 @@ uint32_t ProcessRefreshVisitor::ProcessActorsAnimationPoseFunctor_operator_call(
 		return BSContainer::Continue;
 	Actor* actor = ref->formType == 0x41 ? reinterpret_cast<Actor*>(ref) : 0;
 	if (actor && actor != pPlayer_2 && actor->currentProcess && !actor->IsDeleted() &&
-	    !actor->IsDisabled() && !actor->Check254() && !actor->Check192(true)) {
+	    !actor->IsDisabled() && !actor->IsInCombat() && !actor->IsDead(true)) {
 		if (!actor->IsEscortingPlayer() && !actor->IsFollowing(pPlayer_2)) {
 			AIProcess* pprocess = actor->currentProcess;
 			if (!actor->IsRefreshPending() && pprocess->GetFurnitureIndex() == -1)

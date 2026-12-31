@@ -192,7 +192,7 @@ struct IMovementQueryPathFollowing
     virtual void GetLastNode();
     virtual void GetLastNodeIndex();
     virtual void IterateOverNextNodes();
-    virtual bool QCurrentPathDirection(NiPoint3A& arDirection) const;                  // D0
+    virtual bool GetCurrentPathDirection(NiPoint3A& arDirection) const;                  // D0
 };
 
 // src: PC_PDB_2019 (IMovementState: the slots and members used here)
@@ -454,7 +454,7 @@ const IdleResultMovementData* MovementSelectIdleUtils::SelectClosestIdleToMoveme
             AlignedPoint3A tangentWhenGameCanModifyRotation(NiPoint3::ZERO);
             const float animLengthToAllowRotationOrEndC = rMovementData.bUsesAllowRotation ? LengthXM(rMovementData.TranslationUntilAllowRotation) : fDistance;
             if (animLengthToAllowRotationOrEndC <= fMinPathDistance)
-                bValid = pPathFollowingInterfaceC->QCurrentPathDirection(tangentWhenGameCanModifyRotation);
+                bValid = pPathFollowingInterfaceC->GetCurrentPathDirection(tangentWhenGameCanModifyRotation);
             else
                 bValid = pPathFollowingInterfaceC->QPointAndTangentAtDistance(animLengthToAllowRotationOrEndC, unusedClosestPathPoint, tangentWhenGameCanModifyRotation);
 
@@ -661,9 +661,9 @@ public:
                                       NiPoint3 &arTangent,
                                       const float &afStartHeading) const;
   virtual void vf78();
-  virtual bool GetClosestPathPoint(const NiPoint3 &, float &, NiPoint3 &,
+  virtual bool FindClosestPointOnPath(const NiPoint3 &, float &, NiPoint3 &,
                                    NiPoint3 &) const;
-  virtual bool GetPathLength(float, float &) const;
+  virtual bool GetDistanceToParameter(float, float &) const;
 };
 
 class NiTransform {
@@ -690,7 +690,7 @@ public:
   virtual void DoGetNumericID();
   virtual void DoGetPathingLocation();
   virtual void DoGetLocation(NiPoint3 &) const;
-  virtual void DoGetRotation(NiPoint3 &) const;
+  virtual void DoGetEulerAngles(NiPoint3 &) const;
   void GetTransform(NiTransform &) const;
 };
 extern float NiPoint3_GetZAngleFromVector(const NiPoint3 *);
@@ -736,7 +736,7 @@ SelectClosestIdleToPath::operator()(const IdleArena &arPotentialIdleA) {
   NiTransform actorXForm;
   rState.GetTransform(actorXForm);
   NiPoint3 actorEuler;
-  rState.DoGetRotation(actorEuler);
+  rState.DoGetEulerAngles(actorEuler);
   IdleArena::const_iterator it = arPotentialIdleA.begin(),
                             end = arPotentialIdleA.end();
   for (; it != end; ++it) {
@@ -744,7 +744,7 @@ SelectClosestIdleToPath::operator()(const IdleArena &arPotentialIdleA) {
     float fclosestPointParameter = 0.0f;
     NiPoint3A tangentAtPoint, closestPointOnPath, idleEndLoc;
     idleEndLoc.set(actorXForm.TransformPoint(movement.Translation.vector()));
-    if (!rPathFollowingInterface.GetClosestPathPoint(
+    if (!rPathFollowingInterface.FindClosestPointOnPath(
             idleEndLoc, fclosestPointParameter, closestPointOnPath,
             tangentAtPoint))
       continue;
@@ -782,7 +782,7 @@ SelectClosestIdleToPath::operator()(const IdleArena &arPotentialIdleA) {
         fmaxSpeed * fmaxSpeed <= endSpeedSquared * ratio * ratio)
       continue;
     float fpathLength = 0.0f;
-    rPathFollowingInterface.GetPathLength(fclosestPointParameter, fpathLength);
+    rPathFollowingInterface.GetDistanceToParameter(fclosestPointParameter, fpathLength);
     if (length >= real_41200000 &&
         fpathLength >= _mm_cvtss_f32(_mm_mul_ss(
                            _mm_load_ss(&fPathToAnimLengthMaxMultiplierSC.uValue.f), magnitude)))

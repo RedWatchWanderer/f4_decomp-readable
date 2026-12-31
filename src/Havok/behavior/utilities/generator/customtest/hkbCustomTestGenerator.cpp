@@ -352,13 +352,13 @@ struct hkMemoryAllocator {
     virtual void unk00();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* allocate(uint32_t* size);
+    virtual void* bufAlloc(uint32_t* size);
 };
 
 void* hkMemoryAllocator_bufAlloc_hkbBindable(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
     uint32_t bytes = *reqNumInOut << 3;
-    void* result = allocator->allocate(&bytes);
+    void* result = allocator->bufAlloc(&bytes);
     *reqNumInOut = (int)bytes / 8;
     return result;
 }
@@ -370,13 +370,13 @@ struct hkMemoryAllocator {
     virtual void unk00();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* allocate(uint32_t* size);
+    virtual void* bufAlloc(uint32_t* size);
 };
 
 void* hkMemoryAllocator_bufAlloc_hkbCustomIdSelector(hkMemoryAllocator* allocator, uint32_t* reqNumInOut)
 {
     uint32_t bytes = *reqNumInOut << 3;
-    void* result = allocator->allocate(&bytes);
+    void* result = allocator->bufAlloc(&bytes);
     *reqNumInOut = (int)bytes / 8;
     return result;
 }
@@ -2522,7 +2522,7 @@ public:
     virtual ~hkbModifier();
     virtual const void* getClassType() const;   // +0x08
     virtual int getReferenceCount() const;      // +0x10
-    virtual void deleteThis();                  // +0x18
+    virtual void deleteThisReferencedObject();                  // +0x18
 
     union
     {
@@ -2555,7 +2555,7 @@ void* hkRefPtr_hkbModifier_scalar_deleting_dtor(hkRefPtr* self, unsigned int fla
         while (_InterlockedCompareExchange((long*)&pntr->m_referenceCountWord,
                                            (long)newValue, (long)oldValue) != (long)oldValue);
         if ((uint16_t)newValue == 0)
-            pntr->deleteThis();
+            pntr->deleteThisReferencedObject();
     }
     self->m_pntr = 0;
     return self;
@@ -2772,7 +2772,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbCustomIdSelector_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -2782,7 +2782,7 @@ void hkArrayBase_hkbCustomIdSelector_clearAndDeallocate(ValueBuffer* buffer, hkM
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2799,7 +2799,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 struct hkbCustomTestGeneratorNestedTypesBase
@@ -2829,7 +2829,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 		pData[i].~T();
 	m_size = 0;
 	if (m_capacityAndFlags >= 0)
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
 }
@@ -2908,7 +2908,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -2930,7 +2930,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((short)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;
@@ -3168,7 +3168,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -3190,7 +3190,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((short)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;
@@ -3667,7 +3667,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void* bufAlloc(int32_t& reqNumBytesInOut);
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -3681,7 +3681,7 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
     int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
     if (cap < a.m_size) {
         if (static_cast<int32_t>(capFlags) >= 0) {
-            alloc.blockFree(self->m_data, cap * 8);
+            alloc.bufFree(self->m_data, cap * 8);
         }
         int32_t req = a.m_size * 8;
         self->m_data = static_cast<void**>(alloc.bufAlloc(req));
@@ -3707,7 +3707,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void* bufAlloc(int32_t& reqNumBytesInOut);
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -3721,7 +3721,7 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
     int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
     if (cap < a.m_size) {
         if (static_cast<int32_t>(capFlags) >= 0) {
-            alloc.blockFree(self->m_data, cap * 8);
+            alloc.bufFree(self->m_data, cap * 8);
         }
         int32_t req = a.m_size * 8;
         self->m_data = static_cast<void**>(alloc.bufAlloc(req));

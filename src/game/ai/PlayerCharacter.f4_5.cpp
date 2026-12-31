@@ -306,7 +306,7 @@ public:
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void unknown1E0();
-    virtual void unknown1E8(NiAVObject* object);
+    virtual void DetachChild(NiAVObject* object);
 
     uint8_t unknown010Bytes[0x18];
     NiAVObject* m_pkParent;
@@ -1027,7 +1027,7 @@ PlayerCharacter::~PlayerCharacter()
 
     if (spAutoAimDebugSphere)
     {
-        spAutoAimDebugSphere->m_pkParent->unknown1E8(spAutoAimDebugSphere);
+        spAutoAimDebugSphere->m_pkParent->DetachChild(spAutoAimDebugSphere);
         spAutoAimDebugSphere = nullptr;
     }
 

@@ -241,7 +241,7 @@ public:
   virtual void Process();
   virtual void Save();
   virtual void Load();
-  virtual const BSFixedString &GetName() const;
+  virtual const BSFixedString &QType() const;
 };
 class StateFactory {
 public:
@@ -304,7 +304,7 @@ void BGSProcedurePatrol::StartTravelToRef(BGSProcessContext &arContext,
     state.pIdleMarkerState->CleanUp(cleanUpContext);
     IProcedureTreeExecState *old = state.pIdleMarkerState;
     if (old) {
-      const BSFixedString &name = old->GetName();
+      const BSFixedString &name = old->QType();
       StateFactory *factory = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), name);
       if (factory)
         factory->Destroy(old);
@@ -1291,7 +1291,7 @@ public:
     virtual void s27();
     virtual void s28();
     virtual void s29();
-    virtual bool Check();
+    virtual bool IsHeadingMarker();
     char pad08[0x1a - 8];
     uint8_t cFormType;                     // 0x1a
 };
@@ -1337,7 +1337,7 @@ float BGSProcedurePatrolExecState::GetPatrolPointRadius()
         TESBoundObject* base = refr->baseObject;
         if (base->cFormType == 0x31)
             fradius = BSPathingRequest_fDefaultActorRadiusC;
-        else if (fradius == 0.0f || base->Check())
+        else if (fradius == 0.0f || base->IsHeadingMarker())
         {
             if (!(fradius > BSPathingRequest_fDefaultActorRadiusC))
                 fradius = BSPathingRequest_fDefaultActorRadiusC;

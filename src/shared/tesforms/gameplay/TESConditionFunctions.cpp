@@ -1335,7 +1335,7 @@ struct TESObjectREFR {
     virtual void IsReadyForAttach() = 0;
     virtual void VFunc139() = 0;
     virtual void VFunc140() = 0;
-    virtual NiAVObject* Get3D() = 0;
+    virtual NiAVObject* GetFullyLoaded3D() = 0;
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -1345,7 +1345,7 @@ extern void ConsoleLog_PrintLine(void* console, const char* fmt, ...);
 // src: STRING "HasLoaded3D >> %0.2f"
 bool HasLoaded3D(TESObjectREFR** arData, void*, void*, float& afReturnValue) {
     afReturnValue = 0.0f;
-    if (*arData && (*arData)->Get3D()) {
+    if (*arData && (*arData)->GetFullyLoaded3D()) {
         afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput) {
@@ -4525,7 +4525,7 @@ public:
     virtual void CheckValidTarget(); virtual void InitiateDialogue(); virtual void EndDialogue(); virtual void SetUpTalkingActivatorActor();
     virtual void InitiateFlee(); virtual void InitiateGetUpPackage(); virtual void PutCreatedPackage(); virtual void UpdateAlpha();
     virtual void SetAlpha(); virtual void GetAlpha();
-    virtual bool FUN_7f0();             // whether this reference is in combat
+    virtual bool IsInCombat();             // whether this reference is in combat
 
     Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
 
@@ -4567,7 +4567,7 @@ bool Cmd_GetShouldAttack_Eval(ConditionCheckParams& arData, void* apParam1, void
     if (arData.m_actionRef) {
         Actor* actor = arData.m_actionRef->AsActor();
         if (actor && target) {
-            if (target->FUN_7f0() && target->m_combatGroup) {
+            if (target->IsInCombat() && target->m_combatGroup) {
                 if (BSTSingletonSDMBase_pinstanceS_CombatManager->GetWantToHelpTarget(actor, target))
                     shouldAttack = 100;
             } else if (actor->GetShouldAttackActor(target, 0xff)) {
@@ -5136,7 +5136,7 @@ struct TESRace {
     virtual void GetFormDetailedString();
     virtual void GetKnown();
     virtual void GetRandomAnim();
-    virtual bool IsPlayable(void* arg);
+    virtual bool GetPlayable(void* arg);
 };
 
 
@@ -5179,7 +5179,7 @@ bool Script_GetIsPlayableRaceConditionFunction(ConditionContext* arData, void*, 
             ActorBase* pnpc = GetActorBase(arData->subject);
             if (pnpc) {
                 TESRace* prace = pnpc->race;
-                if (prace && prace->IsPlayable(0))
+                if (prace && prace->GetPlayable(0))
                     *afReturnValue = 1.0f;
             }
         }
@@ -5765,7 +5765,7 @@ struct IFormFactory {
     virtual void GetFormName();
     virtual void GetFormID();
     virtual void GetObjectName();
-    virtual int GetType();
+    virtual int GetObjectType();
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -5780,7 +5780,7 @@ bool GetIsUsedItemType(Ref** arData, uint64_t apParam1, void* apParam2, float& a
     if (*arData) {
         IFormFactory* pfactory = IFormFactory_GetFormFactory((*arData)->data->type);
         if (pfactory) {
-            if (pfactory->GetType() == (int)apParam1) {
+            if (pfactory->GetObjectType() == (int)apParam1) {
                 afReturnValue = 1.0f;
             }
         }
@@ -7943,7 +7943,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf458();
-    virtual NiAVObject* vf460();        // 460: the reference's 3D
+    virtual NiAVObject* Get3D();        // 460: the reference's 3D
 
     uint8_t pad08[0x1a - 0x08];
     uint8_t m_formType;                 // 1a
@@ -7963,7 +7963,7 @@ bool Cmd_CanHaveFlames_Eval(ConditionCheckParams& arData, void* apParam1, void* 
 {
     afReturnValue = 0;
     if (arData.m_actionRef) {
-        FlameNodeData* pbsx = BSXFlags_Find(arData.m_actionRef->vf460());
+        FlameNodeData* pbsx = BSXFlags_Find(arData.m_actionRef->Get3D());
         if (pbsx && pbsx->CanHaveFlames())
             afReturnValue = 1.0f;
     }
@@ -8126,7 +8126,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual NiObject* GetInner();      // slot 0x460 / 8
+    virtual NiObject* Get3D();      // slot 0x460 / 8
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -8142,9 +8142,9 @@ bool Script_HasFlamesConditionFunction(TESObjectREFR** arData, void* apParam1, v
     *afReturnValue = 0.0f;
     if (*arData)
     {
-        if ((*arData)->GetInner())
+        if ((*arData)->Get3D())
         {
-            NiObject* inner = (*arData)->GetInner();
+            NiObject* inner = (*arData)->Get3D();
             if (inner)
                 *afReturnValue = TESObjectREFR_HasAddonNodes(inner->GetObject()) ? real_3f800000 : 0.0f;
         }
@@ -12383,7 +12383,7 @@ struct IFormFactory {
     virtual void GetFormName() = 0;
     virtual void GetFormID() = 0;
     virtual void GetObjectName() = 0;
-    virtual uint32_t formType() = 0;    // vtable + 0x28
+    virtual uint32_t GetObjectType() = 0;    // vtable + 0x28
 };
 
 extern "C" IFormFactory* IFormFactory_GetFormFactory(uint8_t code);
@@ -12397,7 +12397,7 @@ bool Script_GetIsObjectTypeConditionFunction(ConditionCheckParams& arData, uint6
     TESObjectREFR* reference = arData.pActionRef;
     if (reference) {
         IFormFactory* pfactory = IFormFactory_GetFormFactory(reference->data_pObjectReference->cFormType);
-        if (pfactory && pfactory->formType() == (uint32_t)apParam1) {
+        if (pfactory && pfactory->GetObjectType() == (uint32_t)apParam1) {
             *afReturnValue = 1.0f;
         }
     }
@@ -14316,11 +14316,11 @@ bool Cmd_HasSameEditorLocationAsRef_Eval(ConditionCheckParams& arData, void* apP
 namespace ns_Script_IsInSameLocAsRefAliasConditionFunction {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc1 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc2 {
     virtual void s0();
@@ -14451,7 +14451,7 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 arData, __in
                 t17 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                 if (t17 == (unsigned int)0) {
                     v1070 = (__int64)(*(__int64*)((char*)(v1066)));
-                    ((NiRefObject*)(v1066))->s1();
+                    ((NiRefObject*)(v1066))->DeleteThis();
                 }
                 Help_1(v1064, v_lh3);
               }
@@ -14466,7 +14466,7 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 arData, __in
         t23 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
         if (t23 == (unsigned int)0) {
             v1088 = (__int64)(*(__int64*)((char*)(v1084)));
-            ((vc1*)(v1084))->s1();
+            ((vc1*)(v1084))->DeleteThis();
         }
     }
     v1063 = (__int64)(spcompref);
@@ -14528,11 +14528,11 @@ bool IsInSameCurrentLocAsRef(TESObjectREFR** arData, void* apParam1, void* apPar
 namespace ns_Script_IsInSameCurrLocAsRefAliasConditionFunction {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc1 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc2 {
     virtual void s0();
@@ -14663,7 +14663,7 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 arData, 
                 t17 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                 if (t17 == (unsigned int)0) {
                     v1070 = (__int64)(*(__int64*)((char*)(v1066)));
-                    ((NiRefObject*)(v1066))->s1();
+                    ((NiRefObject*)(v1066))->DeleteThis();
                 }
                 Help_1(v1064, v_lh3);
               }
@@ -14678,7 +14678,7 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 arData, 
         t23 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
         if (t23 == (unsigned int)0) {
             v1088 = (__int64)(*(__int64*)((char*)(v1084)));
-            ((vc1*)(v1084))->s1();
+            ((vc1*)(v1084))->DeleteThis();
         }
     }
     v1063 = (__int64)(spcompref);
@@ -17163,7 +17163,7 @@ public:
     virtual void vf000(); virtual void InitItem(); virtual void Load(); virtual void Copy();
     virtual void Compare(); virtual void Validate(); virtual void RemapInterruptData(); virtual void SaveGame();
     virtual void LoadGame(); virtual void InitLoadGame(); virtual void GetDescription();
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 // stand-in: the int / float package data (the value follows the base)
@@ -17202,7 +17202,7 @@ bool Cmd_GetNumericPackageData_Eval(ConditionCheckParams& arData, void* apParam1
     if (Script_pScopePackageDataList) {
         BGSPackageDataNumeric* ppackageData = (BGSPackageDataNumeric*)Script_pScopePackageDataList->BGSPackageDataList_GetByUID((uint32_t)(uintptr_t)apParam1);
         if (ppackageData) {
-            const BSFixedString& type = ppackageData->GetTypeName();
+            const BSFixedString& type = ppackageData->QType();
             if (type == kPackageDataIntTypeName)
                 afReturnValue = (float)ppackageData->m_int;
             else if (type == kPackageDataFloatTypeName)
@@ -17238,7 +17238,7 @@ struct IPackageData {
     virtual void Destroy() {}
     virtual void InitItem() {}
     virtual void Load() {}
-    virtual bool Copy(AIWorldLocationContext* aContext, TESObjectREFR* aActionRef) { return false; }
+    virtual bool IsRefAtLocation(AIWorldLocationContext* aContext, TESObjectREFR* aActionRef) { return false; }
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // ConsoleLog instance // src: PDB 1.10.155
@@ -17279,7 +17279,7 @@ char Script_GetWithinPackageLocationConditionFunction(ConditionCheckParams& arDa
                 TESQuest* quest = Script_pScopeQuest;
                 locContext.rUser = actionRef;
                 locContext.pQuest = quest;
-                if (package->Copy(&locContext, pActionRef))
+                if (package->IsRefAtLocation(&locContext, pActionRef))
                     *afReturnValue = 1.0f;
             }
         }
@@ -18470,7 +18470,7 @@ public:
     virtual void vf088();
     virtual void vf090();
     virtual void vf098();
-    virtual bool GetGraphVariableInt(const BSFixedString& name, int32_t& value) const;   // a0
+    virtual bool GetGraphVariableImpl(const BSFixedString& name, int32_t& value) const;   // a0
 };
 
 // stand-in: TESObjectREFR
@@ -18491,7 +18491,7 @@ bool Cmd_GetGraphVariableInt_Eval(ConditionCheckParams& params, void* apParam1, 
     afReturnValue = 0;
     if (params.m_actionRef && apParam1) {
         int32_t ival = 0;
-        if (params.m_actionRef->m_animGraphHolder.GetGraphVariableInt(*(const BSFixedString*)apParam1, ival)) {
+        if (params.m_actionRef->m_animGraphHolder.GetGraphVariableImpl(*(const BSFixedString*)apParam1, ival)) {
             afReturnValue = (float)ival;
             return true;
         }
@@ -18526,7 +18526,7 @@ public:
     virtual void unknown080();
     virtual void unknown088();
     virtual void unknown090();
-    virtual bool unknown098(ContextType* context, float* value);
+    virtual bool GetGraphVariableImpl(ContextType* context, float* value);
 };
 
 struct ObjectStruct
@@ -18541,7 +18541,7 @@ bool Script_GetGraphVariableFloatConditionFunction(ObjectStruct* const& object, 
     if (object && context)
     {
         float value = 0.0f;
-        if (object->unknown048.unknown098(context, &value))
+        if (object->unknown048.GetGraphVariableImpl(context, &value))
         {
             outValue = value;
             return true;
@@ -21695,7 +21695,7 @@ struct TESObjectREFR {
     virtual void s89();
     virtual void s90();
     virtual void s91();
-    virtual __int64 s92();
+    virtual __int64 GetCurrentScene();
 };
 struct NiRefObject {
     virtual void s0();
@@ -21734,7 +21734,7 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
     unsigned int t12;
     v1003 = (__int64)(*(__int64*)((char*)((__int64)(arData))));
     (*(__int64*)((char*)(v1003)));
-    v1010 = (__int64)((TESObjectREFR*)(v1003))->s92();
+    v1010 = (__int64)((TESObjectREFR*)(v1003))->GetCurrentScene();
     if (v1010 != (__int64)0) {
         v1019 = (__int64)((__int64)&v_lh0);
         v1020 = (__int64)(v1010);

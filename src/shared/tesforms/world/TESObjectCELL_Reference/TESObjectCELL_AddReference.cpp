@@ -279,7 +279,7 @@ public:
     virtual void _pad_vfunc_46();
     virtual void _pad_vfunc_47();
     virtual void _pad_vfunc_48();
-    virtual bool IsMarker();
+    virtual bool IsWater();
     virtual void _pad_vfunc_50();
     virtual void _pad_vfunc_51();
     virtual void _pad_vfunc_52();
@@ -657,7 +657,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
         AddRefLock.Unlock();
     }
 
-    if ((usCellFlags & 1) && apRef->IsMarker()) {
+    if ((usCellFlags & 1) && apRef->IsWater()) {
         usCellFlags |= 2;
     }
     if (static_cast<unsigned char>(cCellState - 7) <= 1) {

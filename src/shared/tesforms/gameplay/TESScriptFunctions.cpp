@@ -202,14 +202,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int TESScriptFunctions_lambda_317c8dda_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -223,14 +223,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int TESScriptFunctions_lambda_317c8dda_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1252,7 +1252,7 @@ public:
 	virtual void V137();
 	virtual void V138();
 	virtual void V139();
-	virtual unsigned __int64 V140();
+	virtual unsigned __int64 Get3D();
 };
 
 void BSShaderProperty_ToggleMotionBlurRecurse(unsigned __int64);
@@ -1261,7 +1261,7 @@ unsigned char Script_ToggleMotionBlur(void*, void*, Arg2* apArg2)
 {
 	if (apArg2)
 	{
-	unsigned __int64 r0 = apArg2->V140();
+	unsigned __int64 r0 = apArg2->Get3D();
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
@@ -3111,7 +3111,7 @@ public:
     virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround(); virtual void DetachHavok();
     virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData(); virtual void Set3D();
     virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void vf458();
-    virtual NiAVObject* GetCurrent3D(); // 460
+    virtual NiAVObject* Get3D(); // 460
 
     void SetAngleOnReferenceX(float angle);    // sets the X angle
     void SetAngleOnReferenceY(float angle);    // sets the Y angle
@@ -3138,7 +3138,7 @@ bool Cmd_Rotate_Execute(const SCRIPT_PARAMETER* apParameters, const char* apComp
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &cAxis, &iSpeed))
         return false;
     if (apRefObject) {
-        NiAVObject* obj3D = apRefObject->GetCurrent3D();
+        NiAVObject* obj3D = apRefObject->Get3D();
         if (obj3D) {
             float fAngle = 0.0f;
             switch (cAxis) {
@@ -6030,7 +6030,7 @@ public:
     virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround(); virtual void DetachHavok();
     virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData(); virtual void Set3D();
     virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void vf458();
-    virtual NiAVObject* GetCurrent3D(); // 460
+    virtual NiAVObject* Get3D(); // 460
 
     uint8_t pad20[0xd0 - 0x20];
     NiPoint3 m_position;                // d0
@@ -6067,11 +6067,11 @@ bool Cmd_PlaySound3D_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 {
     TESForm* psoundForm = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &psoundForm)) {
-        if (apRefObject && apRefObject->GetCurrent3D() && psoundForm && psoundForm->m_formType == 0x84) {
+        if (apRefObject && apRefObject->Get3D() && psoundForm && psoundForm->m_formType == 0x84) {
             BSSoundHandle hsound;
             const float fdistance = BSAudioManager_QInstance()->GetListenerDistance(&apRefObject->m_position);
             BSAudioManager_QInstance()->GetSoundHandle(&hsound, (BGSSoundDescriptorForm*)psoundForm, fdistance, 0x11, 0);
-            hsound.SetObjectToFollow(apRefObject->GetCurrent3D());
+            hsound.SetObjectToFollow(apRefObject->Get3D());
             hsound.Play();
         }
         return true;
@@ -6841,7 +6841,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf458();
-    virtual NiObject* vf460();     // 460
+    virtual NiObject* Get3D();     // 460
 
     Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
 
@@ -6882,7 +6882,7 @@ bool Cmd_SexChange_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
     if (pactor && pactor->GetSex() != isex) {
         TESNPC* pnpc = pactor->m_baseForm;
         SEX newSex = SEX_MALE;
-        NiObject* loaded = pactor->vf460();
+        NiObject* loaded = pactor->Get3D();
         if (loaded)
             loaded->vf020();
         if (isex == -1) {
@@ -9850,7 +9850,7 @@ public:
     virtual void GetCombatGroup();
     virtual void SetCombatGroup();
     virtual void CheckValidTarget();
-    virtual void StartInteraction(TESObjectREFR* other, void* first, void* second);  // 7A8
+    virtual void InitiateDialogue(TESObjectREFR* other, void* first, void* second);  // 7A8
     TESFileArray* SourceFiles_pArray;
     uint32_t formFlags;    // 10
     uint32_t formID;       // 14
@@ -10252,7 +10252,7 @@ bool Script_StartConversation(void* apParameters, void* apCompiledParams, TESObj
             if (actor == player) {
                 TESObjectREFR_ActivateRef(other, player, 0, 1, false, false, false);
             } else {
-                actor->StartInteraction(other, firstState, secondState);
+                actor->InitiateDialogue(other, firstState, secondState);
                 TESPackage* ppack = Actor_GetCurrentPackage(actor);
                 if (ppack && ppack->PackData_cPackType == 0x1c)
                     pPlayer_2->lastScene = ppack;
@@ -12625,7 +12625,7 @@ public:
     virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
     virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
     virtual void SetDelete();
-    virtual void SetHasChanged(bool changed);
+    virtual void SetAltered(bool changed);
 
     REFR_LOCK* GetLock();         // the reference's lock
     REFR_LOCK* AddLock();         // adds a lock to the reference
@@ -12675,7 +12675,7 @@ bool Cmd_Lock_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
             if (door)
                 door->DoorTeleportData_SetConnectedCellsPublic(thisObj, false);
         }
-        thisObj->SetHasChanged(true);
+        thisObj->SetAltered(true);
     }
     if (Script_m_bSystemOutput) {
         ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -12703,7 +12703,7 @@ public:
     virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
     virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
     virtual void SetDelete();
-    virtual void SetHasChanged(bool changed);
+    virtual void SetAltered(bool changed);
 
     REFR_LOCK* GetLock();         // the reference's lock
     void AddLockChange();               // updates the lock's 3D state
@@ -12742,7 +12742,7 @@ bool Cmd_UnLock_Execute(const SCRIPT_PARAMETER* apParameters, const char* apComp
             if (door)
                 door->DoorTeleportData_SetConnectedCellsPublic(thisObj, true);
         }
-        thisObj->SetHasChanged(true);
+        thisObj->SetAltered(true);
     }
     if (Script_m_bSystemOutput) {
         ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -12992,7 +12992,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf18();
-    virtual NiAVObject* vf20();         // 20
+    virtual NiAVObject* IsNode();         // 20
 };
 
 bool TESObjectREFR_RemoveAddonNodes(NiAVObject* object);             // removes the flames attached to a 3D object
@@ -13140,7 +13140,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf458();
-    virtual NiAVObject* vf460();        // 460 the current 3D
+    virtual NiAVObject* Get3D();        // 460 the current 3D
 };
 
 // stand-in: the console log
@@ -13156,10 +13156,10 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_RemoveFlames_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    if (apRefObject && apRefObject->vf460()) {
-        NiAVObject* pav = apRefObject->vf460();
+    if (apRefObject && apRefObject->Get3D()) {
+        NiAVObject* pav = apRefObject->Get3D();
         if (pav)
-            afReturnValue = (float)TESObjectREFR_RemoveAddonNodes(pav->vf20());
+            afReturnValue = (float)TESObjectREFR_RemoveAddonNodes(pav->IsNode());
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("RemoveFlames >> %0.2f", afReturnValue);
     }
@@ -15815,7 +15815,7 @@ public:
     virtual void InitiateDialogue(); virtual void EndDialogue(); virtual void SetUpTalkingActivatorActor(); virtual void InitiateFlee();
     virtual void InitiateGetUpPackage(); virtual void PutCreatedPackage(); virtual void UpdateAlpha(); virtual void SetAlpha();
     virtual void GetAlpha(); virtual void IsInCombat(); virtual void UpdateCombat();
-    virtual void StopCombatAlarm();     // 800
+    virtual void StopCombat();     // 800
 };
 
 // stand-in: Actor
@@ -15846,7 +15846,7 @@ bool Cmd_SetUnconscious_Execute(const SCRIPT_PARAMETER* apParameters, const char
         Actor* pactor = dynamic_cast<Actor*>(apRefObject);
         if (pactor) {
             if (iCount) {
-                pactor->StopCombatAlarm();
+                pactor->StopCombat();
                 if (pactor->GetLifeState() != 3 && pactor->m_currentProcess)
                     pactor->m_currentProcess->SetCurrentProcessIdle(0);
                 pactor->SetUnconscious(true);
@@ -16192,7 +16192,7 @@ virtual void PutCreatedPackage();
 virtual void UpdateAlpha();
 virtual void SetAlpha();
 virtual void GetAlpha();
-virtual bool Blocked();
+virtual bool IsInCombat();
 TESFileArray* SourceFiles_pArray;
 void* field10;
 void* field18;
@@ -16291,7 +16291,7 @@ void* pEditorLocation;
 };
 class Actor:public TESObjectREFR {public:void* process;};extern TESObjectREFR* pPlayer_2;extern const float real_bf800000;
 extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);
-bool Script_ForceFleeFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){void* pref=0;void* pcell=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&pcell,&pref))return false;if(apRefObject!=pPlayer_2 && apRefObject){Actor* pactor=dynamic_cast<Actor*>(apRefObject);if(pactor && pactor->process && !pactor->Blocked())pactor->Operation(0,0,0,true,pcell,pref,real_bf800000,real_bf800000);}return true;}
+bool Script_ForceFleeFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){void* pref=0;void* pcell=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&pcell,&pref))return false;if(apRefObject!=pPlayer_2 && apRefObject){Actor* pactor=dynamic_cast<Actor*>(apRefObject);if(pactor && pactor->process && !pactor->IsInCombat())pactor->Operation(0,0,0,true,pcell,pref,real_bf800000,real_bf800000);}return true;}
 }   // namespace ns_Script_ForceFleeFunction
 
 // @f4 0x1405013a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:12087
@@ -16524,7 +16524,7 @@ public:
     virtual void RemoveItem();
     virtual void AddWornOutfitImpl();
     virtual void AddWornItem();
-    virtual void TakeTrapHit(TrapHitData* hit);  // 112
+    virtual void DoTrap(TrapHitData* hit);  // 112
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the invalid handle
@@ -16567,7 +16567,7 @@ bool Cmd_DoTrap_Execute(const SCRIPT_PARAMETER* apParameters, const char* apComp
             data.value18 = fstagger;
             data.flag1C = icontinuous != 0;
             data.unk40 = 0;
-            reinterpret_cast<TESObjectREFRVirtuals112*>(refObject)->TakeTrapHit(&data);
+            reinterpret_cast<TESObjectREFRVirtuals112*>(refObject)->DoTrap(&data);
         }
     }
     return true;
@@ -17223,7 +17223,7 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void SetStateFlag(uint32_t flag);
+    virtual void AddChange(uint32_t flag);
 };
 
 bool Script_ParseParameters(void* first, void* second, void* source, TESObjectREFR* context, void* fourth, void* fifth,
@@ -17244,7 +17244,7 @@ bool Script_SetActorRefOwnerFunction(void* apParameters, void* apCompiledParams,
     if (apRefObject)
     {
         ExtraDataList_SetOwnership(*(void* *)&((fields::TESObjectREFR *)apRefObject)->spExtraList_pPtr, powner, false);
-        apRefObject->SetStateFlag(0x40);
+        apRefObject->AddChange(0x40);
     }
     return true;
 }
@@ -18625,7 +18625,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual void* AsNode();  // 4
+    virtual void* IsNode();  // 4
 };
 
 // An animation sequence (only its state is used: nonzero while it plays).
@@ -18664,7 +18664,7 @@ bool Cmd_IsAnimPlaying_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     afReturnValue = 0.0f;
     if (apRefObject) {
         NiAVObject* pav = reinterpret_cast<TESObjectREFRVirtuals140*>(apRefObject)->Get3D();
-        NiControllerManager* manager = NiControllerManager_GetNiControllerManager(pav ? reinterpret_cast<NiObjectVirtuals4*>(pav)->AsNode() : NULL);
+        NiControllerManager* manager = NiControllerManager_GetNiControllerManager(pav ? reinterpret_cast<NiObjectVirtuals4*>(pav)->IsNode() : NULL);
         if (manager) {
             if (eAnimGroup == ANIM_GROUP_NONE) {
                 for (uint32_t i = 0; i < manager->m_kSequenceArray_m_usSize; ++i) {

@@ -2039,7 +2039,7 @@ struct TBO_InstanceData {
     virtual void* GetBlockBashData();
     virtual void* DeleteBlockBashData();
     virtual void* CreateBlockBashData();
-    virtual void* GetTarget();
+    virtual void* GetEnchantmentArray();
 };
 
 
@@ -2057,7 +2057,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_a2ad2d38(TESForm* apForm,
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* pencharray = apData->GetTarget();
+            void* pencharray = apData->GetEnchantmentArray();
             if (pencharray) {
                 BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(pencharray, arFunc);
             }

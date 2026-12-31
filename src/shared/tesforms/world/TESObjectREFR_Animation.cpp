@@ -2309,7 +2309,7 @@ struct NiNode
     virtual void vf60();
     virtual void vf61();
     virtual void vf62();
-    virtual void vf63(int);
+    virtual void DetachChildAt(int);
 };
 
 struct Object6
@@ -2362,7 +2362,7 @@ int Object::BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_12e39f4b(Ob
     }
     { ret_p2 = 1; goto exit_p2; }
     L_54: ;
-    functor->m8->vf63(functor->m10->m0);
+    functor->m8->DetachChildAt(functor->m10->m0);
     functor->m8->AttachChild(functor->m0->m0, 0);
     value5 = functor->m18;
     (&functor->m18->m0)[0] = 1;

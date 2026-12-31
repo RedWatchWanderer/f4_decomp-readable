@@ -74,7 +74,7 @@ struct Receiver
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10(void* item, int value) = 0;
+    virtual void blockFree(void* item, int value) = 0;
 };
 
 void hkMemoryAllocator_blockFreeBatch(Receiver* receiver, void** items, uint32_t count, int value)
@@ -88,7 +88,7 @@ void hkMemoryAllocator_blockFreeBatch(Receiver* receiver, void** items, uint32_t
     do {
         void* item = *cursor;
         if (item != 0)
-            receiver->unk10(item, value);
+            receiver->blockFree(item, value);
         cursor += 1;
         --remaining;
     } while (remaining != 0);

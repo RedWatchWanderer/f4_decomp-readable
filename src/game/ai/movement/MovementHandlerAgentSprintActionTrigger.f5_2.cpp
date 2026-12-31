@@ -78,7 +78,7 @@ public:
     virtual void DoGetLookingHeight(); virtual void DoGetPathingRadius(); virtual void DoMakeDefaultMovementParameters(); virtual void DoGetDefaultMovementParameters(); virtual void DoGetFlightAngleGain();
     virtual void DoGetCharacterState(); virtual void DoGetUseVelocityObstacles(); virtual void DoGetCollisionFilter(); virtual void DoCanRotate(); virtual void DoUpdatePathingRequest();
     virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll(); virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation();
-    virtual bool IsSprinting() const;   // slot 31
+    virtual bool IsHeadtrackMarker() const;   // slot 31
 };
 
 class Actor : public ActorFormPart, public ActorReferencePart, public ActorMovementState {
@@ -291,7 +291,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
         const bool bCanSprint = bWantSprinting && !bCrippled;
-        const bool bSprinting = spactor && spactor->IsSprinting();
+        const bool bSprinting = spactor && spactor->IsHeadtrackMarker();
         if (spactor && (bSprinting || bWantSprinting)) {
             const bool bCanRun = bCanSprint && spactor->CanRun();
             if (bSprinting && !bCanRun) {

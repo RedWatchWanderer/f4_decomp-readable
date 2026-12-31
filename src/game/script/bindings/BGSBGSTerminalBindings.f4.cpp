@@ -99,7 +99,7 @@ public:
     virtual void CreateStruct();
     virtual void v25();
     virtual void v26();
-    virtual void RegisterFunction(BSScript::BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_* fn);
+    virtual void BindNativeMethod(BSScript::BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_* fn);
 };
 
 void GameScript_mem_Terminal_ShowOnPipboy(void* self);
@@ -115,5 +115,5 @@ void GameScript_BindBGSTerminalToScript(IVirtualMachine** apVM)
         fn = new (memory) BSScript::NativeFunction0<BGSTerminal, void>(str_ShowOnPipboy, str_Terminal, GameScript_mem_Terminal_ShowOnPipboy);
     else
         fn = 0;
-    (*apVM)->RegisterFunction(fn);
+    (*apVM)->BindNativeMethod(fn);
 }

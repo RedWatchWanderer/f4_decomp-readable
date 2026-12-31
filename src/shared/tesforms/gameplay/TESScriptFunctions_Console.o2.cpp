@@ -2379,14 +2379,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int TESScriptFunctions_Console_lambda_b12aabf0_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -2402,14 +2402,14 @@ public:
     virtual void Slot03();
     virtual void Slot04();
     virtual void Slot05();
-    virtual void Update();
+    virtual void UpdateFromExternalAlias();
 };
 
 // Updates the object when there is one; always reports success.
 int TESScriptFunctions_Console_lambda_b12aabf0_helper_func_cdecl(Updatable* apAlias)
 {
     if (apAlias)
-        apAlias->Update();
+        apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -3515,7 +3515,7 @@ namespace ns_TESScriptFunctions_Console_lambda_cd91c756_operator_call {
 class IFunction {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetName() = 0;
 };
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t ConsoleLog_PrintLine(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
@@ -3527,7 +3527,7 @@ uint64_t TESScriptFunctions_Console_lambda_cd91c756_operator_call(uint64_t self,
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t callResult1 = reinterpret_cast<IFunction*>(value2)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<IFunction*>(value2)->GetName();
     const uint64_t callResult2 = BSFixedString_QString(callResult1);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value6);
@@ -3887,7 +3887,7 @@ public:
 	virtual void BelongsInGroup();
 	virtual void CreateGroupData();
 	virtual void GetFormEditorIDLength();
-	virtual const char* GetFullName() const;  // 1D0
+	virtual const char* GetFormEditorID() const;  // 1D0
 };
 
 class QueuedPromoteQuestTask;
@@ -3913,7 +3913,7 @@ BSContainer::ForEachResult ShowQuestsFunctor(TESForm* apForm)
 	{
 		uint32_t running = quest->IsRunning();
 		ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-		log->PrintLine("%s (%s) -- Stage %u", quest->GetFullName(), running ? str_On : str_Off, quest->GetCurrentStage());
+		log->PrintLine("%s (%s) -- Stage %u", quest->GetFormEditorID(), running ? str_On : str_Off, quest->GetCurrentStage());
 	}
 	return BSContainer::kContinue;
 }
@@ -3940,7 +3940,7 @@ void BSShaderProperty_ClearRenderPasses(BSShaderProperty* property);
 
 struct NiRefObject {
     virtual void LocalUnk00();
-    virtual void Release();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -3959,7 +3959,7 @@ struct BSShaderMaterial {
 struct BSShaderProperty {
     virtual void LocalUnk00();
     virtual void DeleteThis();
-    virtual BSShaderMaterial* GetMaterial();
+    virtual BSShaderMaterial* GetRTTI();
 
     uint8_t unk08data[0x50];
     BSShaderMaterial* material;
@@ -3984,13 +3984,13 @@ struct NiObjectNET {
     virtual void DeleteThis();
     virtual void LocalUnk10();
     virtual void LocalUnk18();
-    virtual SubObjectList* GetSubObjectList();
+    virtual SubObjectList* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
     virtual void IsGeometry();
     virtual void IsTriStrips();
-    virtual TESForm* GetForm();
+    virtual TESForm* IsTriShape();
 
     uint64_t unk08data;
     BSFixedString name;
@@ -4003,14 +4003,14 @@ struct NiAVObject : NiObjectNET {
 void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
                    NiRefObject* apMap, NiRefObject* apNormals, float afScale)
 {
-    if (!apObj->GetForm())
+    if (!apObj->IsTriShape())
         goto fallback;
 
     if (apSubObjectName && !operator_eq_BSFixedString_char(apObj->name, apSubObjectName))
         goto fallback;
 
     TESForm* form;
-    form = apObj->GetForm();
+    form = apObj->IsTriShape();
 
     BSShaderProperty* shader;
     shader = form->shader;
@@ -4020,7 +4020,7 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
         bool found;
         BSShaderMaterial* node;
         found = false;
-        node = shader->GetMaterial();
+        node = shader->GetRTTI();
         while (node)
         {
             if (node == &BSEffectShaderProperty_ms_RTTI)
@@ -4057,7 +4057,7 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
                 long remaining;
                 remaining = _InterlockedDecrement(&previousMap->m_uiRefCount);
                 if (remaining == 0)
-                    previousMap->Release();
+                    previousMap->DeleteThis();
             }
         }
 
@@ -4074,7 +4074,7 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
                 long remaining;
                 remaining = _InterlockedDecrement(&previousNormals->m_uiRefCount);
                 if (remaining == 0)
-                    previousNormals->Release();
+                    previousNormals->DeleteThis();
             }
         }
 
@@ -4086,11 +4086,11 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
 
 fallback:
     SubObjectList* list;
-    list = apObj->GetSubObjectList();
+    list = apObj->IsNode();
     if (!list)
         return;
 
-    list = apObj->GetSubObjectList();
+    list = apObj->IsNode();
     for (uint32_t index = 0; index < list->count; ++index)
         SetEnv((NiAVObject *)(list->entries[index]), apSubObjectName, apMap, apNormals, afScale);
 }
@@ -6175,7 +6175,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual void* Vfunc140();
+    virtual void* Get3D();
     char pad[0xe0 - 8];
     TESBoundObject* data_pObjectReference;
 };
@@ -6202,7 +6202,7 @@ int Context::TESScriptFunctions_Console_lambda_0b13e2fc_operator_call(TESObjectR
         float d2 = TESObjectREFR_GetDistanceSqFromReference(apRef, pPlayer_2, 0, 0, true);
         if (d2 > r2 * r2)
         {
-            if (apRef->Vfunc140() && apRef->data_pObjectReference->cFormType != 0x22 && !TESObjectREFR_IsMarker(apRef))
+            if (apRef->Get3D() && apRef->data_pObjectReference->cFormType != 0x22 && !TESObjectREFR_IsMarker(apRef))
                 Script_AddPendingDisabledReference(apRef, 0);
         }
     }
@@ -15700,11 +15700,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -15722,9 +15722,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_81119e01(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = TESScriptFunctions_Console_lambda_81119e01_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

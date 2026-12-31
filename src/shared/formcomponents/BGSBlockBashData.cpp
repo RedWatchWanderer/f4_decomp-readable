@@ -127,7 +127,7 @@ struct Provider {
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual Sub* Get();
+    virtual Sub* GetBlockBashData();
 };
 
 struct Form {
@@ -143,7 +143,7 @@ Sub* BGSBlockBashData_GetBlockBashDataForForm(Form* form, Provider* prov)
 {
     Sub* result;
     if (prov) {
-        result = prov->Get();
+        result = prov->GetBlockBashData();
         if (result)
             return result;
     } else {

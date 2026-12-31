@@ -1987,7 +1987,7 @@ public:
     virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual const char* GetModelPath();  // 7
+    virtual const char* GetModel();  // 7
 
     char unk08[0x28];        // 08
 };
@@ -2023,7 +2023,7 @@ void TESRace::InitializeRootBehaviorGraphNames()
         P3780Path rootdir;
         P3780Path filename;
         const int32_t index = P3780Bit(flags, 9) ? 0 : static_cast<int32_t>(i);
-        FilePathUtilities_SplitPath(models[index].GetModelPath(), &rootdir, &filename);
+        FilePathUtilities_SplitPath(models[index].GetModel(), &rootdir, &filename);
         if (AnimationSystemUtils_GetRootBehaviorFilenameFromProject(rootdir.c_str(), filename.c_str(), &rootgraphname)) {
             BSFixedString name;
             BSFixedString_operator_assign_2(&names[i], BSFixedString_ctor_char(&name, rootgraphname.c_str()));
@@ -2097,11 +2097,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual BSFaceGenData* GetFaceGenData();       // vtable slot 4
+    virtual BSFaceGenData* IsNode();       // vtable slot 4
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSFaceGenTextureSet* GetTextureSet();  // vtable slot 8
+    virtual BSFaceGenTextureSet* IsGeometry();  // vtable slot 8
 };
 
 class TESRace
@@ -2119,15 +2119,15 @@ void TESRace::StripFacegenTextures(NiAVObject* apObj)
     if (!apObj)
         return;
 
-    BSFaceGenData* pnode = apObj->GetFaceGenData();
+    BSFaceGenData* pnode = apObj->IsNode();
     BSFaceGenTexture* pprop = 0;
     if (pnode)
     {
         for (uint32_t n = 0; n < pnode->m_numFaceObjects; ++n)
             this->StripFacegenTextures(pnode->m_faceObjects[n]);
     }
-    else if (apObj->GetTextureSet() != 0 &&
-             (pprop = apObj->GetTextureSet()->m_texture) != 0 &&
+    else if (apObj->IsGeometry() != 0 &&
+             (pprop = apObj->IsGeometry()->m_texture) != 0 &&
              pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI &&
              ((pprop->m_flags & 0x200000) > 0 || (pprop->m_flags & 0x400) > 0))
     {
@@ -5357,14 +5357,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int TESRace_lambda_3c743d7c_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -5379,14 +5379,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int TESRace_lambda_3c743d7c_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

@@ -1245,7 +1245,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Node* node) = 0;
+    virtual void Free(Node* node) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1260,7 +1260,7 @@ void Scaleform_ListAllocBase_dtor_TextNotifier(Node** object)
     {
         MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         next = current->next;
-        iface->unknown060(current);
+        iface->Free(current);
         current = next;
     } while (next != NULL);
 }
@@ -1330,7 +1330,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Node* node) = 0;
+    virtual void Free(Node* node) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1345,7 +1345,7 @@ void Scaleform_ListAllocLH_POD_Scaleform_Render_TextNotifier_127_75_dtor(Node** 
     {
         MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         next = current->next;
-        iface->unknown060(current);
+        iface->Free(current);
         current = next;
     } while (next != NULL);
 }
@@ -1775,7 +1775,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(unsigned __int64);
+	virtual void Free(unsigned __int64);
 };
 
 struct GlyphRaster
@@ -1790,7 +1790,7 @@ void Scaleform_RefCountNTSImplCore_dtor(GlyphRaster*);
 void Scaleform_Render_GlyphRaster_dtor(GlyphRaster* apThis)
 {
 	unsigned __int64 u102 = apThis->u10;
-	Scaleform_Memory_pGlobalHeap->V12(u102);
+	Scaleform_Memory_pGlobalHeap->Free(u102);
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 }
 }   // namespace ns_Scaleform_Render_GlyphRaster_dtor
@@ -1816,7 +1816,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(unsigned __int64);
+	virtual void Free(unsigned __int64);
 };
 
 struct Member30_Object
@@ -1845,7 +1845,7 @@ void Scaleform_RefCountImplCore_dtor(GlyphShape*);
 void Scaleform_Render_GlyphShape_dtor(GlyphShape* apThis)
 {
 	unsigned __int64 u602 = apThis->Data_Data_Data;
-	Scaleform_Memory_pGlobalHeap->V12(u602);
+	Scaleform_Memory_pGlobalHeap->Free(u602);
 	Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(&apThis->StrokeStyles);
 	Scaleform_ArrayDataBase_dtor_Render_FillStyleType(&apThis->FillStyles);
 	Scaleform_RefCountImplCore_dtor(apThis);
@@ -2173,8 +2173,8 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Re
 struct RefCountVImpl
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
@@ -2185,10 +2185,10 @@ struct ObjectSlot
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache_2(ObjectSlot* slot, RefCountVImpl* psrc)
 {
     if (psrc)
-        psrc->unknown008();
+        psrc->AddRef();
     RefCountVImpl* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -2199,8 +2199,8 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_Glyp
 struct RefCountVImpl
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
@@ -2211,10 +2211,10 @@ struct ObjectSlot
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_GlyphCache(ObjectSlot* slot, RefCountVImpl* psrc)
 {
     if (psrc)
-        psrc->unknown008();
+        psrc->AddRef();
     RefCountVImpl* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -2367,7 +2367,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2377,7 +2377,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_FontCacheHandleManager(void* a
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_FontCacheHandleManager
@@ -2399,7 +2399,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2409,7 +2409,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_GlyphCache(void* apThis, unsig
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GlyphCache
@@ -2431,7 +2431,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Realloc();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2441,7 +2441,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_GlyphRaster(void* apThis, u
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_GlyphRaster
@@ -2463,7 +2463,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2473,7 +2473,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_75(voi
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_75
@@ -2585,7 +2585,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2595,7 +2595,7 @@ void* Scaleform_Render_GlyphCache_scalar_deleting_dtor(void* apThis, unsigned in
 {
 	Scaleform_Render_GlyphCache_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_scalar_deleting_dtor
@@ -2711,7 +2711,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2721,7 +2721,7 @@ void* Scaleform_Render_GlyphTextureImage_scalar_deleting_dtor(void* apThis, unsi
 {
 	Scaleform_Render_Image_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_GlyphTextureImage_scalar_deleting_dtor
@@ -2755,7 +2755,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2765,7 +2765,7 @@ void* Scaleform_Render_VectorGlyphShape_scalar_deleting_dtor(void* apThis, unsig
 {
 	Scaleform_Render_VectorGlyphShape_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_VectorGlyphShape_scalar_deleting_dtor
@@ -4750,7 +4750,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsInitialized() = 0;
 };
 uint64_t Scaleform_Render_GlyphCache_initialize(uint64_t);
 
@@ -4758,7 +4758,7 @@ uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t self, uint64_t ren, uin
 {
     *reinterpret_cast<uint64_t*>(self + 0x60) = ren;
     *reinterpret_cast<uint64_t*>(self + 0x68) = fillMan;
-    const uint64_t callResult1 = reinterpret_cast<HAL*>(ren)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<HAL*>(ren)->IsInitialized();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
@@ -7317,9 +7317,9 @@ public:
     virtual void vt09() = 0;
     virtual void vt10() = 0;
     virtual void vt11() = 0;
-    virtual void Release(void *block) = 0;
+    virtual void Free(void *block) = 0;
     virtual void vt13() = 0;
-    virtual void *Allocate(RecordBlock *owner, size_t bytes, int *type) = 0;
+    virtual void *AllocAutoHeap(RecordBlock *owner, size_t bytes, int *type) = 0;
 };
 
 extern MemoryHeap *Scaleform_Memory_pGlobalHeap;
@@ -7329,12 +7329,12 @@ extern MemoryHeap *Scaleform_Memory_pGlobalHeap;
 void RecordBlock::SetCapacity(size_t cap, size_t extraTail)
 {
     if (cap > this->capacity) {
-        Scaleform_Memory_pGlobalHeap->Release(this->span.data);
+        Scaleform_Memory_pGlobalHeap->Free(this->span.data);
         size_t total = cap + extraTail;
         this->capacity = total;
         if (total != 0) {
             int type = 2;
-            void *block = Scaleform_Memory_pGlobalHeap->Allocate(this, total * 0x38, &type);
+            void *block = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, total * 0x38, &type);
             this->span.count = 0;
             this->span.data = block;
         } else {
@@ -8707,7 +8707,7 @@ public:
     virtual void initHAL();
     virtual void initMatrices();
     virtual void shutdownHAL();
-    virtual bool IsReady();
+    virtual bool IsInitialized();
 };
 
 struct GlyphCache;
@@ -8725,7 +8725,7 @@ struct GlyphCache {
 // Creates the resource once its source is ready; true when it exists.
 bool GlyphCache::Scaleform_Render_GlyphCache_checkInitialization() {
     if (!resource) {
-        if (!check || !check->IsReady()) {
+        if (!check || !check->IsInitialized()) {
             return false;
         }
         Scaleform_Render_GlyphCache_initialize(this);

@@ -3296,7 +3296,7 @@ struct NiAVObject
     virtual void* DeleteThis();
     virtual void* GetRTTI();
     virtual void* unk18();
-    virtual Parent* unk20();
+    virtual Parent* IsNode();
     virtual void* IsSwitchNode();
     virtual void* IsFadeNode();
     virtual void* IsMultiBoundNode();
@@ -3395,7 +3395,7 @@ void Actor_FadeSkins(Actor* target, NiAVObject* apObj, float afAlpha)
         }
     }
 
-    Parent* parent = apObj->unk20();
+    Parent* parent = apObj->IsNode();
     if (parent != nullptr)
     {
         for (uint32_t ui = 0; ui < parent->childCount; ui++)
@@ -6255,7 +6255,7 @@ struct MovementControllerNPC {
 
 struct IMovementQueryDeltas {
     virtual void Slot0();
-    virtual float Value();
+    virtual float GetMovementSpeed();
 };
 
 struct IMovementState {
@@ -6289,7 +6289,7 @@ bool Actor::Actor_IsRunning()
         float one = real_3f800000;
         float blend = (a + one) * real_3f000000;
         float fjogrunThresholdSpeed = (one - blend) * currentMaxSpeeds.value[9] + currentMaxSpeeds.value[10] * blend;
-        result = pqueryDelta->Value() >= fjogrunThresholdSpeed;
+        result = pqueryDelta->GetMovementSpeed() >= fjogrunThresholdSpeed;
     }
     return result;
 }
@@ -10694,7 +10694,7 @@ struct Node
 
 struct Actor : Node
 {
-    virtual BipedHandle* unk508(uint32_t mode);
+    virtual BipedHandle* GetBiped(uint32_t mode);
     virtual void unk510();
     virtual void GetCurrentBiped();
     virtual void SetBiped();
@@ -10829,7 +10829,7 @@ void Actor_RemoveWeapon(Actor* actor, WeaponRef* arWeapon, BGSEquipIndex aEquipI
     if (!threeD)
         return;
 
-    BipedHandle* biped = actor->unk508(0);
+    BipedHandle* biped = actor->GetBiped(0);
     AIProcess* pprocess = actor->pCurrentProcess;
     int bipedObject = BipedAnim_GetBipedObject(actor, arWeapon->form, aEquipIndex.uiIndex);
 
@@ -20522,7 +20522,7 @@ struct Actor {
     virtual void s189();
     virtual void s190();
     virtual void s191();
-    virtual unsigned char s192(unsigned char);
+    virtual unsigned char IsDead(unsigned char);
 };
 
 static inline bool IsRagdollState(unsigned int state)
@@ -20541,7 +20541,7 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
     unsigned char lethalBit = (unsigned char)((unsigned char)lethalValue & (unsigned char)1);
     if (lethalBit == 0)
     {
-        unsigned char state = ((Actor*)actor)->s192(1);
+        unsigned char state = ((Actor*)actor)->IsDead(1);
         if (state != 0)
         {
             unsigned char animFlag = *(unsigned char*)((char*)self + 0x134);
@@ -25437,7 +25437,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetEnabled(bool enabled);
+    virtual void SetAppCulled(bool enabled);
 };
 
 struct DataEntry {
@@ -25467,7 +25467,7 @@ void Actor::Actor_HideShieldHelper(SharedPtr& aspBiped, bool abHide) {
     if (entries && prace) {
         int32_t index = prace->Data_eShieldObject;
         if (index != -1 && entries[index].form && entries[index].form->formType == 0x1d && entries[index].controller) {
-            entries[index].controller->SetEnabled(abHide);
+            entries[index].controller->SetAppCulled(abHide);
         }
     }
     aspBiped.~SharedPtr();
@@ -27938,7 +27938,7 @@ struct Actor {
     virtual void s126();
     virtual void s127();
     virtual void s128();
-    virtual __int64 s129();
+    virtual __int64 GetFaceNodeSkinned();
     virtual void s130();
     virtual void s131();
     virtual void s132();
@@ -27954,7 +27954,7 @@ struct Actor {
     virtual void s142();
     virtual void s143();
     virtual void s144();
-    virtual __int64 s145();
+    virtual __int64 GetVisualsRace();
 };
 struct NiObject {
     virtual void s0();
@@ -28050,7 +28050,7 @@ void Actor_ClearDismemberedLimbs(__int64 self)
     if (v1021 != 0) {
         v1024 = ((void*)self == TESObjectREFR_pPlayerRefr) ? v1021 : 0;
     }
-    __int64 v1031 = ((Actor*)self)->s145();
+    __int64 v1031 = ((Actor*)self)->GetVisualsRace();
     if (v1024 == 0) {
         if (v1031 == 0 || (v1024 = (void*)TESRace_GetBodyPartData(v1031)) == 0) {
             v1024 = BGSBodyPartData_pDefaultBodyPartData;
@@ -28070,7 +28070,7 @@ void Actor_ClearDismemberedLimbs(__int64 self)
                         BSVisit_TraverseScenegraphGeometries_lambda_770c739d(elem, &flag);
                     }
                 }
-                __int64 v1129 = ((Actor*)self)->s129();
+                __int64 v1129 = ((Actor*)self)->GetFaceNodeSkinned();
                 if (v1129 != 0) {
                     ((NiNode*)v1076)->s58(v1129, 1);
                     BipedAnim_AttachToSkeleton(v1076, v1129, 0, 0);
@@ -28268,7 +28268,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetEnabled(bool enabled);
+    virtual void SetAppCulled(bool enabled);
 };
 
 struct LOADED_REF_DATA {
@@ -28305,7 +28305,7 @@ bool Actor::Actor_RemoveDismemberedLimb(uint32_t aeLimb, bool abRetarget)
     if (!plimbRoot) {
         return false;
     }
-    plimbRoot->SetEnabled(true);
+    plimbRoot->SetAppCulled(true);
     uint8_t registered = options ? (options->flags & 1) : 0;
     if (registered) {
         bhkWorld* world = cell ? cell->GetHavokWorld() : 0;
@@ -28372,7 +28372,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetSomething(bool abFlag);
+    virtual void SetAppCulled(bool abFlag);
 };
 
 class NiNode : public NiAVObject {
@@ -28417,7 +28417,7 @@ bool Actor::RestoreDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb)
     bool result = false;
     NiNode* plimbRoot = pCurrentProcess->GetDamageNode(aeLimb);
     if (plimbRoot) {
-        plimbRoot->SetSomething(false);
+        plimbRoot->SetAppCulled(false);
         bhkWorld* phw = parentCell->GetHavokWorld();
         if (phw)
             phw->AddObjects(plimbRoot, true, false, 0, true, 0);

@@ -1137,7 +1137,7 @@ struct MemoryHeap
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void* vf15(void*);
+    virtual void* GetAllocHeap(void*);
 };
 
 struct Object5
@@ -1166,7 +1166,7 @@ void* Scaleform_Render_Text_ParagraphFormatter_ctor(ParagraphFormatter* apArg1, 
     void* value4;
     if (!pdoc->m10->m10)
     {
-        void* result2 = Scaleform_Memory_pGlobalHeap->vf15(pdoc->m10);
+        void* result2 = Scaleform_Memory_pGlobalHeap->GetAllocHeap(pdoc->m10);
         value4 = result2;
     }
     else
@@ -1679,7 +1679,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1694,9 +1694,9 @@ void Scaleform_Render_Text_ParagraphFormatter_dtor(ParagraphFormatter* apArg1)
     {
         Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine(&apArg1->m0->ma0, apArg1->mc60);
     }
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m808);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m810);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m818);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m808);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m810);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m818);
     if (apArg1->m828 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m828);
@@ -1757,7 +1757,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1766,7 +1766,7 @@ void Scaleform_NewOverrideBase_74_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x4a;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_74_operator_new
 
@@ -2692,7 +2692,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2703,7 +2703,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_DocView(void* apArg1, int apAr
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2727,7 +2727,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2738,7 +2738,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_TextFilter(void* apArg1, in
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2762,7 +2762,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2773,7 +2773,7 @@ void* Scaleform_Render_Text_DocView_scalar_deleting_dtor(void* apArg1, int apArg
     Scaleform_Render_Text_DocView_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2797,7 +2797,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2808,7 +2808,7 @@ void* Scaleform_Render_Text_DocView_DocumentText_scalar_deleting_dtor(void* apAr
     Scaleform_Render_Text_StyledText_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2833,7 +2833,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 struct HighlightDescLoc
@@ -2845,10 +2845,10 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_Render_Text_DocView_HighlightDescLoc_scalar_deleting_dtor(HighlightDescLoc* apArg1, int apArg2)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m0);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3245,7 +3245,7 @@ void DocView::AppendHtml(
 struct DispatchObject
 {
     virtual void unk00();
-    virtual void unk08(int code);
+    virtual void OnDocumentChanged(int code);
     uint64_t field08;
     void* target;
     uint8_t unk18[0x130];
@@ -3262,7 +3262,7 @@ void Scaleform_Render_Text_DocView_AppendHtml_wchar_t(DispatchObject* object, vo
 
     uint8_t bit = (uint8_t)(object->flags >> 2) & 1;
     Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(object->target, source, index, pimgInfoArr, bit, flag, 0, 0, 0);
-    object->unk08(6);
+    object->OnDocumentChanged(6);
 }
 
 // @f4 0x142284170  Scaleform/render/text/Text_DocView.cpp:499
@@ -4039,7 +4039,7 @@ public:
     struct FontSearchPathInfo;
 
     virtual void* unknown000(uint32_t flags);
-    virtual FontHandle* unknown008(const char* name, uint32_t style, bool allowList, FontSearchPathInfo* searchInfo) = 0;
+    virtual FontHandle* CreateFontHandle(const char* name, uint32_t style, bool allowList, FontSearchPathInfo* searchInfo) = 0;
     virtual FontHandle* unknown010() = 0;
     virtual void unknown018() = 0;
 };
@@ -4065,7 +4065,7 @@ Scaleform::Render::Text::FontHandle* Scaleform_Render_Text_FontManagerBase_Creat
     bool allowListOfFonts,
     Scaleform::Render::Text::FontManagerBase::FontSearchPathInfo* searchInfo)
 {
-    return object->unknown008(pfontName,
+    return object->CreateFontHandle(pfontName,
         (bold ? 2 : 0) | (italic ? 1 : 0) | (device ? 0x10 : 0),
         allowListOfFonts, searchInfo);
 }
@@ -9305,7 +9305,7 @@ struct EditorKitBase
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
-    virtual bool unknown010() = 0;
+    virtual bool IsReadOnly() = 0;
 };
 
 struct DocView
@@ -9318,7 +9318,7 @@ struct DocView
 bool DocView::IsReadOnly() const
 {
     EditorKitBase* iface = unknown0d8;
-    if (iface != NULL && !iface->unknown010())
+    if (iface != NULL && !iface->IsReadOnly())
         return false;
     return true;
 }
@@ -9565,13 +9565,13 @@ struct DocumentText
 struct DocView
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void OnDocumentChanged(int);
 };
 
 
 void Scaleform_Render_Text_DocView_DocumentText_OnTextInserting_char(DocumentText* apArg1)
 {
-    apArg1->m48->vf1(2);
+    apArg1->m48->OnDocumentChanged(2);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_DocumentText_OnTextInserting_char
 
@@ -9589,13 +9589,13 @@ struct DocumentText
 struct DocView
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void OnDocumentChanged(int);
 };
 
 
 void Scaleform_Render_Text_DocView_DocumentText_OnTextInserting_wchar_t(DocumentText* apArg1)
 {
-    apArg1->m48->vf1(2);
+    apArg1->m48->OnDocumentChanged(2);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_DocumentText_OnTextInserting_wchar_t
 
@@ -11767,7 +11767,7 @@ struct DocumentListener
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
-    virtual void unk18(void* owner, uint32_t value);
+    virtual void View_OnHScroll(void* owner, uint32_t value);
 };
 
 struct DocView
@@ -11842,7 +11842,7 @@ bool DocView::SetHScrollOffset(uint32_t hscroll)
 
         DocumentListener* listener = this->listener;
         if (listener != 0)
-            listener->unk18(this, hscroll);
+            listener->View_OnHScroll(this, hscroll);
 
         return true;
     }

@@ -1304,7 +1304,7 @@ struct TESForm
     virtual void vt1b0();
     virtual void vt1b8();
     virtual void vt1c0();
-    virtual void vt1c8();
+    virtual void GetFormEditorIDLength();
 
     TESFile* GetFile(int a_index);
     static void AddCompileIndex(unsigned int& a_id, TESFile* a_file);
@@ -1342,7 +1342,7 @@ void BGSEntryPointFunctionDataLeveledList_InitItem(BGSEntryPointFunctionDataLeve
                                                TESForm_RTTI_Type_Descriptor,
                                                TESLevItem_RTTI_Type_Descriptor, 0);
         if (a_self->ref.item == nullptr) {
-            apOwner->vt1c8();
+            apOwner->GetFormEditorIDLength();
         }
     }
 }
@@ -1744,14 +1744,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSEntryPointFunction_lambda_ba46875e_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1765,14 +1765,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

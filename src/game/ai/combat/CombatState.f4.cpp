@@ -601,7 +601,7 @@ public:
     virtual void Unk04B();
     virtual void Unk04C();
     virtual void Unk04D();
-    virtual bool Unk04E();
+    virtual bool IsTalking();
 };
 
 class MagicItem;
@@ -967,7 +967,7 @@ void CombatState::Update()
     }
 
     if (BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->CheckDialogueTimer(pCombatController, 3, 0x22, -1.0f)) {
-        if (!pCombatController->IsSearching() && !bFleeing && !spattacker->Unk04E()
+        if (!pCombatController->IsSearching() && !bFleeing && !spattacker->IsTalking()
             && !CombatUtilities::IsTargetIncapacitated(spattacker) && !spattacker->IsMeleeAttacking()
             && !spattacker->IsCasting(nullptr) && !spattacker->IsIgnoringCombat()) {
             BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(pCombatController, 3, 0x22, false, -1.0f);

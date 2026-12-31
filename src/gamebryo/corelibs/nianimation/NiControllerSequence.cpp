@@ -922,7 +922,7 @@ extern float real_ff7fffff;
 struct NiTextKeyMatch {
 	virtual void unk00();
 	virtual void DeleteThis();
-	virtual bool Matches(void* entry);
+	virtual bool IsKeyMatch(void* entry);
 };
 
 struct NiTextKey {
@@ -951,7 +951,7 @@ float NiControllerSequence::NiControllerSequence_GetKeyTimeAt_NiTextKeyMatch(NiT
 		NiTextKey* pkKeys = m_spTextKeys->pairs;
 		uint32_t uiNumKeys = m_spTextKeys->count;
 		for (uint32_t ui = 0; ui < uiNumKeys; ++ui) {
-			if (pkMatchObject->Matches(pkKeys[ui].key))
+			if (pkMatchObject->IsKeyMatch(pkKeys[ui].key))
 				return pkKeys[ui].m_fTime;
 		}
 		return real_ff7fffff;

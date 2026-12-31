@@ -153,7 +153,7 @@ namespace BSScript
         virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
         virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
         virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
-        virtual void PostError(const ICachedErrorMessage& arMsg, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMsg, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);
     };
 }
 
@@ -177,7 +177,7 @@ unsigned int GameScript_mem_MiscObject_GetObjectComponentCount(
     else
     {
         BSScript::Internal::CachedErrorMessageImpl<const char*> msg("Cannot check for a None component");
-        apVM->PostError(msg, auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(msg, auiStackID, BSScript::ErrorLogger::kError);
     }
     return retVal;
 }
@@ -244,7 +244,7 @@ public:
     virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13();
     virtual void Unk14(); virtual void Unk15(); virtual void Unk16(); virtual void Unk17();
     virtual void Unk18(); virtual void Unk19(); virtual void Unk1A();
-    virtual void RegisterFunction(NativeFunction* function); // 0xd8
+    virtual void BindNativeMethod(NativeFunction* function); // 0xd8
 };
 
 // Reasoned: registers MiscObject.GetObjectComponentCount with the virtual machine.
@@ -254,7 +254,7 @@ void GameScript_BindTESObjectMISCToScript(IVirtualMachine** apVM)
     void* memory = MemoryManager::GetSingleton().Allocate(sizeof(NativeFunction), 0, false);
     NativeFunction* function =
         memory ? static_cast<NativeFunction*>(memory)->BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor(str_GetObjectComponentCount, str_MiscObject, GameScript_mem_MiscObject_GetObjectComponentCount, apVM) : NULL;
-    (*apVM)->RegisterFunction(function);
+    (*apVM)->BindNativeMethod(function);
 }
 }   // namespace ns_GameScript_BindTESObjectMISCToScript
 

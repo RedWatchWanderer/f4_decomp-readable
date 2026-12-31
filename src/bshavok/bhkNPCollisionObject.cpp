@@ -1679,13 +1679,13 @@ struct Object
     virtual void vf41();
     virtual void vf42();
     virtual void vf43();
-    virtual void vf44();
+    virtual void LockMotionImpl();
 };
 
 
 void bhkNPCollisionObjectBase_LockMotion(Object* apArg1)
 {
-    apArg1->vf44();
+    apArg1->LockMotionImpl();
 }
 
 // @f4 0x141d83220  bscore/BSTScatterTable.h:148

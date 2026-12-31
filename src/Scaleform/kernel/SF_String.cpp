@@ -104,7 +104,7 @@ public:
     virtual void vf12() = 0;
     virtual void vf13() = 0;
     virtual void vf14() = 0;
-    virtual MemoryHeap* GetHeapByAddress(void const* p) = 0;
+    virtual MemoryHeap* GetAllocHeap(void const* p) = 0;
 };
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -178,7 +178,7 @@ String::String(String const& src)
         pheap = Scaleform_Memory_pGlobalHeap;
         break;
     case HT_Local:
-        pheap = Scaleform_Memory_pGlobalHeap->GetHeapByAddress(&src);
+        pheap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(&src);
         break;
     case HT_Dynamic:
         pheap = ((StringDH const*)&src)->GetHeap();
@@ -1302,7 +1302,7 @@ public:
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(char* data);
+    virtual void Free(char* data);
 };
 
 struct StringBuffer
@@ -1322,7 +1322,7 @@ void Scaleform_StringBuffer_dtor(StringBuffer* const object)
 {
     char* data = object->pData;
     if (data != 0)
-        Scaleform_Memory_pGlobalHeap->unknown060(data);
+        Scaleform_Memory_pGlobalHeap->Free(data);
 }
 }   // namespace ns_Scaleform_StringBuffer_dtor
 
@@ -4042,7 +4042,7 @@ public:
     virtual void  Free(void* p);
     virtual void  Slot13() {}
     virtual void  Slot14() {}
-    virtual MemoryHeap* GetHeapByAddress(const void* p);
+    virtual MemoryHeap* GetAllocHeap(const void* p);
 };
 
 }
@@ -4143,7 +4143,7 @@ inline MemoryHeap* String::GetHeap() const
         pheap = Scaleform_Memory_pGlobalHeap;
         break;
     case HT_Local:
-        pheap = Scaleform_Memory_pGlobalHeap->GetHeapByAddress(this);
+        pheap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
         break;
     case HT_Dynamic:
         pheap = *(MemoryHeap* const*)((const char*)this + 8);
@@ -4210,7 +4210,7 @@ public:
     virtual void unknown040() = 0;
     virtual void unknown048() = 0;
     virtual void* unknown050(uint64_t size, uint64_t flags) = 0;
-    virtual void* unknown058(void* oldPointer, uint64_t size) = 0;
+    virtual void* Realloc(void* oldPointer, uint64_t size) = 0;
 };
 
 struct StringBuffer
@@ -4239,7 +4239,7 @@ void StringBuffer::Reserve(uint64_t _size)
         data = allocator->unknown050(newCapacity, 0);
         return;
     }
-    data = Scaleform_Memory_pGlobalHeap->unknown058(oldData, newCapacity);
+    data = Scaleform_Memory_pGlobalHeap->Realloc(oldData, newCapacity);
 }
 }   // namespace ns_Scaleform_StringBuffer_Reserve
 

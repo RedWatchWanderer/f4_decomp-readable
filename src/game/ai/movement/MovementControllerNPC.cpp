@@ -634,7 +634,7 @@ public:
     virtual void v0();
     virtual void RegisterInterface();
     virtual void v2();
-    virtual IMovementMessageInterface* Query(const void* type);   // 0x18
+    virtual IMovementMessageInterface* GetInterface(const void* type);   // 0x18
 };
 
 MovementMessagePlayIdle* MovementMessagePlayIdle_ctor_uint(void* memory, uint32_t a, void* b, void* c, void* d) throw();
@@ -661,7 +661,7 @@ void MovementControllerNPC_PlayIdle(MovementControllerNPC* self, uint32_t aIdleF
             old->DeleteThis(1);
     }
     MovementControllerAI* base = (MovementControllerAI*)((char*)self - 0x130);
-    IMovementMessageInterface* iface = base->Query(&IMovementMessageInterface_TypeString);
+    IMovementMessageInterface* iface = base->GetInterface(&IMovementMessageInterface_TypeString);
     if (iface)
         iface->Notify(self->object);
 }
@@ -698,7 +698,7 @@ public:
     virtual void v00();
     virtual void RegisterInterface();
     virtual void v02();
-    virtual IMovementSetTweener* v03(const void* key);
+    virtual IMovementSetTweener* GetInterface(const void* key);
 };
 
 // src: RTTI (MovementControllerNPC's interface at +0x130); fields from this function
@@ -729,7 +729,7 @@ void MovementControllerNPC_FlushIdle(MovementControllerNPC* view)
     }
     MovementControllerAI* controller =
         reinterpret_cast<MovementControllerAI*>(reinterpret_cast<char*>(view) - 0x130);
-    IMovementSetTweener* service = controller->v03(&IMovementSetTweener_TypeString);
+    IMovementSetTweener* service = controller->GetInterface(&IMovementSetTweener_TypeString);
     if (service) {
         service->ClearTweenerData();
     }
@@ -798,7 +798,7 @@ struct MovementControllerNPC {
     virtual void* Unk00();
     virtual void* RegisterInterface();
     virtual void* Unk10();
-    virtual void* Unk18(void* name);
+    virtual void* GetInterface(void* name);
 };
 
 struct IMovementSetSprinting {
@@ -813,7 +813,7 @@ extern "C" void MovementControllerNPC_SetSprinting(MovementControllerNPC* self, 
         BSFixedString_ctor_char(&IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
         atexit_atonexit(&atexit_IMovementSetSprinting_QClassType_typeString_address);
     }
-    IMovementSetSprinting* psetSprinting = static_cast<IMovementSetSprinting*>(self->Unk18(&IMovementSetSprinting_QClassType_typeString));
+    IMovementSetSprinting* psetSprinting = static_cast<IMovementSetSprinting*>(self->GetInterface(&IMovementSetSprinting_QClassType_typeString));
     if (psetSprinting != nullptr) {
         psetSprinting->SetSprinting(abSprinting);
     }
@@ -1404,12 +1404,12 @@ namespace ns_MovementControllerNPC_SetDirectControl {
 class MovementControllerState10 {
 public:
     virtual void Slot00();
-    virtual void RegisterInterface();   // slot 1
-    virtual void Slot02();   // slot 2
-    virtual void Slot03();   // slot 3
-    virtual bool UnregisterInterface();   // slot 4
-    virtual bool QCurrentState();   // slot 5
-    virtual bool Init();   // slot 6
+    virtual void SetAnimationDriven();   // slot 1
+    virtual void SetMotionDriven();   // slot 2
+    virtual void SetAnimationDrivenAllowRotation();   // slot 3
+    virtual bool GetMotionDriven();   // slot 4
+    virtual bool GetAnimationDriven();   // slot 5
+    virtual bool GetAllowRotation();   // slot 6
 };
 
 // src: RTTI (MovementControllerNPC; this part sits at +0x10 of the state object); the started flag at +0x6A
@@ -1427,13 +1427,13 @@ void MovementControllerNPC_SetDirectControl(MovementControllerNPC* part)
     }
     part->started = true;
     MovementControllerState10* state = reinterpret_cast<MovementControllerState10*>(reinterpret_cast<char*>(part) - 0x10);
-    if (state->UnregisterInterface()) {
-        state->Slot02();
-    } else if (state->QCurrentState()) {
-        if (state->Init()) {
-            state->Slot03();
+    if (state->GetMotionDriven()) {
+        state->SetMotionDriven();
+    } else if (state->GetAnimationDriven()) {
+        if (state->GetAllowRotation()) {
+            state->SetAnimationDrivenAllowRotation();
         } else {
-            state->RegisterInterface();
+            state->SetAnimationDriven();
         }
     }
 }
@@ -1470,7 +1470,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void RegisterInterface();
+    virtual void SetDirectControl();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1480,7 +1480,7 @@ void MovementHandlerAgentDirectControl_SetMovementDirection(MovementAgent* contr
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetMovementDirection(MovementControllerNPC* view, void* arDirectionEuler)
 {
-    view->RegisterInterface();
+    view->SetDirectControl();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_SetMovementDirection(control.object, arDirectionEuler);
@@ -1519,7 +1519,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void RegisterInterface();
+    virtual void SetDirectControl();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1529,7 +1529,7 @@ void MovementHandlerAgentDirectControl_SetMovementSpeed(MovementAgent* control, 
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetMovementSpeed(MovementControllerNPC* view, float afSpeedMult)
 {
-    view->RegisterInterface();
+    view->SetDirectControl();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_SetMovementSpeed(control.object, afSpeedMult);
@@ -1568,7 +1568,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void RegisterInterface();
+    virtual void SetDirectControl();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1578,7 +1578,7 @@ void MovementHandlerAgentDirectControl_SetRotationSpeed(MovementAgent* control, 
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetMovementRotationSpeed(MovementControllerNPC* view, void* arRotationSpeedMult)
 {
-    view->RegisterInterface();
+    view->SetDirectControl();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_SetRotationSpeed(control.object, arRotationSpeedMult);
@@ -1617,7 +1617,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void RegisterInterface();
+    virtual void SetDirectControl();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1627,7 +1627,7 @@ void MovementHandlerAgentDirectControl_RampToMovementDirection(MovementAgent* co
 // slot 1, then hands the arguments to the controller's "Direct Control" interface when it has one.
 void MovementControllerNPC_RampToMovementDirection(MovementControllerNPC* view, void* arDirectionEuler, float afTime)
 {
-    view->RegisterInterface();
+    view->SetDirectControl();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_RampToMovementDirection(control.object, arDirectionEuler, afTime);
@@ -1666,7 +1666,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void RegisterInterface();
+    virtual void SetDirectControl();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1676,7 +1676,7 @@ void MovementHandlerAgentDirectControl_RampToMovementSpeed(MovementAgent* contro
 // slot 1, then hands the arguments to the controller's "Direct Control" interface when it has one.
 void MovementControllerNPC_RampToMovementSpeed(MovementControllerNPC* view, float afSpeedMult, float afTime)
 {
-    view->RegisterInterface();
+    view->SetDirectControl();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_RampToMovementSpeed(control.object, afSpeedMult, afTime);
@@ -1715,7 +1715,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void RegisterInterface();
+    virtual void SetDirectControl();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1725,7 +1725,7 @@ void MovementHandlerAgentDirectControl_RampToRotationSpeed(MovementAgent* contro
 // slot 1, then hands the arguments to the controller's "Direct Control" interface when it has one.
 void MovementControllerNPC_RampToRotationSpeed(MovementControllerNPC* view, void* arRotationSpeedMult, float afTime)
 {
-    view->RegisterInterface();
+    view->SetDirectControl();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_RampToRotationSpeed(control.object, arRotationSpeedMult, afTime);
@@ -1756,12 +1756,12 @@ struct MovementControllerNPC {
 class MovementControllerNPCStateView {
 public:
     virtual void v00() throw();
-    virtual void RegisterInterface() throw();
-    virtual void v02() throw();
-    virtual void v03() throw();
-    virtual bool UnregisterInterface() throw();
-    virtual bool QCurrentState() throw();
-    virtual bool Init() throw();
+    virtual void SetAnimationDriven() throw();
+    virtual void SetMotionDriven() throw();
+    virtual void SetAnimationDrivenAllowRotation() throw();
+    virtual bool GetMotionDriven() throw();
+    virtual bool GetAnimationDriven() throw();
+    virtual bool GetAllowRotation() throw();
 };
 
 // src: modding community (BSTSmartPointer, released by hand at the end of its scope)
@@ -1794,13 +1794,13 @@ void MovementControllerNPC_ClearDirectControl(MovementControllerNPC* view)
             MovementHandlerAgentDirectControl_ClearForcedMovement(control.object);
         }
         MovementControllerNPCStateView* state = reinterpret_cast<MovementControllerNPCStateView*>(controller + 0x128);
-        if (state->UnregisterInterface()) {
-            state->v02();
-        } else if (state->QCurrentState()) {
-            if (state->Init()) {
-                state->v03();
+        if (state->GetMotionDriven()) {
+            state->SetMotionDriven();
+        } else if (state->GetAnimationDriven()) {
+            if (state->GetAllowRotation()) {
+                state->SetAnimationDrivenAllowRotation();
             } else {
-                state->RegisterInterface();
+                state->SetAnimationDriven();
             }
         }
         control.Release();
@@ -1813,12 +1813,12 @@ void MovementControllerNPC_ClearDirectControl(MovementControllerNPC* view)
 class MovementControllerState18 {
 public:
     virtual void Slot00();
-    virtual void Slot01();   // slot 1
-    virtual void Slot02();   // slot 2
-    virtual void Slot03();   // slot 3
-    virtual bool Slot04();   // slot 4
-    virtual bool Slot05();   // slot 5
-    virtual bool Slot06();   // slot 6
+    virtual void SetAnimationDriven();   // slot 1
+    virtual void SetMotionDriven();   // slot 2
+    virtual void SetAnimationDrivenAllowRotation();   // slot 3
+    virtual bool GetMotionDriven();   // slot 4
+    virtual bool GetAnimationDriven();   // slot 5
+    virtual bool GetAllowRotation();   // slot 6
 };
 
 // src: RTTI (MovementControllerNPC; this part sits at +0x18 of the state object); the started flag at +0x63
@@ -1836,13 +1836,13 @@ void MovementControllerNPC_SetPlannerDirectControl(MovementControllerPart18* par
     }
     part->started = true;
     MovementControllerState18* state = reinterpret_cast<MovementControllerState18*>(reinterpret_cast<char*>(part) - 0x18);
-    if (state->Slot04()) {
-        state->Slot02();
-    } else if (state->Slot05()) {
-        if (state->Slot06()) {
-            state->Slot03();
+    if (state->GetMotionDriven()) {
+        state->SetMotionDriven();
+    } else if (state->GetAnimationDriven()) {
+        if (state->GetAllowRotation()) {
+            state->SetAnimationDrivenAllowRotation();
         } else {
-            state->Slot01();
+            state->SetAnimationDriven();
         }
     }
 }
@@ -1878,7 +1878,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void RegisterInterface();
+    virtual void SetPlannerDirectControl();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1888,7 +1888,7 @@ void MovementPlannerAgentDirectControl_SetTargetDirection(MovementAgent* control
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetTargetDirection(MovementControllerNPC* view, void* arDirectionEuler)
 {
-    view->RegisterInterface();
+    view->SetPlannerDirectControl();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x140, MovementPlannerAgentDirectControl_QClassAgentType(), &control)) {
         MovementPlannerAgentDirectControl_SetTargetDirection(control.object, arDirectionEuler);
@@ -1927,7 +1927,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void RegisterInterface();
+    virtual void SetPlannerDirectControl();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1937,7 +1937,7 @@ void MovementPlannerAgentDirectControl_SetTargetSpeed(MovementAgent* control, fl
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetTargetSpeed(MovementControllerNPC* view, float afSpeedMult)
 {
-    view->RegisterInterface();
+    view->SetPlannerDirectControl();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x140, MovementPlannerAgentDirectControl_QClassAgentType(), &control)) {
         MovementPlannerAgentDirectControl_SetTargetSpeed(control.object, afSpeedMult);
@@ -2039,12 +2039,12 @@ struct MovementControllerNPC {
 class MovementControllerNPCStateView {
 public:
     virtual void v00() throw();
-    virtual void RegisterInterface() throw();
-    virtual void v02() throw();
-    virtual void v03() throw();
-    virtual bool UnregisterInterface() throw();
-    virtual bool QCurrentState() throw();
-    virtual bool Init() throw();
+    virtual void SetAnimationDriven() throw();
+    virtual void SetMotionDriven() throw();
+    virtual void SetAnimationDrivenAllowRotation() throw();
+    virtual bool GetMotionDriven() throw();
+    virtual bool GetAnimationDriven() throw();
+    virtual bool GetAllowRotation() throw();
 };
 
 // src: modding community (BSTSmartPointer, released by hand at the end of its scope)
@@ -2077,13 +2077,13 @@ void MovementControllerNPC_ClearPlannerDirectControl(MovementControllerNPC* view
             MovementPlannerAgentDirectControl_ClearTargetMovement(control.object);
         }
         MovementControllerNPCStateView* state = reinterpret_cast<MovementControllerNPCStateView*>(controller + 0x128);
-        if (state->UnregisterInterface()) {
-            state->v02();
-        } else if (state->QCurrentState()) {
-            if (state->Init()) {
-                state->v03();
+        if (state->GetMotionDriven()) {
+            state->SetMotionDriven();
+        } else if (state->GetAnimationDriven()) {
+            if (state->GetAllowRotation()) {
+                state->SetAnimationDrivenAllowRotation();
             } else {
-                state->RegisterInterface();
+                state->SetAnimationDriven();
             }
         }
         control.Release();
@@ -2406,7 +2406,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t UpdateSmallDelta() = 0;
+    virtual uint64_t GetGraphDriven() = 0;
 };
 uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
@@ -2415,7 +2415,7 @@ extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllow
 
 uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->UpdateSmallDelta();
+    const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->GetGraphDriven();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value3);
@@ -2446,7 +2446,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t UpdateSmallDelta() = 0;
+    virtual uint64_t GetGraphDriven() = 0;
 };
 uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
@@ -2455,7 +2455,7 @@ extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllow
 
 uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->UpdateSmallDelta();
+    const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->GetGraphDriven();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value3);
@@ -2547,7 +2547,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t UpdateSmallDelta() = 0;
+    virtual uint64_t GetGraphDriven() = 0;
 };
 uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
@@ -2556,7 +2556,7 @@ extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllow
 
 uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->UpdateSmallDelta();
+    const uint64_t callResult1 = reinterpret_cast<MovementControllerNPC*>((self + 0x128))->GetGraphDriven();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
         return MovementControllerAI_ActivateSet(self, value3);
@@ -3799,7 +3799,7 @@ struct MovementAgent {
     virtual void UnregisterWithController();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void Apply();
+    virtual void FinishLoadGame();
 };
 
 // Visitor callback: apply slot 13 to `object` when there is one; always continue (returns 1).
@@ -3807,7 +3807,7 @@ int32_t MovementControllerNPC_lambda_72653824_operator_call(void* context, Movem
 {
     if (apAgent != NULL)
     {
-        apAgent->Apply();
+        apAgent->FinishLoadGame();
     }
     return BSContainer::Continue;
 }
@@ -4979,14 +4979,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementControllerNPC_MOVEMENT_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }
@@ -6135,7 +6135,7 @@ public:
 	virtual void Unk05();
 	virtual void Unk06();
 	virtual void Unk07();
-	virtual void SetType(uint8_t a_type);  // slot 8
+	virtual void DoWrite(uint8_t a_type);  // slot 8
 };
 
 class MovementAgent
@@ -6143,7 +6143,7 @@ class MovementAgent
 public:
 	virtual void Unk00();
 	virtual void GetAgentType();
-	virtual uint8_t GetType();  // slot 2
+	virtual uint8_t GetAgentSaveType();  // slot 2
 	virtual void GetPipelineStageInterface();
 	virtual void RegisterWithController();
 	virtual void GetDebugRenderingInterface();
@@ -6152,7 +6152,7 @@ public:
 	virtual void Kill();
 	virtual void Deactivate();
 	virtual void UnregisterWithController();
-	virtual void ApplyTo(BSPathingStreamWrite* a_receiver);  // slot 11
+	virtual void SaveGame(BSPathingStreamWrite* a_receiver);  // slot 11
 };
 
 struct ItemVisitor
@@ -6164,9 +6164,9 @@ struct ItemVisitor
 
 uint32_t ItemVisitor::SaveAgent_operator_call(MovementAgent* apAgent)
 {
-	uint8_t type = apAgent->GetType();
-	receiver->SetType(type);
-	apAgent->ApplyTo(receiver);
+	uint8_t type = apAgent->GetAgentSaveType();
+	receiver->DoWrite(type);
+	apAgent->SaveGame(receiver);
 	return BSContainer::Continue;
 }
 }   // namespace ns_SaveAgent_operator_call
@@ -8442,7 +8442,7 @@ public:
     virtual void ReadFloat(float& arValue);          // 0x08
     virtual void ReadInt8(int8_t& arValue);          // 0x10
     virtual void ReadInt16(int16_t& arValue);        // 0x18
-    virtual void ReadUInt32(uint32_t& arValue);      // 0x20
+    virtual void DoRead(uint32_t& arValue);      // 0x20
 
     void ReadPoint(NiPoint3& arPoint)
     {
@@ -8475,7 +8475,7 @@ void OptWarpToMessage::Read(BSPathingStreamRead& arStream)
 {
     Location.BSPathingLocation_Read(arStream);
     arStream.ReadPoint(Angle);
-    arStream.ReadUInt32(uiMessageCount);
+    arStream.DoRead(uiMessageCount);
 }
 }   // namespace ns_OptWarpToMessage_Read
 
@@ -9098,7 +9098,7 @@ class BSPathingStreamWrite
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void WriteUInt32(uint32_t auiValue);
+    virtual void DoWrite(uint32_t auiValue);
 };
 
 class MovementMessage
@@ -9121,11 +9121,11 @@ bool MovementFactoryManager::BSTPathingFactoryManager_Write_MovementMessage(BSPa
     if (aspObject.p)
     {
         uint32_t uiType = aspObject.p->GetType();
-        arStream.WriteUInt32(uiType);
+        arStream.DoWrite(uiType);
         aspObject.p->Write(arStream);
         return true;
     }
-    arStream.WriteUInt32(0);
+    arStream.DoWrite(0);
     return true;
 }
 }   // namespace ns_BSTPathingFactoryManager_Write_MovementMessage
@@ -9136,17 +9136,17 @@ uint64_t BSPathingLocation_Write(uint64_t, uint64_t);
 class BSPathingStreamWrite {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_34 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_42 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_4e {
 public:
@@ -9154,20 +9154,20 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 
 uint8_t BSPathingStream_Trait_OptWarpToMessage_Write(uint64_t arStream, uint64_t arVal)
 {
     BSPathingLocation_Write(arVal, arStream);
     const float value3 = *reinterpret_cast<const float*>(arVal + 0x30);
-    reinterpret_cast<BSPathingStreamWrite*>(arStream)->Invoke(value3);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value3);
     const float value6 = *reinterpret_cast<const float*>(arVal + 0x34);
-    reinterpret_cast<DispatchInterface_34*>(arStream)->Invoke(value6);
+    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value6);
     const float value9 = *reinterpret_cast<const float*>(arVal + 0x38);
-    reinterpret_cast<DispatchInterface_42*>(arStream)->Invoke(value9);
+    reinterpret_cast<DispatchInterface_42*>(arStream)->DoWrite(value9);
     const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arVal + 0x3c);
-    reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(value12);
+    reinterpret_cast<DispatchInterface_4e*>(arStream)->DoWrite(value12);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_OptWarpToMessage_Write

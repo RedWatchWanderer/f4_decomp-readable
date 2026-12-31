@@ -543,7 +543,7 @@ public:
     virtual void VirtualSlot49();
     virtual void VirtualSlot50();
     // Collects the movie's garbage.  src: reasoned (the menu's QueueCollectGarbage flag)
-    virtual void ForceCollectGarbage(unsigned int flags);
+    virtual void ScheduleGC(unsigned int flags);
 };
 }  // namespace GFx
 }  // namespace Scaleform
@@ -761,7 +761,7 @@ void ButtonBarMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
     }
     IMenu::AdvanceMovie(afTimeDelta, auiTime);
     if (QueueCollectGarbage) {
-        uiMovie->ForceCollectGarbage(2);
+        uiMovie->ScheduleGC(2);
         QueueCollectGarbage = false;
     }
 }

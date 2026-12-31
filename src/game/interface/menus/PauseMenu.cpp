@@ -2080,10 +2080,10 @@ struct INIPrefSettingCollection {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual bool Check(bool flag);   // +0x28
-    virtual void Commit();           // +0x30
+    virtual bool Open(bool flag);   // +0x28
+    virtual void Close();           // +0x30
     virtual void s7();
-    virtual void Prepare();          // +0x40
+    virtual void WriteSettings();          // +0x40
 
     char m_name[0x104];              // +0x08
 };
@@ -2135,9 +2135,9 @@ void ExitSurvivalModeCallback_operator_call(void* self, bool acButtonPressed)
         ini->m_name[0] = 0;
     }
 
-    if (ini->Check(true)) {
-        ini->Prepare();
-        ini->Commit();
+    if (ini->Open(true)) {
+        ini->WriteSettings();
+        ini->Close();
     }
 }
 }   // namespace ns_ExitSurvivalModeCallback_operator_call

@@ -6523,7 +6523,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -6539,7 +6539,7 @@ void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_scalar_deleting_dtor(Timer* apA
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -10428,7 +10428,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* object);
+    virtual void Free(void* object);
     virtual void unk68();
     virtual void* unk70(void* owner, uint64_t size, uint32_t flags);
 };
@@ -10453,7 +10453,7 @@ void ByteArray::compress()
         unk44 = 0;
 
     Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Write(reinterpret_cast<Object*>(this), reinterpret_cast<double*>(result), (uint32_t)zlen);
-    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(result);
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_compress
 
@@ -12601,7 +12601,7 @@ struct IntervalTimer
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual int vf8();
+    virtual int GetId();
 };
 
 struct Object3
@@ -12633,7 +12633,7 @@ int Timer::reset()
         if (result != 0)
         {
             void* value2 = m28->m80->m2d0->m10;
-            int result2 = pCoreTimer->vf8();
+            int result2 = pCoreTimer->GetId();
             Scaleform_GFx_MovieImpl_ClearIntervalTimer(value2, result2);
         }
     }
@@ -12919,12 +12919,12 @@ public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual unsigned char IsActive();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual int vf8();
+    virtual int GetId();
 };
 
 struct Object4
@@ -12973,10 +12973,10 @@ void Timer::stop(const Value& result)
 {
     if (pCoreTimer != 0)
     {
-        if (pCoreTimer->vf3() != 0)
+        if (pCoreTimer->IsActive() != 0)
         {
             MovieImpl* movie = m28->pObject4->m2d0->m10;
-            Scaleform_GFx_MovieImpl_ClearIntervalTimer(movie, pCoreTimer->vf8());
+            Scaleform_GFx_MovieImpl_ClearIntervalTimer(movie, pCoreTimer->GetId());
         }
     }
     if (pCoreTimer != 0)

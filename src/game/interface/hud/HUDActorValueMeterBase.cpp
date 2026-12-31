@@ -243,13 +243,13 @@ struct HUDActorValueMeterBase {
     virtual void s10();
     virtual void s11();
     virtual void s12();
-    virtual void s13();
+    virtual void OnFinishedFlashingMeter();
 };
 
 void HUDActorValueMeterBase_onBarFlashingDone(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((HUDActorValueMeterBase*)((__int64)(self)))->s13();
+    ((HUDActorValueMeterBase*)((__int64)(self)))->OnFinishedFlashingMeter();
     return;
 }
 }   // namespace ns_HUDActorValueMeterBase_onBarFlashingDone
@@ -334,14 +334,14 @@ struct HUDComponentBase {
     virtual void s4();
     virtual void s5();
     virtual void s6();
-    virtual void s7();
+    virtual void CanBeVisible();
 };
 
 
 void HUDActorValueMeterBase_CanPlaySoundEffects(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((HUDComponentBase*)((__int64)(self)))->s7();
+    ((HUDComponentBase*)((__int64)(self)))->CanBeVisible();
     return;
 }
 }   // namespace ns_HUDActorValueMeterBase_CanPlaySoundEffects

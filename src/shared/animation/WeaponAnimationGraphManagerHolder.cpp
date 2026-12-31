@@ -277,7 +277,7 @@ public:
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual bool Slot4(void*);
+    virtual bool GetAnimationGraphManagerImpl(void*);
 };
 
 class Rel {
@@ -293,8 +293,8 @@ void WeaponAnimationGraphManagerHolder_SetManagerAsDependent(Obj* self, Obj* arP
 {
     void* out1 = 0;
     void* out2 = 0;
-    if (arParentHolder->Slot4(&out1)) {
-        if (self->Slot4(&out2)) {
+    if (arParentHolder->GetAnimationGraphManagerImpl(&out1)) {
+        if (self->GetAnimationGraphManagerImpl(&out2)) {
             BSAnimationGraphManager_AddDependentManager(out1, &out2, true);
         }
     }

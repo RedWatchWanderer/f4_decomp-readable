@@ -237,7 +237,7 @@ struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct Part {
     virtual void Unknown00();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0x8
+    virtual void CallFlashFunction(Arg* arg) = 0;  // vtable +0x8
 };
 
 // An object with an optional part at +0x58.  src: reasoned name
@@ -252,7 +252,7 @@ struct Owner {
 void Owner::BSGFxFunctionHandler_Call(Arg* arg)
 {
     if (part)
-        part->Handle(arg);
+        part->CallFlashFunction(arg);
 }
 
 // @f4 0x1420f0490  bsmenu/components/BSGFxFunctionHandler.cpp:80

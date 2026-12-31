@@ -605,7 +605,7 @@ public:
     virtual void UnknownVirtual18();  // placeholder, not used here
     virtual void UnknownVirtual20();  // placeholder, not used here
     virtual void UnknownVirtual28();  // placeholder, not used here
-    virtual float GetSpeed();  // src: reasoned
+    virtual float GetMaxRange();  // src: reasoned
     virtual void UnknownVirtual38();  // placeholder, not used here
     virtual void UnknownVirtual40();  // placeholder, not used here
     virtual void UnknownVirtual48();  // placeholder, not used here
@@ -666,7 +666,7 @@ CombatBehaviorContextMagic::CombatBehaviorContextMagic(CombatInventoryItem* apEq
         BGSProjectile* pProjectile = eDelivery == 2 ? pMagic->GetAVEffect()->pProjectileBase : 0;
         spAimController = new CombatProjectileAimController(GetCombatController(), pProjectile,
                                                             pMagic, pMagicCaster->GetMagicNode(),
-                                                            apEquippedItem->GetSpeed(), (CombatAimController::PRIORITY)4);
+                                                            apEquippedItem->GetMaxRange(), (CombatAimController::PRIORITY)4);
         {
             CombatProjectileAimController* pAim = spAimController;
             pAim->SetOwnerID(pMagic, pMagicCaster->GetCastingSource());

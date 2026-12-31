@@ -374,7 +374,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -384,7 +384,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_DICommandQueue(void* apThis, u
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_DICommandQueue
@@ -406,7 +406,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -416,7 +416,7 @@ void* Scaleform_Render_DICommandQueue_scalar_deleting_dtor(void* apThis, unsigne
 {
 	Scaleform_Render_DICommandQueue_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_scalar_deleting_dtor
@@ -443,7 +443,7 @@ public:
     virtual void Slot9() = 0;
     virtual void Slot10() = 0;
     virtual void Slot11() = 0;
-    virtual void Notify(void* object) = 0;
+    virtual void Free(void* object) = 0;
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -459,7 +459,7 @@ ExecuteCommand* Scaleform_Render_DICommandQueue_ExecuteCommand_scalar_deleting_d
     Scaleform_Event_dtor(&object->flag, flag);
     Scaleform_RefCountImplCore_dtor(object);
     if (flag & 1) {
-        Scaleform_Memory_pGlobalHeap->Notify(object);
+        Scaleform_Memory_pGlobalHeap->Free(object);
     }
     return object;
 }
@@ -2021,7 +2021,7 @@ struct Source {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual uint32_t unk20();
+    virtual uint32_t GetSize();
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
@@ -2035,7 +2035,7 @@ struct Owner {
 
 Source* Scaleform_Render_DIQueuePage_destroyAndGetNext(Owner* owner, Source* source)
 {
-    uint32_t size = source->unk20();
+    uint32_t size = source->GetSize();
     uint8_t* end = (uint8_t*)source + size;
     uint8_t* limit = owner->buffer + owner->bufferSize;
     uint8_t* result = end >= limit ? 0 : end;
@@ -2053,22 +2053,22 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ExecuteHW(uint64_t) = 0;
 };
 class DispatchInterface_32 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRenderCaps() = 0;
 };
 uint64_t Scaleform_Render_DrawableImage_addToGPUModifiedListRT(uint64_t);
 
 uint8_t Scaleform_Render_DICommand_executeHWHelper(uint64_t self, uint64_t context, uint64_t i)
 {
     Scaleform_Render_DrawableImage_unmapTextureRT(i);
-    reinterpret_cast<DispatchInterface_29*>(self)->Invoke(context);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_32*>(self)->Invoke();
+    reinterpret_cast<DispatchInterface_29*>(self)->ExecuteHW(context);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_32*>(self)->GetRenderCaps();
     if ((static_cast<uint8_t>(callResult3) & 10) != 2) {
         return 1;
     }

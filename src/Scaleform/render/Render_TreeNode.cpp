@@ -704,7 +704,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -715,7 +715,7 @@ void Scaleform_Render_UserDataState_Data_dtor(Data* owner)
 {
     RefCountedBlock* block = (RefCountedBlock*)(owner->RendererString & 0xfffffffffffffffcu);
     if (_InterlockedDecrement((long*)&block->unk08) == 0)
-        Scaleform_Memory_pGlobalHeap->unk60(block);
+        Scaleform_Memory_pGlobalHeap->Free(block);
     Scaleform_RefCountImplCore_dtor(owner);
 }
 }   // namespace ns_Scaleform_Render_UserDataState_Data_dtor
@@ -740,7 +740,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -749,7 +749,7 @@ void Scaleform_NewOverrideBase_71_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x47;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_71_operator_new
 
@@ -773,7 +773,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -782,7 +782,7 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_operator_new(void* 
 {
     int tmp;
     tmp = 2;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_operator_new
 
@@ -806,7 +806,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -815,7 +815,7 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_71_operator_new(void*
 {
     int tmp;
     tmp = 0x47;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_71_operator_new
 
@@ -922,7 +922,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(Object4*);
+    virtual void Free(Object4*);
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
@@ -944,7 +944,7 @@ void* Scaleform_Render_TreeNodeArray_operator_assign(Object* apArg1, Object2* sr
         Object4* sub2 = (Object4*)(((unsigned __int64)value6) & 0xfffffffffffffffe);
         if (_InterlockedDecrement((long*)&sub2->m0) == 0)
         {
-            (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(sub2);
+            (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(sub2);
         }
     }
     void* value8 = (*(void**)&src->m0);
@@ -1147,7 +1147,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1158,7 +1158,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Matrix3x4(void* apArg1, int ap
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1260,7 +1260,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void Release(void* object);
+    virtual void Free(void* object);
 };
 
 struct Data
@@ -1279,7 +1279,7 @@ Data* Scaleform_Render_UserDataState_Data_scalar_deleting_dtor(Data* ptr, uint32
     if (_InterlockedDecrement(&object->refCount) == 0)
     {
         MemoryHeap* manager = (*reinterpret_cast<MemoryHeap**>(reinterpret_cast<Object**>(&Scaleform_Memory_pGlobalHeap)));
-        manager->Release(object);
+        manager->Free(object);
     }
 
     Scaleform_RefCountImplCore_dtor(reinterpret_cast<Owner*>(ptr));
@@ -1287,7 +1287,7 @@ Data* Scaleform_Render_UserDataState_Data_scalar_deleting_dtor(Data* ptr, uint32
     if (flags & 1)
     {
         MemoryHeap* manager = (*reinterpret_cast<MemoryHeap**>(reinterpret_cast<Object**>(&Scaleform_Memory_pGlobalHeap)));
-        manager->Release(ptr);
+        manager->Free(ptr);
     }
 
     return ptr;
@@ -1312,7 +1312,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1323,7 +1323,7 @@ void* Scaleform_Render_Scale9GridRect_scalar_deleting_dtor(void* apArg1, int apA
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1347,7 +1347,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1358,7 +1358,7 @@ void* Scaleform_Render_TreeCacheContainer_scalar_deleting_dtor(void* apArg1, int
     Scaleform_Render_TreeCacheContainer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1427,7 +1427,7 @@ struct MemoryHeap {
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(uint64_t size, void* info);
+    virtual void* Alloc(uint64_t size, void* info);
 };
 
 struct Context {
@@ -1460,7 +1460,7 @@ struct NodeData {
 TreeNode* Scaleform_Render_TreeContainer_NodeData_CloneCreate(const NodeData* self, Context* context)
 {
     CloneArg arg(*self);
-    NodeData* data = static_cast<NodeData*>(context->pHeap->unk50(sizeof(NodeData), 0));
+    NodeData* data = static_cast<NodeData*>(context->pHeap->Alloc(sizeof(NodeData), 0));
     if (data) {
         Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(data, arg);
         data->vtable = Scaleform_Render_TreeContainer_NodeData_vftable;
@@ -4268,7 +4268,7 @@ struct Allocator {
     virtual void* slot11() = 0;
     virtual void* slot12() = 0;
     virtual void* slot13() = 0;
-    virtual void* Alloc(void* owner, unsigned size, const int* tag) = 0;
+    virtual void* AllocAutoHeap(void* owner, unsigned size, const int* tag) = 0;
 };
 
 struct StateObj {
@@ -4315,7 +4315,7 @@ void TreeNodeStub::Scaleform_Render_TreeNode_SetScale9Grid(const RectStub& rect)
     if (rect.Right > rect.Left && rect.Bottom > rect.Top)
     {
         int tag = 0x47;
-        void* mem = Scaleform_Memory_pGlobalHeap->Alloc(this, 0x20, &tag);
+        void* mem = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x20, &tag);
         if (!mem)
             return;
         StateObj* state = (StateObj*)mem;
@@ -4386,7 +4386,7 @@ struct RenderAllocator {
     virtual void* slot11() = 0;
     virtual void* slot12() = 0;
     virtual void* slot13() = 0;
-    virtual void* Alloc(void* owner, unsigned size, const int* tag) = 0;
+    virtual void* AllocAutoHeap(void* owner, unsigned size, const int* tag) = 0;
 };
 
 struct VolatileInt { volatile int v; };
@@ -4419,7 +4419,7 @@ void Scaleform::Render::TreeNode::SetViewMatrix3D(const Scaleform::Render::Matri
 {
     EntryDataStub* data = (EntryDataStub*)Scaleform_Render_ContextImpl_Entry_getWritableData(this, 0x80000);
     int tag = 2;
-    ViewMatrixState* state = (ViewMatrixState*)Scaleform_Memory_pGlobalHeap->Alloc(this, 0x40, &tag);
+    ViewMatrixState* state = (ViewMatrixState*)Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x40, &tag);
     if (state)
     {
         memset(&state->matrix, 0, sizeof(state->matrix));

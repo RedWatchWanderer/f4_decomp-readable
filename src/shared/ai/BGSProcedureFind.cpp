@@ -705,7 +705,7 @@ struct Part {
     virtual void Unknown23();
     virtual void Unknown24();
     virtual void Unknown25();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -720,7 +720,7 @@ struct Owner {
 void Owner::BGSProcedureFindExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
     if (part)
-        part->Handle(apLoadGameBuffer);
+        part->InitLoadGame(apLoadGameBuffer);
 }
 
 // @f4 0x1406d2af0  game/ai/AIProcess.h:1380
@@ -761,14 +761,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSProcedureFind_lambda_86440b62_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -782,14 +782,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSProcedureFind_lambda_86440b62_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

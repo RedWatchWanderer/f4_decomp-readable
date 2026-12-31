@@ -361,7 +361,7 @@ public:
   virtual void vpad99();
   virtual void vpad100();
   virtual void vpad101();
-  virtual void LoadCastPermanent();
+  virtual void GetSpellType();
   float GetCost(Actor *apActor) const;
   bool IsDisabled() const;
   bool IsPermanent() const;
@@ -461,7 +461,7 @@ bool MagicCaster::CastSpell(MagicItem *apSpell, TESObjectREFR *apDesiredTarget,
   castPermanentMagic.bCast = false;
   castPermanentMagic.bUnused = false;
   if (apSpell && apSpell->IsPermanent()) {
-    apSpell->LoadCastPermanent();
+    apSpell->GetSpellType();
     TESObjectREFR *pcaster = GetCasterObjectReference(0);
     if (pcaster) {
       MagicUtilities::QuickReleaseParameters params;
@@ -1790,7 +1790,7 @@ public:
     virtual void Unk030();
     virtual void Unk031();
     virtual void Unk032();
-    virtual MagicCaster_GetMagicCasterByNumericID_Target* GetTarget(); // 0x198
+    virtual MagicCaster_GetMagicCasterByNumericID_Target* IsReference(); // 0x198
 };
 
 MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(); // the current holder
@@ -1801,7 +1801,7 @@ void* MagicCaster_GetMagicCasterByNumericID()
     MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID();
     if (pform)
     {
-        MagicCaster_GetMagicCasterByNumericID_Target* target = pform->GetTarget();
+        MagicCaster_GetMagicCasterByNumericID_Target* target = pform->IsReference();
         if (target)
             return target->GetValue(4);
     }
@@ -3765,7 +3765,7 @@ public:
     virtual void OnCheckModels();
     virtual void OnCopyReference();
     virtual void OnFinishScale();
-    virtual uint32_t GetKind();   // slot 103
+    virtual uint32_t GetSpellType();   // slot 103
 };
 
 bool MagicItem_IsPermanent(MagicItem* reference);
@@ -3785,7 +3785,7 @@ struct KindFilter
 bool KindFilter::Accepts(MagicItem* apItemToCast) const
 {
     if (apItemToCast && MagicItem_IsPermanent(apItemToCast)) {
-        uint32_t kind = apItemToCast->GetKind();
+        uint32_t kind = apItemToCast->GetSpellType();
         uint32_t requiredKind = GetRequired();
         uint32_t excludedKind = GetExcluded();
         if (kind == requiredKind || (requiredKind == 14 && kind != excludedKind))
@@ -4253,7 +4253,7 @@ TargetObject* BSPointerHandleSmartPointer_ctor_MagicCaster(TargetObject* self, v
 struct Counted
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long refCount;
 };
 
@@ -4282,7 +4282,7 @@ RefPtr& NiPointer_Projectile_operator_assign_MagicCaster(RefPtr* self, RefPtr* s
             Counted* oldCounted = &previous->counted;
             long newCount = _InterlockedDecrement(&oldCounted->refCount);
             if ((newCount & 0x3ff) == 0)
-                oldCounted->unknown008();
+                oldCounted->DeleteThis();
         }
     }
     return *self;

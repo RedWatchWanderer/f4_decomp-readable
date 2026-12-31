@@ -460,7 +460,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 
@@ -478,9 +478,9 @@ void Scaleform_Ptr_Scaleform_Waitable_HandlerArray_dtor(Object* apArg1)
             Scaleform_Lock_dtor(&value->m20);
             if (value->Handlers_Data_Data != 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value->Handlers_Data_Data);
+                Scaleform_Memory_pGlobalHeap->Free(value->Handlers_Data_Data);
             }
-            Scaleform_Memory_pGlobalHeap->vf12(value);
+            Scaleform_Memory_pGlobalHeap->Free(value);
             return;
         }
         value4 = value;
@@ -522,7 +522,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 
@@ -540,9 +540,9 @@ void Scaleform_Waitable_CallableHandlers_dtor(CallableHandlers* apArg1)
             Scaleform_Lock_dtor(&value->m20);
             if (value->m8 != 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value->m8);
+                Scaleform_Memory_pGlobalHeap->Free(value->m8);
             }
-            Scaleform_Memory_pGlobalHeap->vf12(value);
+            Scaleform_Memory_pGlobalHeap->Free(value);
             return;
         }
         value4 = value;
@@ -605,7 +605,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* ptr);
+    virtual void Free(void* ptr);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -618,7 +618,7 @@ void Scaleform_Waitable_HandlerArray_dtor(HandlerArray* object)
 
     void* ptr = object->unk08;
     if (ptr != 0)
-        Scaleform_Memory_pGlobalHeap->unk60(ptr);
+        Scaleform_Memory_pGlobalHeap->Free(ptr);
 }
 }   // namespace ns_Scaleform_Waitable_HandlerArray_dtor
 
@@ -757,7 +757,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -768,7 +768,7 @@ void* Scaleform_RefCountBase_Scaleform_Waitable_2_scalar_deleting_dtor(void* apA
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -904,7 +904,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -915,11 +915,11 @@ void* Scaleform_Waitable_HandlerArray_scalar_deleting_dtor(HandlerArray* apArg1,
     Scaleform_Lock_dtor(&apArg1->m20, apArg2);
     if (apArg1->m8 != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m8);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1->m8);
     }
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -969,7 +969,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -990,7 +990,7 @@ void* Scaleform_Semaphore_scalar_deleting_dtor(Semaphore* apArg1, int apArg2)
     Scaleform_Waitable_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1023,7 +1023,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1043,7 +1043,7 @@ void* Scaleform_SemaphoreWaitableIncrement_scalar_deleting_dtor(SemaphoreWaitabl
     Scaleform_Waitable_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1067,7 +1067,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1078,7 +1078,7 @@ void* Scaleform_Waitable_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_Waitable_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1137,7 +1137,7 @@ namespace Scaleform
         virtual ~AcquireInterface();
         virtual void OnReserved();
         virtual bool CanAcquire();
-        virtual bool TryAcquire();
+        virtual bool TryAcquireCommit();
     };
 
     class Waitable
@@ -1155,7 +1155,7 @@ namespace Scaleform
             AcquireInterface* pi = pwaitList[i]->GetAcquireInterface();
             if (pi->CanAcquire())
             {
-                pi->TryAcquire();
+                pi->TryAcquireCommit();
                 return static_cast<int>(i);
             }
         }
@@ -1813,7 +1813,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 
@@ -1836,9 +1836,9 @@ void Waitable::GetCallableHandlers(CallableHandlers* ph)
                 Scaleform_Lock_dtor(&value3->m20, ph);
                 if (value3->m8 != 0)
                 {
-                    Scaleform_Memory_pGlobalHeap->vf12(value3->m8);
+                    Scaleform_Memory_pGlobalHeap->Free(value3->m8);
                 }
-                Scaleform_Memory_pGlobalHeap->vf12(value3);
+                Scaleform_Memory_pGlobalHeap->Free(value3);
             }
             value7 = value3;
         }
@@ -2174,7 +2174,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* object);
+    virtual void Free(void* object);
 };
 
 struct HandlerArray
@@ -2195,11 +2195,11 @@ void HandlerArray::Release()
     if (next != 0)
     {
         MemoryHeap* recycler = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
-        recycler->unk60(next);
+        recycler->Free(next);
     }
 
     MemoryHeap* recycler = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
-    recycler->unk60(this);
+    recycler->Free(this);
 }
 }   // namespace ns_Scaleform_Waitable_HandlerArray_Release
 

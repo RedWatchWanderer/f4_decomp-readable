@@ -75,7 +75,7 @@ class BinkInputEvent {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual const BinkControlName* GetUserEvent();  // slot 2
+    virtual const BinkControlName* QUserEvent();  // slot 2
 
     void* unk08;
     int eventType;  // 10
@@ -126,7 +126,7 @@ bool ShouldHandleEvent(PlayBinkMenuInputView* menu, BinkInputEvent* event)
     BinkUIView* ui = pMoviePlayer;
     if (ui->HasMenus() && !ui->unk41 && (menu->flagsF0 & 1)) {
         if (event->eventType == 0 || event->eventType == 3) {
-            const BinkControlName* name = event->GetUserEvent();
+            const BinkControlName* name = event->QUserEvent();
             if (menu->unkE0 > 0 && name->data != UserEvents_QYButton()->data) {
                 return false;
             }

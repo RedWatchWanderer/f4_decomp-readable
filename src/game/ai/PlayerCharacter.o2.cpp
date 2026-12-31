@@ -1981,7 +1981,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -2042,7 +2042,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_06eeb997(NiAVObject* apAVObject, 
     if (apAVObject) {
         bool flag = (visitor->bytePtr[0] == 0);
         apAVObject->SetAppCulled(flag);
-        Node* pnode = apAVObject->unk20();
+        Node* pnode = apAVObject->IsNode();
         if (pnode) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {

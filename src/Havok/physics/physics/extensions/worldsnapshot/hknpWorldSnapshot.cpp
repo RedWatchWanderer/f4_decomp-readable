@@ -840,7 +840,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -854,7 +854,7 @@ void Array::hkArrayBase_ObjectConverter_ReplacedGeometry_clearAndDeallocate(hkMe
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ReplacedGeometry));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(ReplacedGeometry));
     data = 0;
     capacity = 0x80000000;
 }

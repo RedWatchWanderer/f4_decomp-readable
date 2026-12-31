@@ -65,7 +65,7 @@ class IMovementSetTweener
 {
 public:
     virtual ~IMovementSetTweener();
-    virtual bool SetCorrection(const MovementCorrection& arCorrection);
+    virtual bool SetupTweenerForNextAnim(const MovementCorrection& arCorrection);
 };
 
 class MovementControllerNPC
@@ -354,7 +354,7 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
     animData.fDuration = fTime;
     correction.SetupCorrectionFixedDelta(animData, NiPoint3_ZERO, NiPoint3(0.0f, 0.0f, fDelta));
     IMovementSetTweener* psetTweener = ActionData.pSource->QMovementControllerNPC()->QueryInterface(&IMovementSetTweener_TypeString);
-    if (psetTweener && psetTweener->SetCorrection(correction))
+    if (psetTweener && psetTweener->SetupTweenerForNextAnim(correction))
     {
         bResult = ActionData.Process();
         if (!bResult)

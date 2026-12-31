@@ -2049,7 +2049,7 @@ public:
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void Apply(void* target, float amount);
+    virtual void SetBaseActorValue(void* target, float amount);
 };
 
 struct Source
@@ -2083,7 +2083,7 @@ int Owner::operator()(Source* apDamageType, int aiValue)
 {
     void* target = apDamageType ? apDamageType->QTarget() : NULL;
     if (target && aiValue)
-        manager->handler.Apply(target, (float)aiValue);
+        manager->handler.SetBaseActorValue(target, (float)aiValue);
     return true;
 }
 }   // namespace ns_ActorUtils_lambda_5dbedc48_operator_call
@@ -5785,7 +5785,7 @@ class INISettingCollection {
 public:
     virtual void Reserved00() = 0;
     virtual void Add() = 0;
-    virtual void RegisterSetting(void* setting) = 0;
+    virtual void Remove(void* setting) = 0;
 };
 
 template <class Collection>
@@ -5804,7 +5804,7 @@ void Setting_dtor(void* object);
 void atexit_fVertibirdAvoidNodeSpacingS() {
     new (&fVertibirdAvoidNodeSpacingS) SettingT<INISettingCollection>();
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->RegisterSetting(&fVertibirdAvoidNodeSpacingS);
+    SettingT_INISettingCollection_pCollection->Remove(&fVertibirdAvoidNodeSpacingS);
     return Setting_dtor(&fVertibirdAvoidNodeSpacingS);
 }
 }   // namespace ns_atexit_fVertibirdAvoidNodeSpacingS

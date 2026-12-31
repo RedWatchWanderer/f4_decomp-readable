@@ -621,7 +621,7 @@ public:
     virtual void GetFaceNode(); virtual void ClampToGround(); virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D();
     virtual void Release3DRelatedData(); virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void v139();
     virtual void v140(); virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad(); virtual void GetTESModel();
-    virtual TESRaceView* GetRace();
+    virtual TESRaceView* GetVisualsRace();
 };
 
 const BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>& Actor_QMovementControllerNPC(const Actor* apActor);
@@ -660,8 +660,8 @@ bool ActorMover::RequestRotateActor(float afTargetAngle, BSTSmartPointer<BSPathi
                 {
                     if (afAngleTolerance == real_00800000)
                     {
-                        afAngleTolerance = reinterpret_cast<ActorRaceVtableView*>(pActor)->GetRace()
-                            ? DEG_TO_RAD_ActorMover * reinterpret_cast<ActorRaceVtableView*>(pActor)->GetRace()->Data.fAngleTolerance
+                        afAngleTolerance = reinterpret_cast<ActorRaceVtableView*>(pActor)->GetVisualsRace()
+                            ? DEG_TO_RAD_ActorMover * reinterpret_cast<ActorRaceVtableView*>(pActor)->GetVisualsRace()->Data.fAngleTolerance
                             : fDefaultAngleTolerance_uValue_str;
                     }
                     BSTSmartPointer<PathingRequestRotate, BSTSmartPointerIntrusiveRefCount> spRotateRequest(new PathingRequestRotate());

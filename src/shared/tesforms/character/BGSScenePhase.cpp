@@ -840,14 +840,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSScenePhase_lambda_c5a9fa57_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -861,14 +861,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSScenePhase_lambda_c5a9fa57_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -2153,7 +2153,7 @@ struct Handler58
 	virtual void V1();
 	virtual void V2();
 	virtual void V3();
-	virtual void TakeOver(Handler58* a_previous);
+	virtual void SetNext(Handler58* a_previous);
 };
 
 struct Owner58
@@ -2175,7 +2175,7 @@ struct Owner58
 void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_ScenePhaseResultsCallBack(Owner58* a_this, Handler58* apFactory)
 {
 	if (a_this->current) {
-		apFactory->TakeOver(a_this->current);
+		apFactory->SetNext(a_this->current);
 	}
 	a_this->current = apFactory;
 }

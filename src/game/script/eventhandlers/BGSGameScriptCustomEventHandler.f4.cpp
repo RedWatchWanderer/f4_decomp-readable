@@ -1578,11 +1578,11 @@ public:
     virtual void V00(); virtual void SaveGame(); virtual void LoadGame(); virtual void MarkSaveInvalid();
     virtual void GetSaveGameVersion(); virtual void CleanupSave(); virtual void CleanupLoad(); virtual void DropAllRunningData();
     virtual void GetSaveHandleForObject(); virtual void SetSaveHandleForObject(); virtual void V0a();
-    virtual bool GetTypeInfo(uint64_t typeID, TypePtr* out);
+    virtual bool GetObjectBySaveHandle(uint64_t typeID, TypePtr* out);
     virtual void GetSaveHandleForStruct(); virtual void SetSaveHandleForStruct(); virtual void GetStructBySaveHandle(); virtual void GetSaveHandleForArray();
     virtual void SetSaveHandleForArray(); virtual void GetArrayBySaveHandle(); virtual void GetStackByID(); virtual void V13();
     virtual void V14();
-    virtual StringTable* GetStrings();
+    virtual StringTable* GetReadableStringTable();
 };
 
 class IVirtualMachine {
@@ -1603,7 +1603,7 @@ public:
     virtual void V34(); virtual void V35(); virtual void V36(); virtual void GetSavePatcherInterface();
     virtual void RegisterForLogEvent(); virtual void UnregisterForLogEvent(); virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent();
     virtual void V3c();
-    virtual void PostError(const ErrorMessage_BSScript_ICachedErrorMessage_dtor& error, int severity);
+    virtual void PostCachedErrorToLogger(const ErrorMessage_BSScript_ICachedErrorMessage_dtor& error, int severity);
 };
 
 bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadInterface* aSaveLoadInterface, IVirtualMachine* arVM, bool* arbDataValid, TypeMapPtr* arpNewRelay)
@@ -1616,7 +1616,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
             break;
         CachedString_BSFixedString_ctor seventName;
         uint32_t typeCount = 0;
-        ok = BSScript_Internal_ReadableStringTable_ReadString(aSaveLoadInterface->GetStrings(), aStorage, &seventName) && ReadValue(aStorage, typeCount);
+        ok = BSScript_Internal_ReadableStringTable_ReadString(aSaveLoadInterface->GetReadableStringTable(), aStorage, &seventName) && ReadValue(aStorage, typeCount);
         TypeSet targetSet(typeCount);
         for (uint32_t j = 0; j < typeCount; ++j) {
             if (!ok)
@@ -1625,7 +1625,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
             ok = ReadValue(aStorage, uiobjHandle);
             if (ok) {
                 TypePtr ptarget;
-                if (aSaveLoadInterface->GetTypeInfo(uiobjHandle, &ptarget)) {
+                if (aSaveLoadInterface->GetObjectBySaveHandle(uiobjHandle, &ptarget)) {
                     uint32_t hash;
                     BSCRC32_GenerateCRC_uint64(&hash, ptarget.ptr, 0);
                     for (;;) {
@@ -1679,7 +1679,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
                 found:;
                 } else {
                     LambdaCapture cap(uiobjHandle);
-                    { LambdaErrorMessage msg(cap); arVM->PostError(*reinterpret_cast<const ErrorMessage_BSScript_ICachedErrorMessage_dtor*>(&msg), 2); }
+                    { LambdaErrorMessage msg(cap); arVM->PostCachedErrorToLogger(*reinterpret_cast<const ErrorMessage_BSScript_ICachedErrorMessage_dtor*>(&msg), 2); }
                     *arbDataValid = false;
                 }
             }
@@ -1697,7 +1697,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
                     BSTScatterTableBase_Rehash_CustomEventTargets(&eventsMap.base);
             }
         } else {
-            arVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_load_event_target_list_for_eve), 2);
+            arVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_load_event_target_list_for_eve), 2);
         }
     }
     if (ok && (eventsMap.base.capacity - eventsMap.base.free) != 0) {

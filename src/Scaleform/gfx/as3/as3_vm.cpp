@@ -10784,7 +10784,7 @@ public:
     virtual void v0b();
     virtual void v0c();
     virtual void v0d();
-    virtual void* Allocate(void* owner, size_t size, int32_t* flags);
+    virtual void* AllocAutoHeap(void* owner, size_t size, int32_t* flags);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -10801,7 +10801,7 @@ BitArray* BitArray::Scaleform_FixedBitSetBase_Scaleform_AllocatorLH_unsigned_cha
     this->count = count;
     uint32_t bytes = (count + 7) >> 3;
     int32_t flags = 0x143;
-    bits = static_cast<uint8_t*>(Scaleform_Memory_pGlobalHeap->Allocate(pheapAddr, bytes, &flags));
+    bits = static_cast<uint8_t*>(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, bytes, &flags));
     memset(bits, 0, bytes);
     return this;
 }
@@ -10828,7 +10828,7 @@ struct ScaleformAllocator {
     virtual void v07() = 0;
     virtual void v08() = 0;
     virtual void v09() = 0;
-    virtual void* Allocate(size_t size, const uint32_t* hint) = 0;
+    virtual void* Alloc(size_t size, const uint32_t* hint) = 0;
 };
 
 struct FixedBitSetData {
@@ -10842,7 +10842,7 @@ FixedBitSetData* Scaleform_FixedBitSetDH_341_ctor_MemoryHeap(FixedBitSetData* se
     uint32_t byteCount = (bitCount + 7) >> 3;
     self->bitCount = bitCount;
     uint32_t hint = 341;
-    void* data = alloc->Allocate(byteCount, &hint);
+    void* data = alloc->Alloc(byteCount, &hint);
     self->data = data;
     memset(data, 0, byteCount);
     return self;
@@ -13333,7 +13333,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
-    virtual bool IsReady();
+    virtual bool GetAVMVersion();
 };
 void Scaleform_RefCountImpl_AddRef(ASSupport*);
 
@@ -13357,7 +13357,7 @@ ASMovieRootBase::ASMovieRootBase(ASSupport* asSupport)
     if (asSupport)
         Scaleform_RefCountImpl_AddRef(asSupport);
     pASSupport = asSupport;
-    AVMVersion = asSupport->IsReady();
+    AVMVersion = asSupport->GetAVMVersion();
 }
 }}
 }   // namespace ns_Scaleform_GFx_ASMovieRootBase_ctor
@@ -13733,7 +13733,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13787,7 +13787,7 @@ void* Scaleform_GFx_AS3_MovieRoot_ActionEntry_ctor(ActionEntry* apArg1)
             void* value7 = apArg1->Function_Bonus;
             if (--(*(int*)apArg1->Function_Bonus) == 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value7);
+                Scaleform_Memory_pGlobalHeap->Free(value7);
             }
             (&apArg1->Function_Flags)[0] &= -0x220;
             (&apArg1->Function_Bonus)[0] = 0;
@@ -16980,7 +16980,7 @@ struct ASSupport
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual unsigned char vf6();
+    virtual unsigned char GetAVMVersion();
 };
 
 struct MemoryContextImpl
@@ -17136,7 +17136,7 @@ MovieRoot* MovieRoot::Scaleform_GFx_AS3_MovieRoot_ctor(MemoryContextImpl* memCon
         Scaleform_RefCountImpl_AddRef(pas);
     }
     self.m18 = pas;
-    self.m20 = pas->vf6();
+    self.m20 = pas->GetAVMVersion();
     (&self.m30)[0] = 0;
     (&self.m34)[0] = 0;
     (&self.m0)[0] = Scaleform_GFx_AS3_MovieRoot_vftable_ASMovieRootBase;

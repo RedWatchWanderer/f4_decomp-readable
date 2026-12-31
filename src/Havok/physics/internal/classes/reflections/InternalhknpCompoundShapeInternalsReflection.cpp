@@ -1844,7 +1844,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -1886,7 +1886,7 @@ hknpStaticCompoundShapeTree* hknpStaticCompoundShapeTree_scalar_deleting_dtor(hk
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 6;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_nodes_m_data, bytes);
+        allocator->bufFree(buffer->m_nodes_m_data, bytes);
     }
     buffer->m_nodes_m_data = 0;
     buffer->m_nodes_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

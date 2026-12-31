@@ -473,7 +473,7 @@ public:
     virtual void Slot51();
     virtual void GetRefCount();
     virtual void GetTextForParsedSubTag();
-    virtual void CopyFromTemplate(TESForm* source);
+    virtual void Copy(TESForm* source);
 
     void SetTemporary();
     bool IsTemporary() const { return (bool)((flags >> 14) & 1); }
@@ -725,7 +725,7 @@ InstanceData& InstanceData::TESObjectWEAP_InstanceData_operator_assign(const Ins
                 unk88 = memory ? BGSAimModel_ctor(memory) : 0;
                 unk88->SetTemporary();
             }
-            unk88->CopyFromTemplate(arData.unk88);
+            unk88->Copy(arData.unk88);
         } else {
             if (unk88 && unk88->IsTemporary())
                 delete unk88;
@@ -744,7 +744,7 @@ InstanceData& InstanceData::TESObjectWEAP_InstanceData_operator_assign(const Ins
                 unk90 = memory ? BGSZoomData_ctor(memory) : 0;
                 unk90->SetTemporary();
             }
-            unk90->CopyFromTemplate(arData.unk90);
+            unk90->Copy(arData.unk90);
         } else {
             if (unk90 && unk90->IsTemporary())
                 delete unk90;
@@ -903,7 +903,7 @@ class InstanceData
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
+	virtual void DeleteKeywordData();
 	char pad08[0x78];
 	unsigned __int64 u80;
 };
@@ -915,7 +915,7 @@ unsigned __int64 BGSKeywordForm_ctor(unsigned __int64);
 
 void TESObjectWEAP_InstanceData_CreateKeywordData(InstanceData* apThis)
 {
-	apThis->V2();
+	apThis->DeleteKeywordData();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -993,7 +993,7 @@ public:
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
+	virtual void DeleteBlockBashData();
 	char pad08[0x48];
 	unsigned __int64 u50;
 };
@@ -1005,7 +1005,7 @@ unsigned __int64 BGSBlockBashData_ctor(unsigned __int64);
 
 void TESObjectWEAP_InstanceData_CreateBlockBashData(InstanceData* apThis)
 {
-	apThis->V5();
+	apThis->DeleteBlockBashData();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1356,13 +1356,13 @@ struct NiAVObject
 	virtual void DeleteThis();
 	virtual void GetRTTI();
 	virtual void v3();
-	virtual Node* Get();      // +0x20
+	virtual Node* IsNode();      // +0x20
 };
 
 struct NiNode
 {
 	virtual void v0();
-	virtual void Destroy();
+	virtual void DeleteThis();
 	volatile long refCount;             // 0x08
 	char pad0c[0x108 - 0xc];
 	uint64_t m_uFlags;                     // 0x108
@@ -1382,7 +1382,7 @@ void TESObjectWEAP_InstanceData_PostAttach3D(void* self, NiAVObject* ap3D, TESOb
 	TBO_InstanceData_PostAttach3D(self);
 	if (ap3D)
 	{
-		Node* node = ap3D->Get();
+		Node* node = ap3D->IsNode();
 		if (node && TESObjectWEAP_AutomaticWeaponCombinationS)
 		{
 			if (node->Get())
@@ -1395,7 +1395,7 @@ void TESObjectWEAP_InstanceData_PostAttach3D(void* self, NiAVObject* ap3D, TESOb
 				spnodeToCombine->m_uFlags &= 0xffffffffbfffffffULL;
 				NiNode* p = spnodeToCombine;
 				if (p && AtomicDecrement(&p->refCount) == 0)
-					p->Destroy();
+					p->DeleteThis();
 			}
 		}
 	}
@@ -5695,7 +5695,7 @@ public:
     virtual void vslot62();
     virtual void vslot63();
     virtual void vslot64();
-    virtual void SetSomething(uint32_t a, bool b);
+    virtual void SetFormID(uint32_t a, bool b);
     void SetTemporary() throw();
 
     uint8_t pad08[8];
@@ -5736,7 +5736,7 @@ BGSZoomData* WeaponProperties_GetOrCreateZoomData(InstanceData* arData)
         arData->pZoomData = new BGSZoomData(*arData->pZoomData);
     }
     arData->pZoomData->SetTemporary();
-    arData->pZoomData->SetSomething(0, true);
+    arData->pZoomData->SetFormID(0, true);
     return arData->pZoomData;
 }
 }   // namespace ns_WeaponProperties_GetOrCreateZoomData
@@ -18273,7 +18273,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;     // 0x08
 };
 
@@ -18291,7 +18291,7 @@ struct Ref
         {
             NiRefObject* c = &ptr->counted;
             if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
-                c->Destroy();
+                c->DeleteThis();
         }
     }
     Target* ptr;

@@ -842,7 +842,7 @@ namespace AS3
     public:
         virtual void reserved0();
         virtual void reserved1();
-        virtual void GetDynamicProperty(AbsoluteIndex ind, Value& value);
+        virtual void GetValue(AbsoluteIndex ind, Value& value);
         virtual ~VectorBase();
     };
 
@@ -863,7 +863,7 @@ namespace AS3
 
 void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetDynamicProperty(Scaleform::GFx::AS3::Instances::fl_vec::VectorInstance* self, Scaleform::GFx::AS3::AbsoluteIndex ind, Scaleform::GFx::AS3::Value& value)
 {
-    self->V.GetDynamicProperty(ind, value);
+    self->V.GetValue(ind, value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetDynamicProperty
 
@@ -1041,7 +1041,7 @@ class VectorBase {
 public:
     virtual ~VectorBase();
     virtual void vfn1();
-    virtual void Get(AbsoluteIndex ind, Value& v);
+    virtual void GetValue(AbsoluteIndex ind, Value& v);
 };
 
 namespace Instances {
@@ -1057,7 +1057,7 @@ public:
 
 // src: PC_PDB_2019 0x1422c88f0
 void Vector_uint::GetDynamicProperty(AbsoluteIndex ind, Value& value) {
-    V.Get(ind, value);
+    V.GetValue(ind, value);
 }
 
 }
@@ -7775,7 +7775,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -7793,7 +7793,7 @@ void Scaleform_ArrayBase_RemoveAt_long(ArrayData* object, uint64_t index)
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
-                allocator->unknown060(elements);
+                allocator->Free(elements);
                 object->elements = NULL;
             }
             object->unknown010 = 0;
@@ -7832,7 +7832,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -7850,7 +7850,7 @@ void Scaleform_ArrayBase_RemoveAt_ulong(ArrayData* object, uint64_t index)
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
-                allocator->unknown060(elements);
+                allocator->Free(elements);
                 object->elements = NULL;
             }
             object->unknown010 = 0;
@@ -7882,7 +7882,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -7899,7 +7899,7 @@ void Scaleform_ArrayBase_RemoveAt_double(ArrayData* object, uint64_t index)
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
-                allocator->unknown060(elements);
+                allocator->Free(elements);
                 object->elements = NULL;
             }
             object->unknown010 = 0;
@@ -8467,7 +8467,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -8484,7 +8484,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_double(Object* array, uint64_t index, 
             {
                 if (array->data != 0)
                 {
-                    Scaleform_Memory_pGlobalHeap->unk60(array->data);
+                    Scaleform_Memory_pGlobalHeap->Free(array->data);
                     array->data = nullptr;
                 }
                 array->capacity = 0;

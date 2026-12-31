@@ -892,7 +892,7 @@ public:
     virtual void UnknownVirtualA0();
     virtual void UnknownVirtualA8();
     virtual void UnknownVirtualB0();
-    virtual BSFixedString* GetName() const;   // return type is a guess
+    virtual BSFixedString* QType() const;   // return type is a guess
     virtual void SaveGame(BGSSaveGameBuffer* apBuffer) const;
 };
 
@@ -913,7 +913,7 @@ void BGSProcedureLockUnlockExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
     bool bhasLocation = pLocation != 0;
     apSaveGameBuffer->SaveData(&bhasLocation, 1, 0);
     if (bhasLocation) {
-        apSaveGameBuffer->SaveString(pLocation->GetName()->QString(), 0);
+        apSaveGameBuffer->SaveString(pLocation->QType()->QString(), 0);
         pLocation->SaveGame(apSaveGameBuffer);
     }
     apSaveGameBuffer->SaveData(&bLock, 1, 0);
@@ -1123,7 +1123,7 @@ struct IAIWorldLocation {
     virtual void QType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -1138,7 +1138,7 @@ struct BGSProcedureLockUnlockExecState {
 void BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
     if (part)
-        part->Handle(apLoadGameBuffer);
+        part->InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_BGSProcedureLockUnlockExecState_InitLoadGame
 

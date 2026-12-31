@@ -301,7 +301,7 @@ struct NiAVObject
     virtual void* DeleteThis() = 0;
     virtual void* GetRTTI() = 0;
     virtual void* unk18() = 0;
-    virtual void* unk20() = 0;
+    virtual void* IsNode() = 0;
 };
 
 extern void* pPlayer_2;
@@ -319,7 +319,7 @@ void ThirdPersonState::Init3D(void* ar3DRoot)
     bool enabled = true;
     NiAVObject* pcameraControlObj = BSUtilities_GetObjectByName(ar3DRoot, &FixedStrings_strCameraControlNode, enabled, enabled);
     if (pcameraControlObj != 0)
-        p3rdPersonFOVControl = pcameraControlObj->unk20();
+        p3rdPersonFOVControl = pcameraControlObj->IsNode();
     else
         p3rdPersonFOVControl = 0;
 }

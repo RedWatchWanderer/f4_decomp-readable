@@ -479,7 +479,7 @@ public:
     virtual void listen() = 0;
     virtual void asyncSelect() = 0;
     virtual void canRead() = 0;
-    virtual hkSocket* accept() = 0;      // vtable +0x60
+    virtual hkSocket* pollForNewClient() = 0;      // vtable +0x60
 
     hkStreamReader* getReader() { return &m_reader; }
     hkStreamWriter* getWriter() { return &m_writer; }
@@ -522,7 +522,7 @@ void hkVisualDebugger::pollForNewClients()
 
     if (m_server)
     {
-        hkSocket* newClient = m_server->accept();
+        hkSocket* newClient = m_server->pollForNewClient();
         if (newClient)
         {
             {

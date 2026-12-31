@@ -323,7 +323,7 @@ public:
     virtual void unk170();
     virtual void unk178();
     virtual void unk180();
-    virtual void unk188(uint32_t stackID, const Variable& value);
+    virtual void ReturnFromLatent(uint32_t stackID, const Variable& value);
 };
 
 }
@@ -434,7 +434,7 @@ IFunction::CallResult NativeFunctionBase::Call(const BSTSmartPointer<Stack, BSTS
                 }
                 if (!bstarted) {
                     LogError(apStack, arkErrorLogger, serrorStr, serrorText, 2);
-                    arkVM.unk188(uistackID, *BSScript_Variable_QNoneValue());
+                    arkVM.ReturnFromLatent(uistackID, *BSScript_Variable_QNoneValue());
                 }
             } else if (Unk16(knonConstSelf, arkVM, uistackID, kretVal, pframe)) {
                 eresult = kCallDone;

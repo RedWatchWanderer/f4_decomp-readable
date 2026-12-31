@@ -72,10 +72,10 @@ public:
 class BSISoundOutputModel {
 public:
     virtual ~BSISoundOutputModel();
-    virtual bool Is3D() const = 0;
+    virtual bool DoGetUsesHRTF() const = 0;
     virtual bool Is2DRadius() const = 0;
     virtual bool Is2D() const = 0;
-    virtual bool OverridesSoundType() const = 0;
+    virtual bool DoGetAttenuatesWithDistance() const = 0;
     virtual bool UsesSpeakerBias() const = 0;
     virtual bool UsesAttenuationCurve() const = 0;
     virtual bool DoGetAudibility(float distance) const = 0;
@@ -107,14 +107,14 @@ public:
     bool Is3DSound() const {
         bool is3D = static_cast<uint8_t>(soundFlags) & 1;
         if (outputModel)
-            is3D = outputModel->OverridesSoundType() && outputModel->Is3D();
+            is3D = outputModel->DoGetAttenuatesWithDistance() && outputModel->DoGetUsesHRTF();
         return is3D;
     }
 
     bool Is2DRadiusSound() const {
         bool is2DRadius = static_cast<uint8_t>(soundFlags >> 2) & 1;
         if (outputModel)
-            is2DRadius = outputModel->OverridesSoundType() && outputModel->Is2DRadius();
+            is2DRadius = outputModel->DoGetAttenuatesWithDistance() && outputModel->Is2DRadius();
         return is2DRadius;
     }
 
@@ -179,7 +179,7 @@ struct Actor {
   virtual void GetFormComponentType();
   virtual void InitializeDataComponent();
   virtual void ClearDataComponent();
-  virtual float GetDefault();
+  virtual float GetCategoryFrequency();
   virtual void SetCategoryFrequency();
   virtual void GetCategoryAttenuation();
   virtual void InitializeData();
@@ -187,8 +187,8 @@ struct Actor {
   virtual void Load();
   virtual void LoadPartial();
   virtual void LoadEdit();
-  virtual float GetMin();
-  virtual bool IsLocked();
+  virtual float GetMinFrequencyMult();
+  virtual bool GetBlockSpeedChange();
 };
 
 struct Resolver;
@@ -214,8 +214,8 @@ float BSGameSound::BSGameSound_UpdateFrequencyModifier() {
   float fminMult = real_3dcccccd;
   bool bblockChange = false;
   if (pcategory) {
-    fminMult = pcategory->GetMin();
-    bblockChange = pcategory->IsLocked();
+    fminMult = pcategory->GetMinFrequencyMult();
+    bblockChange = pcategory->GetBlockSpeedChange();
   }
   float fmodifier = real_3f800000;
   if (HasFlag() && bblockChange)
@@ -223,7 +223,7 @@ float BSGameSound::BSGameSound_UpdateFrequencyModifier() {
   unsigned __int64 k = pOutputModel;
   float result;
   if (!BSAudioManager_GetOPMFrequencyOverride(BSAudioManager_QInstance(), k, &fmodifier) && pcategory)
-    result = pcategory->GetDefault();
+    result = pcategory->GetCategoryFrequency();
   else
     result = fmodifier;
   if (!(result >= fminMult))
@@ -523,10 +523,10 @@ void BSGameSound::QueueMessage(BSSoundMessage* apMsgToQueue)
 class ReadyCheck {
 public:
     virtual void Slot00();
-    virtual bool IsReady();
+    virtual bool DoGetUsesHRTF();
     virtual void Slot02();
     virtual void Slot03();
-    virtual bool IsActive();
+    virtual bool DoGetAttenuatesWithDistance();
 };
 
 struct ReadyOwner {
@@ -541,7 +541,7 @@ bool BSGameSound_Is3DSound(ReadyOwner* owner)
 {
     bool bresult = (owner->flags & 1) != 0;
     if (owner->check) {
-        bresult = owner->check->IsActive() && owner->check->IsReady();
+        bresult = owner->check->DoGetAttenuatesWithDistance() && owner->check->DoGetUsesHRTF();
     }
     return bresult;
 }
@@ -552,9 +552,9 @@ class StateProvider
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual bool IsReady();
+    virtual bool DoGetHasSpeakerBias();
     virtual void Slot3();
-    virtual bool IsEnabled();
+    virtual bool DoGetAttenuatesWithDistance();
 };
 
 struct StateOwner {
@@ -569,7 +569,7 @@ bool BSGameSound_Is2DRadiusSound(StateOwner* owner)
 {
     bool result = (owner->flags >> 2) & 1;
     if (owner->provider)
-        result = owner->provider->IsEnabled() && owner->provider->IsReady();
+        result = owner->provider->DoGetAttenuatesWithDistance() && owner->provider->DoGetHasSpeakerBias();
     return result;
 }
 
@@ -1632,14 +1632,14 @@ struct BSISoundOutputModel {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void s4();
+    virtual void DoGetAttenuatesWithDistance();
 };
 
 
 void BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->s4();
+    ((BSISoundOutputModel*)((__int64)(self)))->DoGetAttenuatesWithDistance();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance
@@ -1660,14 +1660,14 @@ struct BSISoundOutputModel {
     virtual void s10();
     virtual void s11();
     virtual void s12();
-    virtual void s13();
+    virtual void DoGetEffectChain();
 };
 
 
 void BSISoundOutputModel_GetEffectChain(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->s13();
+    ((BSISoundOutputModel*)((__int64)(self)))->DoGetEffectChain();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetEffectChain
@@ -1725,14 +1725,14 @@ struct BSISoundOutputModel {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual void s12();
+    virtual void DoGetStaticAttenuation();
 };
 
 
 void BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->s12();
+    ((BSISoundOutputModel*)((__int64)(self)))->DoGetStaticAttenuation();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetStaticAttenuation
@@ -1741,14 +1741,14 @@ void BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 namespace ns_BSISoundOutputModel_GetUsesHRTF {
 struct BSISoundOutputModel {
     virtual void s0();
-    virtual void s1();
+    virtual void DoGetUsesHRTF();
 };
 
 
 void BSISoundOutputModel_GetUsesHRTF(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->s1();
+    ((BSISoundOutputModel*)((__int64)(self)))->DoGetUsesHRTF();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetUsesHRTF

@@ -467,7 +467,7 @@ virtual void slot21();
 virtual void IncRefLines();
 virtual void DecRefLines();
 virtual void IncRefDynamicLines();
-virtual void Release(void*);};extern IRendererResourceManager* IRendererResourceManager_pInstance;extern void NiFree(void*);
+virtual void DecRefDynamicLines(void*);};extern IRendererResourceManager* IRendererResourceManager_pInstance;extern void NiFree(void*);
 struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSDynamicLines_vftable[];
 // src: RTTI BSDynamicLines. Explicit ABI storage view; component headers remain unknown.
 class NiTimeController;
@@ -523,7 +523,7 @@ void* field168;
 void* field170;
 void* field178;
 void* buffer;void BSGeometry_SetRendererData(void*);void BSLines_dtor();BSDynamicLines* BSDynamicLines_scalar_deleting_dtor(unsigned);};
-BSDynamicLines* BSDynamicLines::BSDynamicLines_scalar_deleting_dtor(unsigned flags){vtable=BSDynamicLines_vftable;if(buffer)NiFree(buffer);if(resource){IRendererResourceManager_pInstance->Release(resource);BSGeometry_SetRendererData(0);}BSLines_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,true);}return this;}
+BSDynamicLines* BSDynamicLines::BSDynamicLines_scalar_deleting_dtor(unsigned flags){vtable=BSDynamicLines_vftable;if(buffer)NiFree(buffer);if(resource){IRendererResourceManager_pInstance->DecRefDynamicLines(resource);BSGeometry_SetRendererData(0);}BSLines_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,true);}return this;}
 }   // namespace ns_BSDynamicLines_scalar_deleting_dtor
 
 // @f4 0x142977140  gamebryo/corelibs/nimain/BSDynamicLines.h:30

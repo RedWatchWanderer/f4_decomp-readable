@@ -428,7 +428,7 @@ struct Interface {
     virtual int unk08() = 0;
     virtual int unk10() = 0;
     virtual int unk18() = 0;
-    virtual int unk20() = 0;
+    virtual int Tell() = 0;
     virtual int unk28() = 0;
     virtual int unk30() = 0;
     virtual int unk38() = 0;
@@ -438,17 +438,17 @@ struct Interface {
     virtual int unk58() = 0;
     virtual int unk60() = 0;
     virtual int unk68() = 0;
-    virtual int unk70(int a, int b) = 0;
+    virtual int Seek(int a, int b) = 0;
 };
 
 int Scaleform_FILEFile_GetLength(Interface* self)
 {
-    int first = self->unk20();
+    int first = self->Tell();
     if (first >= 0)
     {
-        self->unk70(0, 2);
-        int second = self->unk20();
-        self->unk70(first, 0);
+        self->Seek(0, 2);
+        int second = self->Tell();
+        self->Seek(first, 0);
         return second;
     }
     return -1;
@@ -476,14 +476,14 @@ class FILEFile
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual unsigned char V2();
+	virtual unsigned char IsValid();
 	char pad08[0x20];
 	unsigned char u28;
 };
 
 unsigned char Scaleform_FILEFile_IsWritable(FILEFile* apThis)
 {
-	unsigned char r0 = apThis->V2();
+	unsigned char r0 = apThis->IsValid();
 	unsigned __int64 v0 = r0;
 	if ((unsigned char)v0)
 	{
@@ -506,12 +506,12 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetLength() = 0;
 };
 
 int64_t Scaleform_FILEFile_LGetLength(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<FILEFile*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<FILEFile*>(self)->GetLength();
     return static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)));
 }
 }   // namespace ns_Scaleform_FILEFile_LGetLength

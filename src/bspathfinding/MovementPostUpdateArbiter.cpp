@@ -242,7 +242,7 @@ extern const void* IMovementDeltaStore_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void Find(const void* const* id, void* result);
+    virtual void RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPostUpdateArbiter's vtable); the function's name is not known. Keeps the registry at +0xA0 and asks it
@@ -251,8 +251,8 @@ void MovementPostUpdateArbiter_RegisterWithController(MovementPostUpdateArbiter*
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xA0) = &arRegisterInterface;
-    arRegisterInterface.Find(&IMovementQueryDeltas_TypeString, bytes + 0x18);
-    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xA0))->Find(&IMovementDeltaStore_TypeString, bytes + 0x20);
+    arRegisterInterface.RegisterInterface(&IMovementQueryDeltas_TypeString, bytes + 0x18);
+    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xA0))->RegisterInterface(&IMovementDeltaStore_TypeString, bytes + 0x20);
 }
 }   // namespace ns_MovementPostUpdateArbiter_RegisterWithController
 
@@ -268,7 +268,7 @@ struct IMovementControllerRegisterInterface {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Remove(const void* const* id);
+    virtual void UnregisterInterface(const void* const* id);
 };
 
 // src: RTTI (slot 12 of MovementPostUpdateArbiter's vtable); the function's name is not known. Withdraws its two interfaces from the
@@ -277,8 +277,8 @@ void MovementPostUpdateArbiter_UnregisterWithController(MovementPostUpdateArbite
 {
     IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0xA0);
     if (registry) {
-        registry->Remove(&IMovementQueryDeltas_TypeString);
-        registry->Remove(&IMovementDeltaStore_TypeString);
+        registry->UnregisterInterface(&IMovementQueryDeltas_TypeString);
+        registry->UnregisterInterface(&IMovementDeltaStore_TypeString);
         registry = 0;
     }
 }
@@ -291,8 +291,8 @@ struct IMovementState {
     virtual void slot0() = 0;
     virtual void DoGetNumericID() = 0;
     virtual void DoGetPathingLocation() = 0;
-    virtual void collect(void* out) = 0;
-    virtual void finish(void* out) = 0;
+    virtual void DoGetLocation(void* out) = 0;
+    virtual void DoGetEulerAngles(void* out) = 0;
 };
 
 struct MovementPostUpdateArbiter {
@@ -304,8 +304,8 @@ struct MovementPostUpdateArbiter {
 };
 
 void MovementPostUpdateArbiter_Init(MovementPostUpdateArbiter* self) {
-    self->helper->collect(&self->collected);
-    return self->helper->finish(&self->finished);
+    self->helper->DoGetLocation(&self->collected);
+    return self->helper->DoGetEulerAngles(&self->finished);
 }
 }   // namespace ns_MovementPostUpdateArbiter_Init
 
@@ -388,8 +388,8 @@ struct IMovementState
     virtual void ReservedSlot0();
     virtual void ReservedSlot1();
     virtual void ReservedSlot2();
-    virtual void GetPosition(Point3& position);
-    virtual void GetRotation(Point3& rotation);
+    virtual void DoGetLocation(Point3& position);
+    virtual void DoGetEulerAngles(Point3& rotation);
 };
 
 extern Point3 NiPoint3_ZERO;
@@ -424,8 +424,8 @@ void MovementPostUpdateArbiter::UpdateLargeDelta(const uint32_t& arUpdateData)
     positionBlend = 0.0f;
     rotationBlend = 0.0f;
     pendingUpdate = false;
-    source->GetPosition(position);
-    source->GetRotation(rotation);
+    source->DoGetLocation(position);
+    source->DoGetEulerAngles(rotation);
     updateId = arUpdateData;
 }
 }   // namespace ns_MovementPostUpdateArbiter_UpdateLargeDelta

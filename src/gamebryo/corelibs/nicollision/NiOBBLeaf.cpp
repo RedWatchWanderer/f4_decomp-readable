@@ -56,7 +56,7 @@ struct Bounds
 struct CollisionNode
 {
     virtual bool vfn0();
-    virtual bool vfn1();
+    virtual bool IsLeaf();
     virtual bool vfn2(void* a, void* b, void* c, unsigned d, unsigned e, int f, int g);
     Bounds sub;
     void* m_pLeft;
@@ -100,7 +100,7 @@ bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* pTestNode, unsigned c
 
         return false;
 
-    if (pTestNode->vfn1() || iTestMaxDepth == 0 || (!pTestNode->m_pLeft && !pTestNode->m_pRight))
+    if (pTestNode->IsLeaf() || iTestMaxDepth == 0 || (!pTestNode->m_pLeft && !pTestNode->m_pRight))
 
         return true;
 
@@ -169,7 +169,7 @@ struct Bounds {
 };
 struct Node {
     virtual void slot0();
-    virtual bool isLeaf();
+    virtual bool IsLeaf();
     virtual void TestCollision();
     virtual int NiOBBLeaf_FindCollisions(Node* other,NiAVObject* a1,NiAVObject* a2,NiAVObject* bodyA,NiAVObject* bodyB,int a5,int depth,unsigned int stampA,unsigned int stampB,void* a9);
     int NiOBBLeaf_FaceFaceCollision(Node*,void*,void*,NiAVObject*,NiAVObject*,void*);
@@ -184,7 +184,7 @@ int Node::NiOBBLeaf_FindCollisions(Node* pTestNode,NiAVObject* pkRoot0,NiAVObjec
     if(uiChangeStamp0!=stamp) {bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&pkObj0->unused));stamp=uiChangeStamp0;}
     if(uiChangeStamp1!=pTestNode->stamp) {pTestNode->bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&pkObj1->unused));pTestNode->stamp=uiChangeStamp1;}
     if(!bounds.NiOBBox_TestIntersection(pTestNode->bounds))return 0;
-    if(!pTestNode->isLeaf()) {
+    if(!pTestNode->IsLeaf()) {
         if(iTestMaxDepth && (pTestNode->childA || pTestNode->childB)) {
             int ret=NiOBBLeaf_FindCollisions(pTestNode->childA,pkRoot0,pkRoot1,pkObj0,pkObj1,iMaxDepth,iTestMaxDepth-1,uiChangeStamp0,uiChangeStamp1,bCollision);
             if(ret>=1)return ret;

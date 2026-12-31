@@ -39,7 +39,7 @@ public:
     virtual void slot03() {}
     virtual void slot04() {}
     virtual void slot05() {}
-    virtual void OnChanged() {}
+    virtual void OnValueChanged() {}
     char reserved[0x10];
     T value;
 };
@@ -100,14 +100,14 @@ void PipboyMapData::UpdatePlayerMarkerRotation()
         pLocalPlayerMarker->GetMember<PipboyPrimitiveValue<float> >(PipboyMapData_MarkerRotationKeySC);
     if (fplayerAngle != localMarker->value) {
         localMarker->value = fplayerAngle;
-        localMarker->OnChanged();
+        localMarker->OnValueChanged();
     }
 
     PipboyPrimitiveValue<float>* worldMarker =
         pWorldPlayerMarker->GetMember<PipboyPrimitiveValue<float> >(PipboyMapData_MarkerRotationKeySC);
     if (fplayerAngle != worldMarker->value) {
         worldMarker->value = fplayerAngle;
-        worldMarker->OnChanged();
+        worldMarker->OnValueChanged();
     }
 
     if (lock)
@@ -1067,7 +1067,7 @@ class BoolPredicateImpl
 public:
     virtual void Copy();
     virtual void Move();
-    virtual bool Call(bool& a, bool& b);
+    virtual bool _Do_call(bool& a, bool& b);
 };
 
 class BoolPredicate
@@ -1077,7 +1077,7 @@ public:
     {
         if (!pImpl)
             std::_Xbad_function_call();
-        return pImpl->Call(a, b);
+        return pImpl->_Do_call(a, b);
     }
     bool IsSet() const { return pImpl != 0; }
 

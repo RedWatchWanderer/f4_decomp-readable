@@ -2804,7 +2804,7 @@ public:
     virtual void Unk3A();
     virtual void Unk3B();
     virtual void Unk3C();
-    virtual void Apply(ApplyArgument* argument);
+    virtual void DetachChild(ApplyArgument* argument);
 };
 
 // Visitor that applies its stored argument to every target.
@@ -2818,7 +2818,7 @@ struct ApplyVisitor
 // Applies the argument to the target and continues the visit.
 int ApplyVisitor::Inventory3DManager_lambda_fd0cb865_helper_func_cdecl(ApplyTarget* target)
 {
-    target->Apply(argument);
+    target->DetachChild(argument);
     return 1;
 }
 
@@ -3140,12 +3140,12 @@ struct NiNode
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void unknown1e0();
-    virtual void unknown1e8(void* value);
+    virtual void DetachChild(void* value);
 };
 
 int Inventory3DManager_lambda_e25afece_helper_func_cdecl(void* const& arspObj, NiNode* apParent)
 {
-    apParent->unknown1e8(arspObj);
+    apParent->DetachChild(arspObj);
     return BSContainer::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_e25afece_helper_func_cdecl
@@ -4046,7 +4046,7 @@ inline long AtomicDecrement(volatile long* value)
 struct NiAVObject
 {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;     // 0x08
 };
 
@@ -4075,7 +4075,7 @@ void BSTArray_ConstructItems_LoadedInventoryModel(Holder* self, uint32_t aiStart
     if (p)
     {
         if (AtomicDecrement(&p->refCount) == 0)
-            p->Destroy();
+            p->DeleteThis();
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_LoadedInventoryModel
@@ -5943,11 +5943,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -5965,9 +5965,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_cf545824(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = Inventory3DManager_lambda_cf545824_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

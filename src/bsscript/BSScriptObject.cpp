@@ -143,7 +143,7 @@ public:
     virtual void Unk60();
     virtual void Unk68();
     virtual void Unk70();
-    virtual void GetHandleString(uint64_t handle, BSFixedString& out);
+    virtual void ConvertHandleToString(uint64_t handle, BSFixedString& out);
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -176,7 +176,7 @@ struct ObjectTypeInfo
 void BSScript::Object::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abObjectHandleOnly) const
 {
     BSFixedString shandleString;
-    BSScript_Object_pHandlePolicy->GetHandleString(GetHandle(), shandleString);
+    BSScript_Object_pHandlePolicy->ConvertHandleToString(GetHandle(), shandleString);
     if (abObjectHandleOnly) {
         const char* handleText = shandleString.QString();
         strcpy_s(asBuffer, auiBufferSize, handleText);
@@ -201,7 +201,7 @@ public:
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
-    virtual void Notify();      // slot 6 (0x30)
+    virtual void EmptyHandle();      // slot 6 (0x30)
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -217,7 +217,7 @@ struct Object
 
 void* Object::BSScript_Object_GetHandle()
 {
-    BSScript_Object_pHandlePolicy->Notify();
+    BSScript_Object_pHandlePolicy->EmptyHandle();
     uint32_t sleeper = 0;
     for (;;)
     {
@@ -272,7 +272,7 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetWritableStringTable() = 0;
 };
 uint64_t BSScript_Internal_WritableStringTable_AddToStringTable(uint64_t, uint64_t);
 class DispatchInterface_33 {
@@ -300,7 +300,7 @@ public:
     virtual void ReservedSlot20() = 0;
     virtual void ReservedSlot21() = 0;
     virtual void ReservedSlot22() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetWritableTypeTable() = 0;
 };
 uint64_t BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_ObjectTypeInfo_GetVariableCount(uint64_t);
@@ -308,9 +308,9 @@ uint64_t BSScript_Variable_PreSave(uint64_t, uint64_t);
 
 uint64_t BSScript_Object_PreSave(uint64_t self, uint64_t akSaveLoadInterface)
 {
-    const uint64_t callResult271 = reinterpret_cast<IVMSaveLoadInterface*>(akSaveLoadInterface)->Invoke();
+    const uint64_t callResult271 = reinterpret_cast<IVMSaveLoadInterface*>(akSaveLoadInterface)->GetWritableStringTable();
     BSScript_Internal_WritableStringTable_AddToStringTable(callResult271, self + 0x10);
-    const uint64_t callResult511 = reinterpret_cast<DispatchInterface_33*>(akSaveLoadInterface)->Invoke();
+    const uint64_t callResult511 = reinterpret_cast<DispatchInterface_33*>(akSaveLoadInterface)->GetWritableTypeTable();
     const uint64_t callResult671 = BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo(callResult511, self + 0x8, akSaveLoadInterface);
     const uint8_t value721 = *reinterpret_cast<const uint8_t*>(self);
     if ((value721 & 1) == 0) {
@@ -349,7 +349,7 @@ public:
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
     virtual void v0c();
-    virtual void Init(void* arg);   // 0x68
+    virtual void PersistHandle(void* arg);   // 0x68
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -393,7 +393,7 @@ void Object::BSScript_Object_IncRef()
             if (_InterlockedCompareExchange(&state, 0x80000001, 1) == 1)
             {
                 _mm_mfence();
-                BSScript_Object_pHandlePolicy->Init(arg);
+                BSScript_Object_pHandlePolicy->PersistHandle(arg);
                 _mm_mfence();
                 state = 2;
                 return;
@@ -942,7 +942,7 @@ struct Registry {
     virtual uint64_t slot3() = 0;
     virtual uint64_t slot4() = 0;
     virtual uint64_t slot5() = 0;
-    virtual uint64_t versionTag() = 0;
+    virtual uint64_t EmptyHandle() = 0;
 };
 
 extern "C" {
@@ -965,7 +965,7 @@ int BSScript_Object_CountRefsToRef(Walker* self, void* auiRef, void* arCountedRe
 {
     int total = 0;
     if ((self->enabled & 1) && auiRecursionLeft != 0) {
-        if (self == auiRef || self->tag == BSScript_Object_pHandlePolicy->versionTag()) {
+        if (self == auiRef || self->tag == BSScript_Object_pHandlePolicy->EmptyHandle()) {
             int n = BSScript_ObjectTypeInfo_GetVariableCount(self->source);
             if (n != 0) {
                 uint64_t remaining = (uint32_t)n;

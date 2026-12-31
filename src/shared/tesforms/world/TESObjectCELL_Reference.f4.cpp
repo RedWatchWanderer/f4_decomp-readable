@@ -80,7 +80,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 struct NiNode
 {
     virtual void Slot0();
-    virtual void Destroy() throw();
+    virtual void DeleteThis() throw();
     long m_uiRefCount;       // 0x08
     char pad0c[0x28 - 0xc];
     NiNode* m_pkParent;
@@ -231,7 +231,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Slot139();
-    virtual void* GetData();
+    virtual void* Get3D();
 };
 
 struct Scope
@@ -246,7 +246,7 @@ void TESObjectCELL_QueueAttachChild(TESObjectREFR* apRef, NiNode* apParent, bool
     Scope scope(0x67);
     if (apRef)
     {
-        NiNode* data = (NiNode*)apRef->GetData();
+        NiNode* data = (NiNode*)apRef->Get3D();
         if (data)
         {
             if (data->m_pkParent == apParent)
@@ -261,7 +261,7 @@ void TESObjectCELL_QueueAttachChild(TESObjectREFR* apRef, NiNode* apParent, bool
                 QueuedCellAttachManager_QueueAttach(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, &ref, apRef, aMultiboundTest);
                 NiNode* p = ref;
                 if (p && AtomicDecrement(&p->m_uiRefCount) == 0)
-                    p->Destroy();
+                    p->DeleteThis();
             }
         }
     }
@@ -424,7 +424,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Slot139();
-    virtual void* GetData();
+    virtual void* Get3D();
 };
 
 struct Scope
@@ -436,7 +436,7 @@ struct Scope
 void TESObjectCELL_UnqueueAttachChild(TESObjectREFR* apRef)
 {
     Scope scope(0x67);
-    if (apRef && apRef->GetData())
+    if (apRef && apRef->Get3D())
         QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, apRef);
 }
 }   // namespace ns_TESObjectCELL_UnqueueAttachChild

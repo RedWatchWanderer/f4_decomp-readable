@@ -685,7 +685,7 @@ public:
     virtual void vf62();
     virtual void vf63();
     virtual void vf64();
-    virtual SREBD0_AVObject* GetRootNode();
+    virtual SREBD0_AVObject* GetAttachRoot();
 
     char pad0[0x30];
     uint32_t hTarget;
@@ -713,7 +713,7 @@ void ShaderReferenceEffect_Resume(SREBD0_Owner* self)
     if (!self->pEffectData || !self->pEffectShaderData)
         return;
 
-    SREBD0_AVObject* root = self->GetRootNode();
+    SREBD0_AVObject* root = self->GetAttachRoot();
     SREBD0_SmartRef sptarget = { 0 };
     uint32_t handle = self->hTarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, sptarget);
@@ -773,7 +773,7 @@ public:
     virtual void v12();
     virtual void v13();
     virtual void v14();
-    virtual void* GetTarget();
+    virtual void* GetAttachRoot();
 };
 
 struct TargetOwner {
@@ -823,7 +823,7 @@ struct TargetOwner {
 // The child's target if it has one; otherwise the owner's own lookup unless detached.
 void* TargetOwner::ShaderReferenceEffect_GetAttachRoot()
 {
-    void* presult = child ? child->GetTarget() : 0;
+    void* presult = child ? child->GetAttachRoot() : 0;
     if (!presult && !IsDetached())
         presult = ReferenceEffect_GetAttachRoot();
     return presult;

@@ -1412,7 +1412,7 @@ struct IAIWorldLocation {
     virtual void QType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
 };
 
 // An object with an optional part at +0x40.  src: reasoned name
@@ -1427,7 +1427,7 @@ struct BGSProcedureActivateExecState {
 void BGSProcedureActivateExecState::BGSProcedureActivateExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
     if (part)
-        part->Handle(apLoadGameBuffer);
+        part->InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_BGSProcedureActivateExecState_InitLoadGame
 

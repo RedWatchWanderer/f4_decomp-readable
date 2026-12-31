@@ -113,7 +113,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -146,7 +146,7 @@ struct VertexIndexArray
         if (capacity >= 0)
         {
             hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-            allocator->Free(indices, (capacity & 0x3fffffff) * sizeof(uint16_t));
+            allocator->bufFree(indices, (capacity & 0x3fffffff) * sizeof(uint16_t));
         }
         indices = 0;
         capacityAndFlags = INT32_MIN;

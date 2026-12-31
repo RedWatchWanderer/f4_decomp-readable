@@ -31,7 +31,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -47,7 +47,7 @@ int init_TESWaterSystem_fExteriorWaterReflectionThreshold()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&TESWaterSystem_fExteriorWaterReflectionThreshold);
+	SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_fExteriorWaterReflectionThreshold);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fExteriorWaterReflectionThreshold_Water);
 }
@@ -80,7 +80,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -96,7 +96,7 @@ int init_TESWaterSystem_fSurfaceTileSize()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&TESWaterSystem_fSurfaceTileSize);
+	SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_fSurfaceTileSize);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fSurfaceTileSize_Water);
 }
@@ -110,7 +110,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -126,7 +126,7 @@ int init_TESWaterSystem_fTileTextureDivisor()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&TESWaterSystem_fTileTextureDivisor);
+	SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_fTileTextureDivisor);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fTileTextureDivisor_Water);
 }
@@ -161,7 +161,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -177,7 +177,7 @@ int init_TESWaterSystem_fWadingWaterTextureRes()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&TESWaterSystem_fWadingWaterTextureRes);
+	SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_fWadingWaterTextureRes);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fWadingWaterTextureRes_Water);
 }
@@ -191,7 +191,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -207,7 +207,7 @@ int init_TESWaterSystem_fWaterGroupHeightRange()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&TESWaterSystem_fWaterGroupHeightRange);
+	SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_fWaterGroupHeightRange);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fWaterGroupHeightRange_Water);
 }

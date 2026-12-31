@@ -3131,7 +3131,7 @@ public:
     virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45(); virtual void V46(); virtual void V47();
     virtual void V48(); virtual void V49(); virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54(); virtual void V55();
     virtual void V56(); virtual void V57(); virtual void V58(); virtual void V59(); virtual void V60();
-    virtual void PostError(const ICachedErrorMessage& arMessage, Logger::Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, Logger::Severity aeSeverity);
 };
 
 class IVMSaveLoadInterface {
@@ -3201,12 +3201,12 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
             if (pTypeVM->ReloadType(pName)) {
                 BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), str_Reloaded_s, BSFixedString_QString(&rname));
                 IVirtualMachine* pVM = pImpl;
-                pVM->PostError(CachedBufferErrorMessage(sbuffer), Logger::kInfo);
+                pVM->PostCachedErrorToLogger(CachedBufferErrorMessage(sbuffer), Logger::kInfo);
                 ++uiSucceeded;
             } else {
                 BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), str_Failed_to_reload_s, BSFixedString_QString(&rname));
                 IVirtualMachine* pVM = pImpl;
-                pVM->PostError(CachedBufferErrorMessage(sbuffer), Logger::kError);
+                pVM->PostCachedErrorToLogger(CachedBufferErrorMessage(sbuffer), Logger::kError);
                 ++uiFailed;
             }
         }
@@ -3693,7 +3693,7 @@ public:
     virtual size_t getSize() const = 0;
     virtual size_t getPosition() const = 0;
     virtual int seek(size_t, int) const = 0;
-    virtual int read(size_t, unsigned char*) const = 0;
+    virtual int Read(size_t, unsigned char*) const = 0;
     virtual int write(size_t, const unsigned char*) = 0;
 };
 
@@ -3734,7 +3734,7 @@ public:
 template <class T>
 __forceinline int ReadValue(const BSStorage& s, T& out) {
     T raw;
-    int err = s.read(sizeof(T), reinterpret_cast<unsigned char*>(&raw));
+    int err = s.Read(sizeof(T), reinterpret_cast<unsigned char*>(&raw));
     if (!err)
         out = raw;
     return err;
@@ -3757,7 +3757,7 @@ bool GameVM::LoadUserLogs(const BSStorage& akStorage, bool* arbDataValid)
                 if (length) {
                     MemoryManager::AutoScrapBuffer buffer(length + 1u, 8);
                     char* chars = static_cast<char*>(buffer.pPtr);
-                    err = akStorage.read(length, reinterpret_cast<unsigned char*>(chars));
+                    err = akStorage.Read(length, reinterpret_cast<unsigned char*>(chars));
                     chars[length] = 0;
                     AssignStringHandle(&cs.data, chars);
                 } else {
@@ -3932,7 +3932,7 @@ struct VObj {
     virtual void vf20();
     virtual void vf28();
     virtual void vf30();
-    virtual void* vf38(uint32_t a, void* item);
+    virtual void* GetHandleForObject(uint32_t a, void* item);
 };
 
 struct Self {
@@ -3952,7 +3952,7 @@ int TESObjectCELL_ForEachReference_lambda_d9281a0a(Self* self, uint8_t** aFunc) 
         void* item = self->data[i];
         if (item) {
             VObj* v = reinterpret_cast<VObj*>(*aFunc + 0x1e0);
-            void* r = v->vf38(0x40, item);
+            void* r = v->GetHandleForObject(0x40, item);
             GameScript_ObjectBindPolicy_InitScripts(*aFunc + 0x288, r);
         }
     }

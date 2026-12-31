@@ -10788,7 +10788,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -10798,7 +10798,7 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_scalar_deleting_dtor(vo
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_scalar_deleting_dtor
@@ -10943,7 +10943,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -10953,7 +10953,7 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_scalar_deleting_dtor(void* ap
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_scalar_deleting_dtor
@@ -11062,7 +11062,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -11072,7 +11072,7 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_scalar_deleting_dtor(void* apTh
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_scalar_deleting_dtor
@@ -11181,7 +11181,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -11191,7 +11191,7 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_scalar_deleting_
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_scalar_deleting_dtor
@@ -11263,7 +11263,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -11273,7 +11273,7 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Point_scalar_deleting_dtor(void* apThis,
 {
 	Scaleform_GFx_AS3_Class_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_scalar_deleting_dtor
@@ -11332,7 +11332,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -11342,7 +11342,7 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_Point_scalar_deleting_dtor(void* apThi
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_scalar_deleting_dtor
@@ -11451,7 +11451,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -11461,7 +11461,7 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_scalar_deleting_dtor(void* a
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_scalar_deleting_dtor
@@ -11570,7 +11570,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -11580,7 +11580,7 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_Transform_scalar_deleting_dtor(void* a
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_scalar_deleting_dtor
@@ -11610,7 +11610,7 @@ struct ScrapHeap {
     virtual void Unknown09();
     virtual void Unknown10();
     virtual void Realloc();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 struct Vector3D {
@@ -11636,7 +11636,7 @@ Vector3D* Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_scalar_deleting_dtor(Ve
     }
     Scaleform_GFx_AS3_Traits_dtor(object);
     if (flags & 1) {
-        Scaleform_Memory_pGlobalHeap->Deallocate(object);
+        Scaleform_Memory_pGlobalHeap->Free(object);
     }
     return object;
 }
@@ -11659,7 +11659,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -11669,7 +11669,7 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_scalar_deleting_dtor(void* apTh
 {
 	Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_scalar_deleting_dtor
@@ -11728,7 +11728,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -11738,7 +11738,7 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scalar_deleting_dtor(void* ap
 {
 	Scaleform_GFx_AS3_Instance_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scalar_deleting_dtor

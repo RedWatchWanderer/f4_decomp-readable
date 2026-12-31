@@ -288,7 +288,7 @@ public:
     virtual void Slot5E8();
     virtual void Slot5F0();
     virtual void Slot5F8();
-    virtual bool Slot600(bool abOption);
+    virtual bool IsDead(bool abOption);
 
     bool IsSpline() const;
     bool IsFurniture() const;
@@ -339,7 +339,7 @@ bool IsResourceObject(TESObjectREFR& arRefr)
             TESFurniture* pfurniture = arRefr.IsFurniture() ? static_cast<TESFurniture*>(arRefr.GetObjectReference()) : 0;
             if ((pfurniture && pfurniture->CanSleepOn()) ||
                 (AsActor(arRefr) && AsActor(arRefr)->IsImmobile() && !IsMannequin(&arRefr)) ||
-                (AsActor(arRefr) && !arRefr.Slot600(true)))
+                (AsActor(arRefr) && !arRefr.IsDead(true)))
             {
                 return true;
             }
@@ -1395,7 +1395,7 @@ public:
     virtual void Unk0A();
     virtual void Unk0B();
     virtual void Unk0C();
-    virtual void SetFlags(uint32_t flags);
+    virtual void AddChange(uint32_t flags);
 
     char unk08[0xf8];
     SceneNode* node;
@@ -1435,7 +1435,7 @@ bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR& arSpline, Path* arE
     float scale = (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * ratio + fWorkshopSplineMinSlack_uValue_str;
     ExtraDataList_SetBendableSplineInfo(arSpline.node, 0, &scale, &halfExtents3, 0);
     TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, &arSpline, true, 0);
-    arSpline.SetFlags(0x80000000);
+    arSpline.AddChange(0x80000000);
     return !(linker && Workshop_CheckSplineIntersections(linker, &arSpline, arEndpoint0, arEndpoint1)) && Workshop_IsSplineValid(&arSpline);
 }
 }   // namespace ns_SplineUtils_UpdateSpline_uint

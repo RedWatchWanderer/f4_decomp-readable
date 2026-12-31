@@ -1368,13 +1368,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_unsigned_char(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->Op(apValue, auiNumEls);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, auiNumEls);
 }
 }   // namespace ns_NiBinaryStreamLoad_unsigned_char
 
@@ -1388,13 +1388,13 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual void DoRead();
-	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamSave_char(NiBinaryStream* os, const void* pValue, unsigned int uiNumEls)
 {
-	os->m_uiAbsoluteCurrentPos += os->Op(pValue, uiNumEls);
+	os->m_uiAbsoluteCurrentPos += os->DoWrite(pValue, uiNumEls);
 }
 }   // namespace ns_NiBinaryStreamSave_char
 
@@ -1408,13 +1408,13 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual void DoRead();
-	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamSave_unsigned_char(NiBinaryStream* os, const void* pValue, unsigned int uiNumEls)
 {
-	os->m_uiAbsoluteCurrentPos += os->Op(pValue, uiNumEls);
+	os->m_uiAbsoluteCurrentPos += os->DoWrite(pValue, uiNumEls);
 }
 }   // namespace ns_NiBinaryStreamSave_unsigned_char
 
@@ -1427,13 +1427,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamLoadBinary_char_uint(NiBinaryStream* binstream, void* value, unsigned int uiNumEls)
 {
-	binstream->m_uiAbsoluteCurrentPos += binstream->Op(value, uiNumEls);
+	binstream->m_uiAbsoluteCurrentPos += binstream->DoRead(value, uiNumEls);
 }
 }   // namespace ns_NiStreamLoadBinary_char_NiBinaryStream_uint
 
@@ -1469,13 +1469,13 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual void DoRead();
-	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamSaveBinary_char(NiBinaryStream* binstream, const void* value, unsigned int uiNumEls)
 {
-	binstream->m_uiAbsoluteCurrentPos += binstream->Op(value, uiNumEls);
+	binstream->m_uiAbsoluteCurrentPos += binstream->DoWrite(value, uiNumEls);
 }
 }   // namespace ns_NiStreamSaveBinary_char_NiBinaryStream
 

@@ -64,12 +64,12 @@ struct Virtual3
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2(void* apOut);
+	virtual void CopyTo(void* apOut);
 };
 
 void* PathingRequestFlee_operator_assign(void* apOut, Virtual3* aRequest)
 {
-	aRequest->F2(apOut);
+	aRequest->CopyTo(apOut);
 	return apOut;
 }
 
@@ -145,7 +145,7 @@ class BSPathingStreamWrite
 
 public:
 	virtual void V0();
-	virtual void V1(float);
+	virtual void DoWrite(float);
 };
 
 struct PathingRequestFlee
@@ -159,7 +159,7 @@ void PathingRequest_Write();
 void PathingRequestFlee_Write(const PathingRequestFlee* apThis, BSPathingStreamWrite& arStream)
 {
 	PathingRequest_Write();
-	arStream.V1(apThis->fMinFleeDistance);
+	arStream.DoWrite(apThis->fMinFleeDistance);
 }
 }   // namespace ns_PathingRequestFlee_Write
 
@@ -173,7 +173,7 @@ class BSPathingStreamRead
 
 public:
 	virtual void V0();
-	virtual void V1(void*);
+	virtual void DoRead(void*);
 };
 
 struct Member140_Object
@@ -192,7 +192,7 @@ void PathingRequest_Read();
 void PathingRequestFlee_Read(PathingRequestFlee* apThis, BSPathingStreamRead& arStream)
 {
 	PathingRequest_Read();
-	arStream.V1(&apThis->k140);
+	arStream.DoRead(&apThis->k140);
 }
 }   // namespace ns_PathingRequestFlee_Read
 

@@ -612,7 +612,7 @@ public:
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void isOk();
-    virtual void Put(void* object, uint32_t value);     // 0x28
+    virtual void write(void* object, uint32_t value);     // 0x28
 };
 
 void hkClass_retrieveMember(void* self, int* result, uint32_t arg, void** first, void** second);
@@ -624,7 +624,7 @@ int* hkClass_getDefault_hkStreamWriter(void* self, int* result, uint32_t memberI
     void* second = 0;
     hkClass_retrieveMember(self, result, memberIndex, &defaultPtr, &second);
     if (*result == 0)
-        writer->Put(defaultPtr, hkClassMember_getSizeInBytes(second));
+        writer->write(defaultPtr, hkClassMember_getSizeInBytes(second));
     return result;
 }
 }   // namespace ns_hkClass_getDefault_hkStreamWriter

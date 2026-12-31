@@ -1726,7 +1726,7 @@ struct BSResourceAssetLoader {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* Create(void* first, void* second, void* context);
+    virtual void* loadAsset(void* first, void* second, void* context);
     char pad08[0x6a];
     bool succeeded;  // 72
 };
@@ -1735,7 +1735,7 @@ void BSResourceAssetLoader_ReplicateLastLoadedHandle(BSResourceAssetLoader* buil
 // Create a result from (first, second) into `*result`, pass `argument` on, and report whether it succeeded.
 bool LoadProjectData(void* apRootPath, void* apFilename, BSResourceAssetLoader* arhkbAssetLoader, void** arphkbProjectData, void* arProjectHandle)
 {
-    *arphkbProjectData = arhkbAssetLoader->Create(apRootPath, apFilename, hkbProjectDataClass);
+    *arphkbProjectData = arhkbAssetLoader->loadAsset(apRootPath, apFilename, hkbProjectDataClass);
     BSResourceAssetLoader_ReplicateLastLoadedHandle(arhkbAssetLoader, arProjectHandle);
     return arhkbAssetLoader->succeeded;
 }
@@ -6010,7 +6010,7 @@ struct Ref16Resource
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     long refWord;
 };
@@ -6033,7 +6033,7 @@ Ref16Ptr* Ref16Ptr::hkRefPtr_hkbBehaviorGraph_scalar_deleting_dtor()
             newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
         } while (_InterlockedCompareExchange(&resource->refWord, newValue, oldValue) != oldValue);
         if (static_cast<unsigned short>(newValue) == 0) {
-            resource->DeleteThis();
+            resource->deleteThisReferencedObject();
         }
     }
     ptr = 0;
@@ -9219,7 +9219,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -9233,7 +9233,7 @@ void Array::hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallo
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ProspectiveTransitionInfo));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(ProspectiveTransitionInfo));
     data = 0;
     capacity = 0x80000000;
 }
@@ -9562,7 +9562,7 @@ public:
     virtual ~hkbStringEventPayload();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -9588,7 +9588,7 @@ void hkRefPtr_hkbStringEventPayload_setAndDontIncrementRefCount(hkbStringEventPa
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = object;
 }
@@ -9604,7 +9604,7 @@ public:
     virtual void Unknown00();   // +0x00
     virtual void Unknown08();   // +0x08
     virtual void getClassType();   // +0x10
-    virtual void Destroy();     // +0x18 releases an object whose last reference goes
+    virtual void deleteThisReferencedObject();     // +0x18 releases an object whose last reference goes
 
     union RefCountWord {
         uint32_t value;             // +0x08 the whole word the atomics compare and swap
@@ -9689,7 +9689,7 @@ void hkbCharacter::setSetup(hkbCharacterSetup* setup)
             } while (_InterlockedCompareExchange((long*)&oldObject->refCount.value,
                                                  (long)newValue, (long)oldValue) != (long)oldValue);
             if ((uint16_t)newValue == 0)
-                oldObject->Destroy();
+                oldObject->deleteThisReferencedObject();
         }
     }
 

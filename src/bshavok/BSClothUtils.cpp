@@ -1780,7 +1780,7 @@ public:
     virtual void PostAttachUpdate();
     virtual void OnVisible();
     virtual void UpdatePropertyControllers();
-    virtual void* GetSkinData();          // slot 0x1d8
+    virtual void* GetSegmentData();          // slot 0x1d8
     virtual void SetSkinData(void* data); // slot 0x1e0
 
     void* name;                     // +0x10
@@ -1946,7 +1946,7 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
         ((void (*)(BSGeometry*, void*))VCall(shape, 0x150))(shape, apTriShape->unk130);
         BSGeometry_AttachProperty_NiShadeProperty(shape, apTriShape->shader);
         shape->shader->SetFlag(1, false);
-        shape->SetSkinData(apTriShape->GetSkinData());
+        shape->SetSkinData(apTriShape->GetSegmentData());
         if (_InterlockedDecrement(&apTriShape->refCount) == 0)
             apTriShape->DeleteThis();
     }
@@ -2734,7 +2734,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
 };
 
 struct Node {
@@ -2758,7 +2758,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(NiAVObject* apAVObject, 
             **visitor = 1;
             BSClothExtraData_SetWorld(found, 0);
         }
-        if (Node* pnode = apAVObject->unk20()) {
+        if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -2784,11 +2784,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -2806,9 +2806,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(NiAVObject* apAVObject,
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSClothUtils_lambda_ab125ee5_operator_call(visitor, pgeom);
-        } else if (Node* pnode = apAVObject->AsNode()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == 1)
@@ -2885,11 +2885,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -2907,9 +2907,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(NiAVObject* apAVObject,
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSClothUtils_lambda_ce4fe95d_operator_call(visitor, pgeom);
-        } else if (Node* pnode = apAVObject->AsNode()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == 1)

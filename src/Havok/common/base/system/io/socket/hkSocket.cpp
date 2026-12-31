@@ -92,7 +92,7 @@ struct hkSocket {
     virtual void isOk();
     virtual void close();
     virtual void unk30();
-    virtual int read(void* buffer, int count);
+    virtual int write(void* buffer, int count);
 };
 
 struct WriterAdapter {
@@ -106,7 +106,7 @@ int hkSocket_WriterAdapter_write(WriterAdapter* stream, char* buf, int nbytes)
     int total = 0;
     if (nbytes > 0) {
         do {
-            int read = stream->m_socket->read(buf + total, nbytes - total);
+            int read = stream->m_socket->write(buf + total, nbytes - total);
             total += read;
             if (read == 0)
                 return total;

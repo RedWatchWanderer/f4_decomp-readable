@@ -3190,7 +3190,7 @@ class AabbCollector
 {
 public:
     virtual void dummy0();
-    virtual int collect(unsigned int index, const hkAabb& aabb);
+    virtual int processLeaf(unsigned int index, const hkAabb& aabb);
 };
 
 class hkCollectorOwner
@@ -3206,7 +3206,7 @@ struct WrappedAabbQuery
 
     int processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext& leaf)
     {
-        return collector->collect(leaf.m_node->getLeafData(), leaf.m_aabb);
+        return collector->processLeaf(leaf.m_node->getLeafData(), leaf.m_aabb);
     }
 };
 

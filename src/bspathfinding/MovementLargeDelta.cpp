@@ -129,16 +129,16 @@ struct Stream {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Write(uint32_t value);
+    virtual void DoWrite(uint32_t value);
 };
 
 // Writes the record's four 32-bit values to the stream (its fifth virtual function), one after the other.
 void MovementLargeDelta_IdleSelectionData_SaveGame(const uint32_t* record, Stream* arStream)
 {
-    arStream->Write(record[0]);
-    arStream->Write(record[1]);
-    arStream->Write(record[2]);
-    arStream->Write(record[3]);
+    arStream->DoWrite(record[0]);
+    arStream->DoWrite(record[1]);
+    arStream->DoWrite(record[2]);
+    arStream->DoWrite(record[3]);
 }
 
 // @f4 0x1424f33f0  bspathfinding/MovementLargeDelta.cpp:163
@@ -148,7 +148,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_2f {
 public:
@@ -156,7 +156,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_44 {
 public:
@@ -164,7 +164,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_59 {
 public:
@@ -172,22 +172,22 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 
 uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
-    reinterpret_cast<DispatchInterface_1b*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
     *reinterpret_cast<uint32_t*>(self) = value3;
-    reinterpret_cast<DispatchInterface_2f*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_2f*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value7 = outputValue1;
     *reinterpret_cast<uint32_t*>(self + 0x4) = value7;
-    reinterpret_cast<DispatchInterface_44*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_44*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value11 = outputValue1;
     *reinterpret_cast<uint32_t*>(self + 0x8) = value11;
-    reinterpret_cast<DispatchInterface_59*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_59*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value15 = outputValue1;
     *reinterpret_cast<uint32_t*>(self + 0xc) = value15;
     return value15;

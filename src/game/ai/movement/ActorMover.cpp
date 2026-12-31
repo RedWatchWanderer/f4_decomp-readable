@@ -962,8 +962,8 @@ public:
 
 class Entry : public RefObj {
 public:
-    virtual unsigned int state(void** p) = 0;
-    virtual unsigned int check(void** p) = 0;
+    virtual unsigned int DidRequestComplete(void** p) = 0;
+    virtual unsigned int DidRequestFail(void** p) = 0;
 };
 
 
@@ -1015,8 +1015,8 @@ bool ActorMover::IsRequestCompleteResend(BSTSmartPointer<BSPathingRequest, BSTSm
 
             if (sprequest && arRequest.ptr == sprequest)
             {
-                result = ((Entry*)pqueryPathingState)->state(&sprequest) == 1;
-                out = ((Entry*)pqueryPathingState)->check(&sprequest) == 1;
+                result = ((Entry*)pqueryPathingState)->DidRequestComplete(&sprequest) == 1;
+                out = ((Entry*)pqueryPathingState)->DidRequestFail(&sprequest) == 1;
             }
             else
             {

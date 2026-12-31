@@ -514,7 +514,7 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0A();
-    virtual void Apply(void* value);
+    virtual void SaveLinkID(void* value);
 
     uint8_t unk08[0x398];
     Stream_141bb6d80* stream;
@@ -542,7 +542,7 @@ void NiParticles_SaveBinary(Record_141bb6d80* record, Loader_141bb6d80* loader)
     stream->position += stream->Read(&record->value16c, 2);
     stream = loader->stream;
     stream->position += stream->Read(&record->value16e, 2);
-    loader->Apply(record->unk160);
+    loader->SaveLinkID(record->unk160);
 }
 
 // @f4 0x141bb6e50  gamebryo/corelibs/nimain/NiParticles.cpp:163
@@ -690,7 +690,7 @@ public:
     virtual void SetTriShapeStreamDynamicFlags();
     virtual void CreateParticleShape();
     virtual void IncRefParticleShape();
-    virtual void Release(void* block);
+    virtual void DecRefParticleShape(void* block);
 };
 
 class NiParticlesData {
@@ -719,7 +719,7 @@ void NiParticles_dtor(NiParticles* object)
 {
     object->vtable = NiParticles_vftable;
     if (object->pRendererData) {
-        IRendererResourceManager_pInstance->Release(object->pRendererData);
+        IRendererResourceManager_pInstance->DecRefParticleShape(object->pRendererData);
         BSGeometry_SetRendererData(object, 0);
     }
     NiParticlesData* shared = object->m_spModelData;
@@ -997,7 +997,7 @@ void* NiAVObject::QFlags() { return m_uFlags; }
 class Inner_141bb73f0 {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -1011,7 +1011,7 @@ struct Object_141bb73f0 {
 void Object_141bb73f0::NiPointer_NiParticlesData_Release(Inner_141bb73f0* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 

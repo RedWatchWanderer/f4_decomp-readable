@@ -174,7 +174,7 @@ namespace Render
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual void VirtualSlot29();
-        virtual void PopRenderTarget(unsigned int auiFlags);
+        virtual void SetDisplayPass(unsigned int auiFlags);
 
         void BeginDisplay(Color aBackgroundColor, const Viewport& arViewport);
         void EndDisplay();
@@ -190,7 +190,7 @@ namespace Render
     {
     public:
         virtual ~DrawableImageContext();
-        virtual void OnCapture(ContextImpl::RenderNotify* apNotify);
+        virtual void ExecuteNextCapture(ContextImpl::RenderNotify* apNotify);
 
         void AddTreeRootToKillList(TreeRoot* apRoot);
     };
@@ -220,7 +220,7 @@ namespace Render
     void DICommand_Draw::ExecuteHW(DICommandContext& context) const
     {
         DrawableImageContext* dicontext = pImage->pContext;
-        dicontext->OnCapture(context.pR2D->GetContextNotify());
+        dicontext->ExecuteNextCapture(context.pR2D->GetContextNotify());
 
         Viewport oldVP = context.pHAL->VP;
         bool inDisplay = false;
@@ -229,7 +229,7 @@ namespace Render
             inDisplay = true;
             context.pHAL->EndDisplay();
         }
-        context.pHAL->PopRenderTarget(3);
+        context.pHAL->SetDisplayPass(3);
         context.pHAL->applyBlendMode(Blend_Normal, true, true);
         context.pR2D->Display(pRoot);
         if (inDisplay)

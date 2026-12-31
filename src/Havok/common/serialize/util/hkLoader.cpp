@@ -28,7 +28,7 @@ struct hkLoader
     virtual void unk30();
     virtual void unk38();
     virtual void unk40();
-    virtual void unk48(void* arg, void* result);
+    virtual void load(void* arg, void* result);
 };
 
 extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
@@ -36,7 +36,7 @@ extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 void hkLoader_load_char(hkLoader* self, void* filename)
 {
     void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->getTypeInfoRegistry();
-    self->unk48(filename, result);
+    self->load(filename, result);
 }
 }   // namespace ns_hkLoader_load_char
 
@@ -49,7 +49,7 @@ struct hkBuiltinTypeRegistry
     virtual void unk08();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void* acquire();
+    virtual void* getTypeInfoRegistry();
 };
 
 struct hkLoader
@@ -69,7 +69,7 @@ extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 void hkLoader_load_hkStreamReader(hkLoader* handler, hkStreamReader* streamIn)
 {
-    void* value = hkSingleton_hkBuiltinTypeRegistry_s_instance->acquire();
+    void* value = hkSingleton_hkBuiltinTypeRegistry_s_instance->getTypeInfoRegistry();
     handler->invoke(streamIn, value);
 }
 }   // namespace ns_hkLoader_load_hkStreamReader
@@ -86,14 +86,14 @@ struct hkLoader
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void vf4();
-    virtual void vf5(void*, void*, void*);
+    virtual void load(void*, void*, void*);
 };
 
 extern unsigned char hkRootLevelContainerClass[];
 
 void hkLoader_load_char_hkTypeInfoRegistry(hkLoader* apArg1, void* filename, hkTypeInfoRegistry* finish)
 {
-    apArg1->vf5(filename, hkRootLevelContainerClass, finish);
+    apArg1->load(filename, hkRootLevelContainerClass, finish);
 }
 }   // namespace ns_hkLoader_load_char_hkTypeInfoRegistry
 
@@ -109,14 +109,14 @@ struct hkLoader
     virtual void vf1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void vf4(void*, void*, void*);
+    virtual void load(void*, void*, void*);
 };
 
 extern unsigned char hkRootLevelContainerClass[];
 
 void hkLoader_load_hkStreamReader_hkTypeInfoRegistry(hkLoader* apArg1, hkStreamReader* streamIn, hkTypeInfoRegistry* finish)
 {
-    apArg1->vf4(streamIn, hkRootLevelContainerClass, finish);
+    apArg1->load(streamIn, hkRootLevelContainerClass, finish);
 }
 }   // namespace ns_hkLoader_load_hkStreamReader_hkTypeInfoRegistry
 
@@ -208,7 +208,7 @@ struct hkLoader
     virtual void vf1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void* vf4(void*, void*, void*);
+    virtual void* load(void*, void*, void*);
 };
 
 struct StackObj28
@@ -230,7 +230,7 @@ void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(hkLoader* apArg1, void* file
     void* value5;
     if (result2->m0 != 0)
     {
-        void* result3 = apArg1->vf4(fileIn.m10, expectedClass, finish);
+        void* result3 = apArg1->load(fileIn.m10, expectedClass, finish);
         value5 = result3;
     }
     else

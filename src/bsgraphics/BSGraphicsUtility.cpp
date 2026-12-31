@@ -3054,7 +3054,7 @@ struct NiNode {
     virtual void virtual3a();
     virtual void virtual3b();
     virtual void virtual3c();
-    virtual void DetachChild_2(NiAVObject* child);
+    virtual void DetachChild(NiAVObject* child);
     void* field08;
     BSFixedString m_kName;
 };
@@ -3116,7 +3116,7 @@ void BSGraphics::Utility::UndoCombinations(NiNode* apNode)
 
         NiAVObject* pobj = apNode->GetObjectByName(BSFixedString(combinedText));
         if (pobj != 0)
-            apNode->DetachChild_2(pobj);
+            apNode->DetachChild(pobj);
 
     }
     BSVisit_TraverseScenegraphGeometries_lambda_18debf14((NiAVObject*)apNode, &funcUncullTriShapes);
@@ -4680,7 +4680,7 @@ public:
     virtual void IsMultiBoundNode();
     virtual void IsGeometry();
     virtual void IsTriStrips();
-    virtual TESObjectREFR* GetReference();
+    virtual TESObjectREFR* IsTriShape();
 };
 
 struct RefCollector;
@@ -4694,7 +4694,7 @@ struct RefVisitor {
 
 // Adds unlinked, enabled references to the collector.
 uint32_t RefVisitor::BSGraphicsUtility_lambda_fc0c40fc_operator_call(NiObject* apGeometry) {
-    TESObjectREFR* ref = apGeometry->GetReference();
+    TESObjectREFR* ref = apGeometry->IsTriShape();
     if (ref && !ref->GetLinkedRef() && !(ref->refFlags & 1)) {
         TESObjectREFR** slot = BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve(collector);
         if (slot) {
@@ -4714,7 +4714,7 @@ struct NiObject {
     virtual void a0();  virtual void a1();  virtual void a2();  virtual void a3();
     virtual void a4();  virtual void a5();  virtual void a6();  virtual void a7();
     virtual void a8();  virtual void a9();
-    virtual BSGeometry* GetItem();
+    virtual BSGeometry* IsTriShape();
 };
 
 struct BSShaderProperty {
@@ -4779,7 +4779,7 @@ static __forceinline uint32_t AddUninitialized(void* arr)
 
 void* BSGraphicsUtility_lambda_9468df09_operator_call(void* aArray, NiObject* apGeometry)
 {
-    BSGeometry* item = apGeometry->GetItem();
+    BSGeometry* item = apGeometry->IsTriShape();
     if (item == 0 || item->GetAttach() != 0 || (item->flags & 1) != 0)
         return 0;
     BSShaderProperty* sub = item->sub;
@@ -4810,12 +4810,12 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsTriShape() = 0;
 };
 
 uint32_t BSGraphicsUtility_lambda_4716c5ec_operator_call(uint64_t self, uint64_t apGeometry)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apGeometry)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apGeometry)->IsTriShape();
     if (callResult1 == 0) {
         return 0;
     }

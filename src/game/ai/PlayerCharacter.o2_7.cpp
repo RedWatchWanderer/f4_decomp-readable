@@ -551,7 +551,7 @@ extern "C" int PlayerCharacter_lambda_505fc073_operator_call(Obj* self, void* ap
 // @f4 0x140ec6920  game/ai/PlayerCharacter.cpp:10455
 struct VObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 
 int BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(__int64, __int64);
@@ -595,7 +595,7 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
         value7 = interlockedDecrement & 1023;
         if (value7 == 0) {
             *(__int64*)ptr4;
-            ((VObject*)ptr4)->Unk_01();
+            ((VObject*)ptr4)->DeleteThis();
         }
     }
     result = 1;

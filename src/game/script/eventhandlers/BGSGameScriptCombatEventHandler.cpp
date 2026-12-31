@@ -103,14 +103,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -124,14 +124,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSGameScriptCombatEventHandler_lambda_17cbab7f_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -361,12 +361,12 @@ class IObjectHandlePolicy
 {
 public:
     virtual void V0();
-    virtual bool Check(uint32_t aType, uint64_t ahHandle);
+    virtual bool HandleIsType(uint32_t aType, uint64_t ahHandle);
     virtual void V2();
     virtual void V3();
     virtual void V4();
     virtual void V5();
-    virtual uint64_t GetHandle();
+    virtual uint64_t EmptyHandle();
 };
 
 class IVirtualMachine
@@ -423,7 +423,7 @@ public:
     virtual void V48();
     virtual void V49();
     virtual void V50();
-    virtual IObjectHandlePolicy* GetHandlePolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 class CombatEventHandler
@@ -438,10 +438,10 @@ public:
 // src: PC_PDB_2019 0x1412eae70
 bool CombatEventHandler::ValidHitTarget(uint64_t ahTarget)
 {
-    IObjectHandlePolicy* rhandlePolicy = pVM->GetHandlePolicy();
-    bool bValid = ahTarget != rhandlePolicy->GetHandle();
+    IObjectHandlePolicy* rhandlePolicy = pVM->GetObjectHandlePolicy();
+    bool bValid = ahTarget != rhandlePolicy->EmptyHandle();
     if (bValid)
-        bValid = rhandlePolicy->Check(0x40, ahTarget) || rhandlePolicy->Check(0xa1, ahTarget) || rhandlePolicy->Check(0xa5, ahTarget);
+        bValid = rhandlePolicy->HandleIsType(0x40, ahTarget) || rhandlePolicy->HandleIsType(0xa1, ahTarget) || rhandlePolicy->HandleIsType(0xa5, ahTarget);
     return bValid;
 }
 }   // namespace ns_GameScript_CombatEventHandler_ValidHitTarget
@@ -2248,7 +2248,7 @@ struct BSStorage
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int WriteBytes(uint64_t size, void* data);
+    virtual int Write(uint64_t size, void* data);
     uint64_t unk08;
     StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
@@ -2288,7 +2288,7 @@ bool HitFilterSet::GameScript_HitFilterSet_Save(const BSScript::IVMSaveLoadInter
             ++b->writePtr;
         }
     } else {
-        err = arStorage.WriteBytes(4, &n);
+        err = arStorage.Write(4, &n);
     }
     bool ok = (err == 0);
     if (ok) {
@@ -3794,7 +3794,7 @@ struct Buffer {
     virtual int AppendSlow(uint32_t itemSize, const void* item);   // +0x28
     virtual void v06();
     virtual void v07();
-    virtual uint64_t Lookup(uint64_t key);                         // +0x40
+    virtual uint64_t GetSaveHandleForObject(uint64_t key);                         // +0x40
 
     uint64_t state;       // +0x08
     WriteBlock* block;    // +0x10
@@ -3810,7 +3810,7 @@ int BSStorage_PrepareStreamBuffer(Buffer* buffer, uint32_t itemSize);
 
 bool BGSGameScriptCombatEventHandler_lambda_d3ac9203_operator_call(Owner* owner, uint64_t* apObj)
 {
-    uint64_t item = owner->source->Lookup(*apObj);
+    uint64_t item = owner->source->GetSaveHandleForObject(*apObj);
     Buffer* buffer = owner->buffer;
     int status;
     if (buffer->direct && buffer->block) {
@@ -3841,7 +3841,7 @@ struct IVMSaveLoadInterface {
     virtual void GetSaveHandleForObject();
     virtual void SetSaveHandleForObject();
     virtual void unk50();
-    virtual bool check(void* captured, void* arg);
+    virtual bool GetObjectBySaveHandle(void* captured, void* arg);
 };
 
 struct Context {
@@ -3927,7 +3927,7 @@ struct IVirtualMachine {
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
     virtual void unk1e0();
-    virtual void report(ErrorCapture* capture, uint32_t flags);
+    virtual void PostCachedErrorToLogger(ErrorCapture* capture, uint32_t flags);
     long uiRefCount;
 };
 
@@ -3957,7 +3957,7 @@ bool BGSGameScriptCombatEventHandler_lambda_83f71752_operator_call(Context* self
     captured = (rc == 0) ? found : captured;
     bool failed = (rc == 0);
 
-    if (failed && !self->validator->check(captured, arpObj))
+    if (failed && !self->validator->GetObjectBySaveHandle(captured, arpObj))
     {
         *arKeyValid = false;
 
@@ -3975,7 +3975,7 @@ bool BGSGameScriptCombatEventHandler_lambda_83f71752_operator_call(Context* self
         msg.m_functor = &msg.m_captured;
         BSFixedString_ctor((ErrorString*)&msg.m_msg);
 
-        handler->report((ErrorCapture*)&msg.m_vtable, 2);
+        handler->PostCachedErrorToLogger((ErrorCapture*)&msg.m_vtable, 2);
 
         BSFixedString_dtor((ErrorString*)&msg.m_msg);
         BSScript_ICachedErrorMessage_dtor((ErrorCapture*)&msg.m_vtable);
@@ -4371,7 +4371,7 @@ struct Buffer {
     virtual int AppendSlow(uint32_t itemSize, const void* item);   // +0x28
     virtual void v06();
     virtual void v07();
-    virtual uint64_t Lookup(uint64_t key);                         // +0x40
+    virtual uint64_t GetSaveHandleForObject(uint64_t key);                         // +0x40
 
     uint64_t state;       // +0x08
     WriteBlock* block;    // +0x10
@@ -4387,7 +4387,7 @@ int BSStorage_PrepareStreamBuffer(Buffer* buffer, uint32_t itemSize);
 
 bool BGSGameScriptCombatEventHandler_lambda_a93e9d24_operator_call(Owner* owner, uint64_t* apObj)
 {
-    uint64_t item = owner->source->Lookup(*apObj);
+    uint64_t item = owner->source->GetSaveHandleForObject(*apObj);
     Buffer* buffer = owner->buffer;
     int status;
     if (buffer->direct && buffer->block) {
@@ -4418,7 +4418,7 @@ struct IVMSaveLoadInterface {
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
-    virtual bool check(void* captured, void* arg);
+    virtual bool GetObjectBySaveHandle(void* captured, void* arg);
 };
 
 struct Context {
@@ -4504,7 +4504,7 @@ struct IVirtualMachine {
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
     virtual void unk1e0();
-    virtual void report(ErrorCapture* capture, uint32_t flags);
+    virtual void PostCachedErrorToLogger(ErrorCapture* capture, uint32_t flags);
     long uiRefCount;
 };
 
@@ -4534,7 +4534,7 @@ bool BGSGameScriptCombatEventHandler_lambda_f271e37b_operator_call(Context* self
     captured = (rc == 0) ? found : captured;
     bool failed = (rc == 0);
 
-    if (failed && !self->validator->check(captured, arpObj))
+    if (failed && !self->validator->GetObjectBySaveHandle(captured, arpObj))
     {
         *arKeyValid = false;
 
@@ -4552,7 +4552,7 @@ bool BGSGameScriptCombatEventHandler_lambda_f271e37b_operator_call(Context* self
         msg.m_functor = &msg.m_captured;
         BSFixedString_ctor((ErrorString*)&msg.m_msg);
 
-        handler->report((ErrorCapture*)&msg.m_vtable, 2);
+        handler->PostCachedErrorToLogger((ErrorCapture*)&msg.m_vtable, 2);
 
         BSFixedString_dtor((ErrorString*)&msg.m_msg);
         BSScript_ICachedErrorMessage_dtor((ErrorCapture*)&msg.m_vtable);
@@ -5095,7 +5095,7 @@ class IVMSaveLoadInterface
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual uint64_t Convert(void* object);     // slot 8
+    virtual uint64_t GetSaveHandleForObject(void* object);     // slot 8
 };
 
 struct Writer
@@ -5108,7 +5108,7 @@ struct Writer
 
 int Writer::BGSGameScriptCombatEventHandler_lambda_60f920ac_operator_call(void** apObj)
 {
-    uint64_t value = source->Convert(*apObj);
+    uint64_t value = source->GetSaveHandleForObject(*apObj);
     return stream->Put(value);
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_60f920ac_operator_call
@@ -5129,7 +5129,7 @@ struct IVMSaveLoadInterface {
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
-    virtual bool check(void* captured, void* arg);
+    virtual bool GetObjectBySaveHandle(void* captured, void* arg);
 };
 
 struct Context {
@@ -5215,7 +5215,7 @@ struct IVirtualMachine {
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
     virtual void unk1e0();
-    virtual void report(ErrorCapture* capture, uint32_t flags);
+    virtual void PostCachedErrorToLogger(ErrorCapture* capture, uint32_t flags);
     long uiRefCount;
 };
 
@@ -5245,7 +5245,7 @@ bool BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call(Context* self
     captured = (rc == 0) ? found : captured;
     bool failed = (rc == 0);
 
-    if (failed && !self->validator->check(captured, arpObj))
+    if (failed && !self->validator->GetObjectBySaveHandle(captured, arpObj))
     {
         *arValueValid = false;
 
@@ -5263,7 +5263,7 @@ bool BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call(Context* self
         msg.m_functor = &msg.m_captured;
         BSFixedString_ctor((ErrorString*)&msg.m_msg);
 
-        handler->report((ErrorCapture*)&msg.m_vtable, 2);
+        handler->PostCachedErrorToLogger((ErrorCapture*)&msg.m_vtable, 2);
 
         BSFixedString_dtor((ErrorString*)&msg.m_msg);
         BSScript_ICachedErrorMessage_dtor((ErrorCapture*)&msg.m_vtable);
@@ -6427,7 +6427,7 @@ struct IHandleReaderWriter
 {
     virtual void Start();
     virtual void Finish();
-    virtual bool Visit(void* context, Form* form);
+    virtual bool WriteHandle(void* context, Form* form);
 };
 
 struct BoundSaveCallback
@@ -6474,7 +6474,7 @@ inline bool WriteTable(SaveTable* table, SaveContext* context, SavePolicy* polic
 
 uint32_t BGSGameScriptCombatEventHandler_lambda_8f48773a_operator_call(SaveVisitor* visitor, Form* const& aKey, SaveRecord* const& apValue)
 {
-    *visitor->success = *visitor->success && visitor->callback->callback->Visit(visitor->callback->context, aKey) ? 1 : 0;
+    *visitor->success = *visitor->success && visitor->callback->callback->WriteHandle(visitor->callback->context, aKey) ? 1 : 0;
     if (apValue)
     {
         *visitor->success = *visitor->success && WriteTable(&apValue->table, visitor->context, visitor->policy, visitor->stream) ? 1 : 0;
@@ -6525,7 +6525,7 @@ struct IHandleReaderWriter
 {
     virtual void vf0();
     virtual void vf1();
-    virtual unsigned char vf2(void*, void*);
+    virtual unsigned char WriteHandle(void*, void*);
 };
 
 struct Object6
@@ -6544,7 +6544,7 @@ unsigned int BGSGameScriptCombatEventHandler_lambda_1de7aca9_operator_call(Objec
     int value4;
     if (apArg1->m0->m0 != 0)
     {
-        if ((apArg1->m8->m0->vf2(apArg1->m8->m8, aKey->m0)) != 0)
+        if ((apArg1->m8->m0->WriteHandle(apArg1->m8->m8, aKey->m0)) != 0)
         {
             value = 0 + 1;
             goto L_47;
@@ -6970,7 +6970,7 @@ struct IVirtualMachine
     virtual void GetErrorLogger();
     virtual void slot_198();
     virtual void slot_1a0();
-    virtual Registry* slot_1a8();
+    virtual Registry* GetObjectBindPolicy();
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
@@ -6985,7 +6985,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptCombatEventHandler
     if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
         }
     }
     if (shared) {
@@ -7019,12 +7019,12 @@ struct Owner {
 
 struct IObjectHandlePolicy {
     virtual void Unk00();
-    virtual bool IsValidIndex(uint32_t index, void* item);  // 08
+    virtual bool HandleIsType(uint32_t index, void* item);  // 08
     virtual void GetHandleType();
     virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
-    virtual void* GetEnd();                       // 30
+    virtual void* EmptyHandle();                       // 30
     virtual void* Find(void* key, void* value);   // 38
 };
 
@@ -7041,7 +7041,7 @@ struct Registry {
     virtual void Unk48();
     virtual void Unk50();
     virtual void Unk58();
-    virtual bool Lookup(BSFixedString* name, uint32_t* index);  // 60
+    virtual bool GetTypeIDForScriptObject(BSFixedString* name, uint32_t* index);  // 60
 };
 
 struct IVirtualMachine : Registry {
@@ -7055,7 +7055,7 @@ struct IVirtualMachine : Registry {
     virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall();
     virtual void Unk168(); virtual void Unk170(); virtual void DispatchUnboundMethodCall(); virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent(); virtual void GetErrorLogger(); virtual void Unk198(); virtual void Unk1A0();
-    virtual void* GetManager();  // 1A8
+    virtual void* GetObjectBindPolicy();  // 1A8
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
@@ -7068,10 +7068,10 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptCombatEventHandler(Owner
         object = owner->data->object;
         _InterlockedIncrement(&object->refCount);
     }
-    if (arVM->Lookup(&object->name, &index)) {
+    if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
         void* item = akHandlePolicy->Find(0, akCObj);
-        if (akHandlePolicy->IsValidIndex(index, item) || item == akHandlePolicy->GetEnd()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetManager(), owner, item);
+        if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
         }
     }
     if (object) {
@@ -7103,13 +7103,13 @@ struct PayloadLink {
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
 struct IObjectHandlePolicy {
     virtual void vm00();
-    virtual bool vm01(int id, void* payload);   // +0x08
+    virtual bool HandleIsType(int id, void* payload);   // +0x08
     virtual void vm02();
     virtual void vm03();
     virtual void vm04();
     virtual void vm05();
-    virtual void* vm06();                        // +0x30
-    virtual void* vm07(int kind, void* key);     // +0x38
+    virtual void* EmptyHandle();                        // +0x30
+    virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
@@ -7127,7 +7127,7 @@ struct IVirtualMachine {
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
-    virtual bool vm12(void* value, int* id);     // +0x60
+    virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
     virtual void vm13();
     virtual void vm14();
     virtual void vm15();
@@ -7168,7 +7168,7 @@ struct IVirtualMachine {
     virtual void vm50();
     virtual void vm51();
     virtual void vm52();
-    virtual void* vm53();                        // +0x1a8
+    virtual void* GetObjectBindPolicy();                        // +0x1a8
 };
 
 extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** owner, void* handle);
@@ -7185,10 +7185,10 @@ void BSScript_Internal_BindCObject_BGSProjectile(PayloadLink** self, void* akCOb
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->sName, &id)) {
-        void* handle = akHandlePolicy->vm07(0x33, akCObj);
-        if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+        void* handle = akHandlePolicy->GetHandleForObject(0x33, akCObj);
+        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }
 
@@ -7219,13 +7219,13 @@ struct PayloadLink {
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
 struct IObjectHandlePolicy {
     virtual void vm00();
-    virtual bool vm01(int id, void* payload);   // +0x08
+    virtual bool HandleIsType(int id, void* payload);   // +0x08
     virtual void vm02();
     virtual void vm03();
     virtual void vm04();
     virtual void vm05();
-    virtual void* vm06();                        // +0x30
-    virtual void* vm07(int kind, void* key);     // +0x38
+    virtual void* EmptyHandle();                        // +0x30
+    virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
@@ -7243,7 +7243,7 @@ struct IVirtualMachine {
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
-    virtual bool vm12(void* value, int* id);     // +0x60
+    virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
     virtual void vm13();
     virtual void vm14();
     virtual void vm15();
@@ -7284,7 +7284,7 @@ struct IVirtualMachine {
     virtual void vm50();
     virtual void vm51();
     virtual void vm52();
-    virtual void* vm53();                        // +0x1a8
+    virtual void* GetObjectBindPolicy();                        // +0x1a8
 };
 
 extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** owner, void* handle);
@@ -7301,10 +7301,10 @@ void BSScript_Internal_BindCObject_EffectSetting_BGSGameScriptCombatEventHandler
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->sName, &id)) {
-        void* handle = akHandlePolicy->vm07(0x15, akCObj);
-        if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+        void* handle = akHandlePolicy->GetHandleForObject(0x15, akCObj);
+        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }
 
@@ -11588,7 +11588,7 @@ public:
     virtual void Slot5();
     virtual void Slot6();
     virtual void Slot7();
-    virtual uint64_t GetObjectID(const Object*);
+    virtual uint64_t GetSaveHandleForObject(const Object*);
 };
 }
 
@@ -11713,7 +11713,7 @@ void BSTScatterTableBase<TableTraits>::ForEachImpl(const SaveFunctor& aFunctor) 
     Visit visit = Continue;
     while (current != end && visit == Continue) {
         const SaveObject& save = aFunctor.callback;
-        BSStorageDefs::ErrorCode error = save.storage.WriteID(save.ids.GetObjectID(current->value.ptr));
+        BSStorageDefs::ErrorCode error = save.storage.WriteID(save.ids.GetSaveHandleForObject(current->value.ptr));
         visit = error == BSStorageDefs::Success ? Continue : Stop;
         do {
             ++current;
@@ -14537,7 +14537,7 @@ namespace BSScript
     {
         virtual ~IHandleReaderWriter();
         virtual void GetSize();
-        virtual bool SaveHandle(BSStorage& arStorage, unsigned __int64 aHandle) const;
+        virtual bool WriteHandle(BSStorage& arStorage, unsigned __int64 aHandle) const;
     };
 }
 
@@ -14639,7 +14639,7 @@ namespace GameScript
 
         bool operator()(unsigned __int64 aKey) const
         {
-            return m_pHandleReaderWriter->SaveHandle(*m_pStorage, aKey);
+            return m_pHandleReaderWriter->WriteHandle(*m_pStorage, aKey);
         }
     };
 
@@ -17372,7 +17372,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void Load();
     virtual void InitItem();
-    virtual const BSFixedString& GetAliasType() const;
+    virtual const BSFixedString& QType() const;
 };
 
 class BGSRefAlias : public BGSBaseAlias {};
@@ -17385,7 +17385,7 @@ public:
     virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
-    virtual uint64_t GetInvalidHandle() const;
+    virtual uint64_t EmptyHandle() const;
     virtual uint64_t GetHandleForObject(uint32_t auiTypeID, const void* apObject) const;
 };
 
@@ -17410,9 +17410,9 @@ namespace GameScript {
     // src: PC_PDB_2019 0x141300780
     template <>
     BSContainer::ForEachResult DispatchAndClean<Internal::HitRegistrationList>::operator()(const BGSRefAlias& arRefAlias) {
-        pHandlePolicy->GetInvalidHandle();
+        pHandlePolicy->EmptyHandle();
         uint64_t uiHandle;
-        if (&arRefAlias && arRefAlias.GetAliasType().pData == BGSRefAlias_CollType)
+        if (&arRefAlias && arRefAlias.QType().pData == BGSRefAlias_CollType)
             uiHandle = pHandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = pHandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
@@ -17439,7 +17439,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void Load();
     virtual void InitItem();
-    virtual const BSFixedString& GetAliasType() const;
+    virtual const BSFixedString& QType() const;
 };
 
 class BGSRefAlias : public BGSBaseAlias {};
@@ -17452,7 +17452,7 @@ public:
     virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
-    virtual uint64_t GetInvalidHandle() const;
+    virtual uint64_t EmptyHandle() const;
     virtual uint64_t GetHandleForObject(uint32_t auiTypeID, const void* apObject) const;
 };
 
@@ -17477,9 +17477,9 @@ namespace GameScript {
     // src: PC_PDB_2019 0x141300800
     template <>
     BSContainer::ForEachResult DispatchAndClean<Internal::MagicEffectApplyRegistrationList>::operator()(const BGSRefAlias& arRefAlias) {
-        pHandlePolicy->GetInvalidHandle();
+        pHandlePolicy->EmptyHandle();
         uint64_t uiHandle;
-        if (&arRefAlias && arRefAlias.GetAliasType().pData == BGSRefAlias_CollType)
+        if (&arRefAlias && arRefAlias.QType().pData == BGSRefAlias_CollType)
             uiHandle = pHandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = pHandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
@@ -17506,7 +17506,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void Load();
     virtual void InitItem();
-    virtual const BSFixedString& GetAliasType() const;
+    virtual const BSFixedString& QType() const;
 };
 
 class BGSRefAlias : public BGSBaseAlias {};
@@ -17519,7 +17519,7 @@ public:
     virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
-    virtual uint64_t GetInvalidHandle() const;
+    virtual uint64_t EmptyHandle() const;
     virtual uint64_t GetHandleForObject(uint32_t auiTypeID, const void* apObject) const;
 };
 
@@ -17544,9 +17544,9 @@ namespace GameScript {
     // src: PC_PDB_2019 0x141300880
     template <>
     BSContainer::ForEachResult DispatchAndClean<Internal::RadiationDamageRegistrationList>::operator()(const BGSRefAlias& arRefAlias) {
-        pHandlePolicy->GetInvalidHandle();
+        pHandlePolicy->EmptyHandle();
         uint64_t uiHandle;
-        if (&arRefAlias && arRefAlias.GetAliasType().pData == BGSRefAlias_CollType)
+        if (&arRefAlias && arRefAlias.QType().pData == BGSRefAlias_CollType)
             uiHandle = pHandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = pHandlePolicy->GetHandleForObject(0xA1, &arRefAlias);

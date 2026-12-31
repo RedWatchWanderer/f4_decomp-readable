@@ -542,7 +542,7 @@ struct Object
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8;
 };
 
@@ -555,7 +555,7 @@ static inline void ReleasePtr(Object2*& ptr)
         long r = _InterlockedDecrement((long*)&value->m8);
         if (r == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
 }

@@ -274,7 +274,7 @@ public:
     virtual void getRigidBodyAngularVelocityImpl();
     virtual void getRigidBodyTypeImpl();
     virtual void setRigidBodyTypeImpl();
-    virtual unsigned int getCollisionFilterInfo(hkReferencedObject* rb);    // B8
+    virtual unsigned int getRigidBodyCollisionFilterInfoImpl(hkReferencedObject* rb);    // B8
 };
 
 class hkbRagdollUtils {
@@ -295,7 +295,7 @@ void hkbRagdollUtils::getRigidBodiesInRagdoll(hkbPhysicsInterface* physicsInterf
         hkReferencedObject* rb = ragdollInterface->getRigidBodyOfBone(i);
         if (rb != 0) {
             if (!onlyIncludeBodiesInWorld || physicsInterface->isRigidBodyInWorld(rb)) {
-                unsigned int rbInfo = physicsInterface->getCollisionFilterInfo(rb);
+                unsigned int rbInfo = physicsInterface->getRigidBodyCollisionFilterInfoImpl(rb);
                 if (physicsInterface->isCollisionEnabled(collisionFilterInfo, rbInfo)) {
                     rigidBodies.pushBack(rb);
                 }
@@ -340,13 +340,13 @@ public:
     virtual void step();
     virtual void endFrame();
     virtual void getRigidBodyCenterOfMassImpl();
-    virtual void setRigidBodyTransform(hkReferencedObject* rb, const hkQsTransformf& transform);
+    virtual void setRigidBodyTransformImpl(hkReferencedObject* rb, const hkQsTransformf& transform);
     virtual void getRigidBodyTransformImpl();
     virtual void getRigidBodyFutureTransformImpl();
     virtual void getRigidBodyLocalFrameImpl();
-    virtual void setLinearVelocity(hkReferencedObject* rb, const hkVector4f& velocity);
+    virtual void setRigidBodyLinearVelocityImpl(hkReferencedObject* rb, const hkVector4f& velocity);
     virtual void getRigidBodyLinearVelocityImpl();
-    virtual void setAngularVelocity(hkReferencedObject* rb, const hkVector4f& velocity);
+    virtual void setRigidBodyAngularVelocityImpl(hkReferencedObject* rb, const hkVector4f& velocity);
 };
 
 class hkbRagdollInterface
@@ -394,12 +394,12 @@ void hkbRagdollUtils::setPoseAndVelocitiesModelSpace(hkbPhysicsInterface* physic
             hkQsTransformf rbTransformB;
             rbTransformB.setMul(worldFromModelB, poseModelSpaceB[i]);
             rbTransformB.m_rotation.normalize();
-            physicsInterface->setRigidBodyTransform(rigidBody, rbTransformB);
+            physicsInterface->setRigidBodyTransformImpl(rigidBody, rbTransformB);
 
             hkVector4f linearVelocity;
             linearVelocity.setSub(rbTransformB.getTranslation(), transformA.getTranslation());
             linearVelocity.mul(hkSimdFloat32(invTimestep));
-            physicsInterface->setLinearVelocity(rigidBody, linearVelocity);
+            physicsInterface->setRigidBodyLinearVelocityImpl(rigidBody, linearVelocity);
 
             hkQuaternionf quatDif;
             quatDif.setMulInverse(rbTransformB.getRotation(), transformA.getRotation());
@@ -417,7 +417,7 @@ void hkbRagdollUtils::setPoseAndVelocitiesModelSpace(hkbPhysicsInterface* physic
                 quatDif.getAxis(axis);
                 angularVelocity.setMul(hkSimdFloat32(speed), axis);
             }
-            physicsInterface->setAngularVelocity(rigidBody, angularVelocity);
+            physicsInterface->setRigidBodyAngularVelocityImpl(rigidBody, angularVelocity);
         }
     }
 }
@@ -442,7 +442,7 @@ struct Target {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* arg, float f);
+    virtual void driveToPose(void* arg, float f);
     virtual void unk28();
     virtual void unk30();
 };
@@ -478,7 +478,7 @@ void hkbRagdollUtils_driveControllerToPose(Source* source, void* setup, void* in
         context->unk18 = currentWeights;
         context->unk20 = poseLocal;
         context->unk28 = worldFromModel;
-        (*out)->unk20(context, f);
+        (*out)->driveToPose(context, f);
     }
 }
 
@@ -510,7 +510,7 @@ public:
     virtual void vf1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void createRagdollInterface();
     virtual void createCharacterController(); virtual void createRagdollController(); virtual void isRigidBodyInWorld(); virtual void isCollisionEnabled();
     virtual void getGravity(); virtual void step(); virtual void endFrame();
-    virtual void getRigidBodyCenterOfMass(hkpRigidBody* rigidBody, hkVector4f& com);    // 0x60
+    virtual void getRigidBodyCenterOfMassImpl(hkpRigidBody* rigidBody, hkVector4f& com);    // 0x60
 };
 
 class hkbRagdollUtils
@@ -530,7 +530,7 @@ void hkbRagdollUtils::computeRagdollBoneCenterOfMassFromModelPose(int boneIndex,
         if (!body)
             localCom.setZero();
         else
-            physicsInterface->getRigidBodyCenterOfMass(body, localCom);
+            physicsInterface->getRigidBodyCenterOfMassImpl(body, localCom);
         modelCom.setTransformedPos(modelPose[boneIndex], localCom);
         com.setTransformedPos(worldFromModel, modelCom);
     }
@@ -604,7 +604,7 @@ public:
     virtual void getGravity();
     virtual void step();
     virtual void endFrame();
-    virtual void getRigidBodyCenterOfMassLocal(hkbRigidBodyHandle body, hkVector4f& centerOfMassOut);    // 60
+    virtual void getRigidBodyCenterOfMassImpl(hkbRigidBodyHandle body, hkVector4f& centerOfMassOut);    // 60
     virtual void setRigidBodyTransformImpl();
     virtual void getRigidBodyTransformImpl();
     virtual void getRigidBodyFutureTransformImpl();
@@ -636,7 +636,7 @@ void hkbRagdollUtils::accumulateRagdollBoneCenterOfMassFromModelPose(int boneInd
         hkbPropertyValue thisMass = physicsInterface.getRigidBodyProperty(body, hkbPhysicsInterface::MASS_PROPERTY);
 
         hkVector4f localCom;
-        physicsInterface.getRigidBodyCenterOfMassLocal(body, localCom);
+        physicsInterface.getRigidBodyCenterOfMassImpl(body, localCom);
 
         hkVector4f modelCom;
         modelCom.setTransformedPos(modelPose[boneIndex], localCom);
@@ -856,7 +856,7 @@ public:
     virtual void p12();
     virtual void p13();
     virtual void p14();
-    virtual void getRigidBodyFutureTransform(hkReferencedObject* rb, float timestep, hkQsTransformf& futureTransformOut) const;
+    virtual void getRigidBodyFutureTransformImpl(hkReferencedObject* rb, float timestep, hkQsTransformf& futureTransformOut) const;
 };
 
 class hkbRagdollInterface
@@ -889,7 +889,7 @@ void hkbRagdollUtils::getApproxCurrentPoseWorldSpaceInternal(hkbPhysicsInterface
     hkReferencedObject* rigidBody = ragdollInterface->getRigidBodyOfBone(i);
     if (rigidBody)
     {
-        physicsInterface->getRigidBodyFutureTransform(rigidBody, timeRemainder, boneWorldSpaceOut);
+        physicsInterface->getRigidBodyFutureTransformImpl(rigidBody, timeRemainder, boneWorldSpaceOut);
         hkaSkeletonUtils::getModelSpaceScale(*skeleton, skeleton->m_referencePose.begin(), i, boneWorldSpaceOut.m_scale);
     }
     else

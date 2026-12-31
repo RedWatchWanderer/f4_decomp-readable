@@ -2102,7 +2102,7 @@ public:
   virtual void End();
   virtual void StartPath();
   virtual void Pause();
-  virtual bool GetDestination(BSPathingLocation &) const throw();
+  virtual bool GetPathDestination(BSPathingLocation &) const throw();
   unsigned hActor, eState, eLastState, eSpeed;
   AITimer RetryTimer, WaitTimer;
   bool Active() const { return eState >= 1 && eState <= 4; }
@@ -2147,7 +2147,7 @@ void CombatBehaviorCircle::Update() {
       CombatBehaviorController_pCurrentThread->Ascend();
     } else {
       BSPathingLocation destination;
-      if (spPath.ptr->GetDestination(destination)) {
+      if (spPath.ptr->GetPathDestination(destination)) {
         float radius = fCombatCircleMinDistanceMult_uValue_str * minRange;
         if (!(CombatUtilities_CalculateDistanceSquared_NiPoint3(sptarget.actor, destination.Point) >=
               radius * radius)) {

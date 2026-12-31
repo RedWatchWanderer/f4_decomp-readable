@@ -1360,7 +1360,7 @@ struct IAnimationGraphManagerHolder
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool Get(BSAnimationGraphManager** out);
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** out);
 };
 
 struct Arg
@@ -1410,7 +1410,7 @@ void Actor::BGSAnimationSystemUtils_ReleaseSubGraph(Arg* arg, bool abShouldPerfo
 {
     Callback myhkbVisitor;
     TargetPtr target;
-    if (arg->count != 0 && provider.Get(&target.object))
+    if (arg->count != 0 && provider.GetAnimationGraphManagerImpl(&target.object))
     {
         Visitor myreleaser = { arg, this, abShouldPerformRelinkC };
         myhkbVisitor.visitor = &myreleaser;
@@ -2358,7 +2358,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetTarget(NiPointer<BSAnimationGraphManager>& target);
+    virtual bool GetAnimationGraphManagerImpl(NiPointer<BSAnimationGraphManager>& target);
 };
 
 // Records that the visited target matched.
@@ -2388,7 +2388,7 @@ void BGSAnimationSystemUtils_InitializeActorInstant(Actor* actor, bool flag);
 void BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(Actor& actor) {
     Process* pcurrentProcess = actor.process;
     NiPointer<BSAnimationGraphManager> spmanager;
-    if (!Actor_ShouldBeRagdolled(&actor) && pcurrentProcess && !AIProcess_GetQueuedModifyInitialAnimationPose(pcurrentProcess) && actor.source.GetTarget(spmanager)) {
+    if (!Actor_ShouldBeRagdolled(&actor) && pcurrentProcess && !AIProcess_GetQueuedModifyInitialAnimationPose(pcurrentProcess) && actor.source.GetAnimationGraphManagerImpl(spmanager)) {
         bool matched = false;
         MatchFlag shouldInitialize = { &matched };
         MatchVisitor myhkbVisitor = { &shouldInitialize };

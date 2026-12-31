@@ -1091,7 +1091,7 @@ struct MemoryHeap {
     virtual void unk58();
     virtual void unk60();
     virtual void unk68();
-    virtual void* unk70(void* second, void* first, const uint32_t* type);
+    virtual void* AllocAutoHeap(void* second, void* first, const uint32_t* type);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1100,7 +1100,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new(void* sz, void* adr)
 {
     uint32_t type = 0x41;
-    return Scaleform_Memory_pGlobalHeap->unk70(adr, sz, &type);
+    return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &type);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new
 
@@ -1259,7 +1259,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1269,7 +1269,7 @@ void* Scaleform_RefCountBase_Scaleform_Render_HAL_65_scalar_deleting_dtor(void* 
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_HAL_65_scalar_deleting_dtor
@@ -1291,7 +1291,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1301,7 +1301,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_StereoImplBase(void* apThis, u
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_StereoImplBase
@@ -1323,7 +1323,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1333,7 +1333,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_PrimitiveFill(void* apThis,
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_PrimitiveFill
@@ -1355,7 +1355,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1365,7 +1365,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_71(voi
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_71
@@ -1387,7 +1387,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1397,7 +1397,7 @@ void* Scaleform_Render_HAL_scalar_deleting_dtor(void* apThis, unsigned int auiFl
 {
 	Scaleform_Render_HAL_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_HAL_scalar_deleting_dtor
@@ -1465,7 +1465,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1475,7 +1475,7 @@ void* Scaleform_Render_StereoImplBase_scalar_deleting_dtor(void* apThis, unsigne
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_StereoImplBase_scalar_deleting_dtor
@@ -2563,12 +2563,12 @@ public:
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
-	virtual void V8(MatrixState*, unsigned __int64);
+	virtual void Copy(MatrixState*, unsigned __int64);
 };
 
 void Scaleform_Render_MatrixState_CopyFrom(MatrixState* apThis, unsigned __int64 state)
 {
-	apThis->V8(apThis, state);
+	apThis->Copy(apThis, state);
 }
 }   // namespace ns_Scaleform_Render_MatrixState_CopyFrom
 
@@ -2588,12 +2588,12 @@ public:
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
-	virtual void V8(unsigned __int64, MatrixState*);
+	virtual void Copy(unsigned __int64, MatrixState*);
 };
 
 void Scaleform_Render_MatrixState_CopyTo(MatrixState* apThis, unsigned __int64 state)
 {
-	apThis->V8(state, apThis);
+	apThis->Copy(state, apThis);
 }
 }   // namespace ns_Scaleform_Render_MatrixState_CopyTo
 
@@ -2706,7 +2706,7 @@ public:
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
     virtual void ReservedSlot32() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Draw(uint64_t) = 0;
 };
 
 uint64_t Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
@@ -2719,7 +2719,7 @@ uint64_t Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value1 = i;
     localState1.value2 = data;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(self)->Draw(reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 
@@ -3135,12 +3135,12 @@ public:
 	virtual void V8();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11(unsigned __int64);
+	virtual void beginDisplay(unsigned __int64);
 };
 
 void Scaleform_Render_HALBeginDisplayItem_EmitToHAL(void*, Arg1* item, Arg2* qp)
 {
-	qp->p0->V11(item->u8);
+	qp->p0->beginDisplay(item->u8);
 }
 }   // namespace ns_Scaleform_Render_HALBeginDisplayItem_EmitToHAL
 
@@ -3170,12 +3170,12 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12();
+	virtual void endDisplay();
 };
 
 void Scaleform_Render_HALEndDisplayItem_EmitToHAL(void*, void*, Arg2* qp)
 {
-	qp->p0->V12();
+	qp->p0->endDisplay();
 }
 }   // namespace ns_Scaleform_Render_HALEndDisplayItem_EmitToHAL
 
@@ -3299,14 +3299,14 @@ public:
 	virtual void V61();
 	virtual void V62();
 	virtual void V63();
-	virtual unsigned __int64 V64();
+	virtual unsigned __int64 GetRQProcessor();
 };
 
 void Scaleform_Render_RenderQueueProcessor_Flush(unsigned __int64);
 
 void Scaleform_Render_HAL_Flush(HAL* apThis)
 {
-	unsigned __int64 r0 = apThis->V64();
+	unsigned __int64 r0 = apThis->GetRQProcessor();
 	Scaleform_Render_RenderQueueProcessor_Flush(r0);
 }
 }   // namespace ns_Scaleform_Render_HAL_Flush
@@ -6750,12 +6750,12 @@ class MatrixState
 public:
 	virtual void V0();
 	virtual void GetFullViewportMatrix();
-	virtual void V2(unsigned __int64, unsigned __int64);
+	virtual void SetUserMatrix(unsigned __int64, unsigned __int64);
 };
 
 void Scaleform_Render_MatrixState_SetUserMatrix(MatrixState* apThis, unsigned __int64 user)
 {
-	apThis->V2(user, user);
+	apThis->SetUserMatrix(user, user);
 }
 }   // namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL_2
 

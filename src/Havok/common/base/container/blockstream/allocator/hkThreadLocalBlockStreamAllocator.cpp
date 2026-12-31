@@ -15,7 +15,7 @@ struct hkBlockStreamAllocator
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* objects, uint32_t count);
+    virtual void blockAllocBatch(void* objects, uint32_t count);
 };
 
 struct hkThreadLocalBlockStreamAllocator
@@ -36,7 +36,7 @@ void* hkThreadLocalBlockStreamAllocator::blockAlloc()
         this->count = count;
         return objects[count];
     }
-    allocator->unk20(objects, 6);
+    allocator->blockAllocBatch(objects, 6);
     this->count = 5;
     return objects[5];
 }
@@ -49,7 +49,7 @@ struct CallbackOwner {
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28(void* items, uint32_t count);
+    virtual void blockFreeBatch(void* items, uint32_t count);
 };
 
 struct ItemBatch {
@@ -68,7 +68,7 @@ void hkThreadLocalBlockStreamAllocator_blockFree(ItemBatch* batch, void* value)
         return;
     CallbackOwner* owner = batch->owner;
     int32_t remaining = count - 6;
-    owner->unk28(&batch->items[remaining], 6);
+    owner->blockFreeBatch(&batch->items[remaining], 6);
     batch->count = remaining;
 }
 

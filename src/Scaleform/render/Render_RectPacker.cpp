@@ -480,7 +480,7 @@ struct MemoryHeap {
     virtual void Release(); virtual void v9(); virtual void v10();
     virtual void* Realloc(void* p, size_t sz);
     virtual void Free(); virtual void v13();
-    virtual void* Alloc(void* owner, size_t sz, AllocInfo* info);
+    virtual void* AllocAutoHeap(void* owner, size_t sz, AllocInfo* info);
 };
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 struct PagedArr {
@@ -499,13 +499,13 @@ void Scaleform_ArrayPagedBase_allocatePage_NodeType(PagedArr* a, unsigned __int6
             np = Scaleform_Memory_pGlobalHeap->Realloc(a->Pages, a->MaxPages * 8 + 0x200);
         } else {
             info.flags = 2;
-            np = Scaleform_Memory_pGlobalHeap->Alloc(a, 0x200, &info);
+            np = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(a, 0x200, &info);
         }
         a->MaxPages += 0x40;
         a->Pages = (void**)np;
     }
     info.flags = 2;
-    a->Pages[nb] = Scaleform_Memory_pGlobalHeap->Alloc(a, 0x1c00, &info);
+    a->Pages[nb] = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(a, 0x1c00, &info);
     a->NumPages++;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_NodeType
@@ -525,10 +525,10 @@ struct MemoryHeap {
     virtual void Operation08() = 0;
     virtual void Operation09() = 0;
     virtual void Operation10() = 0;
-    virtual void* Resize(void* memory, size_t bytes) = 0;
+    virtual void* Realloc(void* memory, size_t bytes) = 0;
     virtual void Operation12() = 0;
     virtual void Operation13() = 0;
-    virtual void* Allocate(void* context, size_t bytes, int* alignment) = 0;
+    virtual void* AllocAutoHeap(void* context, size_t bytes, int* alignment) = 0;
 };
 
 // src: reasoned name for the global allocator used for blocks and their table.
@@ -550,16 +550,16 @@ void AllocateTableBlock(BlockTable* table, size_t nb)
     if (nb >= table->capacity) {
         void* storage;
         if (table->blocks) {
-            storage = Scaleform_Memory_pGlobalHeap->Resize(table->blocks, table->capacity * 8 + 128);
+            storage = Scaleform_Memory_pGlobalHeap->Realloc(table->blocks, table->capacity * 8 + 128);
         } else {
             alignment = 2;
-            storage = Scaleform_Memory_pGlobalHeap->Allocate(table, 128, &alignment);
+            storage = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(table, 128, &alignment);
         }
         table->capacity += 16;
         table->blocks = static_cast<void**>(storage);
     }
     alignment = 2;
-    table->blocks[nb] = Scaleform_Memory_pGlobalHeap->Allocate(table, 128, &alignment);
+    table->blocks[nb] = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(table, 128, &alignment);
     ++table->count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_PackType

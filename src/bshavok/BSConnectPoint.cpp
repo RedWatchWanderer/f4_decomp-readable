@@ -1523,7 +1523,7 @@ struct NiObject {
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual InnerArg* vf10();
+    virtual InnerArg* IsTriShape();
 };
 
 void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(SubA*);
@@ -1535,7 +1535,7 @@ int BSConnectPoint_lambda_41e9f0a5_operator_call(Visitor*, void*);
 int BSConnectPoint_lambda_8e277268_operator_call(SelfObj* self, NiObject* apObject)
 {
     if (apObject) {
-        InnerArg* inner = apObject->vf10();
+        InnerArg* inner = apObject->IsTriShape();
         if (inner) {
             ResultObj* pskin = inner->f140;
             if (pskin) {
@@ -2009,7 +2009,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsGeometry() = 0;
 };
 uint64_t NiObjectNET_RemoveExtraData(uint64_t, uint64_t);
 
@@ -2020,7 +2020,7 @@ uint32_t BSConnectPoint_lambda_9c565d60_operator_call(uint64_t self, uint64_t po
     if (pobj == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<NiObject*>(pobj)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<NiObject*>(pobj)->IsGeometry();
     if (callResult1 == 0) {
         return BSContainer::Continue;
     }
@@ -2305,7 +2305,7 @@ public:
 	virtual void V1();
 	virtual void V2();
 	virtual void V3();
-	virtual unsigned __int64 V4();
+	virtual unsigned __int64 IsNode();
 };
 
 struct Type2_0
@@ -2325,7 +2325,7 @@ unsigned int BSConnectPoint_lambda_a7b8fb39_operator_call(Object* apThis, NiObje
 	unsigned __int64 v0;
 	if (apObject)
 	{
-	unsigned __int64 r0 = apObject->V4();
+	unsigned __int64 r0 = apObject->IsNode();
 	v0 = r0;
 	}
 	else
@@ -3083,7 +3083,7 @@ public:
     virtual void vfn_28();
     virtual void vfn_30();
     virtual void vfn_38();
-    virtual NiNode* GetAsNiNode();
+    virtual NiNode* IsGeometry();
 };
 
 template <class T>
@@ -3122,7 +3122,7 @@ BSContainer::ForEachResult NiNode::ForEachChild(void const*) const
     for (unsigned int uicurChild = 0; res == BSContainer::CONTINUE && uicurChild < m_kChildren.m_usESize; ++uicurChild) {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].m_pObject;
         if (pchild) {
-            if (pchild->GetAsNiNode()) {
+            if (pchild->IsGeometry()) {
                 pchild->RemoveExtraData(BSConnectPoint_ChildOrigin_TagS);
             }
         }
@@ -4743,7 +4743,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
 };
 
 struct Node {
@@ -4768,7 +4768,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_aef4d95e(NiAVObject* apAVObject, 
         if (BSConnectPoint_GetNewName((uint8_t*)apAVObject + 0x10, *visitor->unk00, visitor->unk08))
             NiObjectNET_SetName(apAVObject, visitor->unk08);
 
-        if (Node* pnode = apAVObject->unk20()) {
+        if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -5424,7 +5424,7 @@ uint64_t BSTScatterTableBase_dtor_BSFlattenedBoneRef(uint64_t);
 class DispatchInterface_1e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
@@ -5437,7 +5437,7 @@ uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
     if (atomicValue2 != 0) {
         return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
     }
-    reinterpret_cast<DispatchInterface_1e*>(value1)->Invoke();
+    reinterpret_cast<DispatchInterface_1e*>(value1)->DeleteThis();
     return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
 }
 

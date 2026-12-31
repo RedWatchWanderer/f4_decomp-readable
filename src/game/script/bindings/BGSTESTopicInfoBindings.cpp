@@ -19,14 +19,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSTESTopicInfoBindings_lambda_bd2a90c3_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -40,14 +40,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSTESTopicInfoBindings_lambda_bd2a90c3_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -96,7 +96,7 @@ public:
     virtual void Unknown20();
     virtual void Unknown28();
     virtual void Unknown30();
-    virtual void RegisterType(uint32_t uiType, const char* pcName);  // 0x38
+    virtual void RegisterObjectType(uint32_t uiType, const char* pcName);  // 0x38
 };
 
 // The object whose first member holds the registry.  src: reasoned name
@@ -108,7 +108,7 @@ struct FormTypeOwner
 // Registers the TopicInfo form type (0x4F) with the registry.  src: reasoned name
 void RegisterTopicInfoType(FormTypeOwner* pOwner)
 {
-    pOwner->m_pRegistry->RegisterType(0x4F, str_TopicInfo);
+    pOwner->m_pRegistry->RegisterObjectType(0x4F, str_TopicInfo);
 }
 
 // @f4 0x14144eff0  game/script/bindings/BGSTESTopicInfoBindings.cpp:51

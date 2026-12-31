@@ -12,13 +12,13 @@ struct BGSBaseAlias {
     virtual void QType() = 0;
     virtual void QExternalQuest() = 0;
     virtual void ClearExternalQuest() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // QuestMenuUtils_lambda_e73b3edf_operator_call: notify the optional object, then report success.
 int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, BGSBaseAlias* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return BSContainer::Continue;
 }
 

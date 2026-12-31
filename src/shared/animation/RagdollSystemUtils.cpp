@@ -16,7 +16,7 @@
 class SlotOneTested {
 public:
     virtual void Unk00();
-    virtual bool Test();  // 01 (reasoned name)
+    virtual bool HasRagdollImpl();  // 01 (reasoned name)
 };
 
 // src: reasoned name. A visitor remembering whether an object passed.
@@ -29,7 +29,7 @@ struct FirstPassedVisitor {
 uint32_t RagdollSystemUtils_HasRagdollFunctor_operator_call(FirstPassedVisitor* visitor, SlotOneTested** aspGraph)
 {
     if (*aspGraph) {
-        visitor->found = visitor->found || (*aspGraph)->Test();
+        visitor->found = visitor->found || (*aspGraph)->HasRagdollImpl();
     }
     return visitor->found == false;
 }
@@ -41,7 +41,7 @@ struct Object
     virtual void v01();
     virtual void v02();
     virtual void v03();
-    virtual bool Check();
+    virtual bool RemoveRagdollFromPhysicsWorldImpl();
 };
 
 struct Visitor
@@ -55,7 +55,7 @@ int Visitor::RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(Obje
 {
     Object* object = *aspGraph;
     if (object)
-        found = found || object->Check();
+        found = found || object->RemoveRagdollFromPhysicsWorldImpl();
     return 1;
 }
 
@@ -66,7 +66,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual bool Test();  // 03 (reasoned name)
+    virtual bool AddRagdollToPhysicsWorldImpl();  // 03 (reasoned name)
 };
 
 // src: reasoned name. A visitor remembering whether any object passed.
@@ -79,7 +79,7 @@ struct AnyPassedVisitor {
 uint32_t RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call(AnyPassedVisitor* visitor, SlotThreeTested** aspGraph)
 {
     if (*aspGraph) {
-        visitor->any = visitor->any || (*aspGraph)->Test();
+        visitor->any = visitor->any || (*aspGraph)->AddRagdollToPhysicsWorldImpl();
     }
     return 1;
 }
@@ -94,7 +94,7 @@ public:
     virtual void GetWroteTransformToCharacterImpl();
     virtual void AddRagdollToPhysicsWorldImpl();
     virtual void RemoveRagdollFromPhysicsWorldImpl();
-    virtual void Visit(void* argument);  // 05 (reasoned name)
+    virtual void SetPhysicsWorldImpl(void* argument);  // 05 (reasoned name)
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
@@ -108,7 +108,7 @@ struct VisitFunctor {
 uint32_t RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Visit(functor->argument);
+        (*aspGraph)->SetPhysicsWorldImpl(functor->argument);
         functor->visited = true;
     }
     return BSContainer::Continue;
@@ -125,7 +125,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
-    virtual void Run();  // 06 (reasoned name)
+    virtual void ResetRagdollImpl();  // 06 (reasoned name)
 };
 
 // src: reasoned name. A visitor that runs each item and records that it saw one.
@@ -138,7 +138,7 @@ struct FlaggedRunVisitor {
 uint32_t RagdollSystemUtils_ResetRagdollFunctor_operator_call(FlaggedRunVisitor* visitor, FlaggedVisitItem** aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Run();
+        (*aspGraph)->ResetRagdollImpl();
         visitor->visited = true;
     }
     return 1;
@@ -156,7 +156,7 @@ public:
     virtual void RemoveRagdollFromPhysicsWorldImpl();
     virtual void SetPhysicsWorldImpl();
     virtual void ResetRagdollImpl();
-    virtual void Visit();  // 07 (reasoned name)
+    virtual void InitRagdollImpl();  // 07 (reasoned name)
 };
 
 // src: reasoned name. A functor that remembers whether it visited anything.
@@ -169,7 +169,7 @@ struct VisitAnyFunctor {
 uint32_t RagdollSystemUtils_InitRagdollFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Visit();
+        (*aspGraph)->InitRagdollImpl();
         functor->visited = true;
     }
     return BSContainer::Continue;
@@ -189,7 +189,7 @@ public:
     virtual void SetPhysicsWorldImpl();
     virtual void ResetRagdollImpl();
     virtual void InitRagdollImpl();
-    virtual void Visit();  // 08 (reasoned name)
+    virtual void UpdateRagdollConstraintsImpl();  // 08 (reasoned name)
 };
 
 // src: reasoned name. A functor that remembers whether it visited anything.
@@ -202,7 +202,7 @@ struct VisitAnyFunctor {
 uint32_t RagdollSystemUtils_UpdateRagdollConstraints_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Visit();
+        (*aspGraph)->UpdateRagdollConstraintsImpl();
         functor->visited = true;
     }
     return BSContainer::Continue;
@@ -261,7 +261,7 @@ public:
     virtual void ResetRagdollImpl();
     virtual void InitRagdollImpl();
     virtual void UpdateRagdollConstraintsImpl();
-    virtual void Visit(uint32_t argument);  // 09 (reasoned name)
+    virtual void ChangeMotionOnAttachmentsImpl(uint32_t argument);  // 09 (reasoned name)
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
@@ -275,7 +275,7 @@ struct VisitFunctor {
 uint32_t RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Visit(functor->argument);
+        (*aspGraph)->ChangeMotionOnAttachmentsImpl(functor->argument);
         functor->visited = true;
     }
     return BSContainer::Continue;
@@ -297,7 +297,7 @@ public:
     virtual void InitRagdollImpl();
     virtual void UpdateRagdollConstraintsImpl();
     virtual void ChangeMotionOnAttachmentsImpl();
-    virtual void Visit();  // 0A (reasoned name)
+    virtual void RemoveAttachmentsFromWorldImpl();  // 0A (reasoned name)
 };
 
 // src: reasoned name. A functor that remembers whether it visited anything.
@@ -310,7 +310,7 @@ struct VisitAnyFunctor {
 uint32_t RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Visit();
+        (*aspGraph)->RemoveAttachmentsFromWorldImpl();
         functor->visited = true;
     }
     return BSContainer::Continue;
@@ -333,7 +333,7 @@ public:
     virtual void UpdateRagdollConstraintsImpl();
     virtual void ChangeMotionOnAttachmentsImpl();
     virtual void RemoveAttachmentsFromWorldImpl();
-    virtual void Visit();  // 0B (reasoned name)
+    virtual void RestoreOriginalMassInRagdollImpl();  // 0B (reasoned name)
 };
 
 // src: reasoned name. A functor that remembers whether it visited anything.
@@ -346,7 +346,7 @@ struct VisitAnyFunctor {
 uint32_t RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Visit();
+        (*aspGraph)->RestoreOriginalMassInRagdollImpl();
         functor->visited = true;
     }
     return BSContainer::Continue;
@@ -371,7 +371,7 @@ public:
     virtual void RemoveAttachmentsFromWorldImpl();
     virtual void RestoreOriginalMassInRagdollImpl();
     virtual void SetRagdollTargetSyncImpl();
-    virtual void Visit(float argument);  // 0D (reasoned name)
+    virtual void EaseInConstraintsImpl(float argument);  // 0D (reasoned name)
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
@@ -385,7 +385,7 @@ struct VisitFunctor {
 uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Visit(functor->argument);
+        (*aspGraph)->EaseInConstraintsImpl(functor->argument);
         functor->visited = true;
     }
     return BSContainer::Continue;
@@ -411,7 +411,7 @@ public:
     virtual void RestoreOriginalMassInRagdollImpl();
     virtual void SetRagdollTargetSyncImpl();
     virtual void EaseInConstraintsImpl();
-    virtual void Visit(uint8_t argument);  // 0E (reasoned name)
+    virtual void SetConstraintsEnabledForUnlockedBonesImpl(uint8_t argument);  // 0E (reasoned name)
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
@@ -425,7 +425,7 @@ struct VisitFunctor {
 uint32_t RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Visit(functor->argument);
+        (*aspGraph)->SetConstraintsEnabledForUnlockedBonesImpl(functor->argument);
         functor->visited = true;
     }
     return BSContainer::Continue;
@@ -452,7 +452,7 @@ public:
     virtual void SetRagdollTargetSyncImpl();
     virtual void EaseInConstraintsImpl();
     virtual void SetConstraintsEnabledForUnlockedBonesImpl();
-    virtual void Visit();  // 0F (reasoned name)
+    virtual void UpdateRagdollConstraintStateImpl();  // 0F (reasoned name)
 };
 
 // src: reasoned name. A functor that remembers whether it visited anything.
@@ -465,7 +465,7 @@ struct VisitAnyFunctor {
 uint32_t RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Visit();
+        (*aspGraph)->UpdateRagdollConstraintStateImpl();
         functor->visited = true;
     }
     return BSContainer::Continue;
@@ -493,7 +493,7 @@ public:
     virtual void EaseInConstraintsImpl();
     virtual void SetConstraintsEnabledForUnlockedBonesImpl();
     virtual void UpdateRagdollConstraintStateImpl();
-    virtual void Visit(void* argument);  // 10 (reasoned name)
+    virtual void GetRagdollPoseAABBImpl(void* argument);  // 10 (reasoned name)
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
@@ -507,7 +507,7 @@ struct VisitFunctor {
 uint32_t RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Visit(functor->argument);
+        (*aspGraph)->GetRagdollPoseAABBImpl(functor->argument);
         functor->visited = true;
     }
     return BSContainer::Continue;
@@ -634,7 +634,7 @@ public:
     virtual void RagdollInstanceCreatedImpl();
     virtual void IsPhysicsDrivenImpl();
     virtual void ReleaseRagdollImpl();
-    virtual void Visit(uint8_t argument);  // 15 (reasoned name)
+    virtual void SetRagdollInWorldCacheValueImpl(uint8_t argument);  // 15 (reasoned name)
 };
 
 // src: reasoned name. A functor holding the argument and whether it visited anything.
@@ -648,7 +648,7 @@ struct VisitFunctor {
 uint32_t RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
-        (*aspGraph)->Visit(functor->argument);
+        (*aspGraph)->SetRagdollInWorldCacheValueImpl(functor->argument);
         functor->visited = true;
     }
     return BSContainer::Continue;

@@ -405,7 +405,7 @@ struct InstanceData {
     return static_cast<unsigned char>(flags >> Bit) & 1;
   }
   virtual void destroy();
-  virtual void *animationData();
+  virtual void *GetKeywordData();
   char data[0x108];
   unsigned flags;
   char ammo[0x1c];
@@ -476,7 +476,7 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
       Actor *pactorRef = memory ? Actor_ctor(memory, 0) : 0;
       TESForm_SetTemporary(pactorRef);
       pactorRef->methods->setBase(pactorRef, base);
-      void *data = apInstanceData ? apInstanceData->animationData() : 0;
+      void *data = apInstanceData ? apInstanceData->GetKeywordData() : 0;
       unsigned action;
       if (unsigned(int(arWeapon->WeaponData_eType) + 1) <= 7)
         action = 37;

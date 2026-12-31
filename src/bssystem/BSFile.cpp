@@ -1241,7 +1241,7 @@ public:
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
-    virtual uint64_t Invoke(uint32_t, uint32_t) = 0;
+    virtual uint64_t Open(uint32_t, uint32_t) = 0;
 };
 
 uint64_t BSFile_DoRead(uint64_t self, uint64_t apBuffer, uint64_t auiBytes)
@@ -1249,7 +1249,7 @@ uint64_t BSFile_DoRead(uint64_t self, uint64_t apBuffer, uint64_t auiBytes)
     const uint32_t value151 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     if (!(((value151 & 0x3fffffff) == 0) || ((value151 & 0x3fffffff) == 3))) {
         const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
-        reinterpret_cast<DispatchInterface_2f*>(self)->Invoke(0, 0);
+        reinterpret_cast<DispatchInterface_2f*>(self)->Open(0, 0);
     }
     const uint8_t value501 = *reinterpret_cast<const uint8_t*>(self + 0x1a9);
     if ((value501 != 0) || ((*reinterpret_cast<const uint64_t*>(self + 0x198)) != 0)) {

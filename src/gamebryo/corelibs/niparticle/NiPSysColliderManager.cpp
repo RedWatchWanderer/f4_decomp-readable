@@ -48,7 +48,7 @@ public:
     virtual void ReservedSlot23() = 0;
     virtual void ReservedSlot24() = 0;
     virtual void ReservedSlot25() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t CreateClone(uint64_t) = 0;
 };
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -57,7 +57,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface141c6d1d0_56 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiPSysColliderManager_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
@@ -66,7 +66,7 @@ uint64_t NiPSysColliderManager_CopyMembers(uint64_t self, uint64_t pkDest, uint6
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value291 == 0)) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
-        const uint64_t callResult441 = reinterpret_cast<DispatchInterface141c6d1d0_2c*>(value291)->Invoke(kCloning);
+        const uint64_t callResult441 = reinterpret_cast<DispatchInterface141c6d1d0_2c*>(value291)->CreateClone(kCloning);
         const uint64_t value501 = *reinterpret_cast<const uint64_t*>(pkDest + 0x30);
         if (!(value501 == callResult441)) {
             if (!(callResult441 == 0)) {
@@ -77,7 +77,7 @@ uint64_t NiPSysColliderManager_CopyMembers(uint64_t self, uint64_t pkDest, uint6
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
                 if (!(atomicValue771 != 0)) {
                     const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
-                    const uint64_t callResult861 = reinterpret_cast<DispatchInterface141c6d1d0_56*>(value501)->Invoke();
+                    const uint64_t callResult861 = reinterpret_cast<DispatchInterface141c6d1d0_56*>(value501)->DeleteThis();
                     return callResult861;
                 } else {
                     return callResult441;
@@ -459,7 +459,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
 uint64_t NiPSysColliderManager_ProcessClone(uint64_t self, uint64_t kCloning)
@@ -469,7 +469,7 @@ uint64_t NiPSysColliderManager_ProcessClone(uint64_t self, uint64_t kCloning)
     if (value2 == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->Invoke(kCloning);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->ProcessClone(kCloning);
     return callResult2;
 }
 
@@ -570,7 +570,7 @@ namespace ns_NiPSysColliderManager_scalar_deleting_dtor {
 // A reference-counted object whose vtable slot 1 releases it.
 struct NiRefObject {
     virtual void Unused00();
-    virtual void Unref();
+    virtual void DeleteThis();
     uint32_t refCount;
 };
 
@@ -601,7 +601,7 @@ NiPSysColliderManager* NiPSysColliderManager::ScalarDeletingDestructor(unsigned 
     NiRefObject* heldCollider = collider;
     if (heldCollider) {
         if (_InterlockedDecrement((long*)&heldCollider->refCount) == 0)
-            heldCollider->Unref();
+            heldCollider->DeleteThis();
     }
     NiPSysModifier_dtor(this);
     if (flags & 1) {
@@ -637,7 +637,7 @@ const NiRTTI* NiPSysColliderManager::GetRTTI() const
 class Inner_141c6d8b0 {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -651,7 +651,7 @@ struct Object_141c6d8b0 {
 void Object_141c6d8b0::NiPointer_NiPSysCollider_Release(Inner_141c6d8b0* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 

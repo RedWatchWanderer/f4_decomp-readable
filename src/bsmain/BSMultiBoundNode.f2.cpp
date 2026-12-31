@@ -138,7 +138,7 @@ public:
     virtual void GetTextureFormat(); virtual void UpdateTextureToDesiredMipLevel(); virtual void LoadUpgradeTextureData(); virtual void UpdateStreamingTextureToDesiredMipLevel(); virtual void FinishStreamingTextureUpgade();
     virtual void CreateVertexBuffer(); virtual void DecRefVertexBuffer(); virtual void CreateDefaultEffectShaderProperty(); virtual void v158(); virtual void v160();
     virtual void UpdateIndexBufferForInstancing(); virtual void FindIntersectionsTriShapeFastPath(); virtual void CreateTangentSpace();
-    virtual float GetAccumTime();   // +0x180
+    virtual float GetShaderFrameCount();   // +0x180
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
@@ -176,7 +176,7 @@ void BSMultiBoundNode::OnVisible(NiCullingProcess& kCuller)
         }
         else
         {
-            float fAccumTime = IRendererResourceManager_pInstance->GetAccumTime();
+            float fAccumTime = IRendererResourceManager_pInstance->GetShaderFrameCount();
             if (fAccumTime != fLastAccumTime)
             {
                 fLastAccumTime = fAccumTime;

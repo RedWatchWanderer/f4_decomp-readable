@@ -395,7 +395,7 @@ struct SceneObject {
   virtual SceneObject *AsNode();
   virtual SceneObject *AsSwitchNode();
   virtual SceneObject *AsFadeNode();
-  virtual SceneObject *AsMultiBoundNode();
+  virtual SceneObject *IsMultiBoundNode();
   char namedObject[0x20];
   SceneObject *parent;
   char transforms[0xd8];
@@ -439,7 +439,7 @@ void BSLight::ParseObjectAddRadius(SceneObject *apObject, BSCullingProcess* apCu
       if (!pn)
         continue;
       if (!pn->flag(11)) {
-        SceneObject *boundNode = pn->AsMultiBoundNode();
+        SceneObject *boundNode = pn->IsMultiBoundNode();
         if (boundNode && (!abActiveOnly || boundNode->visible()) &&
             !boundNode->multiBound->volume->test(lightBound))
           continue;
@@ -1724,14 +1724,14 @@ class NiGeometry_x { public: char pad[0xbc]; int vertexCount; };
 class NiAVObject {
 public:
     virtual void v0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v3();
-    virtual NiGeometry_x* AsGeometry();
+    virtual NiGeometry_x* IsNode();
     char pad[0x108 - 8];
     unsigned __int64 flags;
 };
 class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); virtual void v2(); };
 class BSLight : public NiRefObject {
 public:
-    virtual bool IsDisabled();
+    virtual bool GetIsShadowLight();
     void AddObject(NiAVObject* apAVObject, BSCullingProcess* apCullingProcess, bool abActiveOnly);
     friend void BSLight_AddObject(BSLight*, NiAVObject*, BSCullingProcess*, bool);
 protected:
@@ -1739,11 +1739,11 @@ protected:
 };
 void BSLight_AddObject(BSLight* self, NiAVObject* apAVObject, BSCullingProcess* apCullingProcess, bool abActiveOnly)
 {
-    if (self->IsDisabled())
+    if (self->GetIsShadowLight())
         return;
     if (!apAVObject)
         return;
-    NiGeometry_x* geom = apAVObject->AsGeometry();
+    NiGeometry_x* geom = apAVObject->IsNode();
     if (!geom)
         return;
     if (abActiveOnly) {
@@ -1912,7 +1912,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void* Get();  // slot 4
+    virtual void* IsNode();  // slot 4
 };
 void BSLight_ParseObjectRemove(void* object, void* value);
 
@@ -1920,7 +1920,7 @@ void BSLight_ParseObjectRemove(void* object, void* value);
 void BSLight_RemoveObject(void* object, Item* apAVObject)
 {
     if (apAVObject) {
-        void* pnode = apAVObject->Get();
+        void* pnode = apAVObject->IsNode();
         if (pnode) {
             BSLight_ParseObjectRemove(object, pnode);
         }
@@ -2056,7 +2056,7 @@ void BSLight::RemoveFadeNode(BSFadeNode* apGeom)
 namespace ns_BSLight_InitSDM {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern "C" {
@@ -2090,7 +2090,7 @@ void BSLight_InitSDM(__int64 dummy)
         BSLight_spFadeNodeListFenceObject = (void*)result;
         if (prev != 0) {
             if (_InterlockedDecrement((long*)(prev + 8)) == 0) {
-                ((NiRefObject*)prev)->s1();
+                ((NiRefObject*)prev)->DeleteThis();
             }
             old = (__int64)BSLight_spFadeNodeListFenceObject;
         }

@@ -117,7 +117,7 @@ void NiSequence::LoadBinary(NiStream& kStream)
 namespace ns_NiSequence_LinkObject {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc1 {
     virtual void s0();
@@ -191,7 +191,7 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
             t10 = (int)_InterlockedDecrement((long*)(t8));
             if (t10 == (int)0) {
                 v1039 = (__int64)(*(__int64*)((char*)(v1038)));
-                ((NiRefObject*)(v1038))->s1();
+                ((NiRefObject*)(v1038))->DeleteThis();
             }
         }
     }
@@ -381,7 +381,7 @@ protected:
 class RefCounted {
 public:
     virtual void unk00();
-    virtual void Release() = 0;
+    virtual void DeleteThis() = 0;
     volatile long m_refCount;
 };
 
@@ -450,7 +450,7 @@ protected:
         if (previous) {
             sp->m_pObject = 0;
             if (_InterlockedDecrement(&previous->m_refCount) == 0)
-                previous->Release();
+                previous->DeleteThis();
         }
     }
 };

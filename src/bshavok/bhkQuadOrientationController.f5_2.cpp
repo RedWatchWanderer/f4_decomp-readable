@@ -304,13 +304,13 @@ public:
 	virtual void VSlot46();
 	virtual void VSlot47();
 	virtual void VSlot48();
-	virtual float GetKeepDistance() const;
+	virtual float GetKeepDistanceImpl() const;
 	virtual void VSlot50();
 	virtual void VSlot51();
 	virtual void VSlot52();
 	virtual void VSlot53();
 	virtual void VSlot54();
-	virtual void GetTransform(hkTransformf& arTransform) const;
+	virtual void GetTransformImpl(hkTransformf& arTransform) const;
 	virtual void VSlot56();
 	virtual void VSlot57();
 	virtual void VSlot58();
@@ -319,7 +319,7 @@ public:
 	virtual void VSlot61();
 	virtual void VSlot62();
 	virtual void VSlot63();
-	virtual bhkWorld* GetWorld() const;
+	virtual bhkWorld* GetWorldImpl() const;
 
 	CFilter GetCollisionFilterInfo() const;
 };
@@ -364,7 +364,7 @@ private:
 bool bhkQuadOrientationController::FindSupportPoint(bhkCharacterController& arCharCon, unsigned int aiSupportIdx, const hkVector4f& arContact, hkVector4f& arPos)
 {
 	bool bResult = false;
-	bhkWorld* pWorld = arCharCon.GetWorld();
+	bhkWorld* pWorld = arCharCon.GetWorldImpl();
 	if (pWorld)
 	{
 		bhkPickData pickRes;
@@ -437,7 +437,7 @@ bool bhkQuadOrientationController::FindSupportPoint(bhkCharacterController& arCh
 		hkVector4f castStart;
 		castStart = arPos;
 		hkTransformf curTransf;
-		arCharCon.GetTransform(curTransf);
+		arCharCon.GetTransformImpl(curTransf);
 		hkVector4f castDir;
 		castDir.setRotatedDir(curTransf.getRotation(), hkVector4f::getConstant<HK_QUADREAL_0010>());
 		float fCastLength = (arCharCon.Context.getState() == hknpCharacterState::HKNP_CHARACTER_STATE_5) ? -0.3f : -2.5f;
@@ -455,7 +455,7 @@ bool bhkQuadOrientationController::FindSupportPoint(bhkCharacterController& arCh
 			if (bResult)
 			{
 				arPos = collector.m_hit.m_position;
-				arPos.addMul(castDir, arCharCon.GetKeepDistance());
+				arPos.addMul(castDir, arCharCon.GetKeepDistanceImpl());
 			}
 		}
 	}

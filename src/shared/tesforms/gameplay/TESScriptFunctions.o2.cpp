@@ -256,7 +256,7 @@ public:
     virtual void GetStartingAngle(); virtual void GetStartingLocation(); virtual void SetStartingPosition(); virtual void UpdateRefLight();
     virtual void RemoveItem(); virtual void AddWornOutfitImpl(); virtual void AddWornItem(); virtual void vf380();
     virtual void vf388(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent(); virtual void UnequipArmorFromSlot();
-    virtual void UpdateLevel();         // 3a8
+    virtual void RemoveAllObjectsWorn();         // 3a8
 
     void InitLeveledItems();               // refreshes the reference after a base change
     void InitDefaultWorn(bool a1, bool a2);   // refreshes the 3D after a base change
@@ -313,7 +313,7 @@ bool Cmd_SetLevel_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
                 data->SetCalcLevelMax((uint16_t)iMax);
                 data->SetFlagBit(0x80, true, true);
             }
-            pactor->UpdateLevel();
+            pactor->RemoveAllObjectsWorn();
             if (pactor->m_levelCache)
                 pactor->m_levelCache->BGSInventoryList_RemoveDefaultLeveledItems();
             pactor->InitLeveledItems();
@@ -2222,7 +2222,7 @@ public:
     virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround();
     virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
     virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach();
-    virtual NiAVObject* vf458(bool firstPerson);    // the 3D of the reference
+    virtual NiAVObject* Get3D(bool firstPerson);    // the 3D of the reference
 };
 
 void* ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier* modifier, float strength, NiAVObject* target);  // applies the modifier
@@ -2241,7 +2241,7 @@ bool Cmd_ApplyImageSpaceModifier_Execute(const SCRIPT_PARAMETER* apParameters, c
         return false;
     NiAVObject* target = 0;
     if (apRefObject)
-        target = apRefObject->vf458(false);
+        target = apRefObject->Get3D(false);
     ImageSpaceModifierInstanceForm_Trigger(pmod, fstrength, target);
     return true;
 }
@@ -13448,7 +13448,7 @@ public:
     virtual void GetMultCalc();
     virtual void GetMaxLevelDifference();
     virtual void GetOverrideName();
-    virtual bool CanHoldFormType(uint8_t formType);  // 11
+    virtual bool GetCanContainFormsOfType(uint8_t formType);  // 11
 };
 
 // One entry of the form type table: the type's name first.
@@ -13545,7 +13545,7 @@ bool Cmd_AddFormToLeveledList_Execute(const SCRIPT_PARAMETER* apParameters, cons
     if (plevlistform && pform && icount) {
         TESLeveledList* pcomponent = TESLeveledList_GetFormAsLeveledList(plevlistform);
         if (pcomponent) {
-            if (reinterpret_cast<TESLeveledListVirtuals11*>(pcomponent)->CanHoldFormType(reinterpret_cast<const uint8_t*>(pform)[0x1A])) {
+            if (reinterpret_cast<TESLeveledListVirtuals11*>(pcomponent)->GetCanContainFormsOfType(reinterpret_cast<const uint8_t*>(pform)[0x1A])) {
                 TESLeveledList_AddScriptAddedLeveledObject(pcomponent, plevlistform, static_cast<uint16_t>(ilevel), static_cast<uint16_t>(icount), pform);
                 if (Script_m_bSystemOutput) {
                     BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Form added.");

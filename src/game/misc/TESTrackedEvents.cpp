@@ -76,13 +76,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // TESTrackedEvents_lambda_2fa34147_operator_call: notify the optional object, then report success.
 int TESTrackedEvents_lambda_2fa34147_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 

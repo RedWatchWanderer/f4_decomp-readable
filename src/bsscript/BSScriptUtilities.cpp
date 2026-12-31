@@ -2632,7 +2632,7 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetWritableStringTable() = 0;
 };
 uint64_t BSScript_Internal_WritableTypeTable_GetStructMap(uint64_t);
 uint64_t BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSmartPointer_BSScript_BSScriptUtilities_4(uint64_t, uint64_t, uint64_t);
@@ -2648,7 +2648,7 @@ uint64_t BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(uint6
     LocalHelperState1 localState1;
     uint64_t localState2;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aSaveLoadInterface);
-    const uint64_t callResult1 = reinterpret_cast<IVMSaveLoadInterface*>(aSaveLoadInterface)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<IVMSaveLoadInterface*>(aSaveLoadInterface)->GetWritableStringTable();
     const uint64_t callResult2 = BSScript_Internal_WritableTypeTable_GetStructMap(self);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apType);
     if (value4 == 0) {

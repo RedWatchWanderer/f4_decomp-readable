@@ -153,7 +153,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void* Compute();  // 03 (reasoned name)
+    virtual void* DoExecute();  // 03 (reasoned name)
 
     char unk08[0x10];  // 08
     void* cached;      // 18
@@ -162,7 +162,7 @@ public:
 // src: reasoned name. Asks virtual slot 3 and keeps the answer.
 void PipboyCommand_Execute(CachesSlot3* object)
 {
-    object->cached = object->Compute();
+    object->cached = object->DoExecute();
 }
 
 // @f4 0x1409f9650  game/interface/companionapp/commands/PipboyCommand.cpp:77

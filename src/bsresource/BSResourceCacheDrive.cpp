@@ -367,8 +367,8 @@ struct Location
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void* vf3(void*, void*, void*, unsigned char, __int64);
-    virtual int vf4(void*, void*, void*, unsigned char, __int64);
+    virtual void* DoCreateStream(void*, void*, void*, unsigned char, __int64);
+    virtual int DoCreateAsyncStream(void*, void*, void*, unsigned char, __int64);
 };
 
 extern unsigned char BSResource_CacheDrive_Op_vftable[];
@@ -391,7 +391,7 @@ void* BSResource_CacheDrive_Op_ctor(Op* apArg1, void* arPath, Location* arSource
     tmp = 0;
     if (result2 != 0)
     {
-        int result3 = arSource->vf4(result2, &apArg1->m20, &tmp, 0, 0);
+        int result3 = arSource->DoCreateAsyncStream(result2, &apArg1->m20, &tmp, 0, 0);
         if (result3 == 0)
         {
             return apArg1;
@@ -401,7 +401,7 @@ void* BSResource_CacheDrive_Op_ctor(Op* apArg1, void* arPath, Location* arSource
     tmp = 0;
     if (result4 != 0)
     {
-        arSource->vf3(result4, &apArg1->m28, &tmp, 0, 0);
+        arSource->DoCreateStream(result4, &apArg1->m28, &tmp, 0, 0);
     }
     return apArg1;
 }
@@ -1350,12 +1350,12 @@ class Stream
 {
 public:
     virtual void v0();
-    virtual int Open();                                                     // 0x08
-    virtual void Close();                                                   // 0x10
+    virtual int DoOpen();                                                     // 0x08
+    virtual void DoClose();                                                   // 0x10
     virtual void v3(); virtual void v4(); virtual void v5();
     virtual void v6(); virtual void v7(); virtual void v8();
-    virtual int Prepare(const char* name, uint32_t flags, Out* out);  // 0x48
-    virtual int Finish();                                                   // 0x50
+    virtual int DoSeek(const char* name, uint32_t flags, Out* out);  // 0x48
+    virtual int DoSetEndOfStream();                                                   // 0x50
 
     char pad08[4];
     volatile long state;        // 0x0c
@@ -1378,13 +1378,13 @@ int Holder::BSResource_CacheDrive_Task_SetDestStreamSize(const char* auiSize)
         old = s->state;
         desired = old | 8;
     } while (_InterlockedCompareExchange(&s->state, desired, old) != old);
-    int result = s->Open();
+    int result = s->DoOpen();
     if (result == 0) {
-    result = stream->Prepare(auiSize, 0, &out);
+    result = stream->DoSeek(auiSize, 0, &out);
     if (result == 0) {
-        result = stream->Finish();
+        result = stream->DoSetEndOfStream();
         if (result == 0)
-            result = stream->Prepare(0, 0, &out);
+            result = stream->DoSeek(0, 0, &out);
     }
     if (result != 0) {
         s = stream;
@@ -1392,7 +1392,7 @@ int Holder::BSResource_CacheDrive_Task_SetDestStreamSize(const char* auiSize)
             old = s->state;
             desired = old & 0xfffffff1;
         } while (_InterlockedCompareExchange(&s->state, desired, old) != old);
-        s->Close();
+        s->DoClose();
     }
     }
     return result;
@@ -1461,7 +1461,7 @@ public:
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual uint32_t Process(void* target, void* arg2, void* arg3, bool flag, void* arg5);
+    virtual uint32_t DoCreateAsyncStream(void* target, void* arg2, void* arg3, bool flag, void* arg5);
 
     char pad08[0x18];
 };
@@ -1486,7 +1486,7 @@ uint32_t BatchedHandlerList::ProcessAll(void* apPath, void* arspResult, void* ar
             break;
         }
         if (apPath) {
-            result = ppart->Process(apPath, arspResult, arpLocation, abWritable, apTraverser);
+            result = ppart->DoCreateAsyncStream(apPath, arspResult, arpLocation, abWritable, apTraverser);
         } else {
             result = 2;
         }
@@ -1633,7 +1633,7 @@ public:
     virtual void unknown028();
     virtual void unknown030();
     virtual void unknown038();
-    virtual int unknown040(LooseFileLocation* element);
+    virtual int DoDelete(LooseFileLocation* element);
     uint8_t unknown008Data[0x18];
 };
 
@@ -1654,7 +1654,7 @@ void BSResource_CacheDrive_DoDelete(CacheDrive* object, LooseFileLocation* apPat
         --uicount;
         if (keepGoing == 0)
             break;
-        keepGoing = ppart->unknown040(apPath);
+        keepGoing = ppart->DoDelete(apPath);
         ++ppart;
     }
 }
@@ -1684,7 +1684,7 @@ struct LooseFileLocation {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
-    virtual int Visit(void* key, void* context, void** scratch, bool flag, void* extra);
+    virtual int DoCreateStream(void* key, void* context, void** scratch, bool flag, void* extra);
     void* field_08;
     void* field_10;
     void* field_18;
@@ -1708,7 +1708,7 @@ int CacheDrive::CreateStreamInternal(void* apPath, void* arspResult, LooseFileLo
                 break;
             if (apPath) {
                 void* pscratch;
-                result = ppart->Visit(apPath, arspResult, &pscratch, false, 0);
+                result = ppart->DoCreateStream(apPath, arspResult, &pscratch, false, 0);
                 if (result == 0)
                     *arpLocation = ppart;
             } else {

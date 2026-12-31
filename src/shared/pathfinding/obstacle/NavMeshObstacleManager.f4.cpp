@@ -2349,7 +2349,7 @@ extern void BSTScatterTableKernel_NoOpFunctor_ObstacleTaskData(const uint32_t &k
 class ObstacleTaskData {
 public:
   virtual ~ObstacleTaskData();
-  virtual void Release();
+  virtual void Process();
 };
 
 extern bool bBackgroundNavmeshUpdate_uValue_str;
@@ -2477,7 +2477,7 @@ void NavMeshObstacleManager::QueueTasks() {
       Acquire(ProcessedTaskLock);
       BackgroundTasks.Push(task);
       ProcessedTaskLock.Unlock();
-      task->Release();
+      task->Process();
     }
     Advance(&iter.cur, iter.limit);
   }

@@ -4472,7 +4472,7 @@ public:
     virtual ~PipboyValue();
     virtual void ClearDirtyToGame(); virtual void Serialize(); virtual void SerializeChanges(); virtual void GetType();
     // src: reasoned name (virtual slot 5: marks the value changed so the Pip-Boy is sent its new state)
-    virtual void SetDirty();
+    virtual void OnValueChanged();
 
     // src: PC_PDB_2019 0x140c47b10
     unsigned int GetId() const;
@@ -4597,7 +4597,7 @@ BSContainer::ForEachResult lambda_9253dbdd273c40cc75df53d1acd9241a::operator()(u
                 apTravelLocationMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_DungeonClearedStatusSC);
             if (pCleared->value != bCleared) {
                 pCleared->value = bCleared;
-                pCleared->SetDirty();
+                pCleared->OnValueChanged();
             }
         }
     }

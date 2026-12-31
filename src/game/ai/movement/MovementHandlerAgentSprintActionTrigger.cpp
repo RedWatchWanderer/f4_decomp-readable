@@ -217,7 +217,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual void Unknown00();
-    virtual void Register(BSFixedString* apName, void* apData);
+    virtual void RegisterInterface(BSFixedString* apName, void* apData);
 };
 
 struct MovementHandlerAgentSprintActionTrigger
@@ -248,7 +248,7 @@ void MovementHandlerAgentSprintActionTrigger_RegisterWithController(MovementHand
         BSFixedString_ctor_char((BSFixedString*)IMovementSetSprinting_QClassType_typeString, str_IMovementSetSprinting);
         atexit_atonexit(atexit_IMovementSetSprinting_QClassType_typeString_address);
     }
-    self->pRegisterInterface->Register((BSFixedString*)IMovementSetSprinting_QClassType_typeString, outParam);
+    self->pRegisterInterface->RegisterInterface((BSFixedString*)IMovementSetSprinting_QClassType_typeString, outParam);
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_RegisterWithController
 
@@ -301,7 +301,7 @@ struct BSPathingStreamRead {
     virtual void unknown008();
     virtual void unknown010();
     virtual void unknown018();
-    virtual void unknown020(uint32_t& result);
+    virtual void DoRead(uint32_t& result);
 };
 
 struct MovementHandlerAgentSprintActionTrigger {
@@ -312,7 +312,7 @@ struct MovementHandlerAgentSprintActionTrigger {
 void MovementHandlerAgentSprintActionTrigger_Init(MovementHandlerAgentSprintActionTrigger* object, BSPathingStreamRead& arInitStream)
 {
     uint32_t result;
-    arInitStream.unknown020(result);
+    arInitStream.DoRead(result);
     object->eState = result;
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_Init
@@ -594,7 +594,7 @@ struct Provider
 struct NiRefObject
 {
     virtual void unk00() {}
-    virtual void release() {}
+    virtual void DeleteThis() {}
     long m_uiRefCount;
 };
 
@@ -677,7 +677,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
 
         NiRefObject* shared = &result->shared;
         if ((_InterlockedExchangeAdd(&shared->m_uiRefCount, -1) - 1 & 0x3ff) == 0)
-            shared->release();
+            shared->DeleteThis();
     }
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_DoSprintAction
@@ -1278,13 +1278,13 @@ struct TargetVtbl {
     virtual void slot0d() {}
     virtual void slot0e() {}
     virtual void slot0f() {}
-    virtual void invoke(void* a, float* b, void* c, void* d) {}
+    virtual void FindClosestPointOnPath(void* a, float* b, void* c, void* d) {}
 };
 
 void IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger(TargetVtbl* self, void* arLocation, void* arRetPointOnPath, void* arRetTangent)
 {
     float zero = 0.0f;
-    self->invoke(arLocation, &zero, arRetPointOnPath, arRetTangent);
+    self->FindClosestPointOnPath(arLocation, &zero, arRetPointOnPath, arRetTangent);
 }
 
 // @f4 0x140f3a740  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:284

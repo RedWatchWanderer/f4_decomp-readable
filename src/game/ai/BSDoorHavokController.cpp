@@ -113,7 +113,7 @@ struct NiObject {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual __int64 s4();
+    virtual __int64 IsNode();
 };
 
 extern unsigned char imp_LeaveCriticalSection[];
@@ -178,7 +178,7 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
         v1008 = (__int64)((*(__int64*)((char*)((__int64)(self)) + 56)));
         if (v1008 != (__int64)0) {
             (*(__int64*)((char*)(v1008)));
-            v1014 = (__int64)((NiObject*)(v1008))->s4();
+            v1014 = (__int64)((NiObject*)(v1008))->IsNode();
             v1023 = (__int64)(v1014);
             if (v1014 == (__int64)0) goto LocalL;
             if ((unsigned short)*(unsigned short*)((char*)(v1014) + 306) <= (unsigned short)0) goto LocalL;
@@ -392,7 +392,7 @@ public:
     virtual void GetFaceNode();
     virtual void ClampToGround();
     virtual void DetachHavok();
-    virtual void Reenable();
+    virtual void InitHavok();
 };
 
 extern BSSimpleList<TESObjectREFR*> DoorsToReenable;   // DoorsToReenable
@@ -410,7 +410,7 @@ void BSDoorHavokController::ReenableDoors()
     TESObjectREFR* pref = DoorsToReenable.m_item;
     while (node || pref)
     {
-        pref->Reenable();
+        pref->InitHavok();
         node = DoorsToReenable.m_pkNext;
         if (node)
         {
@@ -448,7 +448,7 @@ struct T {
     virtual void t1();
     virtual void t2();
     virtual void t3();
-    virtual void* r4();
+    virtual void* IsNode();
 };
 struct A {
     void* unk00; void* unk08; void* unk10; void* unk18;
@@ -457,7 +457,7 @@ struct A {
 };
 bool BSDoorHavokController_TargetIsRequiredType(A* self) {
     T* t = self->unk38;
-    return t ? t->r4() != nullptr : false;
+    return t ? t->IsNode() != nullptr : false;
 }
 
 // @f4 0x140e90f90  bsmain/BSQueuedResourceCollection.h:216

@@ -28,7 +28,7 @@ public:
     virtual void PlayIdle();
     virtual void StopIdle();
     virtual void Cancel();
-    virtual bool IsDone();
+    virtual bool IsWaitingForIdle();
 };
 
 class IMovementControllerRegisterInterface
@@ -144,7 +144,7 @@ void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgent
         IMovementSelectIdle* pselectIdle = pRegisterInterface ? pRegisterInterface->QueryState(&IMovementSelectIdle_TypeString) : 0;
         if (pselectIdle)
         {
-            if (!pselectIdle->IsDone())
+            if (!pselectIdle->IsWaitingForIdle())
             {
                 if (abMotionDrivenC)
                 {

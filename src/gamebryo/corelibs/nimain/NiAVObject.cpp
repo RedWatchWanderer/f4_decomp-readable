@@ -254,7 +254,7 @@ inline long AtomicDecrement(volatile long* value)
 struct NiRefObject_141ba3950
 {
     virtual void Slot0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;     // 0x08
 };
 
@@ -302,7 +302,7 @@ void Obj_141ba3950::NiAVObject_LinkObject(Node_141ba3950* src)
             _InterlockedIncrement(&newObj->refCount);
         held = newObj;
         if (old && AtomicDecrement(&old->refCount) == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
     if (held)
         held->Apply(src->value, 0);
@@ -1508,7 +1508,7 @@ struct BGSDecalNode {
     virtual void vm50();
     virtual void vm51();
     virtual void vm52();
-    virtual void vm53(DecalParam* param);  // 0x1A8: receives the parameter block
+    virtual void UpdateTransformAndBounds(DecalParam* param);  // 0x1A8: receives the parameter block
     unsigned __int64 unk08;                // 0x08
     unsigned __int64 m_kName_pData;                // 0x10
     unsigned __int64 m_spControllers_m_pObject;                // 0x18
@@ -1592,7 +1592,7 @@ struct NiNode {
 void NiAVObject_PostAttachUpdate(BGSDecalNode* node)
 {
     DecalParam data = { 0.0f, 0, 0, 0 };
-    node->vm53(&data);
+    node->UpdateTransformAndBounds(&data);
     node->manager->vm66(&data);
 }
 }   // namespace ns_NiAVObject_PostAttachUpdate
@@ -1660,7 +1660,7 @@ struct NiAVObject_AttachParent_Sub {
     virtual void NiAVObject_AttachParent_v1d0();
     virtual void NiAVObject_AttachParent_v1d8();
     virtual void NiAVObject_AttachParent_v1e0();
-    virtual void NiAVObject_AttachParent_v1e8(void* obj);
+    virtual void DetachChild(void* obj);
 };
 
 struct NiAVObject_AttachParent_Obj {
@@ -1676,7 +1676,7 @@ extern "C" void NiAVObject_AttachParent(NiAVObject_AttachParent_Obj* self, void*
 {
     NiAVObject_AttachParent_Sub* pkOldParent = self->unk28;
     if (pkOldParent != nullptr) {
-        pkOldParent->NiAVObject_AttachParent_v1e8(self);
+        pkOldParent->DetachChild(self);
     }
     self->unk28 = static_cast<NiAVObject_AttachParent_Sub*>(value);
 }
@@ -1795,7 +1795,7 @@ public:
     virtual void Unk015();
     virtual void Unk016();
     virtual void Unk017();
-    virtual void Unk018();    virtual void Notify(void* source); // 0xc8
+    virtual void Unk018();    virtual void Process(void* source); // 0xc8
 };
 
 // Reasoned: notifies the listener unless flag bit 0 (0x108) is set.
@@ -1810,7 +1810,7 @@ struct NiAVObject_Cull_Object
 void NiAVObject_Cull_Object::NiAVObject_Cull(NiAVObject_Cull_Listener* kCuller)
 {
     if ((flags & 1) == 0)
-        kCuller->Notify(this);
+        kCuller->Process(this);
 }
 
 // @f4 0x141ba4770  gamebryo/corelibs/nimain/NiAVObject.cpp:409

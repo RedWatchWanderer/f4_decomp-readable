@@ -92,9 +92,9 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 struct ActorPackageData {
     virtual ~ActorPackageData();
     virtual void GetPackageType();
-    virtual void* Acquire();
+    virtual void* GetProcedureExecState();
     virtual void SetProcedureExecState();
-    virtual void Finish();
+    virtual void ClearProcedureExecState();
 };
 
 struct Pair {
@@ -133,10 +133,10 @@ void ActorPackage::ActorPackage_Clear(void* arActor)
     Context cleanUpContext;
     cleanUpContext.arg = arActor;
     cleanUpContext.holder = this;
-    void* item = worker ? worker->Acquire() : 0;
+    void* item = worker ? worker->GetProcedureExecState() : 0;
     ActorPackage_ClearPackage(this, item, &cleanUpContext);
     if (worker)
-        worker->Finish();
+        worker->ClearProcedureExecState();
     BSSpinLock_Lock(&lock, 0);
     ActorPackageData* w = worker;
     if (w) {
@@ -264,7 +264,7 @@ class IProcedureTreeExecState;
 struct ActorPackageData {
     virtual void Unknown00();
     virtual void GetPackageType();
-    virtual void* Get() = 0;  // vtable +0x10
+    virtual void* GetProcedureExecState() = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -278,7 +278,7 @@ struct ActorPackage {
 // The part's value, or null when there is no part.
 void* ActorPackage::ActorPackage_GetProcedureExecState()
 {
-    return part ? part->Get() : 0;
+    return part ? part->GetProcedureExecState() : 0;
 }
 }   // namespace ns_ActorPackage_GetProcedureExecState
 
@@ -290,7 +290,7 @@ struct ActorPackageData {
     virtual void Unknown00();
     virtual void GetPackageType();
     virtual void GetProcedureExecState();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0x18
+    virtual void SetProcedureExecState(Arg* arg) = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -305,7 +305,7 @@ struct ActorPackage {
 void ActorPackage::ActorPackage_SetProcedureExecState(Arg* apProcedureExecState)
 {
     if (part)
-        part->Handle(apProcedureExecState);
+        part->SetProcedureExecState(apProcedureExecState);
 }
 }   // namespace ns_ActorPackage_SetProcedureExecState
 
@@ -472,7 +472,7 @@ class TESDataHandler;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 bool TESDataHandler_IsFormIDCreated(TESDataHandler* h, uint32_t id);
 class BGSLoadFormBuffer;
-class ActorPackageData { public: virtual void v0(); virtual int GetType(); };
+class ActorPackageData { public: virtual void v0(); virtual int GetPackageType(); };
 class TESPackage {
 public:
   virtual void v0();
@@ -495,7 +495,7 @@ public:
   virtual void SaveGame();
   virtual void v18();
   virtual void InitLoadGame();
-  virtual void LoadGame(BGSLoadFormBuffer* buf);
+  virtual void FinishLoadGame(BGSLoadFormBuffer* buf);
   virtual void Revert();
   virtual void InitItemImpl();
   virtual void GetRevertFile();
@@ -533,7 +533,7 @@ public:
   virtual void BelongsInGroup();
   virtual void CreateGroupData();
   virtual void GetFormEditorIDLength();
-  virtual const char* GetEditorID();
+  virtual const char* GetFormEditorID();
   char pad0[0x14 - 8]; uint32_t formID; char pad1[0x24 - 0x18]; char type;
   uint32_t GetFormID() const { return formID; }
   char GetPackType() const { return type; }
@@ -554,10 +554,10 @@ void ActorPackage::ActorPackage_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuff
   if (ucActorPackageFlags & 1) {
     ucActorPackageFlags &= 0xfe;
   } else if (pPackage && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pPackage->formID)) {
-    pPackage->LoadGame(apLoadGameBuffer);
+    pPackage->FinishLoadGame(apLoadGameBuffer);
   }
-  if (pData && pPackage && pPackage->GetPackType() != pData->GetType()) {
-    SaveGameWarning_char(str_Package_s_08X_changed_type_from_s_to_s_s, pPackage->GetEditorID(), pPackage->GetFormID(), PackageTypeNames[pData->GetType()], PackageTypeNames[pPackage->GetPackType()]);
+  if (pData && pPackage && pPackage->GetPackType() != pData->GetPackageType()) {
+    SaveGameWarning_char(str_Package_s_08X_changed_type_from_s_to_s_s, pPackage->GetFormEditorID(), pPackage->GetFormID(), PackageTypeNames[pData->GetPackageType()], PackageTypeNames[pPackage->GetPackType()]);
     ActorPackage_SetPackageData(this, ActorPackageData_CreateActorPackageData(pPackage));
   }
 }
@@ -659,7 +659,7 @@ extern Process* pPlayer_2;
 
 struct IProcedureTreeExecState {
     virtual void dummy0();
-    virtual void Notify(void* arg);
+    virtual void CleanUp(void* arg);
 };
 
 struct TESPackage {
@@ -680,7 +680,7 @@ struct ActorPackage {
 void ActorPackage::ActorPackage_ClearPackage(IProcedureTreeExecState* apOldExecState, void* arOldContext)
 {
     if (apOldExecState)
-        apOldExecState->Notify(arOldContext);
+        apOldExecState->CleanUp(arOldContext);
     lock.Lock();
     if (pPackage) {
         if (pPlayer_2 && pPackage == pPlayer_2->pCurrentPackage)

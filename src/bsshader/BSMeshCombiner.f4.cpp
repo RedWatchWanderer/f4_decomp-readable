@@ -195,7 +195,7 @@ public:
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip();
     virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
     virtual void unknown140(); virtual void unknown148(); virtual void AttachProperty(NiObject* object);
-    virtual NiObject* unknown158(uint32_t* counts, int32_t listCount, uint64_t vertexDesc, uint32_t vertexCount,
+    virtual NiObject* CreateMeshLODTriShape(uint32_t* counts, int32_t listCount, uint64_t vertexDesc, uint32_t vertexCount,
         uint32_t triangleCount, void* rendererData);
 
     uint32_t m_uiRefCount;
@@ -734,7 +734,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
         void* memory = MemoryManager::Instance().Allocate(0x170, 0x10, true);
         pshape = memory ? (BSTriShape*)BSTriShape_ctor_uint64(memory, data, newDesc, vertexTotal, triangleTotal) : 0;
     } else {
-        pshape = (BSTriShape*)IRendererResourceManager_pInstance->unknown158(plodLevels, 3, newDesc, vertexTotal, triangleTotal, data);
+        pshape = (BSTriShape*)IRendererResourceManager_pInstance->CreateMeshLODTriShape(plodLevels, 3, newDesc, vertexTotal, triangleTotal, data);
     }
     pshape->kModelBound.m_fRadius = bnd.m_fRadius;
     pshape->boundCenter = bnd.m_kCenter;

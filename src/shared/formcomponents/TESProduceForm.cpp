@@ -458,7 +458,7 @@ public:
     virtual void s10();
     virtual void s11();
     virtual void s12();
-    virtual void ClearFlags(uint32_t flags);
+    virtual void AddChange(uint32_t flags);
     virtual void s14();
     virtual void s15();
     virtual void s16();
@@ -585,7 +585,7 @@ public:
     virtual void s137();
     virtual void s138();
     virtual void s139();
-    virtual void* GetLinked();
+    virtual void* Get3D();
 
     uint8_t unk08[0xd8];
     ExtraDataList* extraList;
@@ -594,10 +594,10 @@ public:
 // Resets the reference when it has the reset data; returns whether it did.
 bool TESProduceForm::SetHarvested(TESObjectREFR* ref, bool flag) {
     if (ref && TESForm_GetFormComponent_2(ref->extraList, 0x44525043)) {
-        ref->ClearFlags(0x200000);
+        ref->AddChange(0x200000);
         TESForm_SetEmpty(ref, flag);
-        if (ref->GetLinked()) {
-            TESProduceForm_UpdateProduce3D(ref, ref->GetLinked(), true);
+        if (ref->Get3D()) {
+            TESProduceForm_UpdateProduce3D(ref, ref->Get3D(), true);
         }
         ResetEvent event(TESObjectREFR_GetOriginalObjectReference(ref), ref);
         BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(TESHarvestEvent_QEventSource(), event);
@@ -1171,7 +1171,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual NiNode* GetAsNiNode();
+    virtual NiNode* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -1276,7 +1276,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(NiAVObject* apAVObject, 
         if (apAVObject->IsLight()) {
             apAVObject->SetAppCulled(true);
         }
-        NiNode* node = apAVObject->GetAsNiNode();
+        NiNode* node = apAVObject->IsNode();
         if (node) {
             uint32_t icount = node->children.GetSize();
             for (uint32_t i = 0; i < icount; ++i) {
@@ -1317,7 +1317,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual Node* v4();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -1368,7 +1368,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(NiAVObject* apAVObject, 
         if (apAVObject->IsLight()) {
             apAVObject->SetAppCulled(nullptr);
         }
-        Node* node = apAVObject->v4();
+        Node* node = apAVObject->IsNode();
         if (node) {
             uint32_t icount = node->children.esize;
             for (uint32_t i = 0; i < icount && result != 1; ++i) {
@@ -2787,7 +2787,7 @@ namespace ns_init_iFloraEmptyAlpha {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2802,7 +2802,7 @@ int RegisterIFloraEmptyAlpha() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(iFloraEmptyAlpha);
+    SettingT_GameSettingCollection_pCollection->Add(iFloraEmptyAlpha);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_iFloraEmptyAlpha);
 }
@@ -2813,7 +2813,7 @@ namespace ns_init_iFloraFullAlpha {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2828,7 +2828,7 @@ int RegisterIFloraFullAlpha() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(iFloraFullAlpha);
+    SettingT_GameSettingCollection_pCollection->Add(iFloraFullAlpha);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_iFloraFullAlpha);
 }
@@ -2954,7 +2954,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -2966,7 +2966,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -3002,7 +3002,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -3014,7 +3014,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

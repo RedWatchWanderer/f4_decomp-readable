@@ -15,7 +15,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -31,7 +31,7 @@ int init_fAvoidanceTimeDeltaSC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fAvoidanceTimeDeltaSC);
+	SettingT_INISettingCollection_pCollection->Add(&fAvoidanceTimeDeltaSC);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fAvoidanceTimeDelta_Pathfinding);
 }
@@ -45,7 +45,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -61,7 +61,7 @@ int init_fMaxAvoidanceRadiusSC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fMaxAvoidanceRadiusSC);
+	SettingT_INISettingCollection_pCollection->Add(&fMaxAvoidanceRadiusSC);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fMaxAvoidanceRadius_Pathfinding);
 }
@@ -75,7 +75,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -91,7 +91,7 @@ int init_fMaxDistanceMovedSC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fMaxDistanceMovedSC);
+	SettingT_INISettingCollection_pCollection->Add(&fMaxDistanceMovedSC);
 	etMemContextS = saved;
 	return atexit_atonexit(atexit_fMaxDistanceMovedSC);
 }
@@ -183,7 +183,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -199,7 +199,7 @@ int init_fMinDistanceMovedSC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fMinDistanceMovedSC);
+	SettingT_INISettingCollection_pCollection->Add(&fMinDistanceMovedSC);
 	etMemContextS = saved;
 	return atexit_atonexit(atexit_fMinDistanceMovedSC);
 }

@@ -2059,7 +2059,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2069,7 +2069,7 @@ void* Scaleform_Render_BlendModeEffect_scalar_deleting_dtor(void* apThis, unsign
 {
 	Scaleform_Render_BlendModeEffect_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_scalar_deleting_dtor
@@ -2105,7 +2105,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2115,7 +2115,7 @@ void* Scaleform_Render_FilterEffect_scalar_deleting_dtor(void* apThis, unsigned 
 {
 	Scaleform_Render_FilterEffect_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_FilterEffect_scalar_deleting_dtor
@@ -2137,7 +2137,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2147,7 +2147,7 @@ void* Scaleform_Render_MaskEffect_scalar_deleting_dtor(void* apThis, unsigned in
 {
 	Scaleform_Render_MaskEffect_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_MaskEffect_scalar_deleting_dtor
@@ -2169,7 +2169,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2179,7 +2179,7 @@ void* Scaleform_Render_ProjectionMatrix3DEffect_scalar_deleting_dtor(void* apThi
 {
 	Scaleform_Render_ProjectionMatrix3DEffect_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_scalar_deleting_dtor
@@ -2201,7 +2201,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2211,7 +2211,7 @@ void* Scaleform_Render_UserDataEffect_scalar_deleting_dtor(void* apThis, unsigne
 {
 	Scaleform_Render_UserDataEffect_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_scalar_deleting_dtor
@@ -2233,7 +2233,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2243,7 +2243,7 @@ void* Scaleform_Render_ViewMatrix3DEffect_scalar_deleting_dtor(void* apThis, uns
 {
 	Scaleform_Render_ViewMatrix3DEffect_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_scalar_deleting_dtor
@@ -3583,7 +3583,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void Visit(void* first, void* second);
+    virtual void ChainNext(void* first, void* second);
 
     ChainNode* next;
 };
@@ -3593,7 +3593,7 @@ void Scaleform_Render_CacheEffectChain_updateBundleChain(void* visitor, ChainNod
     if (node->next) {
         Scaleform_Render_CacheEffectChain_updateBundleChain(visitor, node->next, first, second);
     }
-    node->Visit(first, second);
+    node->ChainNext(first, second);
 }
 
 // @f4 0x142b37fa0  Scaleform/kernel/sf_array.h:61

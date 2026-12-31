@@ -3716,7 +3716,7 @@ struct AllocatorStub
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void Free(void *block, unsigned int bytes);
+    virtual void bufFree(void *block, unsigned int bytes);
 };
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
@@ -3738,7 +3738,7 @@ void BufferStub::hkArray_hkResource_hkContainerHeapAllocator_dtor()
 
     if ((int)cap >= 0) {
         AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
-        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
         return;
@@ -3799,7 +3799,7 @@ public:
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     uint16_t refCount;    // 0x08
     uint16_t ownerCount;  // 0x0a
@@ -3826,7 +3826,7 @@ void hkRefPtr_hkbAnimationBindingSet_dtor(PackedRefPointer* pointer)
             newValue = (oldValue & 0xffff0000) | ((oldValue - 1) & 0xffff);
         } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
         if ((newValue & 0xffff) == 0)
-            object->DeleteThis();
+            object->deleteThisReferencedObject();
     }
     pointer->object = 0;
 }

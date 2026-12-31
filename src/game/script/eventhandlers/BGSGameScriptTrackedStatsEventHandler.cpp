@@ -1110,7 +1110,7 @@ namespace BSScript
         virtual void v28();
         virtual void v30();
         virtual void v38();
-        virtual uint64_t GetHandle(const TESForm* apForm) const;
+        virtual uint64_t GetSaveHandleForObject(const TESForm* apForm) const;
     };
 }
 
@@ -1133,7 +1133,7 @@ struct SaveTrackedStatFunctor
 
 BSContainer::ForEachResult SaveTrackedStatFunctor::BGSGameScriptTrackedStatsEventHandler_lambda_3bccc65c_operator_call(const TrackedStatEntry& aObj) const
 {
-    bResult = arStorage.WriteValue(aHandleReaderWriter.GetHandle(aObj.pForm)) == BSStorageDefs::kNoError;
+    bResult = arStorage.WriteValue(aHandleReaderWriter.GetSaveHandleForObject(aObj.pForm)) == BSStorageDefs::kNoError;
     bResult = bResult && arStorage.WriteValue(aObj.uiValue) == BSStorageDefs::kNoError;
     return bResult ? BSContainer::kContinue : BSContainer::kStop;
 }
@@ -1245,7 +1245,7 @@ public:
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual BSStorageDefs::ErrorCode WriteRaw(size_t aLength, const void* apData);
+    virtual BSStorageDefs::ErrorCode Write(size_t aLength, const void* apData);
 
     template <class T>
     BSStorageDefs::ErrorCode Write(T aValue);
@@ -1286,7 +1286,7 @@ bool TrackedStatWriter::BGSGameScriptTrackedStatsEventHandler_lambda_da361e62_op
     } else {
         err = storage->Write<uint32_t>(length);
         if (err == BSStorageDefs::kError_None && length != 0) {
-            err = storage->WriteRaw(length, str);
+            err = storage->Write(length, str);
         }
     }
     return err == BSStorageDefs::kError_None;

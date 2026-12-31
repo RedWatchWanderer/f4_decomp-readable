@@ -320,7 +320,7 @@ struct CombatTrackTargetAimController
     virtual void Unknown10();
     virtual void CheckExactAim();
     virtual void GetTargetLocation();
-    virtual void Advance();
+    virtual void Update();
 
     long m_uiRefCount;
     uint32_t unknown0c;
@@ -380,7 +380,7 @@ void CombatBehaviorContextCloseMovement::Enter()
 
     CombatTrackTargetAimController* active = spAimController;
     if (active->IsReady(AITimer_fTimer))
-        active->Advance();
+        active->Update();
 }
 }   // namespace ns_CombatBehaviorContextCloseMovement_Enter
 
@@ -1718,7 +1718,7 @@ namespace ns_CombatBehaviorCircleDistant_LoadGame {
 // src: reasoned — BSAutoQueuedResource-style shared-pointer assignment (lock inc/dec + virtual release)
 struct BGSLoadFormBuffer {
     virtual void slot0() {}
-    virtual void GetVersion() {}
+    virtual void DeleteThis() {}
     volatile long ref;   // +0x08
 };
 
@@ -1738,7 +1738,7 @@ void CombatBehaviorCircleDistant::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
-            old->GetVersion();
+            old->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorCircleDistant_LoadGame
@@ -5468,7 +5468,7 @@ struct FieldDescriptor
     virtual void Unk_00();
     virtual void GetObjectSize();
     virtual void Unk_02();
-    virtual void InitField(void* a_field);
+    virtual void CreateObject(void* a_field);
 
     unsigned char pad08[0x8];
     unsigned int offset;
@@ -5500,7 +5500,7 @@ ReflectedBlock* ReflectedBlock::CombatStaticBlackboard_ctor_CombatBehaviorContex
         memset(data, 0, memberArray->dataSize);
         for (unsigned int i = 0; i < memberArray->fieldCount; ++i) {
             FieldDescriptor* pmember = memberArray->fields[i];
-            pmember->InitField(reinterpret_cast<char*>(this) + pmember->offset);
+            pmember->CreateObject(reinterpret_cast<char*>(this) + pmember->offset);
         }
     }
     return this;
@@ -6850,14 +6850,14 @@ struct Handler {
     virtual void slot_0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard
 
@@ -6922,7 +6922,7 @@ void* CombatPathingRequestGeneric_ctor_CombatBehaviorCloseMovement_2(void* mem);
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     virtual void GetType();
-    virtual void Attach(CombatPathingRequest* other);
+    virtual void CopyTo(CombatPathingRequest* other);
     long uiRefCount;
 };
 
@@ -6949,7 +6949,7 @@ CombatPathingRequest* AttachNewChild(Ptr* self) {
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x198, 0, false);
     CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorCloseMovement_2(mem) : 0;
-    self->ptr->Attach(pnewRequest);
+    self->ptr->CopyTo(pnewRequest);
     return self->Assign(pnewRequest);
 }
 }   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyRetreat
@@ -7890,7 +7890,7 @@ struct CombatPathingRequest
     virtual bool UpdateRequest();
     virtual bool SetupSearch();
     virtual bool StartSearch();
-    virtual bool Check(void* owner);
+    virtual bool FinishSearch(void* owner);
 };
 
 struct State
@@ -7903,7 +7903,7 @@ struct State
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel(State* self)
 {
-    if (!self->handler->Check(self))
+    if (!self->handler->FinishSearch(self))
         self->status = 2;
 }
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel
@@ -11121,7 +11121,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -11253,7 +11253,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyTu
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -11351,7 +11351,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -11482,7 +11482,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicySt
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -11727,7 +11727,7 @@ struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
     virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
     virtual void U8();
-    virtual bool Check(void* parent);
+    virtual bool StartSearch(void* parent);
 };
 struct Obj {
     uint64_t pad0[0x118 / 8];
@@ -11737,7 +11737,7 @@ struct Obj {
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard(Obj* self) {
     bool bresult = (self->unk118 != 0);
-    if (!bresult && self->unk170->Check(self)) {
+    if (!bresult && self->unk170->StartSearch(self)) {
         bresult = true;
     }
     return bresult;

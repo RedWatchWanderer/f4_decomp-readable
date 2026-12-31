@@ -98,7 +98,7 @@ struct TESForm
     virtual void V28();
     virtual void V30();
     virtual void InitializeData();
-    virtual void Notify(int flags);
+    virtual void SetAnimationDrivenMotionFeedbackAllowed(int flags);
     virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm();
     virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame();
     virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
@@ -110,7 +110,7 @@ struct TESForm
     virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem();
     virtual void IsWater(); virtual void V190();
-    virtual Ref* AsReference();
+    virtual Ref* IsReference();
 };
 
 struct IMovementState
@@ -143,12 +143,12 @@ void MovementHandlerAgentAnimationDriven_Activate(MovementHandlerAgentAnimationD
         TESForm* pmotionControl = holder->pRegisterInterface->QueryInterface(&IMovementMotionDrivenControl_TypeString);
         if (pmotionControl)
         {
-            pmotionControl->Notify(0);
+            pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(0);
             holder->State_eTransitionState = 1;
         }
     }
     TESForm* prefrForm = TESForm_GetFormByNumericID(holder->pMovementState->GetFormID());
-    Ref* prefr = prefrForm ? prefrForm->AsReference() : 0;
+    Ref* prefr = prefrForm ? prefrForm->IsReference() : 0;
     holder->hRefr = prefr ? prefr->TESObjectREFR_GetHandle() : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_MovementHandlerAgentAnimationDriven_Activate
@@ -168,7 +168,7 @@ public:
     virtual void GetAnimationDriven();
     virtual void GetAllowRotation();
     virtual void GetGraphDriven();
-    virtual void SetActive(bool active);
+    virtual void SetAnimationDrivenMotionFeedbackAllowed(bool active);
 };
 
 class IMovementControllerRegisterInterface {
@@ -192,7 +192,7 @@ void MovementHandlerAgentAnimationDriven_Deactivate(MovementHandlerAgentAnimatio
         if (handler->pRegisterInterface) {
             IMovementMotionDrivenControl* pmotionControl = handler->pRegisterInterface->FindControl(&IMovementMotionDrivenControl_TypeString);
             if (pmotionControl)
-                pmotionControl->SetActive(true);
+                pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(true);
         }
     }
     handler->State_eTransitionState = 0;
@@ -291,55 +291,55 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 class DispatchInterface_27 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_35 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_43 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_51 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_5f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_77 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 
 uint64_t MovementHandlerAgentAnimationDriven_SaveGame(uint64_t self, uint64_t arStream)
 {
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    reinterpret_cast<DispatchInterface_19*>(arStream)->Invoke(value2);
+    reinterpret_cast<DispatchInterface_19*>(arStream)->DoWrite(value2);
     const float value5 = *reinterpret_cast<const float*>(self + 0x3c);
-    reinterpret_cast<DispatchInterface_27*>(arStream)->Invoke(value5);
+    reinterpret_cast<DispatchInterface_27*>(arStream)->DoWrite(value5);
     const float value8 = *reinterpret_cast<const float*>(self + 0x40);
-    reinterpret_cast<DispatchInterface_35*>(arStream)->Invoke(value8);
+    reinterpret_cast<DispatchInterface_35*>(arStream)->DoWrite(value8);
     const float value11 = *reinterpret_cast<const float*>(self + 0x44);
-    reinterpret_cast<DispatchInterface_43*>(arStream)->Invoke(value11);
+    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(value11);
     const float value14 = *reinterpret_cast<const float*>(self + 0x48);
-    reinterpret_cast<DispatchInterface_51*>(arStream)->Invoke(value14);
+    reinterpret_cast<DispatchInterface_51*>(arStream)->DoWrite(value14);
     const float value17 = *reinterpret_cast<const float*>(self + 0x4c);
-    reinterpret_cast<DispatchInterface_5f*>(arStream)->Invoke(value17);
+    reinterpret_cast<DispatchInterface_5f*>(arStream)->DoWrite(value17);
     const float value20 = *reinterpret_cast<const float*>(self + 0x50);
-    return reinterpret_cast<DispatchInterface_77*>(arStream)->Invoke(value20);
+    return reinterpret_cast<DispatchInterface_77*>(arStream)->DoWrite(value20);
 }
 
 // @f4 0x1402812c0  shared/pathfinding/movement/MovementHandlerAgentAnimationDriven.cpp:243
@@ -359,7 +359,7 @@ public:
     virtual void GetAnimationDriven();
     virtual void GetAllowRotation();
     virtual void GetGraphDriven();
-    virtual void SetEnabled(bool abEnabled);
+    virtual void SetAnimationDrivenMotionFeedbackAllowed(bool abEnabled);
 };
 
 // Where a movement agent registers with its controller.  src: RTTI (IMovementControllerRegisterInterface)
@@ -447,7 +447,7 @@ void MovementHandlerAgentAnimationDriven::LoadGame(BSPathingStreamRead& arStream
     if (State.eTransitionState != 1 && pRegisterInterface) {
         IMovementMotionDrivenControl* pmotionControl = pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString);
         if (pmotionControl) {
-            pmotionControl->SetEnabled(true);
+            pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(true);
         }
     }
 }
@@ -1867,14 +1867,14 @@ class FloatWriter
 {
 public:
     virtual ~FloatWriter();
-    virtual void WriteFloat(float value);
+    virtual void DoWrite(float value);
 };
 
 bool BSPathingStream_Trait_NiPoint3_Write(FloatWriter* arStream, const Vector3& arVal)
 {
-    arStream->WriteFloat(arVal.x);
-    arStream->WriteFloat(arVal.y);
-    arStream->WriteFloat(arVal.z);
+    arStream->DoWrite(arVal.x);
+    arStream->DoWrite(arVal.y);
+    arStream->DoWrite(arVal.z);
     return true;
 }
 

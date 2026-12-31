@@ -112,7 +112,7 @@ public:
     virtual void UnknownVirtualB0() = 0; virtual void UnknownVirtualB8() = 0; virtual void UnknownVirtualC0() = 0;
     virtual void UnknownVirtualC8() = 0;
     // Builds the renderer texture from the texture's stream (meaning read from the BSShaderResourceManager override).
-    virtual void UnknownVirtualD0(NiTexture* apTexture) = 0;
+    virtual void LoadTexture(NiTexture* apTexture) = 0;
 };
 
 // The renderer resource manager; BSShaderSDM::InitSDM sets it. Real name unknown.
@@ -170,7 +170,7 @@ NiTexture* NiTexture::Create(const BSFixedString& kFileName, bool, bool aAllowDe
     pTexture->m_bIsDDX = pExtension && _stricmp(pExtension, "ddx") == 0;
 
     pTexture->m_kName = kFileName;
-    IRendererResourceManager_pInstance->UnknownVirtualD0(pTexture);
+    IRendererResourceManager_pInstance->LoadTexture(pTexture);
     pTexture->uiFlags &= ~0x400;
     return pTexture;
 }

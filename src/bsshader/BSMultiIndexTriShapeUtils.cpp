@@ -400,13 +400,13 @@ struct NiObject {
 };
 struct NiAVObject : NiObject {
   virtual const NiNode *AsConstNode() const;
-  virtual NiNode *AsNode();
+  virtual NiNode *IsNode();
   virtual void *AsSwitchNode();
   virtual void *AsFadeNode();
   virtual void *AsMultiBoundNode();
   virtual void *AsGeometry();
   virtual void *AsTriStrips();
-  virtual BSTriShape *AsTriShape();
+  virtual BSTriShape *IsTriShape();
 };
 inline bool isType(const NiObject *p, const NiRTTI &t) {
   if (!p)
@@ -438,7 +438,7 @@ struct DoProcessMultiIndexGeometry {
   float direction[3], cosine;
   bool *found;
   VisitResult operator()(NiAVObject *object) const {
-    BSTriShape *shape = object->AsTriShape();
+    BSTriShape *shape = object->IsTriShape();
     bool tri = isType(shape, BSTriShape_ms_RTTI);
     bool multi = isType(shape, BSMultiIndexTriShape_ms_RTTI);
     bool lod = isType(shape, BSMeshLODTriShape_ms_RTTI);
@@ -467,7 +467,7 @@ struct DoProcessMultiIndexGeometry {
 VisitResult BSVisit_TraverseScenegraphAVObjectsPostOrder_BSMultiIndexTriShapeUtils(NiAVObject *apAVObject, DoProcessMultiIndexGeometry &visitor) {
   VisitResult result = Continue;
   if (apAVObject) {
-    NiNode *node = apAVObject->AsNode();
+    NiNode *node = apAVObject->IsNode();
     if (node) {
       unsigned count = node->size;
       for (unsigned i = 0; i < count && result != Stop; ++i)
@@ -550,7 +550,7 @@ struct BSGeometry {
     virtual void GetCustomIndexBuffer();
     virtual void IsBSCombinedTriShape();
     virtual void IsBSMergeInstancedTriShape();
-    virtual void* GetMulti();
+    virtual void* IsMultiIndexTriShape();
 };
 struct NiAVObject {
     virtual void v0();
@@ -572,7 +572,7 @@ struct NiNode : public NiAVObject {
 struct Functor {
 
     uint32_t operator()(BSGeometry* g) const {
-        void* m = g->GetMulti();
+        void* m = g->IsMultiIndexTriShape();
         if (m) {
             BSMultiIndexTriShape_RemoveAdditionalTriList(m);
         }
@@ -857,7 +857,7 @@ public:
     virtual void IsMultiBoundNode();
     virtual void v40();
     virtual void IsTriStrips();
-    virtual BSGeometry* IsGeometry();
+    virtual BSGeometry* IsTriShape();
 };
 
 class NiTimeController;
@@ -959,7 +959,7 @@ namespace BSMultiIndexTriShapeUtils
 // src: PC_PDB_2019 0x1428423a0
 BSVisit::BSVisitControl BSMultiIndexTriShapeUtils::DoProcessMultiIndexGeometry::operator()(NiAVObject* apAVObject)
 {
-    BSGeometry* pGeometry = apAVObject->IsGeometry();
+    BSGeometry* pGeometry = apAVObject->IsTriShape();
     bool bType0;
     bool bType1;
     bool bType2;

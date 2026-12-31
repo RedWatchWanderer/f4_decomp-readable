@@ -439,7 +439,7 @@ public:
     virtual void Unk_30();
     virtual void Unk_31();
     virtual void Unk_32();
-    virtual void* GetHandleSource();   // +0x198
+    virtual void* GetObjectHandlePolicy();   // +0x198
 };
 
 // GameScript::(anonymous namespace)::UnregisterForAllEvents<GameScript::Internal::HitRegistrationList>
@@ -465,7 +465,7 @@ void GameScript::CombatEventHandler::UnregisterForAllHitEvents(const ObjectPtr& 
     if (apObject.ptr) {
         MemoryContextScope context(0x12);
         BSAutoLock<BSSpinLock> guard(lock);
-        GameScript_UnregisterForAllEvents_HitRegistrationList(apObject, ahTarget, source->GetHandleSource(), hitRegistrations);
+        GameScript_UnregisterForAllEvents_HitRegistrationList(apObject, ahTarget, source->GetObjectHandlePolicy(), hitRegistrations);
     }
 }
 }   // namespace ns_GameScript_CombatEventHandler_UnregisterForAllHitEvents
@@ -628,7 +628,7 @@ public:
     virtual void v30();
     virtual void v31();
     virtual void v32();
-    virtual void* Get();              // 0x198
+    virtual void* GetObjectHandlePolicy();              // 0x198
 };
 
 struct Table;
@@ -652,7 +652,7 @@ void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForAllMagicEffe
     {
         ScopedMemoryContext memoryContext(0x12);
         BSAutoLock guard(&lock);
-        GameScript_UnregisterForAllEvents_MagicEffectApplyRegistrationList(apObject, ahTarget, source->Get(), (Table*)table);
+        GameScript_UnregisterForAllEvents_MagicEffectApplyRegistrationList(apObject, ahTarget, source->GetObjectHandlePolicy(), (Table*)table);
     }
 }
 }   // namespace ns_GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents
@@ -760,7 +760,7 @@ public:
     virtual void Unk30();
     virtual void Unk31();
     virtual void Unk32();
-    virtual IObjectHandlePolicy* GetData() throw(); // 0x198
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy() throw(); // 0x198
 };
 
 struct GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Target
@@ -788,7 +788,7 @@ void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForAllRadiation
     {
         MemoryContextScope context(0x12);
         Locker   locker(&lock);
-        IObjectHandlePolicy* data = source->GetData();
+        IObjectHandlePolicy* data = source->GetObjectHandlePolicy();
         GameScript_UnregisterForAllEvents_RadiationDamageRegistrationList(apObject, data->GetValue(), data, extra);
     }
 }
@@ -2701,7 +2701,7 @@ struct IVirtualMachine {
     virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
     virtual void DispatchStaticCall(); virtual void v45(); virtual void v46(); virtual void DispatchUnboundMethodCall();
     virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -2776,11 +2776,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x33, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x33, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_BGSProjectile(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_BGSProjectile(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {

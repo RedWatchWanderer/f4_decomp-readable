@@ -1520,13 +1520,13 @@ public:
     virtual void UnusedSlot55();
     virtual void UnusedSlot56();
     virtual void UnusedSlot57();
-    virtual const char* GetName() const;
+    virtual const char* GetFormEditorID() const;
 };
 
 size_t TESForm_GetFormEditorIDLength(const TESForm* form) {
     if (!TESForm_GetFormEditorIDLength_bcheckingLength) {
         TESForm_GetFormEditorIDLength_bcheckingLength = true;
-        const char* name = form->GetName();
+        const char* name = form->GetFormEditorID();
         TESForm_GetFormEditorIDLength_bcheckingLength = false;
         if (name) {
             return strlen(name);
@@ -2171,12 +2171,12 @@ struct AlchemyItem {
     virtual void* CopyMagicItemData();
     virtual void* LoadMagicItemChunk();
     virtual void* LoadChunkDataPostProcess();
-    virtual void* f128();
+    virtual void* GetData();
 };
 
 uint32_t AlchemyItem_IsPoison(AlchemyItem* self)
 {
-    void* p = self->f128();
+    void* p = self->GetData();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
     return (bits >> 0x11) & 1;
 }

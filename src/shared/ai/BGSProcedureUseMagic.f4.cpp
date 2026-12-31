@@ -185,7 +185,7 @@ class Actor : public TESObjectREFR
 public:
     MagicCaster* GetMagicCaster(const BGSEquipSlot* slot);
     void SetLookAtTarget(const NiPoint3& position, float speed, float scale, float hold);
-    virtual MagicCaster* GetEquipped(int pSlot);
+    virtual MagicCaster* GetMagicCaster(int pSlot);
     virtual void A125(); virtual void A126(); virtual void A127(); virtual void A128(); virtual void A129(); virtual void A130(); virtual void A131(); virtual void A132(); virtual void A133(); virtual void A134(); virtual void A135(); virtual void A136();
     virtual void A137(); virtual void A138(); virtual void A139(); virtual void A140(); virtual void A141(); virtual void A142(); virtual void A143(); virtual void A144(); virtual void A145(); virtual void A146(); virtual void A147(); virtual void A148();
     virtual void A149(); virtual void A150(); virtual void A151(); virtual void A152(); virtual void A153(); virtual void A154(); virtual void A155(); virtual void A156(); virtual void A157(); virtual void A158(); virtual void A159(); virtual void A160();
@@ -198,7 +198,7 @@ public:
     virtual void A214(); virtual void A215(); virtual void A216(); virtual void A217(); virtual void A218(); virtual void A219(); virtual void A220(); virtual void A221(); virtual void A222(); virtual void A223(); virtual void A224(); virtual void A225();
     virtual void A226(); virtual void A227(); virtual void A228(); virtual void A229(); virtual void A230(); virtual void A231(); virtual void A232(); virtual void A233(); virtual void A234(); virtual void A235(); virtual void A236(); virtual void A237();
     virtual void A238(); virtual void A239(); virtual void A240(); virtual void A241(); virtual void A242(); virtual void A243(); virtual void A244(); virtual void A245(); virtual void A246(); virtual void A247(); virtual void A248();
-    virtual void ResetCombat();
+    virtual void InitiateGetUpPackage();
     uint8_t unke8[0x10];
     BGSInventoryList* inventory;
     uint8_t unk100[0x28];
@@ -560,7 +560,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
     AIProcess_SetProcedureDoesEquip(pproc, true);
     int life = pActor->state.GetLifeState();
     if (life == 3 || life == 7) {
-        pActor->ResetCombat();
+        pActor->InitiateGetUpPackage();
         goto finish;
     }
     {
@@ -752,7 +752,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                         iActionIndex = 0x23;
                     }
                     if (bDualCast)
-                        pCaster = pActor->GetEquipped(0);
+                        pCaster = pActor->GetMagicCaster(0);
                     else
                         pCaster = pActor->GetMagicCaster(pSlot);
                 }

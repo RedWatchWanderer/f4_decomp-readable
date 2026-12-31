@@ -9,7 +9,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -25,7 +25,7 @@ int init_fAnimInterpFarDistS()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fAnimInterpFarDistS);
+	SettingT_INISettingCollection_pCollection->Add(&fAnimInterpFarDistS);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fAnimInterpFarDist_Animation);
 }
@@ -100,7 +100,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -116,7 +116,7 @@ int init_fAnimInterpSlopS()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fAnimInterpSlopS);
+	SettingT_INISettingCollection_pCollection->Add(&fAnimInterpSlopS);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fAnimInterpSlop_Animation);
 }
@@ -130,7 +130,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -146,7 +146,7 @@ int init_fBoneLODDistanceScaleS()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fBoneLODDistanceScaleS);
+	SettingT_INISettingCollection_pCollection->Add(&fBoneLODDistanceScaleS);
 	etMemContextS = saved;
 	return atexit_atonexit(atexit_fBoneLODDistanceScaleS);
 }

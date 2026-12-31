@@ -171,7 +171,7 @@ extern void BSTScatterTableBase_Rehash_BSTArray_BSNavmeshInfo(void* self);
 class BSPathingNumericIDVisitor {
 public:
     virtual void Unknown00();
-    virtual void GetNewID(unsigned& id);
+    virtual void FixupNumericID(unsigned& id);
 };
 
 template <class T>
@@ -322,7 +322,7 @@ void NavMeshInfoMap::FixupNumericIDs(BSPathingNumericIDVisitor& arVisitor) {
         }
         BSNavmeshInfo_FixupNumericIDs(info, arVisitor);
         unsigned newID = id;
-        arVisitor.GetNewID(newID);
+        arVisitor.FixupNumericID(newID);
         if (newID != id) {
             changedInfos.Push(info);
             newInfoIDs.Push(newID);
@@ -359,7 +359,7 @@ void NavMeshInfoMap::FixupNumericIDs(BSPathingNumericIDVisitor& arVisitor) {
         if (arr) {
             unsigned worldNewID = (unsigned)(key >> 32);
             unsigned worldID = worldNewID;
-            arVisitor.GetNewID(worldNewID);
+            arVisitor.FixupNumericID(worldNewID);
             if (worldNewID != worldID) {
                 changedWorlds.Push(arr);
                 newWorldKeys.Push(((unsigned __int64)worldNewID << 32) | (unsigned)key);

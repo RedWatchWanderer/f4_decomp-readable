@@ -150,7 +150,7 @@ public:
         virtual void* Move(void* apWhere) = 0;
         virtual bool Do_call(BSScrapArray<BSScript::Variable>& arArgs) = 0;
         virtual const void* Target_type() const = 0;
-        virtual void Delete_this(bool abDeallocate) = 0;
+        virtual void _Delete_this(bool abDeallocate) = 0;
     };
 
     BSTThreadScrapFunction(const SleepStartArgumentsFunctor& func)
@@ -163,7 +163,7 @@ public:
     ~BSTThreadScrapFunction()
     {
         if (pImpl)
-            pImpl->Delete_this(pImpl != reinterpret_cast<Impl*>(this));
+            pImpl->_Delete_this(pImpl != reinterpret_cast<Impl*>(this));
     }
 
     void* space[3];   // small-object storage
@@ -363,7 +363,7 @@ public:
         virtual void* Move(void* apWhere) = 0;
         virtual bool Do_call(BSScrapArray<BSScript::Variable>& arArgs) = 0;
         virtual const void* Target_type() const = 0;
-        virtual void Delete_this(bool abDeallocate) = 0;
+        virtual void _Delete_this(bool abDeallocate) = 0;
     };
 
     BSTThreadScrapFunction(const SleepStopArgumentsFunctor& func)
@@ -376,7 +376,7 @@ public:
     ~BSTThreadScrapFunction()
     {
         if (pImpl)
-            pImpl->Delete_this(pImpl != reinterpret_cast<Impl*>(this));
+            pImpl->_Delete_this(pImpl != reinterpret_cast<Impl*>(this));
     }
 
     void* space[3];   // small-object storage

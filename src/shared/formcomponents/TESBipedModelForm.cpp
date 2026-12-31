@@ -539,7 +539,7 @@ public:
     virtual void InitComponent();
     virtual void Unk28();
     virtual void Copy(TESModel* source);
-    virtual const char* GetName();
+    virtual const char* GetModel();
 
     BSFixedString name;  // +0x08
     uint64_t pTexturesA;      // +0x10
@@ -579,7 +579,7 @@ const char* TESBipedModelForm::GetModelName(int aeSex)
             aeSex = SEX_MALE;
         }
     }
-    return models[aeSex].GetName();
+    return models[aeSex].GetModel();
 }
 }   // namespace ns_TESBipedModelForm_GetWorldModel_SEX
 

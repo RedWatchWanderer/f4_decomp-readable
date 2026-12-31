@@ -64,7 +64,7 @@ public:
     virtual void ReservedSlot23() = 0;
     virtual void ReservedSlot24() = 0;
     virtual void ReservedSlot25() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t CreateClone(uint64_t) = 0;
 };
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -73,7 +73,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_56 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t BSPSysHavokUpdateModifier_CopyMembers(uint64_t self, uint64_t apDest, uint64_t arCloning)
@@ -82,7 +82,7 @@ uint64_t BSPSysHavokUpdateModifier_CopyMembers(uint64_t self, uint64_t apDest, u
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (!(value291 == 0)) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
-        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->Invoke(arCloning);
+        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->CreateClone(arCloning);
         const uint64_t value501 = *reinterpret_cast<const uint64_t*>(apDest + 0x50);
         if (!(value501 == callResult441)) {
             if (!(callResult441 == 0)) {
@@ -93,7 +93,7 @@ uint64_t BSPSysHavokUpdateModifier_CopyMembers(uint64_t self, uint64_t apDest, u
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
                 if (!(atomicValue771 != 0)) {
                     const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
-                    const uint64_t callResult861 = reinterpret_cast<DispatchInterface_56*>(value501)->Invoke();
+                    const uint64_t callResult861 = reinterpret_cast<DispatchInterface_56*>(value501)->DeleteThis();
                     return callResult861;
                 } else {
                     return callResult441;
@@ -190,7 +190,7 @@ struct NiPSysRotationModifier
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual void Handle(Event* event); // slot 29
+    virtual void RegisterStreamables(Event* event); // slot 29
 };
 
 struct BSPSysHavokUpdateModifier
@@ -208,7 +208,7 @@ bool BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_RegisterStreamables(Ev
     bool breturn = NiPSysMeshUpdateModifier_RegisterStreamables(arStream);
     if (breturn && listener)
     {
-        listener->Handle(arStream);
+        listener->RegisterStreamables(arStream);
     }
     return breturn;
 }
@@ -828,7 +828,7 @@ struct NiPSysRotationModifier
     virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
     virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
     virtual void Update(); virtual void Initialize(); virtual void HandleReset(); virtual void SetActive();
-    virtual void Notify(Target* target); // slot 44
+    virtual void SetSystemPointer(Target* target); // slot 44
 };
 
 struct BSPSysHavokUpdateModifier
@@ -848,7 +848,7 @@ void BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_PostLinkObject()
     NiPSysMeshUpdateModifier_PostLinkObject();
     if (listener)
     {
-        listener->Notify(target);
+        listener->SetSystemPointer(target);
     }
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_PostLinkObject
@@ -933,7 +933,7 @@ struct vc0 {
     virtual void s23();
     virtual void s24();
     virtual void s25();
-    virtual __int64 s26(__int64);
+    virtual __int64 CreateClone(__int64);
 };
 struct vc1 {
     virtual void s0();
@@ -1014,7 +1014,7 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshMo
                 if (v1020 != (__int64)0) {
                     v1021 = (__int64)(*(__int64*)((char*)(v1020)));
                     v1022 = (__int64)((__int64)&lframe);
-                    v1027 = (__int64)((vc0*)(v1020))->s26((__int64)(v1022));
+                    v1027 = (__int64)((vc0*)(v1020))->CreateClone((__int64)(v1022));
                     v1036 = (__int64)((__int64)&v_lh2);
                     v1037 = (unsigned int)(i);
                     v1038 = (__int64)(((__int64)((__int64)(self))));

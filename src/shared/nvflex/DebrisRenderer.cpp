@@ -232,7 +232,7 @@ struct SceneObject
 {
     virtual void Destroy();
     virtual void Delete();
-    virtual const RuntimeType* GetType() const;
+    virtual const RuntimeType* GetRTTI() const;
 };
 
 struct ObjectEvent
@@ -253,7 +253,7 @@ void NVFlex_DebrisRenderer_RemoveDebris(void*, ObjectEvent* node)
     SceneObject* parent = node->object;
     if (parent)
     {
-        for (const RuntimeType* type = parent->GetType(); type; type = type->parent)
+        for (const RuntimeType* type = parent->GetRTTI(); type; type = type->parent)
         {
             if (type == &NVFlex_DebrisNode_ms_RTTI)
             {
@@ -798,7 +798,7 @@ struct Object
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1(Object*);
+    virtual void Add(Object*);
 };
 
 extern Object2* SettingT_INIPrefSettingCollection_pCollection;
@@ -815,7 +815,7 @@ Object* SettingT_INIPrefSettingCollection_ctor_bool(Object* apID, void* abValue,
     int value = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->vf1(apID);
+    SettingT_INIPrefSettingCollection_pCollection->Add(apID);
     etMemContextS = value;
     return apID;
 }

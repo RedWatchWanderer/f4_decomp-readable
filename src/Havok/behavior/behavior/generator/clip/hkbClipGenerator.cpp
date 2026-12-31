@@ -82,7 +82,7 @@ public:
     virtual ~IAnimationClipLoaderSingleton() {}
     virtual hkbAnimationBindingWithTriggers* getClipGeneratorBinding(const hkbContext& context, hkbClipGenerator& generator) = 0;   // slot 1
     virtual hkbAnimationBindingWithTriggers* getBindingForDynamicClip(const hkbContext& context, hkbClipGenerator& generator) = 0;   // slot 2
-    virtual void deactivateDynamicClip(const hkbContext& context, hkbClipGenerator& generator) = 0;   // slot 3
+    virtual void DeactivateDynamicClipImpl(const hkbContext& context, hkbClipGenerator& generator) = 0;   // slot 3
 };
 
 extern IAnimationClipLoaderSingleton* IAnimationClipLoaderSingleton_pInstance;
@@ -92,7 +92,7 @@ class ISynchronizedAnimationSingleton
 {
 public:
     virtual ~ISynchronizedAnimationSingleton() {}
-    virtual void clipGeneratorDeactivated(hkbClipGenerator* generator, const hkbContext& context) = 0;   // slot 1
+    virtual void SynchronizedAnimationCallbackImpl(hkbClipGenerator* generator, const hkbContext& context) = 0;   // slot 1
 };
 
 extern ISynchronizedAnimationSingleton* ISynchronizedAnimationSingleton_pInstance;
@@ -206,7 +206,7 @@ void hkbClipGenerator::deactivate(const hkbContext& context)
 
             if (ISynchronizedAnimationSingleton* listener = ISynchronizedAnimationSingleton_pInstance)
             {
-                listener->clipGeneratorDeactivated(this, context);
+                listener->SynchronizedAnimationCallbackImpl(this, context);
             }
 
             if (m_animationControl != nullptr)
@@ -219,7 +219,7 @@ void hkbClipGenerator::deactivate(const hkbContext& context)
                 IAnimationClipLoaderSingleton* loader = IAnimationClipLoaderSingleton_pInstance;
                 if (loader != nullptr)
                 {
-                    loader->deactivateDynamicClip(context, *this);
+                    loader->DeactivateDynamicClipImpl(context, *this);
                 }
             }
         }
@@ -3217,7 +3217,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -3242,7 +3242,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -3945,7 +3945,7 @@ public:
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
-    virtual void Free(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 // Sixteen-byte elements; the top bit of capacity marks a block the array does not own.
@@ -3960,7 +3960,7 @@ void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array
 {
     array->size = 0;
     if (array->capacity >= 0) {
-        heap->Free(array->data, (array->capacity & 0x3fffffff) * 16);
+        heap->bufFree(array->data, (array->capacity & 0x3fffffff) * 16);
     }
     array->data = nullptr;
     array->capacity = 0x80000000;
@@ -4509,7 +4509,7 @@ public:
     virtual ~hkaAnimation();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -4535,7 +4535,7 @@ void hkRefPtr_hkaAnimation_setAndDontIncrementRefCount(hkaAnimation** slot, hkaA
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }
@@ -4551,7 +4551,7 @@ public:
     virtual ~hkaAnimationBinding();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -4577,7 +4577,7 @@ void hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount(hkaAnimationBindin
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }
@@ -4593,7 +4593,7 @@ public:
     virtual ~hkaDefaultAnimationControl();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -4619,7 +4619,7 @@ void hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount(hkaDefaultA
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }
@@ -4635,7 +4635,7 @@ public:
     virtual ~hkbClipTriggerArray();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -4661,7 +4661,7 @@ void hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount(hkbClipTriggerArra
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }

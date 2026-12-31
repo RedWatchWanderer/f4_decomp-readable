@@ -2429,7 +2429,7 @@ public:
     virtual void Actor_v0f6();
     virtual void Actor_v0f7();
     virtual void Actor_v0f8();
-    virtual void StandUp();
+    virtual void InitiateGetUpPackage();
     virtual void PutCreatedPackage(TESPackage* apPackage, bool abTempPackage, bool abCreatedPackage, bool abSomething);
 
     bool IsInSittingSleepingState(bool abCheckGetUp);
@@ -2485,7 +2485,7 @@ void AIProcess::CreateFollownoEscort(Actor* apActor, bool abflag, bool abForce)
         }
     }
     if (apActor->IsInSittingSleepingState(false) && !abflag)
-        apActor->StandUp();
+        apActor->InitiateGetUpPackage();
     TESPackage* pNewPackage = TESPackage::CreatePackage(PTYPE_FOLLOW);
     pNewPackage->SetPackType(PTYPE_FOLLOW);
     pNewPackage->iPackFlags |= 6;
@@ -4248,7 +4248,7 @@ public:
     virtual void TESForm_v05e();
     virtual void TESForm_v05f();
     virtual void TESForm_v060();
-    virtual void SetCommandMode(bool abCommanded);   // 308
+    virtual void StopCurrentDialogue(bool abCommanded);   // 308
 
     char pad008[0xc];
     uint32_t formID;   // 14
@@ -4503,7 +4503,7 @@ void AIProcess::PackageDone(Actor* apActor, TESPackage* apPack)
         }
         else
         {
-            apActor->SetCommandMode(false);
+            apActor->StopCurrentDialogue(false);
             if (apActor->DidPathingFail())
                 ProcessGreet(apActor, DIALOGUE_TYPE_4, DIALOGUE_SUBTYPE_18, pPlayer_2, 0, false, false, true, false);
             SetCommandPackage(0);

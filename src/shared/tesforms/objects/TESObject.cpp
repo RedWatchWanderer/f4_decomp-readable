@@ -96,7 +96,7 @@ struct ObjectTypeInfo
     virtual void VFunc08() = 0;
     virtual void VFunc10() = 0;
     virtual void VFunc18() = 0;
-    virtual const char* GetLabel() const = 0;
+    virtual const char* GetObjectName() const = 0;
 };
 
 void* ObjectType_FindByType(int aeType);
@@ -110,7 +110,7 @@ const char* GetObjectLabelByType(OBJECT_TYPE aeType)
     const ObjectTypeInfo* pfactory = static_cast<const ObjectTypeInfo*>(ObjectType_FindByType(static_cast<int>(aeType)));
     if (pfactory)
     {
-        label = pfactory->GetLabel();
+        label = pfactory->GetObjectName();
     }
     return label;
 }
@@ -437,11 +437,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual Node* GetAsNode();      // 0x20
+    virtual Node* IsNode();      // 0x20
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual void* GetNameOwner();             // 0x40
+    virtual void* IsGeometry();             // 0x40
 
     char pad08[8];
     char name[8];                             // 0x10 (BSFixedString)
@@ -463,7 +463,7 @@ NiAVObject* TESObject_FindGeometryByName(NiAVObject* pObject, const char* cpName
 {
     if (pObject)
     {
-        Node* node = pObject->GetAsNode();
+        Node* node = pObject->IsNode();
         if (node)
         {
             uint32_t I = node->childCount;
@@ -475,7 +475,7 @@ NiAVObject* TESObject_FindGeometryByName(NiAVObject* pObject, const char* cpName
                     return found;
             }
         }
-        else if (pObject->GetNameOwner())
+        else if (pObject->IsGeometry())
         {
             const char* cptest = BSFixedString_QString(pObject->name);
             if (cptest && !_stricmp(cpName, cptest))
@@ -1728,7 +1728,7 @@ public:
     virtual void GetAcrobatics();
     virtual void Get3DUpdateFlag();
     virtual void DropObject();
-    virtual void EquipItem(TESBoundObject* item, uint32_t count, bool silent);
+    virtual void PickUpObject(TESBoundObject* item, uint32_t count, bool silent);
 };
 
 class AlchemyItem {
@@ -1741,7 +1741,7 @@ bool AlchemyItem::TESBoundObject_Activate(TESBoundObject* apItemActivated, TESOb
 {
     Actor* pActionActor = dynamic_cast<Actor*>(apActionRef);
     if (pActionActor && apItemActivated) {
-        pActionActor->EquipItem(apItemActivated, aiCount, true);
+        pActionActor->PickUpObject(apItemActivated, aiCount, true);
         return true;
     }
     return false;

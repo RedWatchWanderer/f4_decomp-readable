@@ -243,7 +243,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* arg);
+    virtual void Free(void* arg);
 };
 
 struct InlineRefHandle {
@@ -271,7 +271,7 @@ void Scaleform_Render_ArrayReserveLH_Mov_dtor(InlineRefHandle* container)
     }
 
     if (container->count > 2)
-        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->unk60(container->heap.items);
+        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(container->heap.items);
 }
 }   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_dtor
 
@@ -296,7 +296,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(unsigned __int64);
+	virtual void Free(unsigned __int64);
 };
 
 struct TextLayerPrimitive
@@ -311,7 +311,7 @@ void Scaleform_Render_Primitive_dtor(TextLayerPrimitive*);
 void Scaleform_Render_TextLayerPrimitive_dtor(TextLayerPrimitive* apThis)
 {
 	unsigned __int64 u682 = apThis->u68;
-	Scaleform_Memory_pGlobalHeap->V12(u682);
+	Scaleform_Memory_pGlobalHeap->Free(u682);
 	Scaleform_Render_Primitive_dtor(apThis);
 }
 }   // namespace ns_Scaleform_Render_TextLayerPrimitive_dtor
@@ -347,7 +347,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -370,7 +370,7 @@ void Scaleform_Render_TextPrimitiveBundle_dtor(TextPrimitiveBundle* apArg1)
     Scaleform_Render_ArrayReserveLH_Mov_dtor(&apArg1->m40);
     apArg1->m38 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     apArg1->m0 = Scaleform_Render_Bundle_vftable;
-    Scaleform_Memory_pGlobalHeap->vf12((&apArg1->m10)[0]);
+    Scaleform_Memory_pGlobalHeap->Free((&apArg1->m10)[0]);
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_Render_TextPrimitiveBundle_dtor
@@ -393,7 +393,7 @@ struct MemoryHeap
     virtual void unknown058();
     virtual void unknown060();
     virtual void unknown068();
-    virtual void unknown070(uint64_t source, uint64_t object, uint32_t* code);
+    virtual void AllocAutoHeap(uint64_t source, uint64_t object, uint32_t* code);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -401,7 +401,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_67_operator_new(uint64_t sz, uint64_t adr)
 {
     uint32_t code = 0x43;
-    Scaleform_Memory_pGlobalHeap->unknown070(adr, sz, &code);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &code);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_67_operator_new
 
@@ -491,7 +491,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -501,7 +501,7 @@ void* Scaleform_Render_TextPrimitiveBundle_scalar_deleting_dtor(void* apThis, un
 {
 	Scaleform_Render_TextPrimitiveBundle_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_TextPrimitiveBundle_scalar_deleting_dtor
@@ -650,7 +650,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* arg);
+    virtual void Free(void* arg);
 };
 
 struct InlineRefHandle {
@@ -678,7 +678,7 @@ void Scaleform_Render_ArrayReserveLH_Mov_Clear(InlineRefHandle* container)
     }
 
     if (container->count > 2)
-        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->unk60(container->heap.items);
+        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(container->heap.items);
 
     container->count = 0;
 }
@@ -742,12 +742,12 @@ struct HAL {
     virtual void v30();
     virtual void v31();
     virtual void v32();
-    virtual void Accept(Pair* pair);     // slot 33
+    virtual void Draw(Pair* pair);     // slot 33
 };
 
 void Scaleform_Render_TextPrimitiveBundle_Draw(TextPrimitiveBundle* source, HAL* hal) {
     Pair pair(source ? &source->member : 0);
-    hal->Accept(&pair);
+    hal->Draw(&pair);
 }
 }   // namespace ns_Scaleform_Render_TextPrimitiveBundle_Draw
 
@@ -1336,7 +1336,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1353,7 +1353,7 @@ void Scaleform_ArrayBase_RemoveAt_BundleEntry(ArrayData* object, uint64_t index)
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
-                allocator->unknown060(elements);
+                allocator->Free(elements);
                 object->elements = NULL;
             }
             object->unknown010 = 0;
@@ -1712,7 +1712,7 @@ struct HAL
     virtual void unk32(); virtual void unk33(); virtual void unk34(); virtual void unk35(); virtual void unk36();
     virtual void unk37(); virtual void unk38(); virtual void unk39(); virtual void unk3A(); virtual void unk3B();
     virtual void unk3C(); virtual void unk3D();
-    virtual void* GetData(); // slot 62
+    virtual void* GetMeshCache(); // slot 62
 };
 
 struct TextPrepareBuffer
@@ -1738,7 +1738,7 @@ void TextPrepareBuffer::Scaleform_Render_TextPrepareBuffer_StartPrimitive(void* 
     this->a = item;
     this->b = emitBuffer;
     this->source = hal;
-    data = hal->GetData();
+    data = hal->GetMeshCache();
     this->c = bundle;
     unk28 = 0;
     unk30 = 0;

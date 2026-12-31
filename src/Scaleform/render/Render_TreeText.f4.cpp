@@ -674,7 +674,7 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual MemoryHeap* GetHeapByAddress(const void* p);
+    virtual MemoryHeap* GetAllocHeap(const void* p);
 };
 
 }
@@ -744,7 +744,7 @@ public:
     MemoryHeap* GetHeap() const
     {
         if (!pTextAllocator)
-            return Scaleform_Memory_pGlobalHeap->GetHeapByAddress(this);
+            return Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
         return pTextAllocator->GetHeap();
     }
     const TextFormat* GetDefaultTextFormat() const { return pDefaultTextFormat; }
@@ -1018,7 +1018,7 @@ struct MemoryHeap
     virtual void Unk0C();
     virtual void Unk0D();
     virtual void Unk0E();
-    virtual LogTarget* GetLog(const MovieState* state);
+    virtual LogTarget* GetAllocHeap(const MovieState* state);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1077,7 +1077,7 @@ struct MovieState
     void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(const TextFormat& text);
 
     TraceFormatter* GetFormatter() const { return formatter; }
-    LogTarget* GetLogTarget() const { return !owner ? Scaleform_Memory_pGlobalHeap->GetLog(this) : owner->log; }
+    LogTarget* GetLogTarget() const { return !owner ? Scaleform_Memory_pGlobalHeap->GetAllocHeap(this) : owner->log; }
 };
 
 struct ScriptVM

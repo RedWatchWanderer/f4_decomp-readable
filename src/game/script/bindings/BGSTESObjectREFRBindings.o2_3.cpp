@@ -336,7 +336,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -348,7 +348,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x68, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x68, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }
@@ -366,7 +366,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -378,7 +378,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x87, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x87, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }
@@ -396,7 +396,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -408,7 +408,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x90, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x90, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }
@@ -426,7 +426,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -438,7 +438,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x4e, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x4e, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }
@@ -456,7 +456,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -468,7 +468,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x62, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x62, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }
@@ -486,7 +486,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -498,7 +498,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x4, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x4, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }
@@ -513,7 +513,7 @@ struct ScriptObject;
 struct IObjectHandlePolicy
 {
     virtual void Unk00();
-    virtual bool Call(int unk, uint64_t handle);
+    virtual bool HandleIsType(int unk, uint64_t handle);
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -529,7 +529,7 @@ bool BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings(void* akVa
     if (bisObj)
     {
         ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
-        bisObj = object && BSScript_Object_pHandlePolicy->Call(0, BSScript_Object_GetHandle(object));
+        bisObj = object && BSScript_Object_pHandlePolicy->HandleIsType(0, BSScript_Object_GetHandle(object));
     }
     if (!bisObj)
         return false;
@@ -544,7 +544,7 @@ struct ScriptObject;
 struct IObjectHandlePolicy
 {
     virtual void Unk00();
-    virtual bool Call(int unk, uint64_t handle);
+    virtual bool HandleIsType(int unk, uint64_t handle);
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -560,7 +560,7 @@ bool BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches(void* aVar)
     if (result)
     {
         ScriptObject* object = *BSScript_Variable_AsObjectReference(aVar);
-        result = object && BSScript_Object_pHandlePolicy->Call(0, BSScript_Object_GetHandle(object));
+        result = object && BSScript_Object_pHandlePolicy->HandleIsType(0, BSScript_Object_GetHandle(object));
     }
     if (!result)
         return false;
@@ -578,7 +578,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -590,7 +590,7 @@ bool __fastcall CheckSlot(void* aVar) {
     const bool& cond = ok;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(aVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x40, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }
@@ -1535,7 +1535,7 @@ struct WriterTarget
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void unk68(uint32_t flags);
+    virtual void AddChange(uint32_t flags);
 };
 
 struct NativeWriter
@@ -1551,7 +1551,7 @@ void std_Func_impl_Do_call_lambda_c385c76f(NativeWriter *writer, void *buffer)
     ExtraDataList_SetExtraFlag(buffer, 0x20, writer->mode);
     WriterTarget *target = *writer->target;
     if (target)
-        target->unk68(0x80000000);
+        target->AddChange(0x80000000);
 }
 
 // @f4 0x141445a70  VC/functional:239

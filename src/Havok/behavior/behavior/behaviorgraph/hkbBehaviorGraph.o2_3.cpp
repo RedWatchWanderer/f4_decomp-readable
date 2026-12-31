@@ -265,8 +265,8 @@ struct Manager {
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28(unsigned int id, int flag);
-    virtual uint8_t* unk30(unsigned int* out, unsigned int id);
+    virtual void setEnabled(unsigned int id, int flag);
+    virtual uint8_t* isEnabled(unsigned int* out, unsigned int id);
 };
 
 extern Manager* hkSingleton_hkError_s_instance;
@@ -282,10 +282,10 @@ Result* hkDisableError_ctor(Result* result, unsigned int id)
     result->id = id;
 
     unsigned int out;
-    uint8_t* value = manager->unk30(&out, id);
+    uint8_t* value = manager->isEnabled(&out, id);
     result->flag = *value;
 
-    manager->unk28(id, 0);
+    manager->setEnabled(id, 0);
     return result;
 }
 
@@ -663,7 +663,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -677,7 +677,7 @@ void hkArray_hkbVariableValue_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

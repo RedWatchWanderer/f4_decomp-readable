@@ -28,7 +28,7 @@ namespace Scaleform
         virtual void* p11();
         virtual void* p12();
         virtual void* p13();
-        virtual void* Alloc(void const* pheapAddr, unsigned __int64 size, MemAllocInfo* pInfo);
+        virtual void* AllocAutoHeap(void const* pheapAddr, unsigned __int64 size, MemAllocInfo* pInfo);
     };
 
     template <int STAT>
@@ -46,5 +46,5 @@ void* Scaleform::AllocatorBaseLH<323>::Alloc(void const* pheapAddr, unsigned __i
 {
     MemAllocInfo info;
     info.Type = 2;
-    return Scaleform_Memory_pGlobalHeap->Alloc(pheapAddr, size, &info);
+    return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, size, &info);
 }

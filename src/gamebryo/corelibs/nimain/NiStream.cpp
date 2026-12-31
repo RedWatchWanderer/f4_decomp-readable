@@ -143,7 +143,7 @@ struct NiMemStream {
 // The object whose first virtual consumes the stream.  src: reasoned name
 struct StreamConsumer {
     virtual void Unused00();
-    virtual bool Consume(NiMemStream* stream);  // slot 1
+    virtual bool Load(NiMemStream* stream);  // slot 1
 };
 
 // Initialises a memory stream over the given block.  src: reasoned name
@@ -159,7 +159,7 @@ bool NiStream_Load_uint64(StreamConsumer* self, void* data, size_t size)
     NiMemStream stream;
     NiMemStream_ctor_uint64(&stream, data, size);
 
-    bool result = self->Consume(&stream);
+    bool result = self->Load(&stream);
 
     NiMemStream_dtor(&stream);
     return result;
@@ -1143,8 +1143,8 @@ class Table
 {
 public:
     virtual void v0();
-    virtual uint32_t Hash(void* key);
-    virtual bool Equals(void* key, void* other);
+    virtual uint32_t KeyToHashIndex(void* key);
+    virtual bool IsKeysEqual(void* key, void* other);
 
     void* pad08;
     Node** buckets;   // 0x10
@@ -1155,10 +1155,10 @@ extern Table* NiStream_ms_pkLoaders;
 void* NiStream_CreateObjectByRTTI(void* pcRTTI)
 {
     Table* table = NiStream_ms_pkLoaders;
-    uint32_t index = table->Hash(pcRTTI);
+    uint32_t index = table->KeyToHashIndex(pcRTTI);
     for (Node* node = table->buckets[index]; node; node = node->next)
     {
-        if (table->Equals(pcRTTI, node->key))
+        if (table->IsKeysEqual(pcRTTI, node->key))
             return node->value();
     }
     return 0;
@@ -2062,8 +2062,8 @@ uint64_t NiStream::PreSaveObjectSizeTable()
 // @f4 0x141bbb700  gamebryo/corelibs/nimain/NiStream.cpp:1276
 struct OutStream3 {
     virtual void v0(); virtual void v1();
-    virtual void v10(uint64_t delta);
-    virtual uint64_t v18();
+    virtual void Seek(uint64_t delta);
+    virtual uint64_t GetPosition();
     virtual void v4(); virtual void v5();
     virtual uint64_t v30(const uint32_t* val, uint32_t sz);
     uint64_t pos08;
@@ -2079,8 +2079,8 @@ struct WriterObj {
 };
 
 bool write_u32_arr(WriterObj* self, uint64_t auiStartOffset) {
-    int64_t iOffsetFromCurrentPosition = (int64_t)(self->stream3a0->v18() - auiStartOffset);
-    self->stream3a0->v10((uint64_t)(-iOffsetFromCurrentPosition));
+    int64_t iOffsetFromCurrentPosition = (int64_t)(self->stream3a0->GetPosition() - auiStartOffset);
+    self->stream3a0->Seek((uint64_t)(-iOffsetFromCurrentPosition));
     for (uint32_t ui = 0; ui < self->count34c; ++ui) {
         uint32_t val = self->arr340[ui];
         OutStream3* s = self->stream3a0;
@@ -2213,7 +2213,7 @@ struct NiAVObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v03();
-    virtual NiNode* v04();
+    virtual NiNode* IsNode();
     char pad[0x108 - 8];
     volatile unsigned __int64 flags;
 };
@@ -2238,7 +2238,7 @@ void NiStream::SetSelectiveUpdateFlagsTTTFRecursive(NiAVObject* pkAVObject)
     flags &= ~0x10ull;
     flags |= 0xeull;
     pkAVObject->flags = flags;
-    NiNode* pkNode = pkAVObject->v04();
+    NiNode* pkNode = pkAVObject->IsNode();
     if (!pkNode)
         return;
     for (unsigned int ui = 0; ui < pkNode->count; ++ui)
@@ -2605,13 +2605,13 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual void F5();
-	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned __int64 auiSize);
 	__int64 iPos;
 };
 
 void NiBinaryStreamSave_bool(Stream* os, const void* pValue, unsigned int uiNumEls)
 {
-	os->iPos += os->Op(pValue, uiNumEls);
+	os->iPos += os->DoWrite(pValue, uiNumEls);
 }
 
 // @f4 0x141bbcaa0  gamebryo/corelibs/nimain/NiStream.inl:48

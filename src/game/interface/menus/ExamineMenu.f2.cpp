@@ -78,7 +78,7 @@ class IDEvent
 public:
     virtual ~IDEvent();
     virtual bool unresolved_vfunc_008();
-    virtual const BSFixedString* GetUserEvent() const;   // 0x10, src: PC_PDB_2019 0x140b45630
+    virtual const BSFixedString* QUserEvent() const;   // 0x10, src: PC_PDB_2019 0x140b45630
 
     void* unk008;   // 0x008
     void* unk010;   // 0x010
@@ -404,7 +404,7 @@ void ExamineMenu::HandleEvent(const ButtonEvent* apEvent)
             InputRepeatHandler.InspectModeRepeatHandler::HandleEvent(apEvent);
             if (apEvent->eHandled == 2 && InputRepeatHandler.unk020 && InputRepeatHandler.unk018)
             {
-                if (*apEvent->GetUserEvent() == UserEvents::QLTrigger())
+                if (*apEvent->QUserEvent() == UserEvents::QLTrigger())
                 {
                     float fNewZoom = ZoomDistance + fInspectModeZoomDelta.uValue.f * appTimer_fDelta;
                     if (!(fNewZoom < -(fInspectModeMaxZoomDistance.uValue.f * fMaxZoomScale)))
@@ -412,7 +412,7 @@ void ExamineMenu::HandleEvent(const ButtonEvent* apEvent)
                     inventory3D.Zoom(fNewZoom - ZoomDistance);
                     ZoomDistance = fNewZoom;
                 }
-                else if (*apEvent->GetUserEvent() == UserEvents::QRTrigger())
+                else if (*apEvent->QUserEvent() == UserEvents::QRTrigger())
                 {
                     float fNewZoom = ZoomDistance - fInspectModeZoomDelta.uValue.f * appTimer_fDelta;
                     if (!(fNewZoom > fInspectModeMinZoomDistance.uValue.f * fMinZoomScale))

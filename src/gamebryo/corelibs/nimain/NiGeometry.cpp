@@ -949,7 +949,7 @@ public:
     virtual void SetGroup();
     virtual void IsNiControllerManager();
     virtual void SetSceneGraphObject();
-    virtual void Update(GeometryUpdateData& data);
+    virtual void UpdateWorldData(GeometryUpdateData& data);
 };
 
 // src: modding community (Gamebryo NiGeometryData: reference counted, DeleteThis is vtable slot 1)
@@ -1021,7 +1021,7 @@ void SetModelData(NiGeometry* geometry, NiGeometryData* pkModelData)
         UpdateData.culler = 0;
         UpdateData.flags = 0;
         UpdateData.unk18 = 0;
-        geometry->m_spCollisionObject->Update(UpdateData);
+        geometry->m_spCollisionObject->UpdateWorldData(UpdateData);
     }
     NiGeometryData* old = geometry->m_spModelData;
     if (old != pkModelData) {
@@ -1219,14 +1219,14 @@ struct NiGeometryData {
     virtual void a41();
     virtual void a42();
     virtual void a43();
-    virtual void target();
+    virtual void CalculateNormals();
 };
 struct NiGeometry {
     char m_pad[0x130];
     NiGeometryData* m_spModelData;
 };
 
-void NiGeometry_CalculateNormals(NiGeometry* self) { self->m_spModelData->target(); }
+void NiGeometry_CalculateNormals(NiGeometry* self) { self->m_spModelData->CalculateNormals(); }
 }   // namespace ns_NiGeometry_CalculateNormals
 
 // @f4 0x141bc7810  gamebryo/corelibs/nimain/NiGeometry.cpp:256

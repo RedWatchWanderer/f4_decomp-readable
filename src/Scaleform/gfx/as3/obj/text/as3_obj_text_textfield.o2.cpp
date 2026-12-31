@@ -750,7 +750,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* handle);
+    virtual void Free(void* handle);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -825,7 +825,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(TextSnapshot* cont
 
     HandleData* finalHandle = (HandleData*)(state.handle & ~3ull);
     if (_InterlockedDecrement(&finalHandle->refCount) == 0)
-        Scaleform_Memory_pGlobalHeap->unk60(finalHandle);
+        Scaleform_Memory_pGlobalHeap->Free(finalHandle);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText
 

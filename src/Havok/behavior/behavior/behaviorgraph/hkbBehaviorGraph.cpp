@@ -571,7 +571,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -596,7 +596,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -609,7 +609,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -634,7 +634,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -647,7 +647,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -672,7 +672,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -685,7 +685,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -710,7 +710,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -734,7 +734,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -759,7 +759,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -1714,7 +1714,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
 
     union {
         struct {
@@ -1746,7 +1746,7 @@ public:
                 newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
             } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
             if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
+                const_cast<hkReferencedObject*>(this)->deleteThisReferencedObject();
             }
         }
     }
@@ -1781,7 +1781,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
 
     union {
         struct {
@@ -1813,7 +1813,7 @@ public:
                 newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
             } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
             if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
+                const_cast<hkReferencedObject*>(this)->deleteThisReferencedObject();
             }
         }
     }
@@ -1848,7 +1848,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
 
     union {
         struct {
@@ -1880,7 +1880,7 @@ public:
                 newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
             } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
             if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
+                const_cast<hkReferencedObject*>(this)->deleteThisReferencedObject();
             }
         }
     }
@@ -1915,7 +1915,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
 
     union {
         struct {
@@ -1947,7 +1947,7 @@ public:
                 newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
             } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
             if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
+                const_cast<hkReferencedObject*>(this)->deleteThisReferencedObject();
             }
         }
     }
@@ -2327,7 +2327,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbNodeInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -2337,7 +2337,7 @@ void hkArrayBase_hkbNodeInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAll
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2355,7 +2355,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbBehaviorGraph_GlobalTransitionData_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -2365,7 +2365,7 @@ void hkArrayBase_hkbBehaviorGraph_GlobalTransitionData_clearAndDeallocate(ValueB
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2383,7 +2383,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbGenerateNodesJob_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -2393,7 +2393,7 @@ void hkArrayBase_hkbGenerateNodesJob_clearAndDeallocate(ValueBuffer* buffer, hkM
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2411,7 +2411,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbGeneratorOutput_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -2421,7 +2421,7 @@ void hkArrayBase_hkbGeneratorOutput_clearAndDeallocate(ValueBuffer* buffer, hkMe
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2439,7 +2439,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbNode_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -2449,7 +2449,7 @@ void hkArrayBase_hkbNode_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocat
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2467,7 +2467,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbStateListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -2477,7 +2477,7 @@ void hkArrayBase_hkbStateListener_clearAndDeallocate(ValueBuffer* buffer, hkMemo
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2518,7 +2518,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -2540,7 +2540,7 @@ struct hkRefVariant {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((short)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;
@@ -3438,7 +3438,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
 
     union {
         struct {
@@ -3458,7 +3458,7 @@ public:
                 newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
             } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
             if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
+                const_cast<hkReferencedObject*>(this)->deleteThisReferencedObject();
             }
         }
     }
@@ -3782,7 +3782,7 @@ class IBehaviorGraphSymbolSwapSingleton
 public:
     virtual void v0();
     virtual void OnCloneImpl();
-    virtual void OnBehaviorActivated(const hkbContext& context, hkbBehaviorGraph* graph);   // 0x10
+    virtual void OnSubBehaviorActivateImpl(const hkbContext& context, hkbBehaviorGraph* graph);   // 0x10
 };
 extern IBehaviorGraphSymbolSwapSingleton* IBehaviorGraphSymbolSwapSingleton_pInstance;
 
@@ -3872,7 +3872,7 @@ void hkbBehaviorGraph::activate(const hkbContext& context)
     else if (m_nodeTemplate)
     {
         if (IBehaviorGraphSymbolSwapSingleton_pInstance)
-            IBehaviorGraphSymbolSwapSingleton_pInstance->OnBehaviorActivated(context, this);
+            IBehaviorGraphSymbolSwapSingleton_pInstance->OnSubBehaviorActivateImpl(context, this);
     }
 }
 }   // namespace ns_hkbBehaviorGraph_activate
@@ -3939,7 +3939,7 @@ public:
     virtual void VUnk000();
     virtual void VUnk001();
     virtual void VUnk002();
-    virtual void deactivated(const hkbContext& context, class hkbBehaviorGraph* graph);
+    virtual void OnSubBehaviorDeactivateImpl(const hkbContext& context, class hkbBehaviorGraph* graph);
 };
 extern IBehaviorGraphSymbolSwapSingleton* IBehaviorGraphSymbolSwapSingleton_pInstance;
 
@@ -4023,7 +4023,7 @@ void hkbBehaviorGraph::deactivate(const hkbContext& context) {
             m_variableValueSet = 0;
         context.m_behavior = 0;
     } else if (m_activeListener && IBehaviorGraphSymbolSwapSingleton_pInstance) {
-        IBehaviorGraphSymbolSwapSingleton_pInstance->deactivated(context, this);
+        IBehaviorGraphSymbolSwapSingleton_pInstance->OnSubBehaviorDeactivateImpl(context, this);
     }
     m_numActive180 = 0;
     m_numActive1a0 = 0;

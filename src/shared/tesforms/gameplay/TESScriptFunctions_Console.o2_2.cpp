@@ -8967,7 +8967,7 @@ namespace ns_Console_SetTargetNonRef3D {
 struct NiAVObject
 {
     virtual void Unk00();
-    virtual void Release();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -8986,7 +8986,7 @@ void Console_SetTargetNonRef3D(NiAVObject* ap3D)
     Console_spNonRefPick3D = ap3D;
 
     if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-        previous->Release();
+        previous->DeleteThis();
 }
 }   // namespace ns_Console_SetTargetNonRef3D
 

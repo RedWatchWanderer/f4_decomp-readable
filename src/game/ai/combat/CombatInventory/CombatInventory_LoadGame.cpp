@@ -24,7 +24,7 @@ class BGSLoadGameBuffer
 {
 public:
     virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetMinorVersion() const;   // slot 1
+    virtual unsigned char GetVersion() const;   // slot 1
     void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
     bool LoadFormID(unsigned int& arFormID);
     unsigned int LoadVariableSizedValue();
@@ -273,7 +273,7 @@ void CombatInventory::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)  // src: PC_
     apLoadGameBuffer->LoadDataEndian(&fDetectionRange, 4, 4);
     apLoadGameBuffer->LoadDataEndian(&uiItemRestrictions, 4, 4);
     apLoadGameBuffer->LoadDataEndian(&usAvailableEquipSlots, 2, 2);
-    if (apLoadGameBuffer->GetMinorVersion() >= 0x33)
+    if (apLoadGameBuffer->GetVersion() >= 0x33)
         apLoadGameBuffer->LoadDataEndian(&usDefaultEquipmentSlots, 2, 2);
     AITimer_LoadGame(&UpdateTimer, apLoadGameBuffer);
     CombatFlagsT_short_LoadGame(&Flags, apLoadGameBuffer);

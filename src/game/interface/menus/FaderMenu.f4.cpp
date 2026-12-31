@@ -468,7 +468,7 @@ class IFadeDoneCallback
 {
 public:
     virtual ~IFadeDoneCallback();
-    virtual void Run();
+    virtual void OnFadeComplete();
 
     unsigned int uiRefCount;
 };
@@ -598,7 +598,7 @@ void FaderMenu::InitFade(const FaderData& arFaderData, bool abOnCreate)
     {
         FaderDisplayState.ClearValueIfHasValue();
         if (arFaderData.spCallback)
-            arFaderData.spCallback->Run();
+            arFaderData.spCallback->OnFadeComplete();
     }
 }
 }   // namespace ns_FaderMenu_InitFade

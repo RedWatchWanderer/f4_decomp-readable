@@ -112,7 +112,7 @@ public:
   virtual void reserved();
   virtual void getMatrix();
   virtual void setMatrix();
-  virtual const Matrix3F &getMatrix3D() const;
+  virtual const Matrix3F &GetMatrix3D() const;
 };
 namespace Instances {
 namespace fl_geom {
@@ -137,7 +137,7 @@ void Transform::matrix3DGet(SPtr<Matrix3D> &result) {
   ASVM *vm = pTraits->pVM;
   SPtr<Matrix3D> pmatrix3D;
   Value argv[16];
-  const Matrix3F source = pDispObj->getMatrix3D();
+  const Matrix3F source = pDispObj->GetMatrix3D();
   Matrix4F mat4(source.M[0][0], source.M[0][1], source.M[0][2], source.M[0][3],
                 source.M[1][0], source.M[1][1], source.M[1][2], source.M[1][3],
                 source.M[2][0], source.M[2][1], source.M[2][2], source.M[2][3]);

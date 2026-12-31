@@ -314,7 +314,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -324,7 +324,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_ASIMEManager(void* apThis, uns
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ASIMEManager
@@ -346,7 +346,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -356,7 +356,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_NotifyLoadInitC(void* apThis, 
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_NotifyLoadInitC
@@ -378,7 +378,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -388,7 +388,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_513(void*
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_513
@@ -410,7 +410,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -420,7 +420,7 @@ void* Scaleform_GFx_ASIMEManager_scalar_deleting_dtor(void* apThis, unsigned int
 {
 	Scaleform_GFx_ASIMEManager_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_scalar_deleting_dtor
@@ -442,7 +442,7 @@ public:
 	virtual void Unknown09();
 	virtual void PointerInHeap();
 	virtual void TotalSize();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -452,7 +452,7 @@ void* Scaleform_GFx_AS3_IMEManager_scalar_deleting_dtor(void* apThis, unsigned i
 {
 	Scaleform_GFx_AS3_IMEManager_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_scalar_deleting_dtor
@@ -474,7 +474,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -484,7 +484,7 @@ void* Scaleform_GFx_AS3_NotifyLoadInitC_scalar_deleting_dtor(void* apThis, unsig
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitC_scalar_deleting_dtor
@@ -567,7 +567,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(URLBuilder*);
+	virtual void Free(URLBuilder*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -580,7 +580,7 @@ URLBuilder* Scaleform_GFx_URLBuilder_scalar_deleting_dtor(URLBuilder* apThis, un
 	Scaleform_RefCountImplCore_dtor();
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }
@@ -1030,12 +1030,12 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t GetStateAddRef(uint32_t) = 0;
 };
 
 uint64_t Scaleform_GFx_StateBag_GetURLBuilder(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_11*>(arg1)->Invoke(13);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_11*>(arg1)->GetStateAddRef(13);
     *reinterpret_cast<uint64_t*>(arg2) = callResult1;
     return arg2;
 }

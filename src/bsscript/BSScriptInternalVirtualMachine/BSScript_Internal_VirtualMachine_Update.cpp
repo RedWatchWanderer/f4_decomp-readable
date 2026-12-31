@@ -12,7 +12,7 @@ struct StatsEvent {
 class IClientVM {
 public:
     virtual ~IClientVM();
-    virtual bool ShouldFreeze() const = 0;
+    virtual bool IsVMFrozen() const = 0;
 };
 
 class Stack : public BSIntrusiveRefCounted {
@@ -197,7 +197,7 @@ void VirtualMachine::Update(float afUpdateBudget) {
     {
         BSAutoLock<BSSpinLock> frozen(kFrozenStacksLock);
         bool wasFrozen = eFreezeState != Running;
-        if (rkClientVM.ShouldFreeze()) {
+        if (rkClientVM.IsVMFrozen()) {
             if (wasFrozen) {
                 if (AllStacksFrozen() && eFreezeState != Frozen) {
                     BSScript_ErrorLogger_PostError_char_13(&rkErrorLogger, "VM is frozen", ErrorLogger::ERR_INFO);

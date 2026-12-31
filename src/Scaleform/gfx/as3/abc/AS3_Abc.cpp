@@ -627,7 +627,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(Object2*);
+    virtual void Free(Object2*);
 };
 
 
@@ -655,7 +655,7 @@ void Scaleform_GFx_AS3_Abc_File_dtor(File* apArg1)
     Object2* sub = (Object2*)(((unsigned __int64)apArg1->Source) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(sub);
+        Scaleform_Memory_pGlobalHeap->Free(sub);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -1035,7 +1035,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -1056,7 +1056,7 @@ void Scaleform_ArrayBase_Clear_MethodInfo(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -1080,7 +1080,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -1101,7 +1101,7 @@ void Scaleform_ArrayBase_Clear_ScriptInfo(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -1237,7 +1237,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -1258,7 +1258,7 @@ void Scaleform_ArrayBase_Clear_Multiname(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -1282,7 +1282,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -1303,7 +1303,7 @@ void Scaleform_ArrayBase_Clear_NamespaceSetInfo(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -1327,7 +1327,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct ClassTable
@@ -1349,7 +1349,7 @@ void ClassTable::Clear()
     }
     if (Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(Info_Data_Data);
+        Scaleform_Memory_pGlobalHeap->Free(Info_Data_Data);
         Info_Data_Data = NULL;
     }
     Info_Data_Policy = 0ull;
@@ -1594,7 +1594,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct MetadataTable
@@ -1616,7 +1616,7 @@ void MetadataTable::Clear()
     }
     if (Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(Info_Data_Data);
+        Scaleform_Memory_pGlobalHeap->Free(Info_Data_Data);
         Info_Data_Data = NULL;
     }
     Info_Data_Policy = 0ull;
@@ -1640,7 +1640,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct MethodBodyTable
@@ -1662,7 +1662,7 @@ void MethodBodyTable::Clear()
     }
     if (Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(Info_Data_Data);
+        Scaleform_Memory_pGlobalHeap->Free(Info_Data_Data);
         Info_Data_Data = NULL;
     }
     Info_Data_Policy = 0ull;
@@ -1686,7 +1686,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct MethodTable
@@ -1708,7 +1708,7 @@ void MethodTable::Clear()
     }
     if (Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(Info_Data_Data);
+        Scaleform_Memory_pGlobalHeap->Free(Info_Data_Data);
         Info_Data_Data = NULL;
     }
     Info_Data_Policy = 0ull;
@@ -1732,7 +1732,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct ScriptTable
@@ -1754,7 +1754,7 @@ void ScriptTable::Clear()
     }
     if (Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(Info_Data_Data);
+        Scaleform_Memory_pGlobalHeap->Free(Info_Data_Data);
         Info_Data_Data = NULL;
     }
     Info_Data_Policy = 0ull;
@@ -1778,7 +1778,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct TraitTable
@@ -1800,7 +1800,7 @@ void TraitTable::Clear()
     }
     if (TraitInfos_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(TraitInfos_Data_Data);
+        Scaleform_Memory_pGlobalHeap->Free(TraitInfos_Data_Data);
         TraitInfos_Data_Data = NULL;
     }
     TraitInfos_Data_Policy = 0ull;

@@ -87,14 +87,14 @@ void GridArray::GridArray_DetachAll()
 // @f4 0x1401d27e0  shared/misc/GridArray.cpp:36
 struct vc0 {
     virtual void s0();
-    virtual void s1();
+    virtual void DetachAll();
 };
 
 
 void GridArray_KillAll(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s1();
+    ((vc0*)((__int64)(self)))->DetachAll();
     return;
 }
 

@@ -210,7 +210,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetID();
+    virtual uint32_t QNavmeshID();
 
     BSNavmeshInfo* QNavmeshInfo();
 
@@ -415,9 +415,9 @@ bool BSPathingLOSGridMap::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLO
         if (pnavmesh)
             pnavmesh->IncRef();
         BSPathingLOSGrid* pgrid;
-        if (!NavMeshToLOSGridMap.GetAt(pnavmesh->GetID(), pgrid)) {
+        if (!NavMeshToLOSGridMap.GetAt(pnavmesh->QNavmeshID(), pgrid)) {
             pgrid = new BSPathingLOSGrid(pnavmesh->QNavmeshInfo());
-            NavMeshToLOSGridMap.SetAt(pnavmesh->GetID(), pgrid);
+            NavMeshToLOSGridMap.SetAt(pnavmesh->QNavmeshID(), pgrid);
         }
         pgrid->SetSeenTrianglesFromLOSMap(aspLOSMap);
         pnavmesh->DecRef();

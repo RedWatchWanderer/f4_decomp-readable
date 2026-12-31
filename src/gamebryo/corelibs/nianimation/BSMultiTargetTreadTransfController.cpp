@@ -675,7 +675,7 @@ public:
     virtual void IsColorAValueSupported();
     virtual void IsTransformValueSupported();
     virtual void Collapse();
-    virtual void Update(float time, float weight);
+    virtual void GuaranteeTimeRange(float time, float weight);
 
     void* unk08;
     void* unk10;
@@ -709,7 +709,7 @@ public:
 void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float afStartTime, float afEndTime)
 {
     for (uint16_t us = 0; us < controller->interpolatorCount; ++us) {
-        controller->interpolators[us].Update(afStartTime, afEndTime);
+        controller->interpolators[us].GuaranteeTimeRange(afStartTime, afEndTime);
     }
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_GuaranteeTimeRange

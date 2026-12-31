@@ -20,7 +20,7 @@ struct SysAllocPaged {
     virtual void slot01() {}
     virtual void slot02() {}
     virtual void slot03() {}
-    virtual void* Allocate(unsigned __int64 size, unsigned __int64 alignment) { return nullptr; }
+    virtual void* Alloc(unsigned __int64 size, unsigned __int64 alignment) { return nullptr; }
 };
 
 struct SysAllocWrapper {
@@ -69,7 +69,7 @@ void* HeapRoot::AllocSysDirect(unsigned __int64 size)
     const unsigned __int64 gran = AllocWrapper.granularity;
     const unsigned __int64 bytes = (size + gran - 1) / gran * gran;
     AllocWrapper.allocatedBytes += bytes;
-    void* const p = AllocWrapper.pAllocator->Allocate(bytes, AllocWrapper.alignment);
+    void* const p = AllocWrapper.pAllocator->Alloc(bytes, AllocWrapper.alignment);
     return p;
 }
 

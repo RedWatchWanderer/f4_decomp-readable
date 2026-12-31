@@ -1439,7 +1439,7 @@ struct ASSupport {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual __int64 s8(__int64, __int64);
+    virtual __int64 AllocPlaceObject3Tag(__int64, __int64);
 };
 
 extern unsigned char Scaleform_GFx_PlaceObject3Tag_vftable[];
@@ -1518,7 +1518,7 @@ __int64 Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p)
             v1071 = (__int64)(*(__int64*)((char*)(v1055)));
             v1072 = (__int64)(v1038);
             v1073 = (__int64)(v1006);
-            v1062 = (__int64)((ASSupport*)(v1055))->s8((__int64)(v1073), (__int64)(v1072));
+            v1062 = (__int64)((ASSupport*)(v1055))->AllocPlaceObject3Tag((__int64)(v1073), (__int64)(v1072));
             v1086 = (__int64)(v1062);
             goto LocalL;
         }
@@ -1756,7 +1756,7 @@ struct ASSupport
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58(void* self, void* arg);
+    virtual void DoActionLoader(void* self, void* arg);
 };
 
 extern char str_GFx_DoActionLoader_AS2_support_is_not_in;
@@ -1776,7 +1776,7 @@ void Scaleform_GFx_GFx_DoActionLoader(LoadProcess* p, void* tagInfo)
             Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((uint8_t*)p + 0x20, &str_GFx_DoActionLoader_AS2_support_is_not_in);
             return;
         }
-        handler->unk58(p, tagInfo);
+        handler->DoActionLoader(p, tagInfo);
         return;
     }
 
@@ -1955,7 +1955,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* object);
+    virtual void Free(void* object);
 };
 
 struct LoadTaskData
@@ -2043,7 +2043,7 @@ void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p)
 
     RefObject* dying = untag(name.object);
     if (_InterlockedDecrement(&dying->refCount) == 0)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(dying);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(dying);
 }
 }   // namespace ns_Scaleform_GFx_GFx_FrameLabelLoader
 
@@ -2091,7 +2091,7 @@ struct ASSupport
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(LoadProcess*, void*);
+    virtual void DoInitActionLoader(LoadProcess*, void*);
 };
 
 void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(void*, const char*, void*);
@@ -2106,7 +2106,7 @@ void Scaleform_GFx_GFx_DoInitActionLoader(LoadProcess* p, void* tagInfo, void* a
             Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(&p->m20, "GFx_DoInitActionLoader - AS2 support is not installed. Tag is skipped.", apArg3);
             return;
         }
-        p->m18->m48->vf12(p, tagInfo);
+        p->m18->m48->DoInitActionLoader(p, tagInfo);
         return;
     }
     Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(&p->m20, "GFx_DoInitActionLoader - DoInitAction tag shouldn't appear in AS3 swf. Tag is skipped.", apArg3);
@@ -3605,7 +3605,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3616,7 +3616,7 @@ void Scaleform_Render_JPEG_ExtraData_dtor(ExtraData* apArg1)
 {
     void* value = apArg1->Data;
     apArg1->m0 = Scaleform_Render_JPEG_ExtraData_vftable;
-    Scaleform_Memory_pGlobalHeap->vf12(value);
+    Scaleform_Memory_pGlobalHeap->Free(value);
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_Render_JPEG_ExtraData_dtor
@@ -3653,7 +3653,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern Object* Scaleform_Memory_pGlobalHeap;
@@ -3664,11 +3664,11 @@ void Scaleform_GFx_ImageFileInfo_dtor(ImageFileInfo* owner)
 {
     RefCountedBlock* first = (RefCountedBlock*)(owner->blockA & ~(uintptr_t)3);
     if (_InterlockedDecrement(&first->refCount) == 0)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(first);
 
     RefCountedBlock* second = (RefCountedBlock*)(owner->blockB & ~(uintptr_t)3);
     if (_InterlockedDecrement(&second->refCount) == 0)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(second);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(second);
 
     Scaleform_RefCountNTSImplCore_dtor(owner);
 }
@@ -3723,7 +3723,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3734,7 +3734,7 @@ void Scaleform_Render_JPEG_TablesHeader_dtor(TablesHeader* apArg1)
 {
     void* value = apArg1->Data;
     apArg1->m0 = Scaleform_Render_JPEG_ExtraData_vftable;
-    Scaleform_Memory_pGlobalHeap->vf12(value);
+    Scaleform_Memory_pGlobalHeap->Free(value);
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_Render_JPEG_TablesHeader_dtor
@@ -3814,7 +3814,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3823,7 +3823,7 @@ void Scaleform_NewOverrideBase_258_operator_new(void* sz, void* adr)
 {
     int tmp;
     tmp = 0x102;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_NewOverrideBase_258_operator_new
 
@@ -4008,7 +4008,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4019,7 +4019,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_JPEG(void* apArg1, int apArg2)
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4043,7 +4043,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4054,7 +4054,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_TextureGlyph(void* apArg1, int
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4078,7 +4078,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4089,7 +4089,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_SubImageResourceInfo(void* 
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4113,7 +4113,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4124,7 +4124,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_TextureGlyphData(void* apAr
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4148,7 +4148,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4159,7 +4159,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_261(vo
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4183,7 +4183,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4194,7 +4194,7 @@ void* Scaleform_GFx_ConstShapeWithStyles_scalar_deleting_dtor(void* apArg1, int 
     Scaleform_GFx_ConstShapeWithStyles_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4246,7 +4246,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4257,11 +4257,11 @@ void* Scaleform_Render_JPEG_ExtraData_scalar_deleting_dtor(ExtraData* apArg1, in
 {
     void* value = apArg1->Data;
     apArg1->m0 = Scaleform_Render_JPEG_ExtraData_vftable;
-    Scaleform_Memory_pGlobalHeap->vf12(value);
+    Scaleform_Memory_pGlobalHeap->Free(value);
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4644,7 +4644,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4655,7 +4655,7 @@ void* Scaleform_GFx_ShapeDataBase_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4686,7 +4686,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4702,7 +4702,7 @@ void* Scaleform_GFx_SubImageResourceInfo_scalar_deleting_dtor(SubImageResourceIn
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4790,7 +4790,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4801,11 +4801,11 @@ void* Scaleform_Render_JPEG_TablesHeader_scalar_deleting_dtor(TablesHeader* apAr
 {
     void* value = apArg1->Data;
     apArg1->m0 = Scaleform_Render_JPEG_ExtraData_vftable;
-    Scaleform_Memory_pGlobalHeap->vf12(value);
+    Scaleform_Memory_pGlobalHeap->Free(value);
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4844,7 +4844,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4859,7 +4859,7 @@ void* Scaleform_Render_TextureGlyph_scalar_deleting_dtor(TextureGlyph* apArg1, i
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4883,7 +4883,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -4894,7 +4894,7 @@ void* Scaleform_GFx_TextureGlyphData_scalar_deleting_dtor(void* apArg1, int apAr
     Scaleform_GFx_TextureGlyphData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -5419,7 +5419,7 @@ struct MemoryHeap
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60(RefCounted* object) = 0;
+    virtual void Free(RefCounted* object) = 0;
 };
 
 extern LocalObject* Scaleform_Memory_pGlobalHeap;
@@ -5434,7 +5434,7 @@ static inline void ReleaseRef(void* tagged)
 {
     RefCounted* object = (RefCounted*)((uintptr_t)tagged & ~(uintptr_t)3);
     if (_InterlockedDecrement(&object->refCount) == 0)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(object);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(object);
 }
 
 void ImportData::AddSymbol(void* psymbolName, int characterId, uint32_t bindIndex)
@@ -5564,7 +5564,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(Object2*);
+    virtual void Free(Object2*);
 };
 
 
@@ -5579,7 +5579,7 @@ void Scaleform_ConstructorMov_DestructArray_FrameLabelInfo(void* p, unsigned __i
         Object2* sub = (Object2*)(((unsigned __int64)cur->m0) & 0xfffffffffffffffc);
         if (_InterlockedDecrement((long*)&sub->m8) == 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(sub);
+            Scaleform_Memory_pGlobalHeap->Free(sub);
         }
         cur = (Object*)((uint8_t*)cur - 0x18);
         cur2 = cur2 - 1;

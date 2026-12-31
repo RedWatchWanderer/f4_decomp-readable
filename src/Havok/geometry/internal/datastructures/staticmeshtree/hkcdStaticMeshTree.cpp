@@ -15,7 +15,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc() {}
     virtual void blockFree() {}
     virtual void bufAlloc() {}
-    virtual void Free(void* ptr, int size) {}
+    virtual void bufFree(void* ptr, int size) {}
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
@@ -30,7 +30,7 @@ struct hkArray {
     {
         size = 0;
         if (capacityAndFlags >= 0) {
-            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
         }
         data = 0;
         capacityAndFlags = (int32_t)0x80000000;

@@ -572,7 +572,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void*, size_t);
+    virtual size_t DoRead(void*, size_t);
     size_t m_uiAbsoluteCurrentPos;
 };
 
@@ -586,7 +586,7 @@ public:
 // Reads n bytes into data and accounts for them on the stream.
 inline void ReadBytes(NiStream& stream, void* data, size_t n) {
     NiBinaryStream* reader = stream.reader;
-    reader->m_uiAbsoluteCurrentPos += reader->Read(data, n);
+    reader->m_uiAbsoluteCurrentPos += reader->DoRead(data, n);
 }
 
 class NiAdditionalGeometryData : public NiObject {
@@ -670,7 +670,7 @@ void NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary(NiStream& kStream,
         for (size_t k = 0; k < uiNumComps; ++k)
             uiTotalSize += auiCompArray[k];
 
-        reader->m_uiAbsoluteCurrentPos += reader->Read(pvBlockStart, uiTotalSize * usVertexCount);
+        reader->m_uiAbsoluteCurrentPos += reader->DoRead(pvBlockStart, uiTotalSize * usVertexCount);
     }
 }
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary
@@ -1057,7 +1057,7 @@ struct Processor
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
-    virtual uint64_t unk28(void* arg, uint64_t total) = 0;
+    virtual uint64_t DoRead(void* arg, uint64_t total) = 0;
 
     uint64_t accumulated;
 };
@@ -1068,7 +1068,7 @@ void NiBinaryStreamLoad_NiAdditionalGeometryData(Processor* is, void* apvValue, 
     for (uint64_t uiComp = 0; uiComp < auiNumComponents; ++uiComp)
         uiSize += apuiComponentSizes[uiComp];
 
-    is->accumulated += is->unk28(apvValue, uiSize * auiNumEls);
+    is->accumulated += is->DoRead(apvValue, uiSize * auiNumEls);
 }
 
 // @f4 0x141bda430  gamebryo/corelibs/nisystem/nibinaryloadsave.h:106

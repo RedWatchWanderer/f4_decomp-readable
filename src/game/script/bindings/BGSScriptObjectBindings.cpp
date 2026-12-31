@@ -473,14 +473,14 @@ struct IVirtualMachine {
     virtual void Vfunc48();
     virtual void Vfunc49();
     virtual void Vfunc50();
-    virtual IObjectHandlePolicy* GetSink();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 void* BSScript_Object_GetHandle(void* key);
 
 void* GameScript_mem_ScriptObject_IsBoundGameObjectAvailable(IVirtualMachine* apVM, void* auiStackID, void* apSelf)
 {
-    IObjectHandlePolicy* sink = apVM->GetSink();
+    IObjectHandlePolicy* sink = apVM->GetObjectHandlePolicy();
     return sink->Accept(BSScript_Object_GetHandle(apSelf));
 }
 }   // namespace ns_GameScript_mem_ScriptObject_IsBoundGameObjectAvailable
@@ -739,7 +739,7 @@ struct Object
     virtual void* vf48();
     virtual void* vf49();
     virtual void* vf50();
-    virtual void* vf51();
+    virtual void* GetObjectHandlePolicy();
     virtual void* vf52();
     virtual void* vf53();
     virtual void* vf54();
@@ -853,7 +853,7 @@ void GameScript_mem_ScriptObject_RegisterForRadiationDamageEvent(Object* apVM, u
     uint64_t selfHandle = BSScript_Object_GetHandle(apSelf);
     if (selfHandle != handle)
     {
-        Object* target = (Object*)apVM->vf51();
+        Object* target = (Object*)apVM->GetObjectHandlePolicy();
         handle = (uint64_t)target->vf6();
         if (arg1 != 0)
         {

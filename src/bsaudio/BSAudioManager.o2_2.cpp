@@ -334,7 +334,7 @@ public:
     virtual void ReservedSlot08();
     virtual void ReservedSlot09();
     virtual void ReservedSlot10();
-    virtual void CopyFrom(BSGameSound* apSource, bool abFull);
+    virtual void Copy(BSGameSound* apSource, bool abFull);
 
     unsigned int GetCachedSize() const
     {
@@ -456,7 +456,7 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
             {
                 BSGameSound* pnewCopy = tPlatformInstanceS->Create(&NullID);
                 pnewCopy->uiSoundTypeFlags = apToCache->uiSoundTypeFlags;
-                pnewCopy->CopyFrom(apToCache, false);
+                pnewCopy->Copy(apToCache, false);
                 pnewCopy->uiSoundID = _InterlockedIncrement(&uiNextID);
                 BSGameSound* pCopy = pnewCopy;
                 pnewCopy->uiSoundTypeFlags = apToCache->uiSoundTypeFlags | 0x40;

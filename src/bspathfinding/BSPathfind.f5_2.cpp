@@ -48,7 +48,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -64,7 +64,7 @@ int init_fLedgeJumpHeightBufferSC()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fLedgeJumpHeightBufferSC);
+	SettingT_INISettingCollection_pCollection->Add(&fLedgeJumpHeightBufferSC);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fLedgeJumpHeightBuffer_Pathfinding);
 }
@@ -78,7 +78,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -94,7 +94,7 @@ int init_fPseudoSweptSegmentMinObstacleWidth()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fPseudoSweptSegmentMinObstacleWidth);
+	SettingT_INISettingCollection_pCollection->Add(&fPseudoSweptSegmentMinObstacleWidth);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fPseudoSweptSegmentMinObstacleWidth_BSPathing);
 }

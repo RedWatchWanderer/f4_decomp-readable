@@ -24,8 +24,8 @@ void BSCacheDriveSystemUtility_dtor(void* self)
 class TaskState {
 public:
     virtual void onFirst() = 0;
-    virtual void onActivate() = 0;
-    virtual void onDeactivate() = 0;
+    virtual void DoInitialize() = 0;
+    virtual void DoDestroy() = 0;
 
     int unk08;
     int unk0c;
@@ -40,25 +40,25 @@ void BSCacheDriveSystemUtility_Initialize(TaskState* self, bool abClearCacheDriv
         return;
     if (self->unk14 != 0 && (self->unk14 != 2 || abClearCacheDrive != 1 || self->unk19))
         return;
-    self->onDeactivate();
+    self->DoDestroy();
     self->unk19 = abClearCacheDrive;
     self->unk14 = 1;
     self->unk18 = true;
-    self->onActivate();
+    self->DoInitialize();
 }
 
 // @f4 0x14292d3a0  bssystemutilities/BSCacheDriveSystemUtility.cpp:66
 struct vc0 {
     virtual void s0();
     virtual void s1();
-    virtual void s2();
+    virtual void DoDestroy();
 };
 
 
 void BSCacheDriveSystemUtility_Destroy(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s2();
+    ((vc0*)((__int64)(self)))->DoDestroy();
     return;
 }
 

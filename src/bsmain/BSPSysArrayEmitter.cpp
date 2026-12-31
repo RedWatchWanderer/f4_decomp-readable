@@ -362,7 +362,7 @@ struct NiObject
     virtual void DeleteThis() = 0;
     virtual void GetRTTI() = 0;
     virtual void unk18() = 0;
-    virtual Node* GetCollection() = 0;
+    virtual Node* IsNode() = 0;
 };
 
 struct NiUpdateData
@@ -411,7 +411,7 @@ void BSPSysArrayEmitter::SetupArray()
     if (source == 0)
         return;
 
-    Node* node = source->GetCollection();
+    Node* node = source->IsNode();
     if (node == 0)
         return;
 

@@ -1725,7 +1725,7 @@ public:
 class BSPathingStreamRead {
 public:
     virtual ~BSPathingStreamRead();
-    virtual bool ReadFloat(float& arValue);
+    virtual bool DoRead(float& arValue);
     virtual bool Unknown10();
     virtual bool Unknown18();
     virtual bool Unknown20();
@@ -1766,7 +1766,7 @@ namespace BSPathingStream {
 
     template <>
     struct Trait<float> {
-        static bool Read(BSPathingStreamRead& arStream, float& arValue) { return arStream.ReadFloat(arValue); }
+        static bool Read(BSPathingStreamRead& arStream, float& arValue) { return arStream.DoRead(arValue); }
     };
 
     template <>
@@ -1993,7 +1993,7 @@ public:
     virtual ~CombatPathingRequest();
     virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
     virtual void Unk05(); virtual void Unk06(); virtual void Unk07();
-    virtual bool InitializeSearch(CombatNavmeshSearch* apSearch);
+    virtual bool SetupSearch(CombatNavmeshSearch* apSearch);
 };
 
 class CombatNavmeshSearch {
@@ -2117,7 +2117,7 @@ public:
 template <>
 CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest)
     : CombatNavmeshSearch(apBuilder, arspRequest) {
-    if (!spRequest->InitializeSearch(this))
+    if (!spRequest->SetupSearch(this))
         eSearchState = 2;
     CombatPathingGoalPolicyFollow::Setup(this);
     CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::Setup(this);

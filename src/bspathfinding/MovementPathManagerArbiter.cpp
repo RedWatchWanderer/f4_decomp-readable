@@ -99,12 +99,12 @@ void DestroyMovementPathManagerAgent(MovementPathManagerAgent* agent)
 struct Virtual2
 {
 	virtual void F0();
-	virtual void F1();
+	virtual void GetAgentType();
 };
 
 void MovementPathManagerAgent_GetPathManagerAgentType(char* apThis)
 {
-	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
+	reinterpret_cast<Virtual2*>(apThis - 0x18)->GetAgentType();
 }
 
 // @f4 0x1424feee0  bspathfinding/MovementPathManagerArbiter.cpp:78
@@ -479,7 +479,7 @@ class MovementPathManagerArbiter;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual uint32_t GetValue();
+    virtual uint32_t DoGetNumericID();
 };
 
 // src: RTTI (slot 6 of MovementPathManagerArbiter's vtable); the function's name is not known. Caches the value the object at +0x10
@@ -487,7 +487,7 @@ struct IMovementState {
 void MovementPathManagerArbiter_Activate(MovementPathManagerArbiter* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x70) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x70) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->DoGetNumericID();
 }
 }   // namespace ns_MovementPathManagerArbiter_Activate
 
@@ -643,7 +643,7 @@ public:
 
 struct MovementPathManagerArbiter {
     virtual void v00();
-    virtual void* GetArg();
+    virtual void* GetPipelineStage();
     char pad08[0x20];
     ListenerArray<IMovementPathManagerAgent*> listeners;
     char pad40[0x08];
@@ -660,7 +660,7 @@ extern "C" bool MovementPathManagerArbiter_AddAgent(MovementPathManagerArbiter* 
     MovementAgent* factory = aspAgent->factory;
     bool ok = false;
     if (factory) {
-        IMovementPathManagerAgent* item = factory->Create(self->GetArg());
+        IMovementPathManagerAgent* item = factory->Create(self->GetPipelineStage());
         ok = (item != nullptr);
         if (ok) {
             self->listeners.Add(item);
@@ -1218,7 +1218,7 @@ struct BSPathingStreamWrite {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void WriteUInt32(uint32_t value);
+    virtual void DoWrite(uint32_t value);
     virtual void Unused5();
     virtual void Unused6();
     virtual void Unused7();
@@ -1226,8 +1226,8 @@ struct BSPathingStreamWrite {
     virtual void Unused9();
     virtual void Unused10();
     virtual void Unused11();
-    virtual void WriteFirst(void* value);
-    virtual void WriteSecond(void* value);
+    virtual void DoWritePathingRequest(void* value);
+    virtual void DoWritePathingSolution(void* value);
 };
 
 // src: RTTI (slot 13 of MovementPathManagerArbiter's vtable); the function's name is not known. Writes the 32-bit value
@@ -1235,9 +1235,9 @@ struct BSPathingStreamWrite {
 void MovementPathManagerArbiter_SaveGame(MovementPathManagerArbiter* object, BSPathingStreamWrite* arStream)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    arStream->WriteUInt32(*reinterpret_cast<uint32_t*>(bytes + 0x48));
-    arStream->WriteFirst(bytes + 0x50);
-    arStream->WriteSecond(bytes + 0x58);
+    arStream->DoWrite(*reinterpret_cast<uint32_t*>(bytes + 0x48));
+    arStream->DoWritePathingRequest(bytes + 0x50);
+    arStream->DoWritePathingSolution(bytes + 0x58);
 }
 }   // namespace ns_MovementPathManagerArbiter_SaveGame
 
@@ -1250,7 +1250,7 @@ struct BSPathingStreamRead
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(void*);
+    virtual void DoRead(void*);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -1313,7 +1313,7 @@ extern "C" int __cdecl atexit(void (__cdecl*)(void));
 void MovementPathManagerArbiter_LoadGame(MovementPathManagerArbiter* apArg1, BSPathingStreamRead& arStream)
 {
     int state;
-    arStream.vf4(&state);
+    arStream.DoRead(&state);
     (&apArg1->eState)[0] = state;
     arStream.DoReadPathingRequest(&apArg1->spRequest);
     arStream.DoReadPathingSolution(&apArg1->spPath);
@@ -1651,7 +1651,7 @@ struct IMovementPathManagerAgent {
 };
 struct vc1 {
     virtual void s0();
-    virtual void s1(__int64, __int64);
+    virtual void TrackAgentData(__int64, __int64);
 };
 struct IStaticAvoidNodeManager {
     virtual void s0();
@@ -1796,7 +1796,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
             v_lh0 = (int)(v1092);
             v1094 = (__int64)(*(__int64*)((char*)(v1013) + 120));
             v1095 = (__int64)(*(__int64*)((char*)(v1094)));
-            ((vc1*)(v1094))->s1((__int64)(v1093), (__int64)(v1091));
+            ((vc1*)(v1094))->TrackAgentData((__int64)(v1093), (__int64)(v1091));
             v1066 = (unsigned int)((v_lh0 > (int)(v1066)) ? (unsigned int)(v_lh0) : v1066);
             v1067 = (unsigned int)(v1067 + (unsigned int)1);
         } while (v1067 < (unsigned int)*(int*)((char*)(v1013) + 56));

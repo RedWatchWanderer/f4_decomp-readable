@@ -142,7 +142,7 @@ struct Allocator {
     virtual void slot1();
     virtual void slot2();
     virtual void slot3();
-    virtual void ReturnMemory(void*, unsigned);
+    virtual void bufFree(void*, unsigned);
 };
 struct Array {
     Element* data;
@@ -154,7 +154,7 @@ struct Array {
 void Array::hkArrayBase_hclSkinOperator_BoneInfluence_clearAndDeallocate(Allocator* allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator->ReturnMemory(data, (capacity & 0x3fffffff) * 2);
+        allocator->bufFree(data, (capacity & 0x3fffffff) * 2);
     data = 0;
     capacity = 0x80000000;
 }

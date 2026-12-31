@@ -220,7 +220,7 @@ struct Entry
 {
     virtual ~Entry();
     virtual void Unk01();
-    virtual void* Unk02();
+    virtual void* GetObjectA();
 
     TESForm* form;      // 08
     uint64_t unk10;     // 10
@@ -254,7 +254,7 @@ bool EntryGroup::TESRegionObjectList_IsInListTOL(Entry* item, bool includeAll, b
         for (const EntryNode* pcurrent = this; pcurrent && pcurrent->item; pcurrent = pcurrent->next)
         {
             bool search = includeAll;
-            if (!search && includeLandTextures && pcurrent->item->Unk02() && pcurrent->item->form)
+            if (!search && includeLandTextures && pcurrent->item->GetObjectA() && pcurrent->item->form)
                 search = dynamic_cast<TESLandTexture*>(pcurrent->item->form) != NULL;
             if (search)
             {

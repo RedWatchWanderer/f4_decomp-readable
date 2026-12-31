@@ -249,7 +249,7 @@ extern const float BSPrecisionTimer_fFrequencyMS;
 class BSTaskJobber
 {
 public:
-    struct Task { virtual ~Task(); virtual void Run(); Task* pNext; };
+    struct Task { virtual ~Task(); virtual void Process(); Task* pNext; };
     void Flush();
     void ForceProcess(float afUpdateBudgetMS);
 
@@ -276,7 +276,7 @@ void BSTaskJobber::ForceProcess(float afUpdateBudgetMS)
                     ppYieldingTaskTail = &pYieldingTaskHead;
                 t->pNext = 0;
                 kListProtect.Unlock();
-                t->Run();
+                t->Process();
             } else {
                 kListProtect.Unlock();
                 return;

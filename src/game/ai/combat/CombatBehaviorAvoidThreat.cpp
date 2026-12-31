@@ -459,7 +459,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
@@ -489,7 +489,7 @@ uint64_t CombatBehaviorContextAvoidThreat_LoadGame(uint64_t self, uint64_t apLoa
                 return callResult531;
             } else {
                 const uint64_t value891 = *reinterpret_cast<const uint64_t*>(value581);
-                const uint64_t callResult921 = reinterpret_cast<NiRefObject*>(value581)->Invoke();
+                const uint64_t callResult921 = reinterpret_cast<NiRefObject*>(value581)->DeleteThis();
                 return callResult921;
             }
         }
@@ -755,7 +755,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t CombatBehaviorAvoidThreatBase_LoadGame(uint64_t self, uint64_t apLoadGameBuffer, uint64_t arg3, uint64_t arg4)
@@ -772,7 +772,7 @@ uint64_t CombatBehaviorAvoidThreatBase_LoadGame(uint64_t self, uint64_t apLoadGa
             const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
             if (!(atomicValue491 != 0)) {
                 const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value241);
-                reinterpret_cast<NiRefObject*>(value241)->Invoke();
+                reinterpret_cast<NiRefObject*>(value241)->DeleteThis();
             }
         }
     }
@@ -834,7 +834,7 @@ public:
     virtual void v09();
     virtual void v0a();
     virtual void v0b();
-    virtual void Visit(void* target);
+    virtual void DoWritePathingRequest(void* target);
 };
 
 struct VisitorStorage {
@@ -860,7 +860,7 @@ void CombatBehaviorEvadeThreat::CombatBehaviorEvadeThreat_SaveGame(Actor* apSave
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, spPath);
     VisitorStorage visitor;
     PathingStreamSaveGame_ctor(&visitor, apSaveGameBuffer);
-    reinterpret_cast<BSPathingStreamWrite*>(&visitor)->Visit(&spInterruptedPath);
+    reinterpret_cast<BSPathingStreamWrite*>(&visitor)->DoWritePathingRequest(&spInterruptedPath);
     PathingStreamSaveGame_dtor(&visitor);
 }
 }   // namespace ns_CombatBehaviorEvadeThreat_SaveGame
@@ -963,7 +963,7 @@ inline long AtomicDecrement(volatile long* value)
 class CombatAimController {
 public:
     virtual void FUN_slot0();
-    virtual void FUN_Destroy();
+    virtual void DeleteThis();
     volatile long ref;
 };
 
@@ -989,7 +989,7 @@ void CombatBehaviorAvoidThreat::CombatBehaviorAvoidThreat_LoadGame(BGSLoadFormBu
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spAimController = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
     AITimer_LoadGame(f18, apLoadGameBuffer);
     AITimer_LoadGame(f20, apLoadGameBuffer);
@@ -1016,7 +1016,7 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual void Write(void* field);
+    virtual void DoWritePathingRequest(void* field);
 
     char pad08[8];
 };
@@ -1051,7 +1051,7 @@ void CombatBehaviorAvoidThreatCover::CombatBehaviorAvoidThreatCover_SaveGame(Str
     {
         Writer_PathingStreamSaveGame_ctor writer(apSaveGameBuffer);
         WriterBase& base = writer;
-        base.Write(&field08);
+        base.DoWritePathingRequest(&field08);
         PathingStreamSaveGame_dtor(&writer);
     }
     inner.AITimer_SaveGame(apSaveGameBuffer);
@@ -6406,7 +6406,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -6439,7 +6439,7 @@ LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat(Layout
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -10724,14 +10724,14 @@ struct Handler {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard
 
@@ -12591,7 +12591,7 @@ struct CombatPathingRequest
     virtual bool UpdateRequest();
     virtual bool SetupSearch();
     virtual bool StartSearch();
-    virtual bool Check(void* owner);
+    virtual bool FinishSearch(void* owner);
 };
 
 struct State
@@ -12604,7 +12604,7 @@ struct State
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel(State* self)
 {
-    if (!self->handler->Check(self))
+    if (!self->handler->FinishSearch(self))
         self->status = 2;
 }
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel
@@ -12622,12 +12622,12 @@ struct Virtual11
 	virtual void F7();
 	virtual void F8();
 	virtual void F9();
-	virtual bool F10(void* apArg);
+	virtual bool FinishSearch(void* apArg);
 };
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyAvoidThreat(char* apThis)
 {
-	if (!(*reinterpret_cast<Virtual11**>(apThis + 0x170))->F10(apThis))
+	if (!(*reinterpret_cast<Virtual11**>(apThis + 0x170))->FinishSearch(apThis))
 		*reinterpret_cast<int*>(apThis + 0x1c8) = 2;
 }
 
@@ -16193,7 +16193,7 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual void Write(void* field);
+    virtual void DoWritePathingRequest(void* field);
 
     char pad08[8];
 };
@@ -16238,7 +16238,7 @@ void Object::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Sav
     {
         Writer_PathingStreamSaveGame_ctor writer(apSaveGameBuffer);
         WriterBase& base = writer;
-        base.Write(&target->field08);
+        base.DoWritePathingRequest(&target->field08);
         PathingStreamSaveGame_dtor(&writer);
     }
     target->inner.AITimer_SaveGame(apSaveGameBuffer);
@@ -16776,7 +16776,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -16915,7 +16915,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPoli
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -17013,7 +17013,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -17150,7 +17150,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPoli
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;

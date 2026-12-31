@@ -244,7 +244,7 @@ class BGSModelMaterialSwap {
 public:
     virtual ~BGSModelMaterialSwap();
     virtual void Unused08();
-    virtual void InitializeData();
+    virtual void InitializeDataComponent();
 
     char pad08[0x38];
 };
@@ -271,12 +271,12 @@ public:
 void TESObjectARMA::InitializeData()
 {
     memset(&data, 0, sizeof(data));
-    bipedModel[0].InitializeData();
-    bipedModel[1].InitializeData();
-    bipedModelFacebones[0].InitializeData();
-    bipedModelFacebones[1].InitializeData();
-    bipedModel1stPerson[0].InitializeData();
-    bipedModel1stPerson[1].InitializeData();
+    bipedModel[0].InitializeDataComponent();
+    bipedModel[1].InitializeDataComponent();
+    bipedModelFacebones[0].InitializeDataComponent();
+    bipedModelFacebones[1].InitializeDataComponent();
+    bipedModel1stPerson[0].InitializeDataComponent();
+    bipedModel1stPerson[1].InitializeDataComponent();
     pSkinTexturesA[0] = 0;
     pSkinTexturesA[1] = 0;
     pSkinTextureSwapListsA[0] = 0;
@@ -1162,7 +1162,7 @@ public:
     virtual void InitComponent();
     virtual void Unk_28();
     virtual void Unk_30();
-    virtual const char* GetModelName();
+    virtual const char* GetModel();
     uint8_t unk_08[0x24];
     uint8_t flags;      // +0x2c
     uint8_t unk_2d[0x13];
@@ -1197,7 +1197,7 @@ public:
 void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
 {
     TESModel* model = &models[aSex];
-    const char* pmodelName = model->GetModelName();
+    const char* pmodelName = model->GetModel();
     if (!pmodelName || !*pmodelName)
         return;
 
@@ -1406,7 +1406,7 @@ struct BGSModelMaterialSwap {
     virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual const char* GetName();
+    virtual const char* GetModel();
     char pad[0x38];
 };
 
@@ -1424,7 +1424,7 @@ void TESObjectARMA::TESObjectARMA_UpdateRangeValues()
     for (int n = 0; n < 2; ++n) {
         int idx = n & 1;
         uint8_t cvalue = 0;
-        const char* pfilename = slots[idx].GetName();
+        const char* pfilename = slots[idx].GetModel();
         if (pfilename && *pfilename) {
             size_t len = strlen(pfilename);
             if (pfilename[len - 6] == '_') {

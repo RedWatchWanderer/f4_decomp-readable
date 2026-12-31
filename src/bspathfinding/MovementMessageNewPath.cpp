@@ -81,14 +81,14 @@ struct BSPathingStreamWrite {
     virtual void Unused9();
     virtual void Unused10();
     virtual void Unused11();
-    virtual void Receive(void* event);
+    virtual void DoWritePathingRequest(void* event);
 };
 
 // src: RTTI (slot 3 of MovementMessagePathEvent's vtable, shared by its path-complete, failed and cleared messages); the
 // function's name is not known. Hands the message's data (at +0x10) to the receiver's thirteenth virtual function.
 void MovementMessagePathEvent_Write(MovementMessagePathEvent* object, BSPathingStreamWrite* arStream)
 {
-    arStream->Receive(reinterpret_cast<char*>(object) + 0x10);
+    arStream->DoWritePathingRequest(reinterpret_cast<char*>(object) + 0x10);
 }
 }   // namespace ns_MovementMessagePathEvent_Write
 
@@ -110,14 +110,14 @@ struct BSPathingStreamRead {
     virtual void Unused10();
     virtual void Unused11();
     virtual void Unused12();
-    virtual void Receive(void* event);
+    virtual void DoReadPathingRequest(void* event);
 };
 
 // src: RTTI (slot 4 of MovementMessagePathEvent's vtable, shared by its path-complete, failed and cleared messages); the
 // function's name is not known. Hands the message's data (at +0x10) to the receiver's fourteenth virtual function.
 void MovementMessagePathEvent_Read(MovementMessagePathEvent* object, BSPathingStreamRead& arStream)
 {
-    arStream.Receive(reinterpret_cast<char*>(object) + 0x10);
+    arStream.DoReadPathingRequest(reinterpret_cast<char*>(object) + 0x10);
 }
 }   // namespace ns_MovementMessagePathEvent_Read
 
@@ -167,8 +167,8 @@ struct BSPathingStreamWrite {
     virtual void Unused9();
     virtual void Unused10();
     virtual void Unused11();
-    virtual void ReceivePath(void* path);
-    virtual void ReceiveData(void* data);
+    virtual void DoWritePathingRequest(void* path);
+    virtual void DoWritePathingSolution(void* data);
 };
 
 // src: RTTI (slot 3 of the vtables of MovementMessageNewPath and MovementMessageUpdateRequestImmediate); the
@@ -176,8 +176,8 @@ struct BSPathingStreamWrite {
 void MovementMessageNewPath_Write(MovementMessageNewPath* object, BSPathingStreamWrite* arStream)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    arStream->ReceivePath(bytes + 0x10);
-    arStream->ReceiveData(bytes + 0x18);
+    arStream->DoWritePathingRequest(bytes + 0x10);
+    arStream->DoWritePathingSolution(bytes + 0x18);
 }
 }   // namespace ns_MovementMessageNewPath_Write
 
@@ -189,8 +189,8 @@ struct BSPathingStreamRead
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12();
-    virtual void Serialize1(void* field);    // slot 13 (0x68)
-    virtual void Serialize2(void* field);    // slot 14 (0x70)
+    virtual void DoReadPathingRequest(void* field);    // slot 13 (0x68)
+    virtual void DoReadPathingSolution(void* field);    // slot 14 (0x70)
 };
 
 class MovementMessageNewPath
@@ -205,8 +205,8 @@ public:
 
 void MovementMessageNewPath::Read(BSPathingStreamRead& arStream)
 {
-    arStream.Serialize1(&first);
-    arStream.Serialize2(&second);
+    arStream.DoReadPathingRequest(&first);
+    arStream.DoReadPathingSolution(&second);
 }
 }   // namespace ns_MovementMessageNewPath_Read
 

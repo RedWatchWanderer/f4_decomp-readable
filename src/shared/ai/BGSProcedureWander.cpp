@@ -294,7 +294,7 @@ struct Handler {
     virtual void Slot06();
     virtual void Slot07();
     virtual void Slot08();
-    virtual void Reject(Request* request);
+    virtual void InitExecState(Request* request);
 };
 
 void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* target, Node* node);
@@ -303,7 +303,7 @@ void BGSProcedureWander_InitActorLocation(Handler* self, Request* arContext, voi
 {
     Link* rexecState = arContext->link;
     if (!(rexecState->node && rexecState->node->IsValid()))
-        self->Reject(arContext);
+        self->InitExecState(arContext);
     if (rexecState->node && rexecState->node->IsValid())
         BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, rexecState->node);
 }
@@ -660,7 +660,7 @@ struct IAIWorldLocation {
     virtual void IsAirborne() = 0;
     virtual void GetHeight() = 0;
     virtual void SetRadius() = 0;
-    virtual void* getTarget() = 0;   // +0xb8
+    virtual void* QType() = 0;   // +0xb8
 };
 
 // The target resolved for the procedure.  src: RTTI
@@ -686,7 +686,7 @@ struct BGSProcedureWanderExecState {
 void BGSProcedureWanderExecState::clear() {
     IAIWorldLocation* p = m_pProcedure;
     if (p) {
-        void* a = p->getTarget();
+        void* a = p->QType();
         void* b = BSTSingletonImplicit_QInstance_IAIWorldLocation();
         void* c = BSTFactoryManager_GetFactory_IAIWorldLocation(b, a);
         if (c) {
@@ -709,7 +709,7 @@ namespace ns_BGSProcedureWanderExecState_Init_IAIWorldLocation {
 struct IAIWorldLocation
 {
     virtual ~IAIWorldLocation();
-    virtual void* GetTarget();
+    virtual void* Clone();
 };
 
 extern float AITimer_fTimer;
@@ -730,7 +730,7 @@ struct BGSProcedureWanderExecState
 
 void BGSProcedureWanderExecState::BGSProcedureWanderExecState_Init(IAIWorldLocation* apLocation, bool abPreferredOnly, float afMinDist)
 {
-    pLocation = apLocation->GetTarget();
+    pLocation = apLocation->Clone();
     fDelayTimer = AITimer_fTimer;
     fMinDist = afMinDist;
     bPreferredOnly = abPreferredOnly;
@@ -860,7 +860,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -893,7 +893,7 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
     bool bhasLocation = pLocation != 0;
     apSaveGameBuffer->Write(bhasLocation);
     if (bhasLocation) {
-        apSaveGameBuffer->SaveString(pLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pLocation->QType().QString(), 0);
         pLocation->SaveGame(apSaveGameBuffer);
     }
     fDelayTimer.SaveGame(apSaveGameBuffer);
@@ -1253,12 +1253,12 @@ public:
     virtual ~IAIWorldLocation() throw();
     virtual void Clone() throw();
     virtual void RecycleChildren() throw();
-    virtual bool IsInLocation(const Actor* apActor) const throw();
+    virtual bool IsInSameSpaceAs(const Actor* apActor) const throw();
     virtual void GetRefDistanceSqFrom() throw();
     virtual void IsRefAt() throw();
     virtual void GetOrientation() throw();
-    virtual const NiPoint3& GetCenter() const throw();
-    virtual TESObjectCELL* GetCell() const throw();
+    virtual const NiPoint3& GetLocationCoord() const throw();
+    virtual TESObjectCELL* GetParentCell() const throw();
     virtual TESWorldSpace* GetWorldSpace() const throw();
     virtual void GetOuterBoundRadius() throw();
     virtual float GetRadius() const throw();
@@ -1294,7 +1294,7 @@ void BGSProcedureWanderExecState::BGSProcedureWanderExecState_ProcessLow(BGSProc
     Actor* ractor = arContext.pData->pActor;
     if (pWanderLocation)
     {
-        if (!Actor_IsPathing(ractor) && !pWanderLocation->IsInLocation(ractor))
+        if (!Actor_IsPathing(ractor) && !pWanderLocation->IsInSameSpaceAs(ractor))
         {
             if (!BGSProcedureBase_MountOrDismountHorse(arContext, abRideHorse))
             {
@@ -1302,7 +1302,7 @@ void BGSProcedureWanderExecState::BGSProcedureWanderExecState_ProcessLow(BGSProc
                 PathingRequest* pNew = (PathingRequest*)operator_new(0x140);
                 pNew = pNew ? pNew->PathingRequest_ctor() : 0;
                 spRequest.BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(pNew);
-                Actor_BuildRequest_TESObjectCELL(ractor, spRequest, pWanderLocation->GetCenter(), pWanderLocation->GetCell(),
+                Actor_BuildRequest_TESObjectCELL(ractor, spRequest, pWanderLocation->GetLocationCoord(), pWanderLocation->GetParentCell(),
                               pWanderLocation->GetWorldSpace(), pWanderLocation->GetRadius(), 0, false);
                 BSPathingGoal& goal = spRequest->Goal;
                 goal.flags &= ~1;

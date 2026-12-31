@@ -102,8 +102,8 @@ class RegionSource {
 public:
     virtual void V00();
     virtual void V01();
-    virtual void* GetFirst();
-    virtual void* GetSecond();
+    virtual void* GetObjectA();
+    virtual void* GetParentTexture();
 };
 
 struct GrassObject {
@@ -128,8 +128,8 @@ void* TESRegionGrassObject_Copy(RegionSource* source, void* existing)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     GrassObject* obj = (GrassObject*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
     if (obj) {
-        void* second = source->GetSecond();
-        void* first = source->GetFirst();
+        void* second = source->GetParentTexture();
+        void* first = source->GetObjectA();
         obj->vtable = TESRegionGrassObject_vftable;
         obj->second = second;
         obj->first = first;

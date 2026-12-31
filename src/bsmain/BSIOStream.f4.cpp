@@ -17,7 +17,7 @@ extern void* BSIStream_vftable;
 
 struct Stream {
     virtual void Delete(int32_t flags);
-    virtual int32_t Open(); // +0x08
+    virtual int32_t DoOpen(); // +0x08
     uint32_t unk08;
     volatile long flags;    // +0x0C
 };
@@ -84,7 +84,7 @@ BSIStream* BSIStream::Ctor(const char* apNameText, void* apOptionalStart, bool a
             do {
                 cur = s->flags;
             } while (_InterlockedCompareExchange(&s->flags, cur | mask, cur) != cur);
-            init.openOk = (s->Open() == 0);
+            init.openOk = (s->DoOpen() == 0);
         }
 
         Stream* s = init.sp.ptr;

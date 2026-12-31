@@ -341,7 +341,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkVector2f_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -351,7 +351,7 @@ void hkArrayBase_hkVector2f_clearAndDeallocate(ValueBuffer* buffer, Allocator* a
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

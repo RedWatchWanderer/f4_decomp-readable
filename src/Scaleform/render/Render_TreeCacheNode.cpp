@@ -662,7 +662,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -672,7 +672,7 @@ void* Scaleform_Render_TreeCacheMeshBase_scalar_deleting_dtor(void* apThis, unsi
 {
 	Scaleform_Render_TreeCacheMeshBase_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheMeshBase_scalar_deleting_dtor
@@ -694,7 +694,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -704,7 +704,7 @@ void* Scaleform_Render_TreeCacheNode_scalar_deleting_dtor(void* apThis, unsigned
 {
 	Scaleform_Render_TreeCacheNode_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_scalar_deleting_dtor
@@ -1055,7 +1055,7 @@ struct VObject {
     virtual void Unk_1D();
     virtual void Unk_1E();
     virtual void Unk_1F();
-    virtual void Unk_20(__int64, __int64);
+    virtual void DrawBundleEntries(__int64, __int64);
 };
 
 void Scaleform_Render_HAL_BeginDisplay(__int64, __int64, __int64);
@@ -1104,7 +1104,7 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
     locals.first = value6;
     locals.second = *(__int64*)(obj + 0x88);
     *(__int64*)ptr6;
-    ((VObject*)ptr6)->Unk_20(value7, ptr5);
+    ((VObject*)ptr6)->DrawBundleEntries(value7, ptr5);
     if (*(int*)ptr3 != 0) {
         if (*(int*)(ptr3 + 4) != 0) {
             Scaleform_Render_HAL_EndDisplay(*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x50));
@@ -2441,7 +2441,7 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t HandleRemoveNode() = 0;
 };
 
 void Scaleform_Render_TreeCacheNode_HandleRemoveNode(uint64_t self)
@@ -2450,7 +2450,7 @@ void Scaleform_Render_TreeCacheNode_HandleRemoveNode(uint64_t self)
     const uint64_t value81 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (!(value81 == 0)) {
         const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value81);
-        reinterpret_cast<DispatchInterface_14*>(value81)->Invoke();
+        reinterpret_cast<DispatchInterface_14*>(value81)->HandleRemoveNode();
     }
 }
 

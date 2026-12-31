@@ -1643,7 +1643,7 @@ enum ProcedureVisitResult : uint32_t
 struct IAnimationEventDataForEachFunctor
 {
     virtual ~IAnimationEventDataForEachFunctor();
-    virtual ProcedureVisitResult Visit(ProcedureEntry* entry) = 0;
+    virtual ProcedureVisitResult AnimationEventDataOperator(ProcedureEntry* entry) = 0;
 };
 
 struct ProcedureEntries
@@ -1671,7 +1671,7 @@ ProcedureVisitResult BSTArray_ForEach_ImportantEventData(const ProcedureEntries*
     ProcedureVisitResult result = ContinueTraversal;
     for (; current != end; current += ProcedureEntries::entrySize)
     {
-        result = functor->Visit(reinterpret_cast<ProcedureEntry*>(current));
+        result = functor->AnimationEventDataOperator(reinterpret_cast<ProcedureEntry*>(current));
         if (result != ContinueTraversal)
             break;
     }

@@ -348,7 +348,7 @@ struct StateBag
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void* vf3(int);
+    virtual void* GetStateAddRef(int);
 };
 
 struct Object2
@@ -359,7 +359,7 @@ struct Object2
 
 void* Scaleform_GFx_StateBag_GetLogState(StateBag* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = apArg1->vf3(2);
+    apArg2->m0 = apArg1->GetStateAddRef(2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetLogState

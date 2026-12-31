@@ -107,13 +107,13 @@ public:
     virtual void Slot07();
     virtual void Slot08();
     virtual void Slot09();
-    virtual void Slot10(unsigned char value);
+    virtual void DoWrite(unsigned char value);
 };
 
 // src: reasoned name (forwards the holder's flag to the target's virtual setter).
 void MovementMessageSetStaticPath_Write(FlagHolder* self, VirtualTarget* arStream)
 {
-    arStream->Slot10(self->flag);
+    arStream->DoWrite(self->flag);
 }
 
 // @f4 0x142538600  bspathfinding/MovementMessageSetStaticPath.cpp:80
@@ -131,14 +131,14 @@ struct BSPathingStreamRead {
     virtual void Unused7();
     virtual void Unused8();
     virtual void Unused9();
-    virtual void Receive(void* path);
+    virtual void DoRead(void* path);
 };
 
 // src: RTTI (slot 4 of MovementMessageSetStaticPath's vtable); the function's name is not known. Hands the message's
 // path (at +0x10) to the receiver it is given (the receiver's eleventh virtual function).
 void MovementMessageSetStaticPath_Read(MovementMessageSetStaticPath* object, BSPathingStreamRead& arStream)
 {
-    arStream.Receive(reinterpret_cast<char*>(object) + 0x10);
+    arStream.DoRead(reinterpret_cast<char*>(object) + 0x10);
 }
 }   // namespace ns_MovementMessageSetStaticPath_Read
 

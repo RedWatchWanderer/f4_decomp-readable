@@ -146,12 +146,12 @@ public:
 	virtual void V6();
 	virtual void V7();
 	virtual void V8();
-	virtual void V9(unsigned __int64);
+	virtual void CheckAim(unsigned __int64);
 };
 
 void CombatAimController_CheckAim_ActorStance(CombatAimController* apThis, void*, unsigned __int64 arLocation)
 {
-	apThis->V9(arLocation);
+	apThis->CheckAim(arLocation);
 }
 }   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3
 
@@ -171,12 +171,12 @@ public:
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
-	virtual void V8(unsigned __int64, unsigned __int64);
+	virtual void CheckAim(unsigned __int64, unsigned __int64);
 };
 
 void CombatAimController_CheckAim_ActorStance_2(CombatAimController* apThis, void*, unsigned __int64 arLocation, unsigned __int64 arTargetLocation)
 {
-	apThis->V8(arLocation, arTargetLocation);
+	apThis->CheckAim(arLocation, arTargetLocation);
 }
 }   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3_2
 
@@ -197,7 +197,7 @@ public:
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
-	virtual void V8(unsigned __int64, void*);
+	virtual void CheckAim(unsigned __int64, void*);
 };
 
 struct Memberd0_Arg3
@@ -213,7 +213,7 @@ struct Arg3
 
 void CombatAimController_CheckAim_TESObjectREFR(CombatAimController* apThis, void*, unsigned __int64 arLocation, Arg3* arTarget)
 {
-	apThis->V8(arLocation, &arTarget->kd0);
+	apThis->CheckAim(arLocation, &arTarget->kd0);
 }
 }   // namespace ns_CombatAimController_CheckAim_TESObjectREFR
 
@@ -233,12 +233,12 @@ public:
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
-	virtual void V8(unsigned __int64, unsigned __int64);
+	virtual void CheckAim(unsigned __int64, unsigned __int64);
 };
 
 void CombatAimController_CheckExactAim(CombatAimController* apThis, void*, unsigned __int64 arLocation, void*, unsigned __int64 arAimLocation)
 {
-	apThis->V8(arLocation, arAimLocation);
+	apThis->CheckAim(arLocation, arAimLocation);
 }
 }   // namespace ns_CombatAimController_CheckExactAim
 
@@ -1551,7 +1551,7 @@ class CombatMeleeAimController {
 public:
     virtual void v00(); virtual void DeleteThis(); virtual void GetObjectType(); virtual void SaveGame();
     virtual void LoadGame(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual bool v08(void* argument, void* actorData);
+    virtual bool CheckAim(void* argument, void* actorData);
 };
 
 MeleeTargetData* CombatAimController_GetTarget(CombatMeleeAimController* controller, MeleeTargetData* data) throw();  // fills the target data; returns it
@@ -1566,7 +1566,7 @@ bool CombatMeleeAimController_CheckAim(CombatMeleeAimController* controller, voi
     CombatTargetPtr_ctor(&sptarget, CombatAimController_GetTarget(controller, &data));
     bool bresult;
     if (sptarget.actor) {
-        bresult = controller->v08(arLocation, reinterpret_cast<char*>(sptarget.actor) + 0xd0);
+        bresult = controller->CheckAim(arLocation, reinterpret_cast<char*>(sptarget.actor) + 0xd0);
     } else {
         bresult = true;
     }
@@ -2250,7 +2250,7 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk10();
-    virtual void AimAt(void* a, void* b, const NiPoint3& limits, const NiPoint3& target);
+    virtual void CheckExactAim(void* a, void* b, const NiPoint3& limits, const NiPoint3& target);
 
     void* unk08;
     CombatController* pCombatController;
@@ -2276,7 +2276,7 @@ public:
 // the controller's aim offset, with no limit on the vertical spread.
 void AimAtOffset(CombatProjectileAimController* controller, void* arStance, void* arLocation, const NiPoint3& arTargetLocation)
 {
-    controller->AimAt(arStance, arLocation, NiPoint3(0.0f, 0.0f, FLT_MAX), arTargetLocation + controller->aimOffset);
+    controller->CheckExactAim(arStance, arLocation, NiPoint3(0.0f, 0.0f, FLT_MAX), arTargetLocation + controller->aimOffset);
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController_2
 

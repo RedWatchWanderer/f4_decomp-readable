@@ -1588,7 +1588,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk_8B();
-    virtual void* GetActor();   // +0x460
+    virtual void* Get3D();   // +0x460
 
     uint8_t pSecondaryQueue[0x20];
     volatile long refCount;   // +0x28
@@ -1625,7 +1625,7 @@ extern BSSpinLock ActiveQueueLock;
 // Packs task 0x86 for an actor reference; queues it unless on the owning thread, else runs it now.
 void TaskQueueInterface::QueueSetSwitchnodeIndex(TESObjectREFR* apRef, uint32_t aIndex)
 {
-    if (!apRef || !apRef->GetActor()) {
+    if (!apRef || !apRef->Get3D()) {
         return;
     }
     BSPackedTask task;
@@ -2492,7 +2492,7 @@ public:
     virtual void ClearTarget();
     virtual void UpdateParentCell();
     virtual void UpdatePosition();
-    virtual Counted* GetCounted();   // +0x208
+    virtual Counted* GetAttachRoot();   // +0x208
 
     uint8_t pSecondaryQueue[0x30];
     uint32_t value;      // +0x38
@@ -2541,7 +2541,7 @@ void TaskQueueInterface::QueueClearShaderReferenceEffect(ShaderReferenceEffect* 
     task.value = apHitEffect->value;
     task.first = apHitEffect->first;
     task.second = apHitEffect->second;
-    Counted* pattachRoot = apHitEffect->GetCounted();
+    Counted* pattachRoot = apHitEffect->GetAttachRoot();
     if (pattachRoot) {
         _InterlockedIncrement(&pattachRoot->refCount);
     }
@@ -3682,7 +3682,7 @@ public:
     virtual void Virtualb5();
     // src: reasoned name (slot b6: the reference itself when it is a projectile, else null; Projectile and the
     // projectile classes derived from it return this, while TESObjectREFR, Actor, Explosion and Hazard return null)
-    virtual Projectile* AsProjectile();
+    virtual Projectile* IsProjectile();
 };
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -3909,7 +3909,7 @@ void TaskQueueInterface::QueueWeaponKillForce(const HitData& arHitData)
     // Q14: the looked-up pointer is handed by value to a second holder that owns the release; one owning holder
     // handed straight to the lookup is re-read from the stack before the release and takes other saved registers.
     BSScopedHandleRef<TESObjectREFR> spsourceRef(LookupRefByHandle(arHitData.hSourceRef));
-    task.Arguments[1].bValue = spsourceRef && spsourceRef->AsProjectile();
+    task.Arguments[1].bValue = spsourceRef && spsourceRef->IsProjectile();
     QueueTask(task);
 }
 }   // namespace ns_TaskQueueInterface_QueueWeaponKillForce

@@ -43,9 +43,9 @@ public:
 class IVirtualMachine {
 public:
     virtual ~IVirtualMachine();
-    virtual bool CheckHandle(int aeType, unsigned __int64 auiHandle) const;
+    virtual bool HandleIsType(int aeType, unsigned __int64 auiHandle) const;
     virtual void Unk02();
-    virtual bool IsHandleValid(unsigned __int64 auiHandle) const;
+    virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const;
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
@@ -54,7 +54,7 @@ public:
     virtual void Unk09();
     virtual void Unk10();
     virtual void Unk11();
-    virtual SpellItem& GetForm(int aeType, unsigned __int64 auiHandle) const;
+    virtual SpellItem& GetObjectForHandle(int aeType, unsigned __int64 auiHandle) const;
 };
 
 template <class T>
@@ -100,15 +100,15 @@ SpellItem& BSScript::TypeTraits<SpellItem&>::ExtractFromVariable(BSScript::Varia
     BSScript::Object* pObject = akVar.AsObjectReference().get();
     if (!pObject) goto fail0;
 
-    if (!BSScript_Object_pHandlePolicy->CheckHandle(0x19, pObject->GetHandle())) goto fail1;
+    if (!BSScript_Object_pHandlePolicy->HandleIsType(0x19, pObject->GetHandle())) goto fail1;
 
     BSScript::Object* pObject2 = akVar.AsObjectReference().get();
     if (!pObject2) goto fail1;
 
     unsigned __int64 uiHandle = pObject2->GetHandle();
-    if (!BSScript_Object_pHandlePolicy->IsHandleValid(uiHandle)) goto fail1;
+    if (!BSScript_Object_pHandlePolicy->IsHandleLoaded(uiHandle)) goto fail1;
 
-    return BSScript_Object_pHandlePolicy->GetForm(0x19, uiHandle);
+    return BSScript_Object_pHandlePolicy->GetObjectForHandle(0x19, uiHandle);
 
 fail1:
     return BSScript_TypeTraits_SpellItem_ExtractFromVariable_kinvalidValue;

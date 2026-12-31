@@ -6922,7 +6922,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Deallocate(void* memory, uint32_t size);
+    virtual void bufFree(void* memory, uint32_t size);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
@@ -6933,7 +6933,7 @@ struct hkArray {
         size = 0;
         int32_t current = capacityAndFlags;
         if (current >= 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->Deallocate(data, (current & 0x3fffffff) * static_cast<uint32_t>(sizeof(T)));
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(data, (current & 0x3fffffff) * static_cast<uint32_t>(sizeof(T)));
         }
         data = 0;
         capacityAndFlags = 0x80000000;

@@ -19592,7 +19592,7 @@ struct Visitor {
     virtual void Unk_27();
     virtual void Unk_28();
     virtual void Unk_29();
-    virtual void Unk_2A(__int64);
+    virtual void target(__int64);
 };
 typedef void (*Callback)(__int64, __int64);
 
@@ -19607,7 +19607,7 @@ void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StructProto(__int64 obj,
     __int64 value4;
     unsigned char flag;
     __int64 value5;
-    ((Visitor*)obj)->Unk_2A((__int64)&value);
+    ((Visitor*)obj)->target((__int64)&value);
     value2 = value;
     if (value2 != 0) {
         ptr = *(__int64*)(obj + 8);

@@ -100,7 +100,7 @@ public:
     virtual void CreateStruct();
     virtual void v25();
     virtual void v26();
-    virtual void RegisterFunction(BSScript::BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_* fn);
+    virtual void BindNativeMethod(BSScript::BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_* fn);
 };
 
 void GameScript_mem_Topic_Add(void* self);
@@ -116,5 +116,5 @@ void BindTESTopicToScript(IVirtualMachine** apVM)
         fn = new (memory) BSScript::NativeFunction0<TESTopic, void>(str_Add, "Topic", GameScript_mem_Topic_Add);
     else
         fn = 0;
-    (*apVM)->RegisterFunction(fn);
+    (*apVM)->BindNativeMethod(fn);
 }

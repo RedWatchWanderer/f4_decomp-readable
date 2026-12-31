@@ -645,7 +645,7 @@ struct NiAVObject
     virtual void LocalUnk08();
     virtual void LocalUnk10();
     virtual void LocalUnk18();
-    virtual ShapeArray* unk20();
+    virtual ShapeArray* IsNode();
 
     void* unk08;
     void* m_kName;
@@ -704,8 +704,8 @@ void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* apT
             linked->SetSceneGraphObject(apTo);
     }
 
-    ShapeArray* fromShapes = from->unk20();
-    ShapeArray* ptoNode = apTo->unk20();
+    ShapeArray* fromShapes = from->IsNode();
+    ShapeArray* ptoNode = apTo->IsNode();
 
     if (fromShapes && ptoNode)
     {
@@ -2240,7 +2240,7 @@ public:
     virtual void CreateInstance();
     virtual void AddToWorld();
     virtual void RemoveFromWorld();
-    virtual void SetFlags(PackedFlags flags);
+    virtual void SetCollisionFilterInfo(PackedFlags flags);
 };
 
 void bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject* target, PackedFlags* flags);
@@ -2260,7 +2260,7 @@ int32_t bhkUtilFunctions_lambda_65a5f2f2_operator_call(const FlagOverride* overr
     if (override->group) {
         flags.group = override->group;
     }
-    apColObj->SetFlags(flags);
+    apColObj->SetCollisionFilterInfo(flags);
     return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_65a5f2f2_operator_call
@@ -2907,7 +2907,7 @@ struct NiCollisionObject
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void Attach(NiAVObject* holder);
+    virtual void SetSceneGraphObject(NiAVObject* holder);
 
     long m_uiRefCount;
     NiAVObject* m_pkSceneObject;
@@ -2936,7 +2936,7 @@ uint32_t HolderVisitor::bhkUtilFunctions_lambda_a13dde30_operator_call(NiAVObjec
     }
     NiCollisionObject* current = apAvObj->m_spCollisionObject;
     if (current && current->m_pkSceneObject != apAvObj)
-        current->Attach(apAvObj);
+        current->SetSceneGraphObject(apAvObj);
     return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_a13dde30_operator_call
@@ -3797,7 +3797,7 @@ struct NiCollisionObject : NiRefObject
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void SetOwner(NiAVObject* owner);
+    virtual void SetSceneGraphObject(NiAVObject* owner);
 
     NiAVObject* m_pkSceneObject;
 };
@@ -3806,7 +3806,7 @@ struct NiAVObject : NiRefObject
 {
     virtual void GetRTTI();
     virtual void Slot18();
-    virtual SceneNode* AsNode();
+    virtual SceneNode* IsNode();
 
     void ClearAttached()
     {
@@ -3817,7 +3817,7 @@ struct NiAVObject : NiRefObject
             old->DecRefCount();
         }
         if (attached != NULL && attached->m_pkSceneObject != this)
-            attached->SetOwner(this);
+            attached->SetSceneGraphObject(this);
     }
 
     uint8_t unknown010[0xF0];
@@ -3839,7 +3839,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(NiAVObject* apAVObject, 
     {
         apAVObject->ClearAttached();
 
-        SceneNode* pnode = apAVObject->AsNode();
+        SceneNode* pnode = apAVObject->IsNode();
         if (pnode != NULL)
         {
             unsigned int icount = pnode->childCount;
@@ -4291,14 +4291,14 @@ public:
     virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
     virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* Query();      // 0xc8
+    virtual void* IsbhkNPCollisionObject();      // 0xc8
 };
 
 class Node
 {
 public:
     virtual void v0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v3();
-    virtual Node* AsNode();       // 0x20
+    virtual Node* IsNode();       // 0x20
 
     char pad[0x100 - 8];
     NiObject* attached;           // 0x100
@@ -4319,14 +4319,14 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(Node* apAVObject, Cont
         NiObject* pcolObj = apAVObject->attached;
         if (pcolObj)
         {
-            if (pcolObj->Query())
+            if (pcolObj->IsbhkNPCollisionObject())
             {
                 void** slot = BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(visitor->registry);
                 if (slot)
                     *slot = pcolObj;
             }
         }
-        Node* pnode = apAVObject->AsNode();
+        Node* pnode = apAVObject->IsNode();
         if (pnode)
         {
             uint32_t icount = pnode->childCount;
@@ -4594,7 +4594,7 @@ public:
     virtual void CollisionReserved21();
     virtual void CollisionReserved22();
     virtual void CollisionReserved23();
-    virtual bhkNPCollisionObject* AsbhkNPCollisionObject();
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
 };
 
 class NiAVObject
@@ -4647,7 +4647,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(Ni
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
-        if (pcolObj && pcolObj->AsbhkNPCollisionObject())
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
         {
             econtrol = visitor(pcolObj);
         }

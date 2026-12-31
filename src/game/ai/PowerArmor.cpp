@@ -2795,7 +2795,7 @@ public:
     virtual void vfn03();
     virtual void vfn04();
     virtual void vfn05();
-    virtual NiAVObject* vfn06(); // +0x30
+    virtual NiAVObject* IsFadeNode(); // +0x30
 
     uint8_t unk08[0x108 - 0x08];
     union {
@@ -2871,7 +2871,7 @@ public:
     virtual void vfn189(); virtual void vfn190(); virtual void vfn191(); virtual void vfn192();
     virtual void vfn193(); virtual void vfn194(); virtual void vfn195(); virtual void vfn196();
     virtual void vfn197(); virtual void vfn198();
-    virtual float vfn199(); // +0x638 (199)
+    virtual float GetHeading(); // +0x638 (199)
 
     uint8_t unk08[0xB8 - 0x08];
     TESObjectCELL* pParentCell; // +0xB8
@@ -2892,12 +2892,12 @@ void RepositionFurnitureOnExit(Actor& arWearer, TESObjectREFR& arFurniture)
     NiPoint3 pos = arWearer.Location;
     arWearer.DisableCollision();
     arFurniture.SetLocationOnReference(pos);
-    arFurniture.SetAngleOnReferenceZ(arWearer.vfn199());
+    arFurniture.SetAngleOnReferenceZ(arWearer.GetHeading());
     NiAVObject* p3D = arFurniture.Get3D();
     if (p3D) {
         arFurniture.Update3DPosition(true);
         if (static_cast<uint8_t>(p3D->uiFlags >> 14) & 1) {
-            NiAVObject* pParent = p3D->vfn06();
+            NiAVObject* pParent = p3D->IsFadeNode();
             if (pParent) {
                 pParent->f1B4 = 1.0f;
                 pParent->f1A4 = 1.0f;
@@ -3753,7 +3753,7 @@ struct TESObjectREFR {
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Method139();
-    virtual Object* GetObject();
+    virtual Object* Get3D();
     void* SourceFiles;
     void* field10;
     void* field18;
@@ -3784,7 +3784,7 @@ void NiMatrix3_FromEulerAnglesZXY(Matrix*, float, float, float);
 void TESObjectREFR_SetOrientation(TESObjectREFR*, Matrix*);
 void LevelFurniture(TESObjectREFR* arFurniture)
 {
-    Object* p3dObj = arFurniture->GetObject();
+    Object* p3dObj = arFurniture->Get3D();
     if (p3dObj) {
         Matrix rot;
         NiMatrix3_FromEulerAnglesZXY(&rot, arFurniture->data_Angle_z, 0.0f, 0.0f);
@@ -5608,7 +5608,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t FillsBipedSlot(uint32_t) = 0;
 };
 uint64_t BipedAnim_RemovePart_BIPED_OBJECT(uint64_t, uint32_t, uint8_t);
 
@@ -5621,7 +5621,7 @@ void RemoveArmorFromBiped(uint64_t arArmor, uint64_t arspBiped)
         uint32_t loopValue1 = 0;
         for (;;) {
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arArmor + 0x1e0);
-            const uint64_t callResult421 = reinterpret_cast<DispatchInterface_2a*>(arArmor + 0x1e0)->Invoke(loopValue1);
+            const uint64_t callResult421 = reinterpret_cast<DispatchInterface_2a*>(arArmor + 0x1e0)->FillsBipedSlot(loopValue1);
             if (!(static_cast<uint8_t>(callResult421) == 0)) {
                 const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arspBiped);
                 BipedAnim_RemovePart_BIPED_OBJECT(value491, loopValue1, 1);
@@ -16075,7 +16075,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -16087,7 +16087,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -16123,7 +16123,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -16135,7 +16135,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -16191,7 +16191,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -16203,7 +16203,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -16239,7 +16239,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -16251,7 +16251,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -16287,7 +16287,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -16299,7 +16299,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -16335,7 +16335,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -16347,7 +16347,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -16383,7 +16383,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -16395,7 +16395,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -16431,7 +16431,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -16443,7 +16443,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -16479,7 +16479,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -16491,7 +16491,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

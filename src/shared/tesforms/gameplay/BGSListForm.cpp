@@ -696,7 +696,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Unk190();
-    virtual void* Unk198();
+    virtual void* IsReference();
 
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
     bool IsCreated() const;
@@ -785,7 +785,7 @@ void BGSListForm::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             uint32_t uiformID = 0;
             apLoadGameBuffer->LoadFormID(uiformID);
             TESForm* pform = TESForm::GetFormByNumericID(uiformID);
-            if (pform && !pform->Unk198() && !pform->IsCreated()) {
+            if (pform && !pform->IsReference() && !pform->IsCreated()) {
                 AddScriptAddedForm(pform);
             } else {
                 if (!pScriptAddedTempFormA) {

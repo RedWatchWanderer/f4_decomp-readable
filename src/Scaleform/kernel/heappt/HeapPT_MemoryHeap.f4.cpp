@@ -1943,9 +1943,9 @@ public:
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
     virtual void v1c();
-    virtual void Release();                 // 0xe8
+    virtual void destroyItself();                 // 0xe8
     virtual void v1e(); virtual void v1f();
-    virtual bool IsEmpty();                 // 0x100
+    virtual bool dumpMemoryLeaks();                 // 0x100
 
     static bool ReleaseRootHeapPT();
 };
@@ -1990,8 +1990,8 @@ bool Scaleform::MemoryHeap::ReleaseRootHeapPT()
     }
     else
     {
-        result = !Scaleform_Memory_pGlobalHeap->IsEmpty();
-        Scaleform_Memory_pGlobalHeap->Release();
+        result = !Scaleform_Memory_pGlobalHeap->dumpMemoryLeaks();
+        Scaleform_Memory_pGlobalHeap->destroyItself();
         Scaleform_Memory_pGlobalHeap = 0;
     }
     return result;

@@ -72,7 +72,7 @@ public:
     virtual unsigned GetPageSize() const;
     virtual void *ReservePages(size_t reserveSize, size_t commitSize);
     virtual void ReleasePages(void *address);
-    virtual size_t CommitPages(void *, size_t, size_t);
+    virtual size_t CreateMorePages(void *, size_t, size_t);
     BSCriticalSection CriticalSectionO;
     const char *pName;
     size_t MinFreeBlockSize;
@@ -194,7 +194,7 @@ void *AbstractHeap::BaseAllocate(size_t auiSize, size_t auiAlignment, bool abSpl
             size_t newUsed = used + required;
             if (this->iPageSize && newUsed > this->iCurrentSize && newUsed <= this->MemHeapSize)
                 this->iCurrentSize +=
-                    this->CommitPages(this->pMemHeap, this->iCurrentSize, newUsed - this->iCurrentSize);
+                    this->CreateMorePages(this->pMemHeap, this->iCurrentSize, newUsed - this->iCurrentSize);
             if (newUsed > this->iCurrentSize)
                 goto done; // Insufficient committed space leaves through the shared unlock.
             entry = this->pBlockTail;

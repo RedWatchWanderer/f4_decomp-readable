@@ -781,7 +781,7 @@ public:
     // Slots this function does not use are placeholders.
     virtual void UnknownVirtualA0() = 0;
     virtual void UnknownVirtualA8() = 0;
-    virtual MagicItem* GetMagicItem() const;  // reasoned name: returns the spell of the item
+    virtual MagicItem* GetMagic() const;  // reasoned name: returns the spell of the item
 
     uint64_t uiUnknown08;  // meaning unknown
     uint64_t uiUnknown10;  // meaning unknown
@@ -819,7 +819,7 @@ bool CombatMagicCaster::CheckTargetValid(const CombatController* apCombatControl
         const EffectItem* pEffect = apMagicItem->pEffect;
         EffectSetting* pEffectSetting = pEffect->pEffectSetting;
         ActiveEffectFactory::CheckTargetArgs checkTarget(pMagicTarget, spattacker.pPointer, pEffect->GetMagnitude(), pEffectSetting,
-            apMagicItem->GetMagicItem());
+            apMagicItem->GetMagic());
         if (ActiveEffectFactory::CheckTargetOverride(apMagicItem->pEffect, checkTarget))
             bresult = true;
     }
@@ -2483,7 +2483,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem() const;   // slot 22 (+0xb0)
+    virtual MagicItem* GetMagic() const;   // slot 22 (+0xb0)
 
     char cItemData[0x38 - 0x8];
     EffectItem* pEffect;   // 0x38
@@ -2512,7 +2512,7 @@ bool CombatMagicCasterRestore::CheckShouldEquip(const CombatController* apCombat
     bool bresult = false;
     if (apCombatController->pBlackboard->GetValue<AITimer>(MagicRestoreRestrictionTimerKey).IsDone() && CheckCost(apCombatController, apMagicItem))
     {
-        const MagicItem* pmagic = apMagicItem->GetMagicItem();
+        const MagicItem* pmagic = apMagicItem->GetMagic();
         CombatHandlePtr<Actor> sptarget(pmagic->GetDelivery() == MagicSystem::DELIVERY_SELF ? apCombatController->GetAttacker()
                                                                                               : apCombatController->GetTarget());
         if (sptarget && !CheckAlreadyCast(sptarget, pmagic) && CheckTargetValid(apCombatController, sptarget, apMagicItem))
@@ -4069,7 +4069,7 @@ public:
     virtual void GetCategory();
     virtual void CreateCaster();
     // src: reasoned name (the spell this inventory item stands for)
-    virtual MagicItem* GetMagicItem() const;
+    virtual MagicItem* GetMagic() const;
 };
 
 // src: PC_PDB_2019 (CombatMagicCaster)
@@ -4096,7 +4096,7 @@ bool CombatMagicCasterChameleon::CheckShouldEquip(const CombatController* apComb
     bool bResult = false;
     CombatHandlePtrProxy<Actor> spattacker(apCombatController->GetAttacker());
     if (CheckCost(apCombatController, apMagicItem)) {
-        if (!CheckAlreadyCast(spattacker, apMagicItem->GetMagicItem()))
+        if (!CheckAlreadyCast(spattacker, apMagicItem->GetMagic()))
             bResult = true;
     }
     return bResult;
@@ -4923,7 +4923,7 @@ public:
     // Slots this function does not use are placeholders.
     virtual void UnknownVirtualA0() = 0;
     virtual void UnknownVirtualA8() = 0;
-    virtual MagicItem* GetMagicItem() const;  // reasoned name: returns the form of the BGSObjectInstance at +0x10
+    virtual MagicItem* GetMagic() const;  // reasoned name: returns the form of the BGSObjectInstance at +0x10
 };
 
 class CombatFormObject : public NiRefObject {};
@@ -4965,7 +4965,7 @@ bool CombatMagicCasterReanimate::CheckShouldEquip(const CombatController* apComb
     if (!apCombatController->IsFleeing() && (spattacker.pPointer->uiStateFlags & kLifeStateMask) != kLifeStateReanimated
         && apCombatController->pCombatBlackboard->GetValue(MagicReanimateRestrictionTimerKey).IsExpired()
         && CheckCost(apCombatController, apMagicItem)
-        && !CheckAlreadyCast(spattacker.pPointer, apMagicItem->GetMagicItem()))
+        && !CheckAlreadyCast(spattacker.pPointer, apMagicItem->GetMagic()))
     {
         if (FindTarget(apCombatController, apMagicItem).iHandle)
             bresult = true;
@@ -5209,7 +5209,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem() const;
+    virtual MagicItem* GetMagic() const;
 };
 
 float CombatUtilities_CalculateAttackRange(Actor* apActor, Actor* apTarget);
@@ -5231,8 +5231,8 @@ public:
 bool CombatMagicCasterParalyze::CheckShouldEquip(const CombatController* apCombatController, const CombatInventoryItemMagic* apMagicItem) {
     bool bresult = false;
     if (!apCombatController->IsFleeing() && apCombatController->pBlackboard->GetValue(MagicParalyzeRestrictionTimerKey).IsExpired()) {
-        CombatTargetPtr sptarget(apMagicItem->GetMagicItem()->GetDelivery() == 0 ? apCombatController->GetAttacker() : apCombatController->GetTarget());
-        if (CheckCost(apCombatController, apMagicItem) && !CheckAlreadyCast(sptarget.pActor, apMagicItem->GetMagicItem()) &&
+        CombatTargetPtr sptarget(apMagicItem->GetMagic()->GetDelivery() == 0 ? apCombatController->GetAttacker() : apCombatController->GetTarget());
+        if (CheckCost(apCombatController, apMagicItem) && !CheckAlreadyCast(sptarget.pActor, apMagicItem->GetMagic()) &&
             CheckTargetValid(apCombatController, sptarget.pActor, apMagicItem)) {
             CombatTargetPtr spattacker(apCombatController->GetAttacker());
             float fDistance = CombatUtilities_CalculateAttackRange(sptarget.pActor, spattacker.pActor);
@@ -9823,7 +9823,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem();
+    virtual MagicItem* GetMagic();
 };
 
 // src: RTTI
@@ -9833,7 +9833,7 @@ public:
     CombatMagicCaster(CombatInventoryItemMagic* a_item) :
         inventoryItem(a_item)
     {
-        magicItem = inventoryItem->GetMagicItem();
+        magicItem = inventoryItem->GetMagic();
     }
     virtual ~CombatMagicCaster();
 
@@ -9919,7 +9919,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem();
+    virtual MagicItem* GetMagic();
 };
 
 // src: RTTI
@@ -9929,7 +9929,7 @@ public:
     CombatMagicCaster(CombatInventoryItemMagic* a_item) :
         inventoryItem(a_item)
     {
-        magicItem = inventoryItem->GetMagicItem();
+        magicItem = inventoryItem->GetMagic();
     }
     virtual ~CombatMagicCaster();
 
@@ -10015,7 +10015,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem();
+    virtual MagicItem* GetMagic();
 };
 
 // src: RTTI
@@ -10025,7 +10025,7 @@ public:
     CombatMagicCaster(CombatInventoryItemMagic* a_item) :
         inventoryItem(a_item)
     {
-        magicItem = inventoryItem->GetMagicItem();
+        magicItem = inventoryItem->GetMagic();
     }
     virtual ~CombatMagicCaster();
 
@@ -10111,7 +10111,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem();
+    virtual MagicItem* GetMagic();
 };
 
 // src: RTTI
@@ -10121,7 +10121,7 @@ public:
     CombatMagicCaster(CombatInventoryItemMagic* a_item) :
         inventoryItem(a_item)
     {
-        magicItem = inventoryItem->GetMagicItem();
+        magicItem = inventoryItem->GetMagic();
     }
     virtual ~CombatMagicCaster();
 
@@ -10207,7 +10207,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem();
+    virtual MagicItem* GetMagic();
 };
 
 // src: RTTI
@@ -10217,7 +10217,7 @@ public:
     CombatMagicCaster(CombatInventoryItemMagic* a_item) :
         inventoryItem(a_item)
     {
-        magicItem = inventoryItem->GetMagicItem();
+        magicItem = inventoryItem->GetMagic();
     }
     virtual ~CombatMagicCaster();
 
@@ -10303,7 +10303,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem();
+    virtual MagicItem* GetMagic();
 };
 
 // src: RTTI
@@ -10313,7 +10313,7 @@ public:
     CombatMagicCaster(CombatInventoryItemMagic* a_item) :
         inventoryItem(a_item)
     {
-        magicItem = inventoryItem->GetMagicItem();
+        magicItem = inventoryItem->GetMagic();
     }
     virtual ~CombatMagicCaster();
 
@@ -10399,7 +10399,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem();
+    virtual MagicItem* GetMagic();
 };
 
 // src: RTTI
@@ -10409,7 +10409,7 @@ public:
     CombatMagicCaster(CombatInventoryItemMagic* a_item) :
         inventoryItem(a_item)
     {
-        magicItem = inventoryItem->GetMagicItem();
+        magicItem = inventoryItem->GetMagic();
     }
     virtual ~CombatMagicCaster();
 
@@ -10495,7 +10495,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem();
+    virtual MagicItem* GetMagic();
 };
 
 // src: RTTI
@@ -10505,7 +10505,7 @@ public:
     CombatMagicCaster(CombatInventoryItemMagic* a_item) :
         inventoryItem(a_item)
     {
-        magicItem = inventoryItem->GetMagicItem();
+        magicItem = inventoryItem->GetMagic();
     }
     virtual ~CombatMagicCaster();
 
@@ -10591,7 +10591,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem();
+    virtual MagicItem* GetMagic();
 };
 
 // src: RTTI
@@ -10601,7 +10601,7 @@ public:
     CombatMagicCaster(CombatInventoryItemMagic* a_item) :
         inventoryItem(a_item)
     {
-        magicItem = inventoryItem->GetMagicItem();
+        magicItem = inventoryItem->GetMagic();
     }
     virtual ~CombatMagicCaster();
 
@@ -10687,7 +10687,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem();
+    virtual MagicItem* GetMagic();
 };
 
 // src: RTTI
@@ -10697,7 +10697,7 @@ public:
     CombatMagicCaster(CombatInventoryItemMagic* a_item) :
         inventoryItem(a_item)
     {
-        magicItem = inventoryItem->GetMagicItem();
+        magicItem = inventoryItem->GetMagic();
     }
     virtual ~CombatMagicCaster();
 
@@ -10783,7 +10783,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem();
+    virtual MagicItem* GetMagic();
 };
 
 // src: RTTI
@@ -10793,7 +10793,7 @@ public:
     CombatMagicCaster(CombatInventoryItemMagic* a_item) :
         inventoryItem(a_item)
     {
-        magicItem = inventoryItem->GetMagicItem();
+        magicItem = inventoryItem->GetMagic();
     }
     virtual ~CombatMagicCaster();
 

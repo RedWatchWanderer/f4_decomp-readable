@@ -451,7 +451,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Register(void* setting) = 0;
+    virtual void __fastcall Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_INISettingCollection_pCollection;
@@ -472,7 +472,7 @@ Setting::Setting(void* a2, uint32_t a3)
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(this);
+    SettingT_INISettingCollection_pCollection->Add(this);
     etMemContextS = saved;
 }
 

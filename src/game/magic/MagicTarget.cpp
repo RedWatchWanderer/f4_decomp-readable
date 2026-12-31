@@ -2454,7 +2454,7 @@ struct MagicTarget;
 struct ActiveEffect {
     virtual void V00();
     virtual void AdjustForPerks();
-    virtual void SetTarget(MagicTarget* apTarget);
+    virtual void OnAdd(MagicTarget* apTarget);
 };
 
 struct LocalActiveEffectList {
@@ -2487,7 +2487,7 @@ extern void ActiveEffectList_Insert(LocalActiveEffectList* apList, ActiveEffect&
 
 void MagicTarget::HandleAddActiveEffect(ActiveEffectPtr& arspEffect) {
     if (arspEffect.p) {
-        arspEffect.p->SetTarget(this);
+        arspEffect.p->OnAdd(this);
         LocalActiveEffectList* pList = GetActiveEffectList();
         if (pList) {
             ActiveEffect* pEffect = arspEffect.p;
@@ -2769,11 +2769,11 @@ public:
     virtual void unused100();
     virtual void unused101();
     virtual void unused102();
-    virtual int NeedCheck();
+    virtual int GetSpellType();
     virtual void unused104();
     virtual void unused105();
     virtual void unused106();
-    virtual int GetStatus();
+    virtual int GetDelivery();
     char pad[0x60];                    // +8 .. +0x67
     SpellExt ext;                      // +0x68
 };
@@ -2802,8 +2802,8 @@ void MagicTarget::ResultsCollector::ReportResults()
     if (pCaster != TESObjectREFR_pPlayerRefr) return;
 
     if (!pSpell->ext.Check()) return;
-    if (pSpell->NeedCheck() == 0) {
-        if (pSpell->GetStatus() == 1) return;
+    if (pSpell->GetSpellType() == 0) {
+        if (pSpell->GetDelivery() == 1) return;
     }
 
     if (usImmunities == 0) return;
@@ -2857,9 +2857,9 @@ class EffectItem
 public:
     virtual void unk_00();
     virtual void AddTarget();
-    virtual TESObjectREFR* GetCaster();
+    virtual TESObjectREFR* GetTargetStatsObject();
     virtual void MagicTargetIsActor();
-    virtual bool IsHostile();
+    virtual bool IsInvulnerable();
 };
 
 class Effect : public EffectItem
@@ -2911,7 +2911,7 @@ public:
 
 bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTargetArgs& arArgs, float afResistance)
 {
-    TESObjectREFR* ptargetREFR = arArgs.item->GetCaster();
+    TESObjectREFR* ptargetREFR = arArgs.item->GetTargetStatsObject();
     bool bresistanceCheck = afResistance > 0.0f;
 
     if (arArgs.target)
@@ -2951,7 +2951,7 @@ bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTarget
 
     if (bresistanceCheck)
     {
-        if (!arArgs.item->IsHostile() || !(unsigned char)this->effect->GetHostileFlag())
+        if (!arArgs.item->IsInvulnerable() || !(unsigned char)this->effect->GetHostileFlag())
         {
             if (bconditionCheck && ActiveEffectFactory::CheckTargetOverride(this->effect, arArgs))
                 return true;
@@ -3555,12 +3555,12 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t MagicTargetIsActor() = 0;
 };
 
 uint64_t MagicTarget_GetTargetAsActor(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->MagicTargetIsActor();
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         return self - 0x110;
     }
@@ -5140,7 +5140,7 @@ public:
     virtual void unresolved_vfunc_100();
     virtual void unresolved_vfunc_101();
     virtual void unresolved_vfunc_102();
-    virtual int unresolved_vfunc_103();   // +0x338: the archetype of the effect
+    virtual int GetSpellType();   // +0x338: the archetype of the effect
     virtual void unresolved_vfunc_104();
     virtual void unresolved_vfunc_105();
     virtual void unresolved_vfunc_106();
@@ -5345,9 +5345,9 @@ ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, cons
             AlchemyItem* pDrug = (AlchemyItem*)peffect->pSpell;
             MagicTarget* ptarget = peffect->pTarget;
             peffect->uiFlags |= 0x80000000;
-            if (ptarget == pPlayer_2 && pDrug->unresolved_vfunc_103() == 7 && ptarget->IsLastEffect(pDrug, peffect))
+            if (ptarget == pPlayer_2 && pDrug->GetSpellType() == 7 && ptarget->IsLastEffect(pDrug, peffect))
             {
-                if (!(pDrug->unresolved_vfunc_103() == 7 && ptarget->IsAddicted(pDrug)))
+                if (!(pDrug->GetSpellType() == 7 && ptarget->IsAddicted(pDrug)))
                 {
                     if (pDrug->data_pAddictionItem)
                     {
@@ -5639,7 +5639,7 @@ public:
     virtual void unresolved_vfunc_114();
     virtual void unresolved_vfunc_115();
     virtual void unresolved_vfunc_116();
-    virtual bool unresolved_vfunc_117();   // +0x3a8
+    virtual bool IsPoison();   // +0x3a8
 };
 
 class MagicTarget;
@@ -5704,7 +5704,7 @@ ForEachResult MagicTarget_lambda_603a3462_operator_call(Visitor* apVisitor, cons
     {
         MagicItem* pArchetype = peffect->GetMagicEffect();
         MagicItem* pMatch = (pArchetype->unresolved_vfunc_103() == 7) ? peffect->GetMagicEffect() : 0;
-        const bool bpoisonPotion = pMatch ? pMatch->unresolved_vfunc_117() : false;
+        const bool bpoisonPotion = pMatch ? pMatch->IsPoison() : false;
         const int iValue = *apVisitor->unk00;
         if (peffect->GetMagicEffect()->unresolved_vfunc_103() == iValue || (bpoisonPotion && iValue == 5))
         {
@@ -6001,9 +6001,9 @@ public:
     virtual void OnCheckModels();
     virtual void OnCopyReference();
     virtual void OnFinishScale();
-    virtual int GetEffectType() const;
+    virtual int GetSpellType() const;
     virtual void SetCastingType();
-    virtual int GetDispelFlag() const;
+    virtual int GetCastingType() const;
 };
 
 bool GetEffectsDispel(MagicItem const& arSpell)
@@ -6011,7 +6011,7 @@ bool GetEffectsDispel(MagicItem const& arSpell)
     bool bDispel = !arSpell.IsPermanent();
     if (bDispel)
     {
-        switch (arSpell.GetEffectType())
+        switch (arSpell.GetSpellType())
         {
         case 0:
         case 2:
@@ -6023,7 +6023,7 @@ bool GetEffectsDispel(MagicItem const& arSpell)
             bDispel = true;
             break;
         case 6:
-            bDispel = arSpell.GetDispelFlag() != 0;
+            bDispel = arSpell.GetCastingType() != 0;
             break;
         default:
             break;
@@ -6094,7 +6094,7 @@ struct ActiveEffect
     virtual void GetVisualsTarget();
     virtual void unk05();
     virtual void EvaluateConditions();
-    virtual void Update(float delay, bool now); // slot 7
+    virtual void EvaluateActiveStatus(float delay, bool now); // slot 7
 
     uint8_t unk08[0x40];
     void*   pSpell; // 0x48
@@ -6117,7 +6117,7 @@ int Visitor::MagicTarget_lambda_d76a7a8e_operator_call(ActiveEffect** arspActive
     if (peffect && peffect->pSpell == *owner)
     {
         peffect->pDisplacementSpell = *value;
-        peffect->Update(0.0f, true);
+        peffect->EvaluateActiveStatus(0.0f, true);
     }
     return BSContainer::Continue;
 }
@@ -6214,7 +6214,7 @@ struct ActiveEffect
     virtual void Update();
     virtual void EvaluateConditions();
     virtual void EvaluateActiveStatus();
-    virtual bool Query();       // +0x40
+    virtual bool IsCausingHealthDamage();       // +0x40
 
     char pad08[0x84 - 8];
     uint32_t uiFlags;             // 0x84
@@ -6237,7 +6237,7 @@ struct Collector
 int Collector::MagicTarget_lambda_b810f9f5_operator_call(ActiveEffect** arspEffect)
 {
     ActiveEffect* obj = *arspEffect;
-    int found = (obj && obj->IsActive() && obj->Query()) ? 1 : 0;
+    int found = (obj && obj->IsActive() && obj->IsCausingHealthDamage()) ? 1 : 0;
     result->value = (uint8_t)found;
     return result->value == 0;
 }
@@ -6250,7 +6250,7 @@ struct TargetObject
     virtual void vf08(); virtual void vf10(); virtual void vf18();
     virtual void vf20(); virtual void vf28(); virtual void vf30();
     virtual void vf38(); virtual void vf40();
-    virtual bool Check();
+    virtual bool IsCausingRadDamage();
 
     uint8_t pad08[0x7C];
     uint32_t flags;
@@ -6264,7 +6264,7 @@ struct ResultHolder
 uint32_t MagicTarget_lambda_f674adc1_operator_call(ResultHolder* holder, TargetObject** arspEffect)
 {
     TargetObject* obj = *arspEffect;
-    *holder->found = (obj && (static_cast<uint8_t>(~static_cast<uint8_t>(obj->flags >> 15)) & 1) != 0 && obj->Check());
+    *holder->found = (obj && (static_cast<uint8_t>(~static_cast<uint8_t>(obj->flags >> 15)) & 1) != 0 && obj->IsCausingRadDamage());
     return *holder->found ? 0 : 1;
 }
 
@@ -6294,7 +6294,7 @@ public:
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual void GetActiveEffectList();
-    virtual float Evaluate(void* a, void* b, void* c);
+    virtual float CheckResistance(void* a, void* b, void* c);
 };
 
 class MagicItem;
@@ -6325,7 +6325,7 @@ uint32_t EffectRefresher::MagicTarget_lambda_4204faf8_operator_call(ActiveEffect
         ActiveEffect* active = *arspEffect;
         MagicTarget* source = active->source;
         if (source) {
-            ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(active, source->Evaluate(active->a, active->b, active->c), 0, 0);
+            ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(active, source->CheckResistance(active->a, active->b, active->c), 0, 0);
         }
     }
     return BSContainer::Continue;
@@ -11202,7 +11202,7 @@ struct TBO_InstanceData {
     virtual void* GetBlockBashData();
     virtual void* DeleteBlockBashData();
     virtual void* CreateBlockBashData();
-    virtual void* GetTarget();
+    virtual void* GetEnchantmentArray();
 };
 
 
@@ -11220,7 +11220,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_8cf0d581(TESForm* apForm,
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* pencharray = apData->GetTarget();
+            void* pencharray = apData->GetEnchantmentArray();
             if (pencharray) {
                 BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8cf0d581(pencharray, arFunc);
             }

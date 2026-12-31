@@ -129,7 +129,7 @@ public:
     virtual void Slot16();
     virtual void Slot17();
     virtual void Slot18();
-    virtual void GetGraphVariableFloat(const void* asVariable, float& arValue) const;
+    virtual void GetGraphVariableImpl(const void* asVariable, float& arValue) const;
 };
 
 class TESObjectREFR
@@ -160,7 +160,7 @@ protected:
 template <class T, class V>
 void ActorSpeedChannel<T, V>::Reset(const T& arActorC)
 {
-    arActorC.animGraph.GetGraphVariableFloat(&FixedStrings_strSpeed, LastSpeed);
+    arActorC.animGraph.GetGraphVariableImpl(&FixedStrings_strSpeed, LastSpeed);
     V scale = arActorC.GetScale();
     fScale = scale;
     if (!(scale >= 1.192092896e-07F /* FLT_EPSILON */))
@@ -2400,7 +2400,7 @@ struct INISettingCollection
 {
     virtual void Destroy();
     virtual void Register(INISetting* setting);
-    virtual void Unregister(INISetting* setting);
+    virtual void Remove(INISetting* setting);
 };
 
 extern const void* SettingT_INISettingCollection_vftable[];
@@ -2414,7 +2414,7 @@ void atexit_fControllerIronSightMultSC()
 {
     fControllerIronSightMultSC.vtable = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Unregister(&fControllerIronSightMultSC);
+    SettingT_INISettingCollection_pCollection->Remove(&fControllerIronSightMultSC);
     Setting_dtor(&fControllerIronSightMultSC);
 }
 }   // namespace ns_atexit_fControllerIronSightMultSC
@@ -2589,7 +2589,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void AddSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 void SettingT_INISettingCollection_InitCollection();
@@ -2605,7 +2605,7 @@ void atexit_fDirectionSmoothedMaxSpeedSC()
 {
     fDirectionSmoothedMaxSpeedSC.vtable = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->RemoveSetting(&fDirectionSmoothedMaxSpeedSC);
+    SettingT_INISettingCollection_pCollection->Remove(&fDirectionSmoothedMaxSpeedSC);
     Setting_dtor(&fDirectionSmoothedMaxSpeedSC);
 }
 }   // namespace ns_atexit_fDirectionSmoothedMaxSpeedSC

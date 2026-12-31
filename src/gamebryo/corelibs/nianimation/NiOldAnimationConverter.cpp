@@ -18,10 +18,10 @@ void NiOldAnimationConverter_Convert()
 struct Type { const char* name; Type* parent; };
 extern Type NiAVObject_ms_RTTI, NiRollController_ms_RTTI, NiLookAtController_ms_RTTI, NiPathController_ms_RTTI;
 struct Object;
-struct Root { virtual void v0(); virtual void v1(); virtual Type* GetType(); virtual void v3(); virtual Object* GetNode(); };
+struct Root { virtual void v0(); virtual void v1(); virtual Type* GetRTTI(); virtual void v3(); virtual Object* IsNode(); };
 struct Controller:Root { void* fields[7]; Controller* next; void NiOldAnimationConverter_ConvertRollController(); void NiOldAnimationConverter_ConvertLookAtController(); void NiOldAnimationConverter_ConvertPathController(); };
 struct Object:Root { void* p8; void* p10; Controller* controller; void* fields[33]; Object** children; unsigned short capacity,end,count,grow; };
-inline bool IsKind(Root* object,Type* wanted) { Type* type=object->GetType(); while(type) { if(type==wanted)return true; type=type->parent; } return false; }
+inline bool IsKind(Root* object,Type* wanted) { Type* type=object->GetRTTI(); while(type) { if(type==wanted)return true; type=type->parent; } return false; }
 struct NiStream { void NiOldAnimationConverter_RecurseScene(Object* pkObject); };
 void NiStream::NiOldAnimationConverter_RecurseScene(Object* pkObject) {
  if(pkObject && IsKind(pkObject,&NiAVObject_ms_RTTI)) {
@@ -33,7 +33,7 @@ void NiStream::NiOldAnimationConverter_RecurseScene(Object* pkObject) {
    else if(IsKind(pkController,&NiPathController_ms_RTTI))pkController->NiOldAnimationConverter_ConvertPathController();
    pkController=pkNextController;
   }
-  if(pkObject->GetNode())for(unsigned ui=0;ui<pkObject->end;++ui)NiOldAnimationConverter_RecurseScene(pkObject->children[ui]);
+  if(pkObject->IsNode())for(unsigned ui=0;ui<pkObject->end;++ui)NiOldAnimationConverter_RecurseScene(pkObject->children[ui]);
  }
 }
 

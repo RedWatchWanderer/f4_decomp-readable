@@ -32,7 +32,7 @@ class InitActionI
 {
 public:
     virtual ~InitActionI();
-    virtual unsigned OnAttach(TESObjectREFR&); // inferred from adjacent OnDetach
+    virtual unsigned OnInit(TESObjectREFR&); // inferred from adjacent OnDetach
     std::unique_ptr<InitActionI> upNext; // inferred
 };
 
@@ -101,7 +101,7 @@ BGSConveyorBelt::Errors BGSConveyorBelt::Add(TESObjectREFR& arReference, const B
         InitActionI* action = new ConveyorBelt(arTarget, arLinearVelocityLS, aOn, aReverse);
         const bool attached = arReference.pLoadedData ? arReference.pLoadedData->GetFlag(1) : false;
         if (attached)
-            action->OnAttach(arReference);
+            action->OnInit(arReference);
         actions->Append(std::unique_ptr<InitActionI>(action));
         eResult = kAdded;
     } else {

@@ -1884,7 +1884,7 @@ struct IVirtualMachine
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual void vf61(void*, int);
+    virtual void PostCachedErrorToLogger(void*, int);
 };
 
 struct StackObj20_46fa70
@@ -1914,7 +1914,7 @@ int BGSGameScriptTimerEventHandler_lambda_0319b62d_operator_call(Object2_46fa70*
         tmp2.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_vftable;
         tmp2.m8 = &tmp;
         BSFixedString_ctor(tmp3);
-        value2->vf61(&tmp2, 0);
+        value2->PostCachedErrorToLogger(&tmp2, 0);
         BSFixedString_dtor(tmp3);
         BSScript_ICachedErrorMessage_dtor(&tmp2);
     }
@@ -2008,7 +2008,7 @@ struct IVirtualMachine
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual void vf61(void*, int);
+    virtual void PostCachedErrorToLogger(void*, int);
 };
 
 struct StackObj20
@@ -2037,7 +2037,7 @@ int BGSGameScriptTimerEventHandler_lambda_be1fd3be_operator_call(Object2* apArg1
         tmp2.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_2f99d02b_vftable;
         tmp2.m8 = &tmp;
         BSFixedString_ctor(tmp3);
-        value2->vf61(&tmp2, 0);
+        value2->PostCachedErrorToLogger(&tmp2, 0);
         BSFixedString_dtor(tmp3);
         BSScript_ICachedErrorMessage_dtor(&tmp2);
     }

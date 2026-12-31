@@ -337,7 +337,7 @@ public:
   virtual void vfunc0();
   virtual void DoResolve();
   virtual void DoMultiResolve();
-  virtual bool CanPlay(float afDistance) const;
+  virtual bool DoAudibilityTest(float afDistance) const;
 };
 
 class BGSSoundDescriptorForm {
@@ -740,7 +740,7 @@ void TESAudio::UpdateRegionSounds() {
         TESRegionSound *regionSound = *it.p;
         if (regionSound && regionSound->sound) {
           BGSSoundDescriptorForm *sound = regionSound->sound;
-          bool bcanPlay = sound->descriptor.CanPlay(fRegionSoundPlacementBase_uValue_str);
+          bool bcanPlay = sound->descriptor.DoAudibilityTest(fRegionSoundPlacementBase_uValue_str);
           bool looping = !(regionSound->chance < 1.0f);
           if (bcanPlay && sky && sky->currentWeather) {
             unsigned weather = sky->currentWeather->flags;

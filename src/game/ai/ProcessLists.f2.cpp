@@ -46,7 +46,7 @@ struct NiPointerActor {
 // BSHandleRefObject: the vtable pointer at +0 and the intrusive refcount at +8.  // src: PDB 1.10.155
 struct BSHandleRefObject {
     virtual void niRefObjectDtor();
-    virtual void deleteThis();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;  // manipulated atomically  // src: PDB 1.10.155
 };
 
@@ -144,7 +144,7 @@ void ProcessLists::UpdateMiddleLowList(bool abCheckTime)  // src: PC_PDB_2019 0x
         if (m_pObject != nullptr) {
             BSHandleRefObject* ref = &m_pObject->handleRefObject;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
-                ref->deleteThis();
+                ref->DeleteThis();
         }
     }
 }

@@ -604,14 +604,14 @@ public:
     virtual void unknownVirtual018();
     virtual void unknownVirtual020();
     virtual bool unknown028(Actor* pActor);
-    virtual float unknown030() const;
+    virtual float GetOrientation() const;
     virtual NiPoint3* unknown038() const;
     virtual void* unknown040() const;
-    virtual void* unknown048() const;
+    virtual void* GetWorldSpace() const;
     virtual void unknownVirtual050();
-    virtual float unknown058() const;
+    virtual float GetRadius() const;
     virtual void unknownVirtual060();
-    virtual bool unknown068() const;
+    virtual bool GetPathingShouldOrientAtEnd() const;
     virtual void unknownVirtual070();
     virtual void unknownVirtual078();
     virtual void unknownVirtual080();
@@ -619,7 +619,7 @@ public:
     virtual void unknownVirtual090();
     virtual void unknownVirtual098();
     virtual void unknownVirtual0a0();
-    virtual float unknown0a8() const;
+    virtual float GetHeight() const;
 };
 
 
@@ -1102,11 +1102,11 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                             {
                                 dest = *plocation->unknown038();
                                 void* pA = plocation->unknown040();
-                                void* pB = plocation->unknown048();
+                                void* pB = plocation->GetWorldSpace();
                                 bVisitFlag = initActorLocationVisitor.bPreferredTrisOnly;
                                 if (pA || pB)
                                 {
-                                    float fResultDistance = plocation->unknown058();
+                                    float fResultDistance = plocation->GetRadius();
                                     fVisitDistance = fResultDistance > 5000.0f ? 5000.0f : fResultDistance;
                                 }
                             }
@@ -1118,8 +1118,8 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                     }
                     else
                         bVisitFlag = false;
-                    if (plocation && plocation->unknown068())
-                        fHeading = plocation->unknown030();
+                    if (plocation && plocation->GetPathingShouldOrientAtEnd())
+                        fHeading = plocation->GetOrientation();
                     {
                         if (fVisitDistance > 0.0f || bVisitFlag)
                         {
@@ -1128,7 +1128,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                             FindTriangleForLocationTraversableFilter filter(GetTraversalFlags(), 0.0f, 64.0f);
                             if (plocation)
                             {
-                                filter.unknown00c = plocation->unknown0a8();
+                                filter.unknown00c = plocation->GetHeight();
                                 filter.unknown008 = FLT_MAX;
                             }
                             bool bResolved = outLoc.ResolveToClosestNavmeshAndTriangle(filter);

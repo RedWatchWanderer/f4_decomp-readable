@@ -208,7 +208,7 @@ struct IVMObjectBindInterface {
 struct IMemoryPagePolicy {
     virtual ~IMemoryPagePolicy();
     virtual unsigned GetPageSize() const = 0;
-    virtual unsigned GetMaxStackDepth() const = 0;
+    virtual unsigned MaximumStackDepth() const = 0;
 };
 namespace Internal {
 class IFuncCallQuery : public BSIntrusiveRefCounted {
@@ -357,7 +357,7 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
         }
         fail = true;
         proceed = false;
-    } else if (apStack->GetFrameCount() >= rkMemoryPagePolicy.GetMaxStackDepth()) {
+    } else if (apStack->GetFrameCount() >= rkMemoryPagePolicy.MaximumStackDepth()) {
         {
             StackError context = {apStack};
             ErrorLogger &logger = rkErrorLogger;

@@ -396,7 +396,7 @@ struct BSPathingStreamWrite {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Write(uint32_t value);
+    virtual void DoWrite(uint32_t value);
 };
 
 void BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* stream, void* object);
@@ -405,7 +405,7 @@ void BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPat
 void MovementActorAvoidanceParameters_Write(char* object, BSPathingStreamWrite& arStream)
 {
     BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(&arStream, object);
-    arStream.Write(*reinterpret_cast<uint32_t*>(object + 0x18));
+    arStream.DoWrite(*reinterpret_cast<uint32_t*>(object + 0x18));
 }
 }   // namespace ns_MovementActorAvoidanceParameters_Write
 
@@ -416,7 +416,7 @@ struct BSPathingStreamRead {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Write(void* value);
+    virtual void DoRead(void* value);
 };
 
 void BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamRead* stream, void* object);
@@ -425,7 +425,7 @@ void BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathi
 void MovementActorAvoidanceParameters_Read(char* object, BSPathingStreamRead& arStream)
 {
     BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(&arStream, object);
-    arStream.Write(object + 0x18);
+    arStream.DoRead(object + 0x18);
 }
 }   // namespace ns_MovementActorAvoidanceParameters_Read
 
@@ -559,7 +559,7 @@ struct BSPathingStreamWrite
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual void unk20(uint32_t count) = 0;
+    virtual void DoWrite(uint32_t count) = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;
@@ -584,7 +584,7 @@ struct ValueArray
 bool BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* writer, ValueArray* arArray)
 {
     uint32_t count = arArray->count;
-    writer->unk20(count);
+    writer->DoWrite(count);
     for (uint32_t i = 0; i < count; ++i)
     {
         uint32_t* data = (arArray->flags & 0x80000000u) ? arArray->inlineValues : arArray->values;

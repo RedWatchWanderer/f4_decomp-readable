@@ -296,7 +296,7 @@ public:
     virtual void Unk30();
     virtual void Unk31();
     virtual void Unk32();
-    virtual void Unk33();  // 198
+    virtual void IsTransformValueSupported();  // 198
 };
 
 struct Object {
@@ -307,7 +307,7 @@ struct Object {
 
 void Object::NiBlendTransformInterpolator_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->Unk33();
+    a_object->IsTransformValueSupported();
 }
 
 // @f4 0x141c24f60  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:307

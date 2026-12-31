@@ -18,9 +18,9 @@ class hkbNode {
 public:
     virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void collectBindables();
     virtual void copyVariablesToMembers(); virtual void copyVariableToEnable();
-    virtual void unrefNodeA(const hkbContext& context);      // 0x38
+    virtual void activate(const hkbContext& context);      // 0x38
     virtual void update(); virtual void handleEvent();
-    virtual void unrefNodeB(const hkbContext& context);      // 0x50
+    virtual void deactivate(const hkbContext& context);      // 0x50
     char pad08[0x40];
     hkbNodeInfo* m_nodeInfo;     // 0x48
 };
@@ -38,8 +38,8 @@ bool hkbModifierUtils::disableModifier(const hkbContext& context, hkbModifier& m
 {
     hkbNodeInfo* info = modifier.m_nodeInfo;
     if (info->isActive()) {
-        modifier.unrefNodeB(context);
-        modifier.unrefNodeA(context);
+        modifier.deactivate(context);
+        modifier.activate(context);
         info->m_flags &= ~0x40;
         return true;
     }

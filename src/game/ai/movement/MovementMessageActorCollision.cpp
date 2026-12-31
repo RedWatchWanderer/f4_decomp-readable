@@ -783,14 +783,14 @@ void Destroy(BSTDerivedCreator<MovementMessageActorCollision, MovementMessage>* 
 struct vc0 {
     virtual void s0();
     virtual void s1();
-    virtual void s2();
+    virtual void GetType();
 };
 
 
 void MovementMessage_GetMessageType(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s2();
+    ((vc0*)((__int64)(self)))->GetType();
     return;
 }
 

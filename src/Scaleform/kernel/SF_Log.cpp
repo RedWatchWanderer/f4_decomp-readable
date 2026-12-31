@@ -210,7 +210,7 @@ struct LogMessageId
 struct Log
 {
     virtual void v00();
-    virtual void logById(const LogMessageId* id, const char* pfmt, va_list args);
+    virtual void LogMessageVarg(const LogMessageId* id, const char* pfmt, va_list args);
     void LogMessageById(const LogMessageId* id, const char* pfmt, ...);
 };
 
@@ -219,7 +219,7 @@ void Log::LogMessageById(const LogMessageId* messageId, const char* pfmt, ...)
     va_list args;
     va_start(args, pfmt);
     LogMessageId local = *messageId;
-    this->logById(&local, pfmt, args);
+    this->LogMessageVarg(&local, pfmt, args);
 }
 }   // namespace ns_Scaleform_Log_LogMessageById
 

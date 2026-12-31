@@ -11,7 +11,7 @@
 // @f4 0x14255afc0  bspathfinding/BSNavmeshVertex.cpp:29
 struct BSPathingStreamWrite {
     virtual void Finish();
-    virtual void WriteFloat(float value);
+    virtual void DoWrite(float value);
 };
 
 struct BSNavmeshVertex {
@@ -23,21 +23,21 @@ struct BSNavmeshVertex {
 
 void BSNavmeshVertex::BSNavmeshVertex_Write(BSPathingStreamWrite& arStream) const
 {
-    arStream.WriteFloat(Location_x);
-    arStream.WriteFloat(Location_y);
-    return arStream.WriteFloat(Location_z);
+    arStream.DoWrite(Location_x);
+    arStream.DoWrite(Location_y);
+    return arStream.DoWrite(Location_z);
 }
 
 // @f4 0x14255b010  bspathfinding/BSNavmeshVertex.cpp:36
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void Transfer(void* value);
+    virtual void DoRead(void* value);
 };
 
 // Hands each of the record's three 32-bit values to the stream's second virtual function in turn.
 void BSNavmeshVertex_Read(uint32_t* values, BSPathingStreamRead& arStream)
 {
-    arStream.Transfer(values);
-    arStream.Transfer(values + 1);
-    arStream.Transfer(values + 2);
+    arStream.DoRead(values);
+    arStream.DoRead(values + 1);
+    arStream.DoRead(values + 2);
 }

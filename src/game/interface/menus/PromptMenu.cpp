@@ -116,7 +116,7 @@ class Arg1
 
 public:
 	virtual void V0();
-	virtual unsigned char V1();
+	virtual unsigned char HasIDCode();
 	char pad08[0x20];
 	unsigned __int64 u28;
 };
@@ -133,7 +133,7 @@ unsigned char PromptMenu_ShouldHandleEvent(PromptMenu* apThis, Arg1* apArg1)
 	{
 	if (apThis->pf0)
 	{
-	unsigned char r0 = apArg1->V1();
+	unsigned char r0 = apArg1->HasIDCode();
 	if ((unsigned char)r0)
 	{
 	Type2_f0* pf02 = apThis->pf0;

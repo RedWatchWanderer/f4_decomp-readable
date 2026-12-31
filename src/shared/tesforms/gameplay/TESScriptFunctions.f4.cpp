@@ -2131,7 +2131,7 @@ public:
     virtual void VirtualSlot094();
     virtual void VirtualSlot095();
     virtual void VirtualSlot096();
-    virtual void VirtualSlot097(bool abForce);
+    virtual void StopCurrentDialogue(bool abForce);
     virtual void VirtualSlot098();
     virtual void VirtualSlot099();
     virtual void VirtualSlot100();
@@ -2174,7 +2174,7 @@ public:
     virtual void VirtualSlot137();
     virtual void VirtualSlot138();
     virtual void VirtualSlot139();
-    virtual void* VirtualSlot140();
+    virtual void* Get3D();
     virtual void VirtualSlot141();
     virtual void VirtualSlot142();
     virtual void VirtualSlot143();
@@ -2226,7 +2226,7 @@ public:
     virtual void VirtualSlot189();
     virtual void VirtualSlot190();
     virtual void VirtualSlot191();
-    virtual bool VirtualSlot192(bool abCheck);
+    virtual bool IsDead(bool abCheck);
     uint32_t QRefCount() const { return uiRefCount & 0x3ff; }
     void TESObjectREFR_SetSayToTopic(TESTopic* apTopic);
     void SetSayToTopic(TESTopic* apTopic) { TESObjectREFR_SetSayToTopic(apTopic); }
@@ -2325,8 +2325,8 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
 
     if (ptopic) {
         if (pactor && ptarget) {
-            pactor->VirtualSlot097(false);
-            if (pactor->currentProcess && !pactor->VirtualSlot192(true) && ptarget->currentProcess) {
+            pactor->StopCurrentDialogue(false);
+            if (pactor->currentProcess && !pactor->IsDead(true) && ptarget->currentProcess) {
                 pactor->currentProcess->ClearLipAnim(pactor);
                 pactor->currentProcess->ClearGreetingInfoData();
                 if (pactor->GetCurrentProcessType() == 0) {
@@ -2352,7 +2352,7 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
                     }
                 }
             }
-        } else if (apRefObject && apRefObject->VirtualSlot140()) {
+        } else if (apRefObject && apRefObject->Get3D()) {
             apRefObject->SetSayToTopic(ptopic);
             DialogueItem* pVoice = ptopic->CreateDialogueItem(apRefObject, 0, 0, 0, 0);
             if (pVoice)
@@ -2808,7 +2808,7 @@ public:
     virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround(); virtual void DetachHavok();
     virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData(); virtual void Set3D();
     virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void vf458();
-    virtual NiAVObject* GetCurrent3D(); // 460
+    virtual NiAVObject* Get3D(); // 460
 
     uint8_t pad08[0xb8 - 0x08];
     TESObjectCELL* m_parentCell;        // b8
@@ -2852,7 +2852,7 @@ bool Cmd_PlayMagicEffectVisuals_Execute(const SCRIPT_PARAMETER* apParameters, co
         return false;
     if (!apRefObject)
         apRefObject = pPlayer_2;
-    if (tes_2->IsCellLoaded(apRefObject->m_parentCell, false) && apRefObject->GetCurrent3D()) {
+    if (tes_2->IsCellLoaded(apRefObject->m_parentCell, false) && apRefObject->Get3D()) {
         ScopedVisualFormType formType(0x5c);
         if (peffect) {
             TESEffectShader* shader = peffect->m_visuals ? peffect->m_visuals->tData_pArtObject : peffect->m_hitShader;
@@ -3155,7 +3155,7 @@ public:
     virtual void RefrSlot010();
     virtual void RefrSlot011();
     virtual void RefrSlot012();
-    virtual void SetFormFlag(uint32_t auiFlag);
+    virtual void AddChange(uint32_t auiFlag);
     virtual void RefrSlot014();
     virtual void RefrSlot015();
     virtual void RefrSlot016();
@@ -3475,7 +3475,7 @@ bool Script::PlaceLeveledActorAtMeFunction(const SCRIPT_PARAMETER* apParameters,
             if (pforcezone)
                 pActor->SetEncounterZone(pforcezone);
             pActor->spExtraList->SetLevCreaModifier(ilevmod);
-            pActor->SetFormFlag(0x40000000);
+            pActor->AddChange(0x40000000);
             pActor->SetParentCell(apRefObject->pParentCell);
             pActor->SetObjectReference(reinterpret_cast<TESBoundObject*>(pNPC));
             if (pNPC->actorData.GetUsesLeveledTemplate(0xffffffff))

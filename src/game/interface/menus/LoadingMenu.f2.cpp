@@ -491,7 +491,7 @@ public:
   virtual void IsMultiBoundNode();
   virtual void IsGeometry();
   virtual void IsTriStrips();
-  virtual BSDynamicTriShape *IsDynamicTriShape();
+  virtual BSDynamicTriShape *IsTriShape();
   char pad08[0x68];
   NiTransform kWorld;
 };
@@ -538,7 +538,7 @@ struct Closure {
 
 // src: PC_PDB_2019 0x141299b30
 int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
-  BSDynamicTriShape *tri = apGeom->IsDynamicTriShape();
+  BSDynamicTriShape *tri = apGeom->IsTriShape();
   BSGraphics::DynamicTriShape *dyn = tri ? tri->pDynamicData : 0;
   unsigned int j = 0;
   if (dyn) {

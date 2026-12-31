@@ -428,7 +428,7 @@ class LockpickMouseMoveEvent {
 public:
     virtual void Slot00();
     virtual void HasIDCode();
-    virtual const LockpickControlName* GetUserEvent();  // slot 2
+    virtual const LockpickControlName* QUserEvent();  // slot 2
 
     uint8_t unk08[0x1c];
     int handled;     // 24 (2 = stop)
@@ -449,7 +449,7 @@ void LockpickingMenu_RotateLockpick(LockpickingMenu* menu, float delta);  // tur
 void OnMouseMoveEvent(LockpickingMenuInputView* input, LockpickMouseMoveEvent* apEvent)
 {
     if (!input->busy) {
-        if (apEvent->GetUserEvent()->data == strRotatePick.data) {
+        if (apEvent->QUserEvent()->data == strRotatePick.data) {
             LockpickingMenu_RotateLockpick(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(input) - 0x10),
                           (float)apEvent->mouseInputX * fPickMouseRotationSpeed_uValue_str * appTimer_fRealTimeDelta);
         }

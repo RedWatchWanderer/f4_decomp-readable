@@ -251,7 +251,7 @@ public:
     virtual void UnknownVirtual7();
     virtual void UnknownVirtual8();
     virtual void UnknownVirtual9();
-    virtual bool HasTargetLOS(float tolerance);
+    virtual bool CheckAim(float tolerance);
     unsigned char unknown08[44];
     CombatFlagsT<int> Flags;
 };
@@ -267,7 +267,7 @@ bool CombatBehaviorContextFindAttackLocation::CheckTargetVisible() {
     bool visible=false;
     if(pcombatController->pCombatState->bTarget360LOS) {
         CombatAimController* pactiveAimController=pcombatController->pActiveAimController;
-        if(!pactiveAimController || !pactiveAimController->Flags.QFlag(5) || pactiveAimController->HasTargetLOS(real_7f7fffff)) visible=true;
+        if(!pactiveAimController || !pactiveAimController->Flags.QFlag(5) || pactiveAimController->CheckAim(real_7f7fffff)) visible=true;
     }
     return visible;
 }
@@ -1292,7 +1292,7 @@ namespace ns_CombatBehaviorFindAttackLocation_lambda_dabc7b9d_operator_call {
 // Distance check against a looked-up reference; the result is written through the out pointer.
 struct NiRefObject {
     virtual void Slot0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -1394,7 +1394,7 @@ int DistanceCheck::CombatBehaviorFindAttackLocation_lambda_dabc7b9d_operator_cal
         NiRefObject* part = &ref->part;
         uint32_t remaining = _InterlockedExchangeAdd((long*)&part->m_uiRefCount, -1) - 1;
         if ((remaining & 0x3ff) == 0) {
-            part->Destroy();
+            part->DeleteThis();
         }
     }
     return BSContainer::Continue;
@@ -3180,7 +3180,7 @@ public:
     virtual void AddNode();
     virtual void AddGoalNode();
     virtual void Search();
-    virtual void ReceiveTypeId(uint32_t id);
+    virtual void GetGoalPolicy(uint32_t id);
 };
 
 // Hands the type id of CombatPathingGoalPolicyFindAttackLocation (its name hashed once, then cached) to the sink.
@@ -3194,7 +3194,7 @@ void CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindAttackLocation
         BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathingGoalPolicyFindAttackLocation", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingGoalPolicyFindAttackLocation_GetClassType_uiclassType = hash;
     }
-    sink->ReceiveTypeId(CombatPathingGoalPolicyFindAttackLocation_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicyFindAttackLocation_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindAttackLocation
 
@@ -9656,14 +9656,14 @@ struct Handler {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard
 
@@ -9794,7 +9794,7 @@ void* CombatPathingRequestGeneric_ctor_CombatBehaviorFindAttackLocation_2(void* 
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     virtual void v1();
-    virtual void Attach(CombatPathingRequest* other);
+    virtual void CopyTo(CombatPathingRequest* other);
     long uiRefCount;
 };
 
@@ -9821,7 +9821,7 @@ CombatPathingRequest* AttachNewChild(Ptr* self) {
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x218, 0, false);
     CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorFindAttackLocation_2(mem) : 0;
-    self->ptr->Attach(pnewRequest);
+    self->ptr->CopyTo(pnewRequest);
     return self->Assign(pnewRequest);
 }
 }   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindAttackLocation
@@ -11162,7 +11162,7 @@ struct CombatPathingRequest
     virtual bool UpdateRequest();
     virtual bool SetupSearch();
     virtual bool StartSearch();
-    virtual bool Check(void* owner);
+    virtual bool FinishSearch(void* owner);
 };
 
 struct State
@@ -11175,7 +11175,7 @@ struct State
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(State* self)
 {
-    if (!self->handler->Check(self))
+    if (!self->handler->FinishSearch(self))
         self->status = 2;
 }
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel
@@ -11193,12 +11193,12 @@ struct Virtual11
 	virtual void F7();
 	virtual void F8();
 	virtual void F9();
-	virtual bool F10(void* apArg);
+	virtual bool FinishSearch(void* apArg);
 };
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard(char* apThis)
 {
-	if (!(*reinterpret_cast<Virtual11**>(apThis + 0x170))->F10(apThis))
+	if (!(*reinterpret_cast<Virtual11**>(apThis + 0x170))->FinishSearch(apThis))
 		*reinterpret_cast<int*>(apThis + 0x1c8) = 2;
 }
 
@@ -14218,7 +14218,7 @@ struct PathingStreamSaveGame {
     virtual void slot10() = 0;
     virtual void DoWriteNumericID() = 0;
     virtual void DoWritePathingRequest() = 0;
-    virtual void Write(void* out) = 0;
+    virtual void DoWritePathingSolution(void* out) = 0;
 
     BGSSaveGameBuffer* request;
 };
@@ -14347,7 +14347,7 @@ void CombatPath::WritePath(void* apSaveGameBuffer) {
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
 
         PathingStreamSaveGame& stream = *reinterpret_cast<PathingStreamSaveGame*>(&storage);
-        stream.Write(&sppath);
+        stream.DoWritePathingSolution(&sppath);
 
         PathObject* p = sppath;
         if (p != 0 && _InterlockedDecrement(&p->refCount) == 0) {
@@ -14676,7 +14676,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -14811,7 +14811,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSea
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -14924,7 +14924,7 @@ public:
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
     virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -15053,7 +15053,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSea
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->CheckSearchCompleted(this)) {
+    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -15461,7 +15461,7 @@ struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
     virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
     virtual void U8();
-    virtual bool Check(void* parent);
+    virtual bool StartSearch(void* parent);
 };
 struct Obj {
     uint64_t pad0[0x118 / 8];
@@ -15471,7 +15471,7 @@ struct Obj {
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard(Obj* self) {
     bool bresult = (self->unk118 != 0);
-    if (!bresult && self->unk170->Check(self)) {
+    if (!bresult && self->unk170->StartSearch(self)) {
         bresult = true;
     }
     return bresult;

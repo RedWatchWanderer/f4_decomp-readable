@@ -859,7 +859,7 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk10();
-    virtual void WriteID(uint32_t id);
+    virtual void DoWriteNumericID(uint32_t id);
 };
 
 // src: reasoned. One line-of-sight grid cell; vtable slot 2 saves it.
@@ -892,7 +892,7 @@ void Save(BSPathingLOSGrid* grid, BSPathingStreamWrite& aStream)
     for (uint32_t i = 0; i < count; ++i) {
         grid->cells[i]->Save(aStream);
     }
-    aStream.WriteID(grid->owner ? grid->owner->NavMeshID : 0);
+    aStream.DoWriteNumericID(grid->owner ? grid->owner->NavMeshID : 0);
 }
 }   // namespace ns_BSPathingLOSGrid_Write
 
@@ -993,7 +993,7 @@ public:
     virtual bool ReadShort(short& value);
     virtual bool ReadByte(unsigned char& value);
     virtual bool ReadChar(char& value);
-    virtual bool ReadBool(bool& value);
+    virtual bool DoRead(bool& value);
     virtual bool DoReadNumericID(unsigned int& value, bool& resolved);
     virtual bool ReadNumericID(unsigned int& value);
 };
@@ -1027,7 +1027,7 @@ private:
 // src: PC_PDB_2019 0x14251cee0
 void BSPathingLOSGridCell::Read(BSPathingStreamRead& aStream)
 {
-    aStream.ReadBool(allTrianglesSeen);
+    aStream.DoRead(allTrianglesSeen);
     {
         unsigned int count;
         aStream.ReadUInt(count);
@@ -1062,7 +1062,7 @@ struct BSPathingStreamWrite
     virtual void unk38();
     virtual void unk40();
     virtual void unk48(uint8_t value);
-    virtual void unk50(uint8_t value);
+    virtual void DoWrite(uint8_t value);
     virtual void DoWriteNumericID(uint32_t value);
 };
 
@@ -1081,7 +1081,7 @@ struct BSPathingLOSGridCell
 
 void BSPathingLOSGridCell_Write(const BSPathingLOSGridCell* source, BSPathingStreamWrite& aStream)
 {
-    aStream.unk50(source->bAllSeen);
+    aStream.DoWrite(source->bAllSeen);
 
     uint32_t count = source->SeenTriangleList_iSize;
     aStream.unk20(count);
@@ -2983,13 +2983,13 @@ namespace ns_BSPathingStream_Trait_BSPathingLOSGrid_Write {
 struct BSPathingLOSGrid {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void Visit(void* object);
+    virtual void Write(void* object);
 };
 
 // Lets the visitor it is given visit the object (the visitor's virtual function 2) and answers true.
 bool BSPathingStream_Trait_BSPathingLOSGrid_Write(void* arStream, BSPathingLOSGrid* apGrid)
 {
-    apGrid->Visit(arStream);
+    apGrid->Write(arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingLOSGrid_Write
@@ -2999,13 +2999,13 @@ namespace ns_BSPathingStream_Trait_BSPathingLOSGridCell_Write {
 struct BSPathingLOSGridCell {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void Visit(void* object);
+    virtual void Write(void* object);
 };
 
 // Lets the visitor it is given visit the object (the visitor's virtual function 2) and answers true.
 bool BSPathingStream_Trait_BSPathingLOSGridCell_Write(void* arStream, BSPathingLOSGridCell* apGridCell)
 {
-    apGridCell->Visit(arStream);
+    apGridCell->Write(arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingLOSGridCell_Write
@@ -3089,7 +3089,7 @@ struct BSPathingStreamWrite {
     virtual void v1() = 0;
     virtual void v2() = 0;
     virtual void v3() = 0;
-    virtual void WriteU32(uint32_t v) = 0;
+    virtual void DoWrite(uint32_t v) = 0;
 };
 
 struct BSPathingLOSGrid {
@@ -3116,7 +3116,7 @@ struct Map {
 // Serializes the entry count and each key-value pair of the hash map to the writer.
 // src: PC_PDB_2019 0x14251f5e0
 bool LocalWrite(BSPathingStreamWrite* arStream, const Map& arVal) {
-    arStream->WriteU32(arVal.capacity - arVal.freeCount);
+    arStream->DoWrite(arVal.capacity - arVal.freeCount);
     Entry* cur = 0;
     Entry* end = 0;
     if (arVal.entries) {
@@ -3138,7 +3138,7 @@ bool LocalWrite(BSPathingStreamWrite* arStream, const Map& arVal) {
             k = cur->key;
             v = cur->val;
         }
-        arStream->WriteU32(k);
+        arStream->DoWrite(k);
         v->Write(arStream);
         do {
             ++cur;

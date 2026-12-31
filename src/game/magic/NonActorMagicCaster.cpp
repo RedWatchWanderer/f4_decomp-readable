@@ -229,9 +229,9 @@ public:
     virtual void OnFinishScale();
     virtual void GetSpellType();
     virtual void SetCastingType();
-    virtual int getEffectTypeB();
+    virtual int GetCastingType();
     virtual void SetDelivery();
-    virtual int getEffectTypeA();
+    virtual int GetDelivery();
     char pad[0x10];
 };
 
@@ -267,7 +267,7 @@ void NonActorMagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast
     if (this->GetCasterObject()) {
         this->PrepareCastingSounds(apSpell);
         this->PlayReleaseSound(apSpell);
-        if (((MagicItem*)apSpell)->getEffectTypeA() == 2 && ((MagicItem*)apSpell)->getEffectTypeB() == 2)
+        if (((MagicItem*)apSpell)->GetDelivery() == 2 && ((MagicItem*)apSpell)->GetCastingType() == 2)
         {
             NonActorMagicCaster::Manager* manager = BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
             manager->Add(this->GetCasterObject());

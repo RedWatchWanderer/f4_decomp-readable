@@ -141,7 +141,7 @@ class BGSLoadGameBuffer
 {
 public:
     virtual ~BGSLoadGameBuffer();
-    virtual unsigned char QVersion() const;
+    virtual unsigned char GetVersion() const;
     bool LoadFormID(uint32_t& aruiFormID);
     uint32_t LoadVariableSizedValue();
     void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
@@ -441,7 +441,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     TESActorBase::LoadGame(apLoadGameBuffer);
 
     unsigned char ucreset = 0;
-    if (apLoadGameBuffer->QVersion() >= 32 && apLoadGameBuffer->QChangeFlag(24))
+    if (apLoadGameBuffer->GetVersion() >= 32 && apLoadGameBuffer->QChangeFlag(24))
         LoadSex(apLoadGameBuffer, ucreset);
     if (apLoadGameBuffer->QChangeFlag(9))
         apLoadGameBuffer->LoadDataEndian(&data, 8, 1);
@@ -479,7 +479,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             if (!pHeadRelatedData)
                 pHeadRelatedData = new HeadRelatedData;
             apLoadGameBuffer->LoadFormID(pHeadRelatedData->pHairColor);
-            if (apLoadGameBuffer->QVersion() >= 64)
+            if (apLoadGameBuffer->GetVersion() >= 64)
                 apLoadGameBuffer->LoadFormID(pHeadRelatedData->pFacialHairColor);
             uint32_t uibodyTint = 0;
             apLoadGameBuffer->LoadData(uibodyTint);
@@ -617,7 +617,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->LoadDataEndian(&MorphWeight, sizeof(MorphWeight), 4);
         ucreset |= 0x10;
     }
-    if (apLoadGameBuffer->QVersion() < 32 && apLoadGameBuffer->QChangeFlag(24))
+    if (apLoadGameBuffer->GetVersion() < 32 && apLoadGameBuffer->QChangeFlag(24))
         LoadSex(apLoadGameBuffer, ucreset);
 
     if (pnewRace)

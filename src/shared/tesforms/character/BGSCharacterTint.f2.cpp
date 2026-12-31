@@ -199,7 +199,7 @@ void Entries::SetEntryData(const Template::Groups &arTemplate, const uint16_t au
 struct TintValue
 {
     virtual void Destroy();
-    virtual float GetOpacity() const;
+    virtual float GetDefaultValue() const;
 };
 
 struct TintEntry
@@ -211,7 +211,7 @@ struct TintEntry
 bool BGSCharacterTint_Entry_GetMatchesTemplateDefault(const TintEntry* entry, const TintValue* arTemplate)
 {
     const float opacity = static_cast<float>(entry->opacityPercent);
-    if (opacity == arTemplate->GetOpacity() * 100.0f)
+    if (opacity == arTemplate->GetDefaultValue() * 100.0f)
         return true;
     return false;
 }

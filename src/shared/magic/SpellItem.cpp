@@ -410,12 +410,12 @@ struct I {
     virtual void* f125();
     virtual void* f126();
     virtual void* f127();
-    virtual void* f128();
+    virtual void* GetData();
 };
 
 uint32_t SpellItem_IgnoreResistance(I* self)
 {
-    void* p = self->f128();
+    void* p = self->GetData();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
     return (bits >> 20) & 1;
 }
@@ -551,12 +551,12 @@ struct SpellItem {
     virtual void* CopyMagicItemData();
     virtual void* LoadMagicItemChunk();
     virtual void* LoadChunkDataPostProcess();
-    virtual void* f128();
+    virtual void* GetData();
 };
 
 uint32_t SpellItem_IgnoreLOS(SpellItem* self)
 {
-    void* p = self->f128();
+    void* p = self->GetData();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
     return (bits >> 19) & 1;
 }
@@ -693,12 +693,12 @@ struct SpellItem {
     virtual void* CopyMagicItemData();
     virtual void* LoadMagicItemChunk();
     virtual void* LoadChunkDataPostProcess();
-    virtual void* f128();
+    virtual void* GetData();
 };
 
 uint32_t SpellItem_GetNoAbsorb(SpellItem* self)
 {
-    void* p = self->f128();
+    void* p = self->GetData();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
     return (bits >> 21) & 1;
 }
@@ -835,12 +835,12 @@ struct SpellItem {
     virtual void* CopyMagicItemData();
     virtual void* LoadMagicItemChunk();
     virtual void* LoadChunkDataPostProcess();
-    virtual void* f128();
+    virtual void* GetData();
 };
 
 uint32_t SpellItem_GetNoDualCastModifications(SpellItem* self)
 {
-    void* p = self->f128();
+    void* p = self->GetData();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
     return (bits >> 23) & 1;
 }

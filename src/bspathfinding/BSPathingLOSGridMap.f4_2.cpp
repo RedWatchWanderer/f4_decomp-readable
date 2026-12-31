@@ -194,7 +194,7 @@ public:
   virtual void ReadByte();
   virtual void ReadShort();
   virtual void ReadInt();
-  virtual void ReadUnsigned(unsigned &);
+  virtual void DoRead(unsigned &);
 };
 
 struct Allocation : BSTArrayHeapAllocator {
@@ -274,10 +274,10 @@ bool BSPathingStream::Trait<GridMap>::Read(BSPathingStreamRead &arStream, GridMa
   }
   map.freeIndex = map.freeCount = map.capacity;
   unsigned isize;
-  arStream.ReadUnsigned(isize);
+  arStream.DoRead(isize);
   for (unsigned i = 0; i < isize; ++i) {
     unsigned key;
-    arStream.ReadUnsigned(key);
+    arStream.DoRead(key);
     BSPathingLOSGrid *val = new BSPathingLOSGrid;
     val->Read(arStream);
     const unsigned hash = GridTable::Hash(key);

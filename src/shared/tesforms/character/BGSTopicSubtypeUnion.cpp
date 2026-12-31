@@ -225,7 +225,7 @@ struct TESTopic
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetName();
+    virtual const char* GetFormEditorID();
 };
 
 extern const char str_s[];
@@ -245,7 +245,7 @@ int BGSTopicSubtypeUnion::BGSTopicSubtypeUnion_GetDescription(BSString* arBuf)
 {
     if (eMode == 0) {
         TESTopic* ptopic = TESForm_GetFormByNumericID(index);
-        const char* name = ptopic ? ptopic->GetName() : "NONE";
+        const char* name = ptopic ? ptopic->GetFormEditorID() : "NONE";
         return FormatBSString(arBuf, str_s, name);
     }
     return FormatBSString(arBuf, "(%s)", pTopicSubtypeData[index].name);

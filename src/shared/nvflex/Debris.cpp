@@ -1391,7 +1391,7 @@ struct ObjectA
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual ObjectB* unknown010();
+    virtual ObjectB* _Decref();
 };
 
 struct ObjectB
@@ -1404,7 +1404,7 @@ void std_locale_dtor(ObjectA** objectPtr)
     ObjectA* object = *objectPtr;
     if (object != NULL)
     {
-        ObjectB* result = object->unknown010();
+        ObjectB* result = object->_Decref();
         if (result != NULL)
             result->unknown000(1);
     }
@@ -1464,7 +1464,7 @@ public:
     virtual void v0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v3();
     virtual void v4(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
     virtual void IsGeometry(); virtual void IsTriStrips();
-    virtual void* Clone();      // 0x50
+    virtual void* IsTriShape();      // 0x50
 };
 
 class PointerArray_140261300 : public BSTArrayHeapAllocator
@@ -1478,7 +1478,7 @@ public:
 
 uint32_t PointerArray_140261300::NVFlex_CollectMeshes_operator_call(NiObject* apAVObject)
 {
-    void* clone = apAVObject->Clone();
+    void* clone = apAVObject->IsTriShape();
     if (clone)
     {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);

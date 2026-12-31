@@ -426,8 +426,8 @@ public:
 class BSIDirectAtModifierSingleton {
 public:
     virtual void unusedSlot0();
-    virtual void getTarget(const hkbContext& context, int targetContext, hkBool& directAtTarget, hkVector4f& targetLocation, hkQsTransformf& worldTransform);
-    virtual void adjustTarget(const hkbContext& context, hkVector4f& targetLocation);
+    virtual void GetTargetInfoImpl(const hkbContext& context, int targetContext, hkBool& directAtTarget, hkVector4f& targetLocation, hkQsTransformf& worldTransform);
+    virtual void TransformTargetLocationToCharacterWorldSpaceImpl(const hkbContext& context, hkVector4f& targetLocation);
 };
 
 class hkbModifier {
@@ -508,7 +508,7 @@ void BSDirectAtModifier::update(const hkbContext& context, float timestep)
     switch (m_target) {
     case 0:
         if (BSIDirectAtModifierSingleton_pInstanceS) {
-            BSIDirectAtModifierSingleton_pInstanceS->getTarget(context, m_context, m_directAtTarget, m_targetLocation, m_worldTransform);
+            BSIDirectAtModifierSingleton_pInstanceS->GetTargetInfoImpl(context, m_context, m_directAtTarget, m_targetLocation, m_worldTransform);
         }
         break;
     case 1:
@@ -519,7 +519,7 @@ void BSDirectAtModifier::update(const hkbContext& context, float timestep)
     }
 
     if (m_directAtTarget && BSIDirectAtModifierSingleton_pInstanceS) {
-        BSIDirectAtModifierSingleton_pInstanceS->adjustTarget(context, m_targetLocation);
+        BSIDirectAtModifierSingleton_pInstanceS->TransformTargetLocationToCharacterWorldSpaceImpl(context, m_targetLocation);
     }
 
     const hkaSkeleton* skeleton = context.m_character->m_setup->m_animationSkeleton;
@@ -1020,7 +1020,7 @@ BSDirectAtModifier* BSDirectAtModifier::BSDirectAtModifier_scalar_deleting_dtor(
 namespace ns_BSIDirectAtModifierSingleton_GetTargetInfo {
 struct BSIDirectAtModifierSingleton {
     virtual void Unused0();
-    virtual void Handle(void* first, uint32_t second, void* third, void* fourth, void* fifth);
+    virtual void GetTargetInfoImpl(void* first, uint32_t second, void* third, void* fourth, void* fifth);
 };
 
 extern BSIDirectAtModifierSingleton* BSIDirectAtModifierSingleton_pInstanceS;  // the registered handler
@@ -1029,7 +1029,7 @@ extern BSIDirectAtModifierSingleton* BSIDirectAtModifierSingleton_pInstanceS;  /
 void BSIDirectAtModifierSingleton_GetTargetInfo(void* arContext, uint32_t aContext, void* arHasTarget, void* arLocation, void* arWorldTransform)
 {
     if (BSIDirectAtModifierSingleton_pInstanceS) {
-        BSIDirectAtModifierSingleton_pInstanceS->Handle(arContext, aContext, arHasTarget, arLocation, arWorldTransform);
+        BSIDirectAtModifierSingleton_pInstanceS->GetTargetInfoImpl(arContext, aContext, arHasTarget, arLocation, arWorldTransform);
     }
 }
 }   // namespace ns_BSIDirectAtModifierSingleton_GetTargetInfo

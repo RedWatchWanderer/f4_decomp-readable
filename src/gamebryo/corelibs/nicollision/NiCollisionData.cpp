@@ -53,7 +53,7 @@ namespace ns_NiCollisionData_LoadBinary {
 class NiBinaryStream {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t bytes);   // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);   // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -69,7 +69,7 @@ template <class T>
 inline void CollisionLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
 }
 
 // src: Gamebryo (NiBoundingVolume: slot 6 gives its type)
@@ -184,7 +184,7 @@ static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t siz
 class NiBoundingVolume {
 public:
     virtual void LoadBinary();
-    virtual void Save(NiStream* stream);
+    virtual void SaveBinary(NiStream* stream);
 };
 
 class NiCollisionData;
@@ -207,7 +207,7 @@ void NiCollisionData::SaveBinary(NiStream& kStream)
     WriteBytes(&kStream, &second, 4);
     if (child) {
         { uint8_t present = 1; WriteBytes(&kStream, &present, 1); }
-        child->Save(&kStream);
+        child->SaveBinary(&kStream);
     } else { uint8_t present = 0; WriteBytes(&kStream, &present, 1); }
 }
 }   // namespace ns_NiCollisionData_SaveBinary
@@ -226,7 +226,7 @@ struct CollisionData
     virtual void unk00();
     virtual void unk04();
     virtual TypeInfo* unk08();
-    virtual int unk0c();
+    virtual int Type();
     unsigned char baseReserved[8];
     int m_04;
     int m_08;
@@ -255,7 +255,7 @@ bool CollisionData::NiCollisionData_IsEqual(CollisionData* pkObject) {
  if(pkObject->m_28!=m_28)return false;
  if(pkObject->m_24!=m_24)return false;
  CollisionData* a=pkObject->m_2c;
- if(a && m_2c){int b=m_2c->unk0c();if(a->unk0c()!=b)return false;}
+ if(a && m_2c){int b=m_2c->Type();if(a->Type()!=b)return false;}
  else if(a!=m_2c)return false;
  return true;
 }
@@ -738,10 +738,10 @@ struct Point{float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){
 struct Matrix{float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23;Point operator*(const Point& p)const{return Point(p.x*m00+p.y*m10+p.z*m20,p.x*m01+p.y*m11+p.z*m21,p.x*m02+p.y*m12+p.z*m22);}};
 struct NiCollisionData;
 struct Object{void* vtable;void* field08;void* field10;void* field18;void* field20;Object* parent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;Matrix world;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;NiCollisionData* collision;};
-struct NiBoundingVolume{virtual void LoadBinary();virtual void SaveBinary();virtual void v2();virtual void Type();virtual void WhichObjectIntersect();virtual void Update(void*,const Matrix&);};
+struct NiBoundingVolume{virtual void LoadBinary();virtual void SaveBinary();virtual void v2();virtual void Type();virtual void WhichObjectIntersect();virtual void UpdateWorldData(void*,const Matrix&);};
 struct NiCollisionData{void* vtable;void* field08;Object* scene;Point localVelocity;Point worldVelocity;void* field30;void* collision;NiBoundingVolume* target;void* field48;void* field50;void* field58;void* field60;void* field68;bool flag70,flag71;Object* NiCollisionData_FindAncestorWithCollisionData(Object*);void NiCollisionData_UpdateWorldData(Object*);};
 void NiCollisionData::NiCollisionData_UpdateWorldData(Object*){
- if(collision)target->Update(collision,scene->world);
+ if(collision)target->UpdateWorldData(collision,scene->world);
  if(NiCollisionData_ms_bComputeWorldVelocity){Object* pkParent=scene->parent;if(pkParent){NiCollisionData* pkParentData=0;
  if(scene){Object* node=scene->parent;if(node){if(!node->collision)node=NiCollisionData_FindAncestorWithCollisionData(node);if(node)pkParentData=node->collision;}}
  if(pkParentData){worldVelocity=pkParent->world*localVelocity;worldVelocity+=pkParentData->worldVelocity;}else worldVelocity=pkParent->world*localVelocity;
@@ -785,7 +785,7 @@ namespace ns_NiCollisionData_TestOBBCollisions {
 struct NiOBBRoot
 {
     virtual void v00();
-    virtual void Process(NiOBBRoot* other, void* p3, void* xform, uint32_t a, uint32_t b);
+    virtual void TestCollision(NiOBBRoot* other, void* p3, void* xform, uint32_t a, uint32_t b);
     float m_fDeltaTime;                      // 0x08
     char pad0c[0x10];
     NiPoint3 dir;              // 0x1c
@@ -817,7 +817,7 @@ void NiCollisionData::NiCollisionData_TestOBBCollisions(float fDeltaTime, NiColl
     shapeB->m_fDeltaTime = fDeltaTime;
     shapeB->dir = pkTestData->dir;
     NiOBBRoot_Transform(shapeB, worldB);
-    shape->Process(pkTestData->shape, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth);
+    shape->TestCollision(pkTestData->shape, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth);
 }
 }   // namespace ns_NiCollisionData_TestOBBCollisions
 
@@ -843,7 +843,7 @@ class Collector {
 public:
     virtual void v00();
     virtual void TestCollision();
-    virtual void Collide(NiOBBRoot* other, void* c, void* d, void* e, NiAVObject* f, uint32_t g, uint32_t h, void* i);
+    virtual void FindCollisions(NiOBBRoot* other, void* c, void* d, void* e, NiAVObject* f, uint32_t g, uint32_t h, void* i);
 };
 
 struct NiCollisionData {
@@ -873,7 +873,7 @@ void NiCollisionData::FindOBBCollisions(float fDeltaTime, NiCollisionData* pkTes
     shape->y = pkTestData->y;
     shape->z = pkTestData->z;
     NiOBBRoot_Transform(shape, pOtherObj->transform);
-    reinterpret_cast<Collector*>(m_pkOBBRoot)->Collide(pkTestData->m_pkOBBRoot, pThisRoot, pOtherRoot, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth, bCollision);
+    reinterpret_cast<Collector*>(m_pkOBBRoot)->FindCollisions(pkTestData->m_pkOBBRoot, pThisRoot, pOtherRoot, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth, bCollision);
 }
 }   // namespace ns_NiCollisionData_FindOBBCollisions
 

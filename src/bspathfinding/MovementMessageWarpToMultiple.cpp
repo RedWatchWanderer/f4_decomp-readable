@@ -761,13 +761,13 @@ struct MovementMessageWarpToLocation {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Visit(void* object);
+    virtual void Read(void* object);
 };
 
 // Lets the visitor it is given visit the object (the visitor's virtual function 4) and answers true.
 bool BSPathingStream_Trait_MovementMessageWarpToLocation_Read(void* arStream, MovementMessageWarpToLocation* arVal)
 {
-    arVal->Visit(arStream);
+    arVal->Read(arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Read
@@ -905,13 +905,13 @@ struct MovementMessageWarpToLocation {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual void Visit(void* object);
+    virtual void Write(void* object);
 };
 
 // Lets the visitor it is given visit the object (the visitor's virtual function 3) and answers true.
 bool BSPathingStream_Trait_MovementMessageWarpToLocation_Write(void* arStream, MovementMessageWarpToLocation* arVal)
 {
-    arVal->Visit(arStream);
+    arVal->Write(arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Write

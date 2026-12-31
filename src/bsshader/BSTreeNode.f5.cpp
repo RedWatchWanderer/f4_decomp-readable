@@ -10,7 +10,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INIPrefSettingCollection_pCollection;
@@ -26,7 +26,7 @@ int init_BSTreeNode_fLeafAnimDampenDistEnd()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INIPrefSettingCollection_InitCollection();
-	SettingT_INIPrefSettingCollection_pCollection->Register(&BSTreeNode_fLeafAnimDampenDistEnd);
+	SettingT_INIPrefSettingCollection_pCollection->Add(&BSTreeNode_fLeafAnimDampenDistEnd);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINIPrefSetting_fLeafAnimDampenDistEnd_Display);
 }

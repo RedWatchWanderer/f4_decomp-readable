@@ -540,14 +540,14 @@ void* NullMovementSelectIdleResult_scalar_deleting_dtor(void* apArg1, int apArg2
 struct Self {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void Notify();
+    virtual void SelectIdleResultIncRef();
 };
 
 // Calls the object's third virtual function when the object is not null; returns the object.
 Self* BSTSmartPointerIntrusiveRefCount_NullMovementSelectIdleResult_Acquire(Self* apPtr)
 {
     if (apPtr) {
-        apPtr->Notify();
+        apPtr->SelectIdleResultIncRef();
     }
     return apPtr;
 }

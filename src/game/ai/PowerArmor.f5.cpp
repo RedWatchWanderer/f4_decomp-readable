@@ -111,7 +111,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -127,7 +127,7 @@ int init_fPowerArmorLimbDamageFactor()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
-	SettingT_GameSettingCollection_pCollection->Register(&fPowerArmorLimbDamageFactor);
+	SettingT_GameSettingCollection_pCollection->Add(&fPowerArmorLimbDamageFactor);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyGameSetting_fPowerArmorLimbDamageFactor);
 }

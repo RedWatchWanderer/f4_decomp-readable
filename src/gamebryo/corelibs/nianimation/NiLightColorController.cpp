@@ -349,12 +349,12 @@ uint64_t NiLightColorController_GetCtlrID(uint64_t self)
 namespace ns_NiLightColorController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; TypeInfo* parent; };
 extern TypeInfo NiLight_ms_RTTI;
-struct NiObjectNET { virtual void slot0(); virtual void DeleteThis(); virtual TypeInfo* getType(); };
+struct NiObjectNET { virtual void slot0(); virtual void DeleteThis(); virtual TypeInfo* GetRTTI(); };
 struct NiLightColorController { bool NiLightColorController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
 bool NiLightColorController::NiLightColorController_InterpTargetIsCorrectType(NiObjectNET* pkTarget) const {
  if(pkTarget) {
-  TypeInfo* type=pkTarget->getType();
+  TypeInfo* type=pkTarget->GetRTTI();
   if(type) { do { if(type==&NiLight_ms_RTTI) return true; type=type->parent; } while(type); }
  }
  return false;
@@ -427,13 +427,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController
 

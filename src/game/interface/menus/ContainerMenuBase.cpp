@@ -928,13 +928,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // ContainerMenuBase_lambda_de12c324_operator_call: notify the optional object, then report success.
 int ContainerMenuBase_lambda_de12c324_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -947,14 +947,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int ContainerMenuBase_lambda_de12c324_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1123,7 +1123,7 @@ public:
     virtual void CreateMaterialSwapArray();
     virtual void GetWeight();
     virtual void Slot14();
-    virtual uint32_t GetValue() const;   // 0x78
+    virtual uint32_t GetHealth() const;   // 0x78
 };
 
 class BGSInventoryItem
@@ -1144,8 +1144,8 @@ int ContainerMenuBaseLambda::ContainerMenuBase_lambda_6b86165f_operator_call(con
     int iResult = 0;
     if (pinst1 && pinst2)
     {
-        uint32_t ihealth1 = pinst1->GetValue();
-        uint32_t ihealth2 = pinst2->GetValue();
+        uint32_t ihealth1 = pinst1->GetHealth();
+        uint32_t ihealth2 = pinst2->GetHealth();
         if (ihealth2 > ihealth1)
             return 1;
         if (ihealth1 > ihealth2)

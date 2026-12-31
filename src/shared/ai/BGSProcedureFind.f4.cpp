@@ -722,7 +722,7 @@ public:
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool QueryActorState(bool abFlag) const;  // vtable offset 0x600, name unknown
+    virtual bool IsDead(bool abFlag) const;  // vtable offset 0x600, name unknown
     virtual void ProcessInWater();
     virtual void ApplyCurrent();
     virtual void GetDecalGroup();
@@ -949,7 +949,7 @@ bool ValidateAndAddToObjectListFunctor::ValidateAndAddToObjectList(TESBoundObjec
             tempItem.eLocation = BGSCameraShot::CO_ATTACKER;
             tempItem.fDistance = 0.0f;
         } else if (pCandidateRef->AsActor()) {
-            if (pCandidateRef->QueryActorState(false)) {
+            if (pCandidateRef->IsDead(false)) {
                 tempItem.eLocation = BGSCameraShot::CO_TARGET;
             } else {
                 tempItem.eLocation = abWorn ? 5 : 4;

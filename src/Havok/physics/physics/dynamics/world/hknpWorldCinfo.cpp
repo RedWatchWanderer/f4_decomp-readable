@@ -426,7 +426,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -453,7 +453,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -469,7 +469,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -496,7 +496,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -533,7 +533,7 @@ struct RefCountedObject {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     uint16_t refCount;
     uint16_t flags;
@@ -575,7 +575,7 @@ void hkRefPtr_hknpBroadPhaseConfig_operator_assign_hknpWorldCinfo(RefPtr* self, 
     RefCountedObject* old = self->object;
     if (old && old->flags) {
         if (DecRef(old) == 0) {
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
         }
     }
     self->object = other->object;
@@ -592,7 +592,7 @@ public:
 	virtual void Unk00();
 	virtual void Unk01();
 	virtual void Unk02();
-	virtual void Destroy();  // 18
+	virtual void deleteThisReferencedObject();  // 18
 
 	union
 	{
@@ -631,7 +631,7 @@ void CountedPointer::hkRefPtr_hknpBroadPhaseConfig_operator_assign_hknpWorldCinf
 			desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
 		} while (_InterlockedCompareExchange(&old->countAndFlags, desired, expected) != expected);
 		if ((desired & 0xFFFF) == 0)
-			old->Destroy();
+			old->deleteThisReferencedObject();
 	}
 	ptr = a_object;
 }

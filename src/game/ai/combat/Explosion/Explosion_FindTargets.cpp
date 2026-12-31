@@ -466,7 +466,7 @@ public:
     virtual void CalculateCachedOwnerIsInCombatantFaction();
     virtual void GetCombatGroup();
     virtual void SetCombatGroup();
-    virtual bool IsTargetable(Actor* target);
+    virtual bool CheckValidTarget(Actor* target);
     virtual void InitiateDialogue();
     char formHeader[0x12];
     unsigned char formType;
@@ -649,7 +649,7 @@ void Explosion::FindTargets()
         {
             pref->AddRef();
             Actor* pactor = pref->formType == 0x41 ? static_cast<Actor*>(pref) : 0;
-            if (!pactor || (!pactor->GetGhost() && (!pownerActor || pownerActor->IsTargetable(pactor))))
+            if (!pactor || (!pactor->GetGhost() && (!pownerActor || pownerActor->CheckValidTarget(pactor))))
             {
                 bool bbodyFlag = (pcolObj && !pcolObj->IsTrigger()) ? !pcolObj->IsBodyStaticOrKeyframed() : false;
                 Explosion::ExplosionTarget* ptargetEntry = 0;

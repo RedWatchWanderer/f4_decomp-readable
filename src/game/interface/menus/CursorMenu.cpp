@@ -70,7 +70,7 @@ public:
     virtual void SetUserData();
     virtual void IsMovieFocused();
     virtual void GetDirtyFlag();
-    virtual void SetPause(int value);   // 0x158
+    virtual void SetMouseCursorCount(int value);   // 0x158
 };
 class DisplayObject;
 
@@ -123,7 +123,7 @@ CursorMenu::CursorMenu()
     const char* name = BSFixedString_QString(InterfaceStrings_QCursorMenu());
     const char* path = str_root1_Cursor_mc;
     BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, name, path, 1, 0.0f);
-    movie->SetPause(1);
+    movie->SetMouseCursorCount(1);
     MenuCursor_RegisterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     menuFlags |= 0x2800800;
     field64 = 0x14;

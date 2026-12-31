@@ -788,17 +788,17 @@ class StreamDetailI {
 public:
     virtual ~StreamDetailI();
     virtual void Reserved01() = 0;
-    virtual void SetOutputSize(unsigned size) = 0;
-    virtual void SetInputSize(unsigned size) = 0;
+    virtual void SetTotalOut(unsigned size) = 0;
+    virtual void SetAvailableIn(unsigned size) = 0;
     virtual void Reserved04() = 0;
     virtual bool HasInput() = 0;
-    virtual void SetInput(const char* data) = 0;
+    virtual void SetInputBuffer(const char* data) = 0;
     virtual void Reserved07() = 0;
     virtual void Uninitialize() = 0;
     virtual bool Reset() = 0;
     virtual size_t GetOutputPosition() = 0;
-    virtual void SetOutput(char* data) = 0;
-    virtual bool Read() = 0;
+    virtual void SetOutputBuffer(char* data) = 0;
+    virtual bool Inflate() = 0;
 
     bool needsShadowBuffer;
 };
@@ -849,11 +849,11 @@ bool PreloadState::ReadMipsToTexture(Stream& arStream, char* apDest)
 
     const unsigned uilastChunk = arStream.lastRequestedChunk;
     while (arStream.currentChunk <= uilastChunk && success) {
-        arStream.detail->SetInputSize(arStream.chunks[arStream.currentChunk].packedSize);
-        arStream.detail->SetInput(currentInput);
+        arStream.detail->SetAvailableIn(arStream.chunks[arStream.currentChunk].packedSize);
+        arStream.detail->SetInputBuffer(currentInput);
         if (!arStream.detail->needsShadowBuffer) {
-            arStream.detail->SetOutput(output);
-            success = arStream.detail->Read();
+            arStream.detail->SetOutputBuffer(output);
+            success = arStream.detail->Inflate();
             output += arStream.outputSizes[arStream.currentChunk];
             apDest = output;
         } else {
@@ -864,7 +864,7 @@ bool PreloadState::ReadMipsToTexture(Stream& arStream, char* apDest)
         currentInput += arStream.chunks[arStream.currentChunk].packedSize;
         ++arStream.currentChunk;
         arStream.detail->Reset();
-        arStream.detail->SetOutputSize(0);
+        arStream.detail->SetTotalOut(0);
     }
     return success;
 }
@@ -953,17 +953,17 @@ class StreamDetailI {
 public:
     virtual ~StreamDetailI();
     virtual void vfn1();
-    virtual void ResetInput(uint32_t);
-    virtual void SetAvailIn(uint32_t);
-    virtual void SetAvailOut(uint32_t);
-    virtual bool HasAvailIn() const;
-    virtual void SetNextIn(void*);
+    virtual void SetTotalOut(uint32_t);
+    virtual void SetAvailableIn(uint32_t);
+    virtual void SetAvailableOut(uint32_t);
+    virtual bool InputAvailable() const;
+    virtual void SetInputBuffer(void*);
     virtual void vfn7();
     virtual void vfn8();
-    virtual void ResetStream();
+    virtual void Reset();
     virtual size_t GetTotalOut() const;
-    virtual void SetNextOut(void*);
-    virtual bool Decompress();
+    virtual void SetOutputBuffer(void*);
+    virtual bool Inflate();
 
     bool isSoftware;
 };
@@ -1005,31 +1005,31 @@ bool PreloadState::ReadNextMip(Stream& arStream, void* apDest, size_t auiDestSiz
         if (arStream.uiShadowAvail == 0) {
             pShadowPos = static_cast<char*>(arStream.pShadowBuffer);
             if (!arStream.pStreamDetail->isSoftware) {
-                if (!arStream.pStreamDetail->HasAvailIn()) {
+                if (!arStream.pStreamDetail->InputAvailable()) {
                     pInputPos += arStream.pChunkA[arStream.uiCurrentChunk].uiSize;
                     ++arStream.uiCurrentChunk;
                     uint32_t uiInputSize = arStream.pChunkA[arStream.uiCurrentChunk].uiSize;
                     memcpy_s(pShadowBuffer, uiInputSize, pInputPos, uiInputSize);
-                    arStream.pStreamDetail->SetNextIn(pShadowBuffer);
-                    arStream.pStreamDetail->SetAvailIn(uiInputSize);
+                    arStream.pStreamDetail->SetInputBuffer(pShadowBuffer);
+                    arStream.pStreamDetail->SetAvailableIn(uiInputSize);
                 }
                 arStream.uiShadowAvail = arStream.pChunkA[arStream.uiCurrentChunk].uiUncompressedSize;
-                arStream.pStreamDetail->SetNextOut(arStream.pShadowBuffer);
-                bOk = arStream.pStreamDetail->Decompress();
-                arStream.pStreamDetail->SetAvailIn(0);
+                arStream.pStreamDetail->SetOutputBuffer(arStream.pShadowBuffer);
+                bOk = arStream.pStreamDetail->Inflate();
+                arStream.pStreamDetail->SetAvailableIn(0);
             } else {
-                if (!arStream.pStreamDetail->HasAvailIn()) {
+                if (!arStream.pStreamDetail->InputAvailable()) {
                     pInputPos += arStream.pChunkA[arStream.uiCurrentChunk].uiSize;
                     ++arStream.uiCurrentChunk;
-                    arStream.pStreamDetail->ResetStream();
-                    arStream.pStreamDetail->ResetInput(0);
-                    arStream.pStreamDetail->SetAvailIn(arStream.pChunkA[arStream.uiCurrentChunk].uiSize);
-                    arStream.pStreamDetail->SetNextIn(pInputPos);
+                    arStream.pStreamDetail->Reset();
+                    arStream.pStreamDetail->SetTotalOut(0);
+                    arStream.pStreamDetail->SetAvailableIn(arStream.pChunkA[arStream.uiCurrentChunk].uiSize);
+                    arStream.pStreamDetail->SetInputBuffer(pInputPos);
                 }
                 size_t prevOut = arStream.pStreamDetail->GetTotalOut();
-                arStream.pStreamDetail->SetAvailOut(arStream.uiShadowBufferSize);
-                arStream.pStreamDetail->SetNextOut(arStream.pShadowBuffer);
-                bOk = arStream.pStreamDetail->Decompress();
+                arStream.pStreamDetail->SetAvailableOut(arStream.uiShadowBufferSize);
+                arStream.pStreamDetail->SetOutputBuffer(arStream.pShadowBuffer);
+                bOk = arStream.pStreamDetail->Inflate();
                 if (bOk) {
                     arStream.uiShadowAvail = static_cast<uint32_t>(arStream.pStreamDetail->GetTotalOut() - prevOut);
                 }
@@ -1051,8 +1051,8 @@ bool PreloadState::ReadNextMip(Stream& arStream, void* apDest, size_t auiDestSiz
     }
     ++arStream.uiCurrentMip;
     if (!bOk || arStream.uiCurrentMip > arStream.pChunkA[arStream.uiLastAvailChunk].usMipLast) {
-        arStream.pStreamDetail->ResetStream();
-        arStream.pStreamDetail->ResetInput(0);
+        arStream.pStreamDetail->Reset();
+        arStream.pStreamDetail->SetTotalOut(0);
     }
     return bOk;
 }
@@ -1810,7 +1810,7 @@ namespace BSResource
         virtual void DoSeek();
         virtual void DoSetEndOfStream();
         virtual void DoPrefetchAt();
-        virtual void DoStartBufferedRead(void* apBuffer, uint64_t auiSize, uint64_t auiPos, uint32_t auiPriority,
+        virtual void DoStartTaggedPrioritizedRead(void* apBuffer, uint64_t auiSize, uint64_t auiPos, uint32_t auiPriority,
                                          volatile uint32_t* apuiTag, uint32_t* apuiTagVal, BSEventFlag* apEventFlag);
 
         uint32_t uiRefCount;
@@ -1904,7 +1904,7 @@ void BSTextureStreamer::ReadState::StartNextFetch(BSTextureStreamer::Stream& arS
 
         if ((spStream->uiFlags & 1) == 0)
         {
-            spStream->DoStartBufferedRead(
+            spStream->DoStartTaggedPrioritizedRead(
                 pBuffers[uiWhichFetch],
                 uiToFetch,
                 uiPos,
@@ -1973,15 +1973,15 @@ struct StreamDetailI {
     virtual void v1() = 0;
     virtual void v2() = 0;
     virtual void v3() = 0;
-    virtual void v4(uint32_t size) = 0;
-    virtual bool v5() = 0;
+    virtual void SetAvailableOut(uint32_t size) = 0;
+    virtual bool InputAvailable() = 0;
     virtual void v6() = 0;
     virtual void v7() = 0;
     virtual void v8() = 0;
     virtual void v9() = 0;
-    virtual char* v10() = 0;
-    virtual void v11(void* buffer) = 0;
-    virtual bool v12() = 0;
+    virtual char* GetTotalOut() = 0;
+    virtual void SetOutputBuffer(void* buffer) = 0;
+    virtual bool Inflate() = 0;
 };
 
 struct Stream {
@@ -2007,22 +2007,22 @@ bool DecompressThroughShadowBuffer(Stream& aStream, char*& arpRealOut)
     ctx.old = etMemContextS;
     etMemContextS = 42;
 
-    char* previous = aStream.pStreamDetail->v10();
+    char* previous = aStream.pStreamDetail->GetTotalOut();
     char* out = arpRealOut;
-    aStream.pStreamDetail->v4(aStream.uiShadowBufferSize);
-    aStream.pStreamDetail->v11(aStream.pShadowBuffer);
-    bool success = aStream.pStreamDetail->v12();
+    aStream.pStreamDetail->SetAvailableOut(aStream.uiShadowBufferSize);
+    aStream.pStreamDetail->SetOutputBuffer(aStream.pShadowBuffer);
+    bool success = aStream.pStreamDetail->Inflate();
     while (success) {
-        char* current = aStream.pStreamDetail->v10();
+        char* current = aStream.pStreamDetail->GetTotalOut();
         size_t count = static_cast<size_t>(current - previous);
-        previous = aStream.pStreamDetail->v10();
+        previous = aStream.pStreamDetail->GetTotalOut();
         memcpy_s(out, count, aStream.pShadowBuffer, count);
         out += count;
-        aStream.pStreamDetail->v4(aStream.uiShadowBufferSize);
-        aStream.pStreamDetail->v11(aStream.pShadowBuffer);
-        if (!aStream.pStreamDetail->v5())
+        aStream.pStreamDetail->SetAvailableOut(aStream.uiShadowBufferSize);
+        aStream.pStreamDetail->SetOutputBuffer(aStream.pShadowBuffer);
+        if (!aStream.pStreamDetail->InputAvailable())
             break;
-        success = aStream.pStreamDetail->v12();
+        success = aStream.pStreamDetail->Inflate();
         if (success != true)
             break;
     }
@@ -11068,7 +11068,7 @@ struct TextureModifyBatch
 {
     virtual void v0();
     virtual void AllocRequest();
-    virtual void Finish();      // 0x10
+    virtual void Cleanup();      // 0x10
     TextureRequest* pHead;                 // 0x8
     TextureRequest** ppTail;                // 0x10
 };
@@ -11094,7 +11094,7 @@ static void ProcessAll(Processor* self, TextureModifyBatch* list)
 void BSTextureStreamer_Manager_ReleaseBatch(Processor* self, TextureModifyBatch* arBatch)
 {
     ProcessAll(self, arBatch);
-    arBatch->Finish();
+    arBatch->Cleanup();
 }
 }   // namespace ns_BSTextureStreamer_Manager_ReleaseBatch
 
@@ -11102,7 +11102,7 @@ void BSTextureStreamer_Manager_ReleaseBatch(Processor* self, TextureModifyBatch*
 namespace ns_BSTextureStreamer_Manager_ReleaseRequest {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 struct StatCounter {
@@ -11132,7 +11132,7 @@ void BSTextureStreamer_Manager_ReleaseRequest(__int64 self, uint8_t** apReq)
         *(void**)(req + 0xc8) = (void*)(uintptr_t)zero;
         long n = _InterlockedDecrement((long*)((uint8_t*)obj + 8));
         if (n == 0) {
-            ((NiRefObject*)obj)->s1();
+            ((NiRefObject*)obj)->DeleteThis();
         }
     }
 

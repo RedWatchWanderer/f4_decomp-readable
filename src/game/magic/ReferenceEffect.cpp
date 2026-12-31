@@ -433,7 +433,7 @@ public:
     virtual void EffectShouldFaceTarget();
     virtual void GetFacingTarget();
     virtual void GetShaderUseParentCell();
-    virtual bool GetIsOwnedType();     // slot 26 (reasoned name)
+    virtual bool EffectAttachesToCamera();     // slot 26 (reasoned name)
     virtual void EffectRotatesWithCamera();
     virtual void GetAllowTargetRoot();
     virtual void IsReadyForAttach();
@@ -526,7 +526,7 @@ void ReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     char cownedControllerType;
     if (bOwnController && pController) {
         bsaveController = true;
-        cownedControllerType = pController->GetIsOwnedType() ? 2 : 1;
+        cownedControllerType = pController->EffectAttachesToCamera() ? 2 : 1;
     } else {
         bsaveController = false;
         cownedControllerType = 0;
@@ -635,8 +635,8 @@ public:
     virtual void GetUseRootWorldRotate();
     virtual void GetIsRootActor();
     virtual void GetClearWhenCellIsUnloaded();
-    virtual bool GetUseAimAtTarget();                 // slot 23 (reasoned name)
-    virtual TESObjectREFR* GetAimAtTarget();          // slot 24 (reasoned name)
+    virtual bool EffectShouldFaceTarget();                 // slot 23 (reasoned name)
+    virtual TESObjectREFR* GetFacingTarget();          // slot 24 (reasoned name)
     virtual void GetShaderUseParentCell();
     virtual void EffectAttachesToCamera();
     virtual void EffectRotatesWithCamera();
@@ -736,8 +736,8 @@ void ReferenceEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
         pController = CreateOwnedController(cownedControllerType);
         if (pController) {
             pController->LoadGame(apLoadGameBuffer);
-            if (pController->GetUseAimAtTarget())
-                hAimAtTarget = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(pController->GetAimAtTarget());
+            if (pController->EffectShouldFaceTarget())
+                hAimAtTarget = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(pController->GetFacingTarget());
         }
     } else {
         bOwnController = false;
@@ -961,7 +961,7 @@ public:
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool IsSlot192(bool abFlag);   // slot 192 (+0x600)
+    virtual bool IsDead(bool abFlag);   // slot 192 (+0x600)
     char pad08[0x12];
     unsigned char cFormType;               // +0x1a
     char pad1b[0xd0 - 0x1b];
@@ -992,7 +992,7 @@ void ReferenceEffect::GetAimVectorEndpoint(TESObjectREFR* apReference, NiPoint3&
             if (pref3D)
                 arEndPointOut = pref3D->m_kWorldTranslate;
         }
-        else if (!pactor->IsSlot192(false))
+        else if (!pactor->IsDead(false))
         {
             arEndPointOut.z += pactor->GetHeight() * real_3f000000;
         }
@@ -1023,7 +1023,7 @@ struct Listener {
     virtual void Unk07();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void OnOwnerChanged(Owner* owner);
+    virtual void RemoveHitEffect(Owner* owner);
 };
 
 struct Owner {
@@ -1035,7 +1035,7 @@ struct Owner {
 void ReferenceEffect_HandleDeferredDeleteImpl(Owner* owner)
 {
     if (owner->listener)
-        owner->listener->OnOwnerChanged(owner);
+        owner->listener->RemoveHitEffect(owner);
 }
 
 // @f4 0x140c7c7f0  game/magic/ReferenceEffect.cpp:48
@@ -1050,7 +1050,7 @@ struct ReferenceEffect_ClearController_Sub {
     virtual void ReferenceEffect_ClearController_vt38();
     virtual void ReferenceEffect_ClearController_vt40();
     virtual void ReferenceEffect_ClearController_vt48();
-    virtual void ReferenceEffect_ClearController_vt50(void* obj);
+    virtual void RemoveHitEffect(void* obj);
 };
 
 struct ReferenceEffect_ClearController_Struct {
@@ -1065,7 +1065,7 @@ extern "C" void ReferenceEffect_ClearController(ReferenceEffect_ClearController_
 {
     ReferenceEffect_ClearController_Sub* sub = self->unk30;
     if (sub != nullptr) {
-        sub->ReferenceEffect_ClearController_vt50(self);
+        sub->RemoveHitEffect(self);
         if (self->unk41 != 0) {
             ReferenceEffect_ClearController_Sub* sub2 = self->unk30;
             if (sub2 != nullptr) {

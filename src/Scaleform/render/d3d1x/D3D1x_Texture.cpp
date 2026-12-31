@@ -753,7 +753,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -764,7 +764,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_DepthStencilSurface(void* apAr
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -788,7 +788,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -799,7 +799,7 @@ void* Scaleform_RefCountBase_Scaleform_Render_Texture_72_scalar_deleting_dtor(vo
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -907,7 +907,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -923,7 +923,7 @@ void* Scaleform_Render_DepthStencilSurface_scalar_deleting_dtor(DepthStencilSurf
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -947,7 +947,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -958,7 +958,7 @@ void* Scaleform_Render_D3D1x_Texture_scalar_deleting_dtor(void* apArg1, int apAr
     Scaleform_Render_D3D1x_Texture_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -990,7 +990,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1008,7 +1008,7 @@ void* Scaleform_Render_Texture_scalar_deleting_dtor(Texture* apArg1, int apArg2)
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1038,7 +1038,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1049,7 +1049,7 @@ void* Scaleform_Render_D3D1x_TextureFormat_scalar_deleting_dtor(TextureFormat* a
     apArg1->m0 = Scaleform_Render_TextureFormat_vftable;
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1079,7 +1079,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1090,7 +1090,7 @@ void* Scaleform_Render_TextureFormat_scalar_deleting_dtor(TextureFormat* apArg1,
     apArg1->m0 = Scaleform_Render_TextureFormat_vftable;
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1114,7 +1114,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1125,7 +1125,7 @@ void* Scaleform_Render_D3D1x_TextureManager_scalar_deleting_dtor(void* apArg1, i
     Scaleform_Render_D3D1x_TextureManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1902,14 +1902,14 @@ struct Texture {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void s5();
+    virtual void GetImageFormat();
 };
 
 
 void Scaleform_Render_D3D1x_Texture_GetFormat(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((Texture*)((__int64)(self)))->s5();
+    ((Texture*)((__int64)(self)))->GetImageFormat();
     return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_GetFormat
@@ -1957,7 +1957,7 @@ enum ImageFormat
 struct TextureManager
 {
     virtual ImageFormat unknown000();
-    virtual ImageFormat unknown008();
+    virtual ImageFormat GetImageFormat();
 };
 
 struct Texture
@@ -1972,7 +1972,7 @@ Scaleform::Render::ImageFormat Scaleform_Render_Texture_GetImageFormat(const Sca
 {
     Scaleform::Render::TextureManager* manager = object->manager;
     if (manager != nullptr)
-        return manager->unknown008();
+        return manager->GetImageFormat();
     return Scaleform::Render::imageFormatNone;
 }
 }   // namespace ns_Scaleform_Render_Texture_GetImageFormat

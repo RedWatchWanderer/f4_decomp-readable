@@ -19,7 +19,7 @@ struct hkbPhysicsInterface
     virtual void Unk00();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThis();  // 18
+    virtual void deleteThisReferencedObject();  // 18
 
     uint16_t useCount;  // 08
     uint16_t counted;   // 0A
@@ -49,7 +49,7 @@ __forceinline void ReleaseUse(hkbPhysicsInterface* object)
             updated = ((old - 1) ^ old) & 0xFFFF ^ old;
         } while (_InterlockedCompareExchange(word, updated, old) != old);
         if ((uint16_t)updated == 0) {
-            object->DeleteThis();
+            object->deleteThisReferencedObject();
         }
     }
 }
@@ -508,7 +508,7 @@ public:
     virtual void slot1() = 0;
     virtual void getClassType() = 0;
     virtual void deleteThisReferencedObject() = 0;
-    virtual int convertEventId(int id) const = 0;
+    virtual int getExternal(int id) const = 0;
 };
 
 template <class T> class hkQueue {
@@ -554,7 +554,7 @@ void hkbContext::sendEventToCharacter(hkbEvent e, hkbCharacter* character, hkbSy
 {
     if (m_eventQueue)
     {
-        const int id = eventIdMap->convertEventId(e.m_id);
+        const int id = eventIdMap->getExternal(e.m_id);
         e.m_id = id;
         const uint64_t payload = e.m_payload;
         hkbNode* const sender = e.m_sender;
@@ -582,7 +582,7 @@ void hkbContext::sendEventToCharacter(hkbEvent e, hkbCharacter* character, hkbSy
         copy.m_sender = e.m_sender;
         hkQueue<hkbEvent>* const dest = character->m_eventQueue;
         if (eventIdMap)
-            copy.m_id = eventIdMap->convertEventId(copy.m_id);
+            copy.m_id = eventIdMap->getExternal(copy.m_id);
         dest->enqueue(copy);
     }
 }
@@ -745,7 +745,7 @@ struct RefCountedObject {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     uint16_t refCount;
     uint16_t flags;
@@ -787,7 +787,7 @@ void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext(RefPtr* self, RefPt
     RefCountedObject* old = self->object;
     if (old && old->flags) {
         if (DecRef(old) == 0) {
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
         }
     }
     self->object = other->object;

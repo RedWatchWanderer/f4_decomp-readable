@@ -324,7 +324,7 @@ struct ActivateHandler
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
-    virtual void dispatch(ButtonEvent* event);
+    virtual void HandleEvent(ButtonEvent* event);
 };
 
 struct PlayerControls
@@ -398,7 +398,7 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
 
         void* releaseName = UserEvents_QForceRelease();
         BSFixedString_operator_assign(&releaseEvent.name, releaseName);
-        pActivateHandler->dispatch(&releaseEvent);
+        pActivateHandler->HandleEvent(&releaseEvent);
         BSFixedString_dtor(&releaseEvent.name);
     }
 
@@ -4415,7 +4415,7 @@ struct MagicCaster
     virtual void DeselectSpellImpl();
     virtual void SetSkipCheckCast();
     virtual void SetCastingTimerForCharge();
-    virtual int GetCastingIndex();
+    virtual int GetCastingSource();
 };
 
 struct ActorMagicCaster : MagicCaster
@@ -4451,7 +4451,7 @@ extern "C" void BSTEventSource_SpellAttack_Event_Notify(BSTEventSource_SpellAtta
 void AttackBlockHandler::CastSpell(ActorMagicCaster* apCaster, bool abDual)
 {
     PlayerCharacterData* playerData = pPlayer_2;
-    MagicItem* pspell = *((MagicItem**)((uint8_t*)playerData + 0x3e8 + (int64_t)apCaster->GetCastingIndex() * 8));
+    MagicItem* pspell = *((MagicItem**)((uint8_t*)playerData + 0x3e8 + (int64_t)apCaster->GetCastingSource() * 8));
     bool dual = abDual;
     ActorMagicCaster* caster = apCaster;
     if (dual)

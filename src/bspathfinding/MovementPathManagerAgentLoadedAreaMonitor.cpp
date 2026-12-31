@@ -98,7 +98,7 @@ class MovementPathManagerAgentLoadedAreaMonitor;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual uint32_t GetValue();
+    virtual uint32_t DoGetNumericID();
 };
 
 // src: RTTI (slot 6 of MovementPathManagerAgentLoadedAreaMonitor's vtable); the function's name is not known. Caches the value the object at +0x10
@@ -106,7 +106,7 @@ struct IMovementState {
 void MovementPathManagerAgentLoadedAreaMonitor_Activate(MovementPathManagerAgentLoadedAreaMonitor* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x20) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x20) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->DoGetNumericID();
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_Activate
 
@@ -276,8 +276,8 @@ public:
 	virtual void Unk09();
 	virtual void Unk0A();
 	virtual void DoWriteNumericID();
-	virtual void Serialize12(void* a_value);
-	virtual void Serialize13(void* a_value);
+	virtual void DoWritePathingRequest(void* a_value);
+	virtual void DoWritePathingSolution(void* a_value);
 };
 
 class MovementPathManagerAgentLoadedAreaMonitor  // src: RTTI
@@ -296,8 +296,8 @@ public:
 
 void MovementPathManagerAgentLoadedAreaMonitor::SaveGame(BSPathingStreamWrite& arStream)
 {
-	arStream.Serialize12(&spRequest_pPtr);
-	arStream.Serialize13(&spPath_pPtr);
+	arStream.DoWritePathingRequest(&spRequest_pPtr);
+	arStream.DoWritePathingSolution(&spPath_pPtr);
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SaveGame
 
@@ -318,13 +318,13 @@ struct BSPathingStreamRead {
     virtual void Slot10();
     virtual void Slot11();
     virtual void Slot12();
-    virtual void ReadFloat(float* value);       // 13
-    virtual void ReadValue(void* value);        // 14
+    virtual void DoReadPathingRequest(float* value);       // 13
+    virtual void DoReadPathingSolution(void* value);        // 14
     virtual void DoReadPlayIdleResult();
     virtual void Slot16();
     virtual void GetType();
     virtual void GetStaticDataVersionNumber();
-    virtual uint32_t GetVersion();              // 19
+    virtual uint32_t GetDynamicDataVersionNumber();              // 19
 };
 
 // Stand-in for MovementPathManagerAgentLoadedAreaMonitor.
@@ -341,11 +341,11 @@ struct MovementPathManagerAgentLoadedAreaMonitor {
 // stream version 11).
 void MovementPathManagerAgentLoadedAreaMonitor::MovementPathManagerAgentLoadedAreaMonitor_LoadGame(BSPathingStreamRead& arStream)
 {
-    if (arStream.GetVersion() >= 11)
+    if (arStream.GetDynamicDataVersionNumber() >= 11)
     {
-        arStream.ReadFloat(&radius);
+        arStream.DoReadPathingRequest(&radius);
     }
-    arStream.ReadValue(area);
+    arStream.DoReadPathingSolution(area);
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_LoadGame
 

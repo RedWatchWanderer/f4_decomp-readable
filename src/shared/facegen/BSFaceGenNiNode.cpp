@@ -828,7 +828,7 @@ public:
     virtual void IsMultiBoundNode();
     virtual void IsGeometry();
     virtual void IsTriStrips();
-    virtual BSTriShape* AsTriShape();   // 0x50
+    virtual BSTriShape* IsTriShape();   // 0x50
 };
 
 class NiNode
@@ -853,7 +853,7 @@ void BSFaceGenNiNode::ApplyMorphToChildren(unsigned int aeWhich, float afModifie
     for (unsigned int i = 0; i < uiobjCount; i++) {
         NiAVObject* pobj = m_children[i];
         if (pobj) {
-            BSTriShape* ptri = pobj->AsTriShape();
+            BSTriShape* ptri = pobj->IsTriShape();
             if (ptri) {
                 BSFaceGenMorphDataHead* pmorphHead = BSFaceGenUtils::GetFaceGenMorphDataHead(ptri);
                 if (pmorphHead)
@@ -1868,7 +1868,7 @@ void BSTScatterTableBase_dtor_NiAVObject_BSTScatterTableScrapAllocator(EntryTabl
 class Counted {
 public:
     virtual void acquire();              // vft[0]
-    virtual void release();              // vft[1] — called when the count drops
+    virtual void DeleteThis();              // vft[1] — called when the count drops
     long refCount;                 // 0x08
 };
 
@@ -1891,7 +1891,7 @@ Handle* NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode(Handle*
         self->target = next;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->refCount) == 0) {
-                ptmp->release();
+                ptmp->DeleteThis();
             }
         }
     }

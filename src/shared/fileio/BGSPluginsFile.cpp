@@ -324,7 +324,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Register(void* setting) = 0;
+    virtual void __fastcall Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_INISettingCollection_pCollection;
@@ -344,7 +344,7 @@ Setting::Setting(void* apID, void* apString)
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(this);
+    SettingT_INISettingCollection_pCollection->Add(this);
     etMemContextS = saved;
 }
 }   // namespace ns_SettingT_INISettingCollection_ctor_BGSPluginsFile
@@ -543,7 +543,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -555,7 +555,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

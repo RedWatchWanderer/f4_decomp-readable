@@ -422,14 +422,14 @@ public:
     virtual void GetObjectTemplate();
     virtual void GetPreviewTransform();
     virtual void GetSoundTagComponent();
-    virtual uint32_t GetFlags();
+    virtual uint32_t GetFilledSlots();
     char pad[0x1a - 8];
     uint8_t cFormType;
 };
 
 bool PipboyInventoryUtils_IsUnderwear(TESBoundObject* apObj)
 {
-    if (apObj && apObj->cFormType == 0x1d && (apObj->GetFlags() & 0x7c0) != 0)
+    if (apObj && apObj->cFormType == 0x1d && (apObj->GetFilledSlots() & 0x7c0) != 0)
         return true;
     return false;
 }
@@ -1468,7 +1468,7 @@ public:
     virtual void Serialize();
     virtual void SerializeChanges();
     virtual void GetType();
-    virtual void SetDirty();
+    virtual void OnValueChanged();
 
     uint64_t unk08;
     uint64_t pParentValue;
@@ -1564,7 +1564,7 @@ int PipboyInventoryData::PipboyInventoryData_ProcessEvent_HolotapeStateChanged(c
     if (entry->value != playing)
     {
         entry->value = playing;
-        entry->SetDirty();
+        entry->OnValueChanged();
     }
     return Continue;
 }
@@ -7083,7 +7083,7 @@ struct Node {
     virtual void* slot_04();
     virtual void* slot_05();
     virtual void* slot_06();
-    virtual void* GetTarget();
+    virtual void* GetEnchantmentArray();
 };
 
 
@@ -7101,7 +7101,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_9f7090dd(TESForm* apForm,
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* pencharray = apData->GetTarget();
+            void* pencharray = apData->GetEnchantmentArray();
             if (pencharray) {
                 BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_9f7090dd(pencharray, arFunc);
             }
@@ -7125,7 +7125,7 @@ struct Node {
     virtual void* slot_04();
     virtual void* slot_05();
     virtual void* slot_06();
-    virtual void* GetTarget();
+    virtual void* GetEnchantmentArray();
 };
 
 
@@ -7143,7 +7143,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_ecc0a0cc(TESForm* apForm,
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* pencharray = apData->GetTarget();
+            void* pencharray = apData->GetEnchantmentArray();
             if (pencharray) {
                 BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_ecc0a0cc(pencharray, arFunc);
             }

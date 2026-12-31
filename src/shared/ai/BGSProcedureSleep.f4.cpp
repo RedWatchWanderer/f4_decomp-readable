@@ -195,7 +195,7 @@ public:
     VF1(1084) VF1(1085) VF1(1086) VF1(1087) VF1(1088)
     virtual void vf2d0();
     VF1(2000) VF1(2001) VF1(2002) VF1(2003) VF1(2004) VF1(2005) VF1(2006) VF1(2007) VF1(2008) VF1(2009) VF1(2010) VF1(2011) VF1(2012) VF1(2013) VF1(2014) VF1(2015) VF1(2016) VF1(2017) VF1(2018) VF1(2019) VF1(2020) VF1(2021) VF1(2022) VF1(2023) VF1(2024) VF1(2025) VF1(2026) VF1(2027) VF1(2028) VF1(2029) VF1(2030) VF1(2031) VF1(2032) VF1(2033) VF1(2034) VF1(2035) VF1(2036) VF1(2037) VF1(2038) VF1(2039) VF1(2040) VF1(2041) VF1(2042) VF1(2043) VF1(2044) VF1(2045) VF1(2046) VF1(2047) VF1(2048) VF1(2049) VF1(2050) VF1(2051) VF1(2052) VF1(2053) VF1(2054) VF1(2055) VF1(2056) VF1(2057) VF1(2058) VF1(2059) VF1(2060) VF1(2061) VF1(2062) VF1(2063) VF1(2064) VF1(2065) VF1(2066) VF1(2067) VF1(2068) VF1(2069) VF1(2070) VF1(2071) VF1(2072) VF1(2073) VF1(2074) VF1(2075) VF1(2076) VF1(2077) VF1(2078) VF1(2079) VF1(2080) VF1(2081) VF1(2082) VF1(2083) VF1(2084) VF1(2085) VF1(2086)
-    virtual void *vf590();
+    virtual void *GetCurrent3D();
     char pad30[0x300 - 0x30];
     AIProcess *pCurrentProcess;
 };
@@ -244,7 +244,7 @@ void BGSProcedureSit::InitActorLocation(BGSProcessContext &arContext, BGSVisitPr
     AITargetContext targContext(pActor, arContext.pPackageContext->pPackage);
     BSPointerHandleSmartPointer<RefManager> spoccupiedFurniture(pActor->pCurrentProcess->GetOccupiedFurniture());
     bool bAtFurniture = spoccupiedFurniture && pTarget->IsAtTarget(targContext, spoccupiedFurniture);
-    if (pActor->vf590() && bAtFurniture)
+    if (pActor->GetCurrent3D() && bAtFurniture)
         return;
     BGSVisitProceduresInitActorLocation_SetInitialTarget(&arVisitor, pTarget);
     if (Actor_DoesFly(pActor)) {
@@ -681,7 +681,7 @@ public:
   virtual void TargetSlot2();
   virtual void TargetSlot3();
   virtual ObjectHandle GetTarget(BGSProcessParams &);
-  virtual TESBoundObject *GetAcquireObject(BGSProcessParams &);
+  virtual TESBoundObject *GetObjectA(BGSProcessParams &);
 };
 class AIProcess {
 public:
@@ -808,7 +808,7 @@ void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext
   FactoryEntry *factory = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().Find(BGSTypedItem_TypeName_BGSProcedureActivateExecState);
   pActivateExecState =
       factory && factory->value ? static_cast<BGSProcedureActivateExecState *>(factory->value->Create()) : 0;
-  BGSProcedureActivateExecState_Init_IAIWorldLocation(pActivateExecState, pFurniture, 1, pFurniture->GetAcquireObject(targContext), location,
+  BGSProcedureActivateExecState_Init_IAIWorldLocation(pActivateExecState, pFurniture, 1, pFurniture->GetObjectA(targContext), location,
                 exact);
   BGSProcedureActivateExecState_SetPathRequest(pActivateExecState, spPathRequest);
   AIProcess_SetLastSeenLocation(pproc, spfurniture.pObject->Location);

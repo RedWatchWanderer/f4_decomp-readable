@@ -290,14 +290,14 @@ struct TESForm
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void v50();
-    virtual Target* GetTarget();
+    virtual Target* IsReference();
     virtual void w52();
     virtual void w53();
     virtual void w54();
     virtual void w55();
     virtual void w56();
     virtual void w57();
-    virtual const char* GetName();
+    virtual const char* GetFormEditorID();
     char pad[0x14 - 8];
     uint32_t iFormID;
     char pad18[2];
@@ -320,7 +320,7 @@ extern char str_Form_s_08X_passed_to_BGSLoadGameSubBuffe;
 
 void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
 {
-    Target* target = apForm->GetTarget();
+    Target* target = apForm->IsReference();
     if (target)
     {
         char saveFormBuffer[0x30];
@@ -338,7 +338,7 @@ void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
     else
     {
         uint32_t id = apForm->iFormID;
-        SaveGameWarning_char(&str_Form_s_08X_passed_to_BGSLoadGameSubBuffe, apForm->GetName(), id);
+        SaveGameWarning_char(&str_Form_s_08X_passed_to_BGSLoadGameSubBuffe, apForm->GetFormEditorID(), id);
     }
 }
 }   // namespace ns_BGSLoadGameSubBuffer_SaveAnimation

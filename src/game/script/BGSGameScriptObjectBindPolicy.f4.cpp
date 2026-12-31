@@ -3081,7 +3081,7 @@ public:
     virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent();
     virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy* GetTypeNameSource();  // slot 51
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();  // slot 51
 };
 
 struct BindTarget
@@ -3105,7 +3105,7 @@ struct StructBindError
 void StructBindError::BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call(BSFixedString& arsError) const
 {
     BSFixedString sobjAttachedToString;
-    target->provider->GetTypeNameSource()->GetTypeName(target->type, sobjAttachedToString);
+    target->provider->GetObjectHandlePolicy()->GetTypeName(target->type, sobjAttachedToString);
     char smsg[512];
     FormatTextBuffer(smsg, sizeof(smsg), "%s %s on script %s attached to %s cannot be bound because a struct of type %s could not be created",
         *kind, propertyName->QString(), target->script->name.QString(), sobjAttachedToString.QString(),

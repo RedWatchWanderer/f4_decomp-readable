@@ -3351,7 +3351,7 @@ struct NiObject {
     virtual void p22() {}
     virtual void p23() {}
     virtual void p24() {}
-    virtual void* test() { return 0; }
+    virtual void* IsbhkNPCollisionObject() { return 0; }
 };
 
 // The child collection returned by the Node vtable entry at +0x20.
@@ -3368,7 +3368,7 @@ struct NiAVObject {
     virtual void n01() {}
     virtual void n02() {}
     virtual void n03() {}
-    virtual ChildList* children() { return 0; }
+    virtual ChildList* IsNode() { return 0; }
     char pad0[0xF8];
     NiObject* m_spCollisionObject;
 };
@@ -3380,8 +3380,8 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_82343323(NiAVObject* apAVObject
     int found = 0;
     if (apAVObject) {
         NiObject* p = apAVObject->m_spCollisionObject;
-        if (p && p->test()) bhkNPCollisionObject_ReleaseSystemInstance(p);
-        ChildList* cl = apAVObject->children();
+        if (p && p->IsbhkNPCollisionObject()) bhkNPCollisionObject_ReleaseSystemInstance(p);
+        ChildList* cl = apAVObject->IsNode();
         if (cl) {
             uint16_t count = cl->count;
             for (; i < count; ++i) {
@@ -3477,7 +3477,7 @@ public:
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* GetTarget();
+    virtual void* IsbhkNPCollisionObject();
 };
 
 void bhkNPCollisionObject_ReleaseSystemInstance(NiCollisionObject* controller);
@@ -3488,7 +3488,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual NiNode* GetAsNiNode();
+    virtual NiNode* IsNode();
 
     uint8_t unk008[0xf8];
     NiCollisionObject* controller;
@@ -3516,10 +3516,10 @@ uint32_t BSVisit_TraverseScenegraphNPCollision_lambda_d5143600(NiAVObject* apAVO
     uint32_t result = 0;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->controller;
-        if (pcolObj && pcolObj->GetTarget()) {
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject()) {
             bhkNPCollisionObject_ReleaseSystemInstance(pcolObj);
         }
-        NiNode* node = apAVObject->GetAsNiNode();
+        NiNode* node = apAVObject->IsNode();
         if (node) {
             uint32_t icount = node->children.GetSize();
             for (; i < icount && result != 1; ++i) {
@@ -12207,7 +12207,7 @@ namespace ns_BGSCombinedCellGeometryDB_Data_GetPhysicsNode {
 struct NiNode
 {
     virtual void unk00();
-    virtual void release();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -12232,7 +12232,7 @@ void Data::GetPhysicsNode(NiNode** arOutNode)
         *arOutNode = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->release();
+            previous->DeleteThis();
     }
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_Data_GetPhysicsNode

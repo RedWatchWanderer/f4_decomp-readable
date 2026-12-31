@@ -365,7 +365,7 @@ struct VirtualTarget0600
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
-    virtual void unk28(Params0600* params, SubObject0600* sub) = 0;
+    virtual void checkSupport(Params0600* params, SubObject0600* sub) = 0;
 };
 
 struct Context0600
@@ -387,7 +387,7 @@ bool hkbnpCharacterRigidBodyController_checkSupport(Context0600* context, uint32
     Params0600 params;
     params.scale = scale;
     params.invScale = real_3f800000 / scale;
-    target->unk28(&params, &context->sub20);
+    target->checkSupport(&params, &context->sub20);
 
     bool enabled = context->sub20.enabled != 0;
     if (enabled)
@@ -474,7 +474,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -499,7 +499,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;

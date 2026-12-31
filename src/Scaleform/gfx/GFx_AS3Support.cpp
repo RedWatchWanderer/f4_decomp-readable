@@ -140,7 +140,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -150,11 +150,11 @@ void Scaleform_GFx_AS3_AbcDataBuffer_dtor(AbcDataBuffer* owner)
 {
     DataDesc* block20 = (DataDesc*)((uintptr_t)owner->block20 & ~(uintptr_t)3);
     if (_InterlockedDecrement(&block20->refCount) == 0)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(block20);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(block20);
 
     DataDesc* block10 = (DataDesc*)((uintptr_t)owner->block10 & ~(uintptr_t)3);
     if (_InterlockedDecrement(&block10->refCount) == 0)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(block10);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(block10);
 
     Scaleform_RefCountImplCore_dtor(owner);
 }
@@ -500,7 +500,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -513,7 +513,7 @@ void* Scaleform_GFx_ASSupport_scalar_deleting_dtor(ASSupport* apArg1, int apArg2
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }

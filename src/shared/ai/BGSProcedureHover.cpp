@@ -218,14 +218,14 @@ public:
     virtual void IsInSameSpaceAs();
     virtual void GetRefDistanceSqFrom();
     virtual void IsRefAt();
-    virtual float GetAngle() const;
-    virtual const NiPoint3 &GetLocation() const;
-    virtual TESObjectCELL *GetCell() const;
+    virtual float GetOrientation() const;
+    virtual const NiPoint3 &GetLocationCoord() const;
+    virtual TESObjectCELL *GetParentCell() const;
     virtual TESWorldSpace *GetWorldSpace() const;
     virtual void GetOuterBoundRadius();
     virtual void GetRadius();
     virtual void IsMobile();
-    virtual bool HasAngle() const;
+    virtual bool GetPathingShouldOrientAtEnd() const;
     virtual void GetPreferSoftPathing();
     virtual void GetPathingOrientAtEndTolerance();
     virtual void GetWorldLocation();
@@ -333,12 +333,12 @@ void BGSProcedureHover::InitActorLocation(BGSProcessContext &arContext, BGSVisit
     if (rexecState->pLocation && rexecState->pLocation->IsValid()) {
         Actor *ractor = arContext.package->rProcessingActor;
         const IAIWorldLocation *loc = rexecState->pLocation;
-        NiPoint3 elevatedPos = loc->GetLocation();
+        NiPoint3 elevatedPos = loc->GetLocationCoord();
         elevatedPos.z += GetFloat(arContext, 1, 0.0f);
         ractor->SetLocationOnReference(elevatedPos);
-        TESObjectCELL *pintcell = loc->GetCell();
+        TESObjectCELL *pintcell = loc->GetParentCell();
         TESWorldSpace *pWorld = loc->GetWorldSpace();
-        float fHeading = loc->HasAngle() ? loc->GetAngle() : ractor->vtbl->GetHeading(ractor);
+        float fHeading = loc->GetPathingShouldOrientAtEnd() ? loc->GetOrientation() : ractor->vtbl->GetHeading(ractor);
         TaskQueueInterface_pInstance->QueueActorSetPosition(ractor, pintcell, elevatedPos, fHeading, false, false);
         ractor->StartFlight(FLY_STATE_HOVERING);
         TESObjectREFR::MoveRefToNewSpace(ractor, pintcell, pWorld);
@@ -753,7 +753,7 @@ class IAIWorldLocation
 
 public:
     // src: reasoned name for the serialized location type identifier
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
     // src: PC_PDB_2019 0x140009460
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 };
@@ -787,7 +787,7 @@ void BGSProcedureHoverExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, C
 
     if (bhasTargetLocation)
     {
-        apSaveGameBuffer->SaveString(pTargetLocation->GetTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pTargetLocation->QType().QString(), 0);
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
 

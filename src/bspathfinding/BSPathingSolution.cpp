@@ -2893,7 +2893,7 @@ struct InlineArr38 {
 
 struct BSPathingStreamRead {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v20(uint32_t* out);
+    virtual void DoRead(uint32_t* out);
 };
 
 extern void BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_SetSize(InlineArr38* a2, uint32_t count);
@@ -2901,7 +2901,7 @@ extern void BSVirtualPathingNode_Read(Elem38* e, BSPathingStreamRead* self);
 
 bool copy_elems_38(BSPathingStreamRead* self, InlineArr38* arRetVal) {
     uint32_t isize;
-    self->v20(&isize);
+    self->DoRead(&isize);
     BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i) {
         Elem38* base = (arRetVal->flags00 & 0x80000000) ? arRetVal->inline08 : arRetVal->ptr08;
@@ -3350,7 +3350,7 @@ struct BSPathingStreamWrite
     virtual void Function01();
     virtual void Function02();
     virtual void Function03();
-    virtual void WriteCount(uint32_t count);
+    virtual void DoWrite(uint32_t count);
 };
 
 // One 0x48-byte record.
@@ -3372,7 +3372,7 @@ struct RecordArray
 bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* arStream, RecordArray* arVal)
 {
     uint32_t isize = arVal->count;
-    arStream->WriteCount(isize);
+    arStream->DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i)
         BSPathingNode_Write(&arVal->items[i], arStream);
     return true;

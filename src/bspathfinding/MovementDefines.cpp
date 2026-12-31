@@ -13,14 +13,14 @@
 class FloatSink {
 public:
     virtual void unk00();
-    virtual void unk08(float value);
+    virtual void DoWrite(float value);
 };
 
 void Movement_MaxSpeeds_Write(const float* values, FloatSink* arStream)
 {
     for (uint64_t outer = 7; outer != 0; --outer) {
         for (uint64_t inner = 4; inner != 0; --inner) {
-            arStream->unk08(*values);
+            arStream->DoWrite(*values);
             values += 1;
         }
     }
@@ -33,7 +33,7 @@ class Source
 {
 public:
     virtual void unk00();
-    virtual void unk08(void* dest);
+    virtual void DoRead(void* dest);
 };
 
 void Movement_MaxSpeeds_Read(void* dest, Source* arStream)
@@ -42,7 +42,7 @@ void Movement_MaxSpeeds_Read(void* dest, Source* arStream)
     for (int i = 0; i < 7; ++i)
     {
         for (int j = 0; j < 4; ++j)
-            arStream->unk08(&out[j]);
+            arStream->DoRead(&out[j]);
         out += 4;
     }
 }
@@ -151,15 +151,15 @@ extern "C" void IdleThresholds_Write(IdleThresholds* self, IdleThresholds_Write_
 // @f4 0x14255adb0  bspathfinding/MovementDefines.cpp:141
 struct Stream {
     virtual void Unused0();
-    virtual void Transfer(void* value);
+    virtual void DoRead(void* value);
 };
 
 // Passes the record's three 32-bit values through the stream's second virtual function, one after the other.
 void IdleThresholds_Read(uint32_t* values, Stream* arStream)
 {
-    arStream->Transfer(values);
-    arStream->Transfer(values + 1);
-    arStream->Transfer(values + 2);
+    arStream->DoRead(values);
+    arStream->DoRead(values + 1);
+    arStream->DoRead(values + 2);
 }
 
 // @f4 0x14255ae00  bspathfinding/bspathingstream.h:122
@@ -169,7 +169,7 @@ void IdleThresholds_Read(uint32_t* values, Stream* arStream)
 class ElementVisitor {
 public:
     virtual void v00();
-    virtual void v01(int* element);
+    virtual void DoRead(int* element);
 };
 
 // Walks seven groups of four consecutive 32-bit elements and offers each
@@ -177,7 +177,7 @@ public:
 bool BSPathingStreamRead_Read_Movement_MaxSpeeds(ElementVisitor* self, int* arRetVal) {
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
-            self->v01(arRetVal);
+            self->DoRead(arRetVal);
             ++arRetVal;
         }
     }

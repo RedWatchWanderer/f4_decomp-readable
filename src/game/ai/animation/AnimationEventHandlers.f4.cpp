@@ -3505,7 +3505,7 @@ public:
     virtual void Virtual5a(); virtual void Virtual5b(); virtual void Virtual5c(); virtual void Virtual5d();
     virtual void Virtual5e(); virtual void Virtual5f(); virtual void Virtual60();
     // src: reasoned name (virtual slot 61, called with false when the player enters the sighted state)
-    virtual void SetActorSightedState(bool abState);
+    virtual void StopCurrentDialogue(bool abState);
 
     // src: RTTI (further base sub-objects, each one virtual table pointer)
     void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
@@ -3754,7 +3754,7 @@ void HandleSightedStageChangeEvent(Actor& arActor, const BSFixedString& arPayloa
     if (arPayload == BSAnimationGraphEventUtils::QStateEnterPayload()) {
         arActor.SetSighted(true);
         if (&arActor == TESObjectREFR_pPlayerRefr) {
-            arActor.SetActorSightedState(false);
+            arActor.StopCurrentDialogue(false);
             NiPointer<Actor> spfound(LookupActorByHandle(pPlayer_2->GetAutoAimActorSimple()));
             if (spfound) {
                 BSScopedHandleRef<Actor> spactor(spfound);

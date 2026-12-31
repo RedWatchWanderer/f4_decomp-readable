@@ -99,7 +99,7 @@ struct LocalCollection
 {
     virtual void unk00();
     virtual void unk01();
-    virtual void Add(SettingT<INIPrefSettingCollection>* setting); // slot 2
+    virtual void Remove(SettingT<INIPrefSettingCollection>* setting); // slot 2
 };
 
 extern SettingT<INIPrefSettingCollection> iHUDColorG;
@@ -113,7 +113,7 @@ void atexit_iHUDColorG()
 {
     iHUDColorG.SettingT<INIPrefSettingCollection>::SettingT();
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->Add(&iHUDColorG);
+    SettingT_INIPrefSettingCollection_pCollection->Remove(&iHUDColorG);
     Setting_dtor(&iHUDColorG);
 }
 }   // namespace ns_atexit_iHUDColorG
@@ -175,7 +175,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -187,7 +187,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

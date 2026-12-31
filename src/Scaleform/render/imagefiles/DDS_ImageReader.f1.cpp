@@ -50,7 +50,7 @@ namespace DDS {
 class File {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual long long GetModifyTime();                 // slot 5 (+0x28)
+    virtual long long LTell();                 // slot 5 (+0x28)
     virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual int Read(void* pbuf, int numBytes);        // slot 10 (+0x50)
     virtual void v11(); virtual void v12(); virtual void v13();
@@ -126,7 +126,7 @@ bool DDSFileImageSource::ReadHeader() {
     Scaleform_Render_DDS_DDSDescr_CalcShifts(&HeaderInfo.Descr);
     if (Format == 0) Format = HeaderInfo.Format;
     Size = ImageSize(HeaderInfo.Width, HeaderInfo.Height);
-    ModifyTime = pFile->GetModifyTime();
+    ModifyTime = pFile->LTell();
     return true;
 }
 

@@ -334,7 +334,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -345,7 +345,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_dtor(Object* object)
     void* head = &object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown418 = head;
         object->unknown008 = 0;
     }
@@ -382,7 +382,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -393,7 +393,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_dtor(Object* object
     void* head = object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown118 = head;
         object->unknown008 = 0;
     }
@@ -430,7 +430,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -441,7 +441,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_dtor(Object* objec
     void* head = object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown118 = head;
         object->unknown008 = 0;
     }
@@ -478,7 +478,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -489,7 +489,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_dtor(Object* objec
     void* head = object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown118 = head;
         object->unknown008 = 0;
     }
@@ -588,7 +588,7 @@ public:
     virtual void Unknown09();
     virtual void Unknown0A();
     virtual void Unknown0B();
-    virtual void Release(void* resource);  // slot 12
+    virtual void Free(void* resource);  // slot 12
 };
 
 struct PooledResourceHandle {
@@ -607,7 +607,7 @@ void ReleasePooledResource(PooledResourceHandle* handle)
 {
     if (!handle->external && handle->ownedData)
         Scaleform_GFx_Resource_Release(handle->ownedData);
-    Scaleform_Memory_pGlobalHeap->Release(handle->resource);
+    Scaleform_Memory_pGlobalHeap->Free(handle->resource);
 }
 }   // namespace ns_Scaleform_GFx_StaticTextRecord_dtor
 
@@ -632,7 +632,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(unsigned __int64);
+	virtual void Free(unsigned __int64);
 };
 
 struct StaticTextRecordList
@@ -646,7 +646,7 @@ void Scaleform_GFx_StaticTextRecordList_Clear();
 void Scaleform_GFx_StaticTextRecordList_dtor(StaticTextRecordList* apThis)
 {
 	Scaleform_GFx_StaticTextRecordList_Clear();
-	Scaleform_Memory_pGlobalHeap->V12(apThis->Records_Data_Data);
+	Scaleform_Memory_pGlobalHeap->Free(apThis->Records_Data_Data);
 }
 }   // namespace ns_Scaleform_GFx_StaticTextRecordList_dtor
 
@@ -977,7 +977,7 @@ struct MemoryHeap {
     virtual void slot11() = 0;
     virtual void slot12() = 0;
     virtual void slot13() = 0;
-    virtual void dispatch(void* sender, void* data, int* outCode) = 0;
+    virtual void AllocAutoHeap(void* sender, void* data, int* outCode) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -993,7 +993,7 @@ void Scaleform_AllocatorBaseLH_258_Alloc(void* pheapAddr, void* size)
 {
     DispatchState state;
     state.code = 0x102;
-    Scaleform_Memory_pGlobalHeap->dispatch(pheapAddr, size, &state.code);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, size, &state.code);
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_258_Alloc
 
@@ -1067,7 +1067,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1078,7 +1078,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_Clear(Object* object)
     void* head = &object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown418 = head;
         object->unknown008 = 0;
     }
@@ -1115,7 +1115,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1126,7 +1126,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_Clear(Object* objec
     void* head = object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown118 = head;
         object->unknown008 = 0;
     }
@@ -1163,7 +1163,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1174,7 +1174,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_Clear(Object* obje
     void* head = object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown118 = head;
         object->unknown008 = 0;
     }
@@ -1211,7 +1211,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Free(void* current);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1222,7 +1222,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_Clear(Object* obje
     void* head = object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown118 = head;
         object->unknown008 = 0;
     }
@@ -2561,13 +2561,13 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint8_t, uint64_t) = 0;
+    virtual uint64_t DefPointTestLocal(uint64_t, uint8_t, uint64_t) = 0;
 };
 
 uint64_t Scaleform_GFx_StaticTextCharacter_PointTestLocal(uint64_t self, uint64_t pt, uint64_t hitTestMask)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x90);
-    return reinterpret_cast<DispatchInterface_14*>(value1)->Invoke(pt, (static_cast<uint8_t>(hitTestMask) & 1), self);
+    return reinterpret_cast<DispatchInterface_14*>(value1)->DefPointTestLocal(pt, (static_cast<uint8_t>(hitTestMask) & 1), self);
 }
 
 // @f4 0x1423003a0  Scaleform/render/render_math2d.h:347

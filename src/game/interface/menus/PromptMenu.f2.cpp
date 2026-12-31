@@ -16,7 +16,7 @@ struct LockGuard {
 struct Sub {
     virtual void v0();
     virtual void v8();
-    virtual bool v10();
+    virtual bool Continue();
 };
 
 extern "C" {
@@ -61,7 +61,7 @@ void PromptMenu::AdvanceMovie(float dt, uint64_t flags) {
         if (DisplayTimer_TimeRemaining < 0.0f) {
             DisplayTimer_TimeRemaining = 0.0f;
         }
-        if (!spRequestObj_pPtr->v10() || (DisplayTimer_IsActive && DisplayTimer_TimeRemaining == 0.0f)) {
+        if (!spRequestObj_pPtr->Continue() || (DisplayTimer_IsActive && DisplayTimer_TimeRemaining == 0.0f)) {
             DisplayTimer_IsActive = 0;
             void* q = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             UIMessageQueue_AddMessage(q, InterfaceStrings_QPromptMenu(), UIMT_HIDE);

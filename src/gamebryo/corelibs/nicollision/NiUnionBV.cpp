@@ -352,7 +352,7 @@ class UnionBoundingVolume
     virtual void LoadBinary();
     virtual void SaveBinary();
     virtual void unk08();
-    virtual int GetType();
+    virtual int Type();
 
     bool Equals(UnionBoundingVolume* pkOther);
 
@@ -364,7 +364,7 @@ class UnionBoundingVolume
 // src: New Vegas niunionbv array comparison twin.
 bool UnionBoundingVolume::Equals(UnionBoundingVolume* kABV)
 {
-    if (kABV->GetType() != 4)
+    if (kABV->Type() != 4)
         return false;
     if (m_kUnsortedGeometryList.GetSize() != kABV->m_kUnsortedGeometryList.GetSize())
         return false;

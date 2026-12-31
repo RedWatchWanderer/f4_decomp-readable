@@ -399,14 +399,14 @@ struct vc0 {
     virtual void s11();
     virtual void s12();
     virtual void s13();
-    virtual void s14();
+    virtual void DoOnCollectionFinished();
 };
 
 
 void BSQueuedResourceCollectionBase_DoOnTaskFinished(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s14();
+    ((vc0*)((__int64)(self)))->DoOnCollectionFinished();
     return;
 }
 

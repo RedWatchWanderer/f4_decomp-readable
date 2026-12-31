@@ -17,103 +17,103 @@
 class DispatchInterface142563220_1a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface142563220_28 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface142563220_36 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface142563220_44 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface142563220_52 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface142563220_60 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface142563220_78 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 
 uint64_t VelocityObstacle_MovingSphere_Write(uint64_t self, uint64_t arStream)
 {
     const float value1 = *reinterpret_cast<const float*>(self);
-    reinterpret_cast<DispatchInterface142563220_1a*>(arStream)->Invoke(value1);
+    reinterpret_cast<DispatchInterface142563220_1a*>(arStream)->DoWrite(value1);
     const float value5 = *reinterpret_cast<const float*>(self + 0x4);
-    reinterpret_cast<DispatchInterface142563220_28*>(arStream)->Invoke(value5);
+    reinterpret_cast<DispatchInterface142563220_28*>(arStream)->DoWrite(value5);
     const float value8 = *reinterpret_cast<const float*>(self + 0x8);
-    reinterpret_cast<DispatchInterface142563220_36*>(arStream)->Invoke(value8);
+    reinterpret_cast<DispatchInterface142563220_36*>(arStream)->DoWrite(value8);
     const float value11 = *reinterpret_cast<const float*>(self + 0xc);
-    reinterpret_cast<DispatchInterface142563220_44*>(arStream)->Invoke(value11);
+    reinterpret_cast<DispatchInterface142563220_44*>(arStream)->DoWrite(value11);
     const float value14 = *reinterpret_cast<const float*>(self + 0x10);
-    reinterpret_cast<DispatchInterface142563220_52*>(arStream)->Invoke(value14);
+    reinterpret_cast<DispatchInterface142563220_52*>(arStream)->DoWrite(value14);
     const float value17 = *reinterpret_cast<const float*>(self + 0x14);
-    reinterpret_cast<DispatchInterface142563220_60*>(arStream)->Invoke(value17);
+    reinterpret_cast<DispatchInterface142563220_60*>(arStream)->DoWrite(value17);
     const float value20 = *reinterpret_cast<const float*>(self + 0x18);
-    return reinterpret_cast<DispatchInterface142563220_78*>(arStream)->Invoke(value20);
+    return reinterpret_cast<DispatchInterface142563220_78*>(arStream)->DoWrite(value20);
 }
 
 // @f4 0x1425632b0  bspathfinding/VelocityObstacle.cpp:58
 class DispatchInterface1425632b0_19 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_26 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_33 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_40 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_4d {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_5a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_71 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 
 uint64_t VelocityObstacle_MovingSphere_Read(uint64_t self, uint64_t arStream)
 {
-    reinterpret_cast<DispatchInterface1425632b0_19*>(arStream)->Invoke(self);
-    reinterpret_cast<DispatchInterface1425632b0_26*>(arStream)->Invoke(self + 0x4);
-    reinterpret_cast<DispatchInterface1425632b0_33*>(arStream)->Invoke(self + 0x8);
-    reinterpret_cast<DispatchInterface1425632b0_40*>(arStream)->Invoke(self + 0xc);
-    reinterpret_cast<DispatchInterface1425632b0_4d*>(arStream)->Invoke(self + 0x10);
-    reinterpret_cast<DispatchInterface1425632b0_5a*>(arStream)->Invoke(self + 0x14);
-    return reinterpret_cast<DispatchInterface1425632b0_71*>(arStream)->Invoke(self + 0x18);
+    reinterpret_cast<DispatchInterface1425632b0_19*>(arStream)->DoRead(self);
+    reinterpret_cast<DispatchInterface1425632b0_26*>(arStream)->DoRead(self + 0x4);
+    reinterpret_cast<DispatchInterface1425632b0_33*>(arStream)->DoRead(self + 0x8);
+    reinterpret_cast<DispatchInterface1425632b0_40*>(arStream)->DoRead(self + 0xc);
+    reinterpret_cast<DispatchInterface1425632b0_4d*>(arStream)->DoRead(self + 0x10);
+    reinterpret_cast<DispatchInterface1425632b0_5a*>(arStream)->DoRead(self + 0x14);
+    return reinterpret_cast<DispatchInterface1425632b0_71*>(arStream)->DoRead(self + 0x18);
 }
 
 // @f4 0x142563330  bspathfinding/VelocityObstacle.cpp:70
@@ -698,7 +698,7 @@ struct BSPathingStreamWrite {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Apply(uint32_t value);
+    virtual void DoWrite(uint32_t value);
 };
 
 // Runs VelocityObstacle_Polygon_Write for the object and the target, then hands the object's 32-bit value at +0xA0 to the target's
@@ -706,7 +706,7 @@ struct BSPathingStreamWrite {
 void VelocityObstacle_ObstaclePolygon_Write(char* object, BSPathingStreamWrite& arStream)
 {
     VelocityObstacle_Polygon_Write(object, &arStream);
-    arStream.Apply(*reinterpret_cast<uint32_t*>(object + 0xA0));
+    arStream.DoWrite(*reinterpret_cast<uint32_t*>(object + 0xA0));
 }
 }   // namespace ns_VelocityObstacle_ObstaclePolygon_Write
 
@@ -716,7 +716,7 @@ struct Stream {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Read(uint32_t* value);
+    virtual void DoRead(uint32_t* value);
 };
 
 void VelocityObstacle_Polygon_Read(void* object, Stream* stream);
@@ -726,7 +726,7 @@ void VelocityObstacle_ObstaclePolygon_Read(char* object, Stream* arStream)
 {
     VelocityObstacle_Polygon_Read(object, arStream);
     uint32_t value;
-    arStream->Read(&value);
+    arStream->DoRead(&value);
     *reinterpret_cast<uint32_t*>(object + 0xA0) = value;
 }
 
@@ -948,14 +948,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_VelocityObstacle_ObstaclePolygon_VO_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

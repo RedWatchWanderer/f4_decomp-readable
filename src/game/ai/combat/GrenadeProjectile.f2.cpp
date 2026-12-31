@@ -394,7 +394,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual NiAVObject* v140();
+    virtual NiAVObject* Get3D();
 
     uint8_t unk008[0x170];
     TESObjectREFR* spDroppedRefr;   // 178
@@ -410,7 +410,7 @@ void Projectile_Kill(GrenadeProjectile* grenade);                               
 void GrenadeProjectile_ReportHavokDeactivation(GrenadeProjectile* grenade)
 {
     if (Projectile_GetProjectileBase(grenade)->TestFlag(2) && 0.0f < Projectile_GetProjectileBase(grenade)->unkE0) {
-        bhkWorld_SetMotion(grenade->v140(), 0, true, 0, true);
+        bhkWorld_SetMotion(grenade->Get3D(), 0, true, 0, true);
     }
     if (grenade->spDroppedRefr) {
         Projectile_DropRef(grenade);

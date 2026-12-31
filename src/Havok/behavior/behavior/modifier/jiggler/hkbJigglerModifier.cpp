@@ -81,7 +81,7 @@ hkbJigglerModifier::hkbJigglerModifier()
 
 // @f4 0x141ee5f40  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:76
 struct Visitor {
-    virtual void unk00(void* target);
+    virtual void collectBindable(void* target);
 };
 
 struct Element {
@@ -89,7 +89,7 @@ struct Element {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(Visitor* visitor);
+    virtual void collectBindables(Visitor* visitor);
 };
 
 struct Container {
@@ -110,11 +110,11 @@ struct Container {
 
 void hkbJigglerModifier_collectBindables(Container* container, Visitor* visitor)
 {
-    visitor->unk00(container);
+    visitor->collectBindable(container);
 
     int64_t count = container->count;
     for (int64_t i = 0; i < count; ++i) {
-        container->elements[i]->unk20(visitor);
+        container->elements[i]->collectBindables(visitor);
     }
 }
 
@@ -951,7 +951,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbJigglerGroup_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -961,7 +961,7 @@ void hkArrayBase_hkbJigglerGroup_clearAndDeallocate(ValueBuffer* buffer, hkMemor
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

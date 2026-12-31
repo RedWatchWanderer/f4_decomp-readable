@@ -297,7 +297,7 @@ public:
     virtual void unresolved_vfunc_89();
     virtual void unresolved_vfunc_90();
     virtual void unresolved_vfunc_91();
-    virtual const EquippedObject* unresolved_vfunc_92() const;
+    virtual const EquippedObject* GetCurrentScene() const;
     char formData[0x18];
 };
 
@@ -448,7 +448,7 @@ bool CombatController::CheckShouldUpdate() {
         !attacker->IsKnockedOut() && !attacker->HasFlag(31) &&
         !attacker->pCurrentProcess->DoesFadeProhibitAction()) {
         if (attacker->HasMoreFlag(3)) {
-            if (attacker->unresolved_vfunc_92() && !attacker->unresolved_vfunc_92()->HasFlag(2))
+            if (attacker->GetCurrentScene() && !attacker->GetCurrentScene()->HasFlag(2))
                 result = false;
         }
     } else {
@@ -2128,7 +2128,7 @@ struct CombatAimController
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void vf5();
-    virtual unsigned char vf6(void*, void*, void*);
+    virtual unsigned char CheckAim(void*, void*, void*);
     uint8_t pad8[0x2c];
     unsigned int Flags; // +0x34
 };
@@ -2206,7 +2206,7 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
         {
             goto L_9a;
         }
-        result3 = (&pActiveAimController)[0]->vf6(result2, arLocation, arTargetLocation);
+        result3 = (&pActiveAimController)[0]->CheckAim(result2, arLocation, arTargetLocation);
         value10 = result3;
     }
     else
@@ -2240,7 +2240,7 @@ public:
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void Slot5();
-    virtual void Report(void* a, void* b, void* c);
+    virtual void CheckAim(void* a, void* b, void* c);
 
     uint8_t m_pad08[0x2c];
     uint32_t Flags;  // +0x34
@@ -2264,7 +2264,7 @@ void ReportCovered(CoveredOwner* self, void* arStance, void* arLocation, void* a
     if (target != NULL) {
         bool flagged = ((target->Flags >> 11) & 1) != 0;
         if (flagged) {
-            target->Report(arStance, arLocation, arTargetLocation);
+            target->CheckAim(arStance, arLocation, arTargetLocation);
             return;
         }
     }
@@ -3774,7 +3774,7 @@ struct CombatBehaviorTree
 struct NiRefObject
 {
     virtual void Reserved();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -3868,7 +3868,7 @@ void CombatController::StartBehaviorController()
         NiRefObject* ref = (NiRefObject*)((uint8_t*)spattacker + 0x20);
         long previous = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1);
         if (((previous - 1) & 0x3ff) == 0)
-            return ref->Release();
+            return ref->DeleteThis();
     }
 }
 }   // namespace ns_CombatController_StartBehaviorController
@@ -4403,7 +4403,7 @@ public:
     virtual void SetupPathingRequest();
     virtual void CalculateDistance();
     virtual void Update();
-    virtual void OnRemoved();  // slot 0xd
+    virtual void ClearCombatController();  // slot 0xd
 };
 
 // src: reasoned name. The entry list at +0xe0 (block at +0, count at +0x10).
@@ -4432,7 +4432,7 @@ void CombatController::CombatController_RemoveCombatArea(uint32_t auiIndex)
 {
     if (auiIndex < list.count) {
         CombatArea* pcombatArea = list.entries[auiIndex];
-        pcombatArea->OnRemoved();
+        pcombatArea->ClearCombatController();
         list.BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Remove(auiIndex, 1);
         if (pcombatArea == pActiveCombatArea) {
             CombatController_UpdateActiveCombatArea();
@@ -4598,7 +4598,7 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Call();  // 05 (reasoned name)
+    virtual void Update();  // 05 (reasoned name)
 
     char unk08[0x24];  // 08
     uint32_t flags;    // 2C
@@ -4609,7 +4609,7 @@ public:
 uint32_t CombatController_lambda_4d0f87c4_operator_call(void* functor, VisitedUnlessBit1* apViewController)
 {
     if ((uint8_t)~(apViewController->flags >> 1) & 1) {
-        apViewController->Call();
+        apViewController->Update();
     }
     return 1;
 }
@@ -4623,7 +4623,7 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Start();  // 05 (reasoned name)
+    virtual void Update();  // 05 (reasoned name)
 
     char unk08[0x24];
     uint32_t flags;  // 2C
@@ -4639,7 +4639,7 @@ inline bool NeedsStart(FlaggedStarter* object)
 uint32_t CombatController_lambda_4d0f87c4_helper_func_cdecl(FlaggedStarter* apViewController)
 {
     if (NeedsStart(apViewController)) {
-        apViewController->Start();
+        apViewController->Update();
     }
     return 1;
 }
@@ -4650,7 +4650,7 @@ class KeyedKindObject {
 public:
     virtual void V00();
     virtual void V01();
-    virtual uint32_t GetKind();  // 10
+    virtual uint32_t GetObjectType();  // 10
 
     char unk08[0x10];
     void* key;  // 18
@@ -4665,7 +4665,7 @@ struct KindMatcher {
 bool CombatController_lambda_97f61ca6_operator_call(KindMatcher* matcher, KeyedKindObject* const* arspCombatArea, void* apOwner)
 {
     KeyedKindObject* candidate = *arspCombatArea;
-    if (candidate->key == apOwner && (*matcher->wanted == 0 || candidate->GetKind() == *matcher->wanted)) {
+    if (candidate->key == apOwner && (*matcher->wanted == 0 || candidate->GetObjectType() == *matcher->wanted)) {
         return true;
     }
     return false;
@@ -4680,7 +4680,7 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
-    virtual bool Test(void* argument, float threshold);  // 05 (reasoned name)
+    virtual bool CheckLocation(void* argument, float threshold);  // 05 (reasoned name)
 };
 
 // src: reasoned name. The object holding the part at +0xf8.
@@ -4698,7 +4698,7 @@ struct PartTestFunctor {
 // threshold, else 0.
 uint32_t CombatController_lambda_7a02edfb_operator_call(PartTestFunctor* functor, void* argument)
 {
-    return functor->owner->part->Test(argument, 0.0f) ? 1 : 0;
+    return functor->owner->part->CheckLocation(argument, 0.0f) ? 1 : 0;
 }
 
 // @f4 0x1408a3510  game/ai/combat/CombatController.cpp:1712

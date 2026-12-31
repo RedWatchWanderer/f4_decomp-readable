@@ -268,7 +268,7 @@ public:
   virtual void UnkItem111(); virtual void UnkItem112();
   virtual void UnkItem113(); virtual void UnkItem114();
   virtual void UnkItem115();
-  virtual bool GetEffectSpecifics(EffectSpecifics &arData);
+  virtual bool GetSkillUsageData(EffectSpecifics &arData);
   char itemData[0x98 - sizeof(TESForm)];
   EffectArray effects;
   EffectItem *GetCostliestEffect(MagicSystem::Delivery aeDelivery, bool abAreaOnly) const;
@@ -410,7 +410,7 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
               specifics.pData = 0;
               specifics.fValue = 0.0f;
               specifics.bFlag = false;
-              if (magicItem->GetEffectSpecifics(specifics))
+              if (magicItem->GetSkillUsageData(specifics))
                 targetActor->ApplyEffectTick(specifics.pData,
                                              specifics.fValue * afSecondsElapsed,
                                              magicItem);

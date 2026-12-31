@@ -66,7 +66,7 @@ public:
     virtual void AddNodeLocationData();
     virtual void Unk_02();
     virtual void Unk_03();
-    virtual void GetStanceData(void* apGraph, AnimationStanceDataArray& arStanceData);
+    virtual void GenerateNodeLocationDataArray(void* apGraph, AnimationStanceDataArray& arStanceData);
 };
 
 class MiddleHighProcessData {
@@ -227,7 +227,7 @@ public:
     virtual void Set3D();
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
-    virtual void* GetAnimationGraph(unsigned int auiIndex) const;   // 0x458
+    virtual void* Get3D(unsigned int auiIndex) const;   // 0x458
     virtual void Unk_8C();
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
@@ -262,10 +262,10 @@ public:
 
 void AIProcess::GenerateStanceData(const Actor& arActor) {
     if (!pMiddleHigh) return;
-    void* pGraph = arActor.GetAnimationGraph(0);
+    void* pGraph = arActor.Get3D(0);
     MiddleHighProcessData* pData = pMiddleHigh;
     if (pData->pStanceDataProvider && pGraph) {
-        pData->pStanceDataProvider->GetStanceData(pGraph, pData->StanceData);
+        pData->pStanceDataProvider->GenerateNodeLocationDataArray(pGraph, pData->StanceData);
         const Actor* pActor = &arActor;
         EquippedItemHeightFunctor functor = {&pActor};
         AIProcess_ForEachEquippedItem_lambda_88b1d2a3(this, 43, functor);

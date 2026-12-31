@@ -722,7 +722,7 @@ public:
     virtual void* IsAirborne();
     virtual void* GetHeight();
     virtual void* SetRadius();
-    virtual void* TakePendingHandle();
+    virtual void* QType();
 };
 
 // Handle returned by the travel lookup; its vtable slot 2 releases the pending state.
@@ -753,7 +753,7 @@ void BGSProcedureTravelExecState::ResetTravel()
 {
     IAIWorldLocation* pending = this->pending;
     if (pending) {
-        void* handle = pending->TakePendingHandle();
+        void* handle = pending->QType();
         void* context = BSTSingletonImplicit_QInstance_IAIWorldLocation();
         TravelHandleOwner* owner = BSTFactoryManager_GetFactory_IAIWorldLocation(context, handle);
         if (owner)
@@ -983,7 +983,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -1032,7 +1032,7 @@ void BGSProcedureTravelExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
     bool bhasDestination = pDestination != 0;
     apSaveGameBuffer->Write(bhasDestination);
     if (bhasDestination) {
-        apSaveGameBuffer->SaveString(pDestination->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pDestination->QType().QString(), 0);
         pDestination->SaveGame(apSaveGameBuffer);
     }
     uint8_t uipackDataUID = 0xff;
@@ -1340,7 +1340,7 @@ struct Part {
     virtual void Unknown23();
     virtual void Unknown24();
     virtual void Unknown25();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -1355,7 +1355,7 @@ struct Owner {
 void Owner::BGSProcedureTravelExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
     if (part)
-        part->Handle(apLoadGameBuffer);
+        part->InitLoadGame(apLoadGameBuffer);
 }
 
 // @f4 0x140704780  shared/ai/BGSProcedureTravel.cpp:668
@@ -1368,7 +1368,7 @@ public:
     virtual void Clone();
     virtual void RecycleChildren();
     virtual void IsInSameSpaceAs();
-    virtual float GetDistance(Actor* actor);  // 4
+    virtual float GetRefDistanceSqFrom(Actor* actor);  // 4
 };
 
 // What the visitor captures (the distance measure at +0x08).
@@ -1410,13 +1410,13 @@ void BGSProcedureTravelExecState::UpdateActorSpeed(Actor*** arContext, float afR
     ActorPackage* pactorPack = AIProcess_GetActorPackageThatIsRunning(pproc);
     uint32_t emovemode;
     if (AIProcess_QCommandType(pproc)) {
-        const float distance = pDestination->GetDistance(ractor);
+        const float distance = pDestination->GetRefDistanceSqFrom(ractor);
         const float fCommandRadiusSq = fCommandRunDistance_uValue_str * fCommandRunDistance_uValue_str;
         emovemode = AIProcess_CalculateMoveMode(pproc, ractor, distance, fCommandRadiusSq, fCommandRadiusSq, false, false);
     } else if (pactorPack && ProcessLevelFromPackage(pactorPack)) {
         emovemode = ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<char*>(ractor) + 0x128, pactorPack->ucPreferredSpeed);
     } else {
-        const float distance = pDestination->GetDistance(ractor);
+        const float distance = pDestination->GetRefDistanceSqFrom(ractor);
         const float afRadiusSq = afRadius * afRadius;
         emovemode = AIProcess_CalculateMoveMode(pproc, ractor, distance, afRadiusSq, afRadiusSq * 4.0f, false, true);
     }
@@ -1443,7 +1443,7 @@ public:
     virtual void GetRadius();
     virtual void IsMobile();
     virtual void GetPathingShouldOrientAtEnd();
-    virtual bool IsReady();
+    virtual bool GetPreferSoftPathing();
 };
 
 struct BGSProcedureTravelExecState {
@@ -1460,7 +1460,7 @@ struct BGSProcedureTravelExecState {
 // Whether the context can be used: never when disabled; otherwise when forced, unbound, or bound to a ready object.
 bool BGSProcedureTravelExecState::GetUseSoftRadius()
 {
-    return bForceHardRadius ? false : (bForceSoftRadius || !pDestination || pDestination->IsReady());
+    return bForceHardRadius ? false : (bForceSoftRadius || !pDestination || pDestination->GetPreferSoftPathing());
 }
 }   // namespace ns_BGSProcedureTravelExecState_GetUseSoftRadius
 

@@ -29,7 +29,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node_141cf9ad0* unk20();
+    virtual Node_141cf9ad0* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -56,7 +56,7 @@ int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* apAVObject, vo
             if (leaf->target)
                 *(void**)((uint8_t*)leaf->target + 0x48) = *visitor;
         }
-        if (Node_141cf9ad0* pnode = apAVObject->unk20()) {
+        if (Node_141cf9ad0* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

@@ -10,7 +10,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -26,7 +26,7 @@ int init_fDropDownLedgeMaxXYJumpDistance()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fDropDownLedgeMaxXYJumpDistance);
+	SettingT_INISettingCollection_pCollection->Add(&fDropDownLedgeMaxXYJumpDistance);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fDropDownLedgeMaxXYJumpDistance_Pathfinding);
 }

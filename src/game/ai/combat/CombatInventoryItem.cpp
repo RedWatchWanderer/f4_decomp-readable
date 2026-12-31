@@ -271,7 +271,7 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetCategory() = 0;
 };
 class DispatchInterface_2e {
 public:
@@ -293,7 +293,7 @@ public:
     virtual void ReservedSlot15() = 0;
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetType() = 0;
 };
 class DispatchInterface_49 {
 public:
@@ -316,7 +316,7 @@ public:
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t GetEquipType(uint32_t) = 0;
 };
 class DispatchInterface_67 {
 public:
@@ -339,7 +339,7 @@ public:
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t GetEquipType(uint32_t) = 0;
 };
 
 uint32_t CombatInventoryItem_Initialize(uint64_t self, uint64_t arSlot)
@@ -348,16 +348,16 @@ uint32_t CombatInventoryItem_Initialize(uint64_t self, uint64_t arSlot)
     *reinterpret_cast<uint64_t*>(self + 0x28) = value1;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arSlot + 0x8);
     *reinterpret_cast<uint64_t*>(self + 0x30) = value3;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(self)->GetCategory();
     *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) & 0xfffffff0u);
     *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) | static_cast<uint32_t>(callResult1));
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2e*>(self)->Invoke();
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2e*>(self)->GetType();
     *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) & 0xffffff0fu);
     *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) | (static_cast<uint32_t>(callResult2) << 4));
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_49*>(self)->Invoke(0);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_49*>(self)->GetEquipType(0);
     *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) & 0xfffff0ffu);
     *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) | (static_cast<uint32_t>(callResult3) << 8));
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_67*>(self)->Invoke(1);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_67*>(self)->GetEquipType(1);
     *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) & 0xffff0fffu);
     *reinterpret_cast<uint32_t*>(self + 0x24) = (*reinterpret_cast<const uint32_t*>(self + 0x24) | (static_cast<uint32_t>(callResult4) << 12));
     return (static_cast<uint32_t>(callResult4) << 12);

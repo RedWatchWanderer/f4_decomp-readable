@@ -119,7 +119,7 @@ public:
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetIsOpen() = 0;
 };
 class DispatchInterface_19 {
 public:
@@ -133,15 +133,15 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetIsGood() = 0;
 };
 
 uint64_t GameScript_Store_GetPosition(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->GetIsOpen();
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_19*>(self)->Invoke();
+        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_19*>(self)->GetIsGood();
         if (!(static_cast<uint8_t>(callResult2) == 0)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x20);
             return value5;

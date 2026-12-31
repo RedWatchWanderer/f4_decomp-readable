@@ -1628,7 +1628,7 @@ public:
     virtual void VirtualSlot119();
     virtual void VirtualSlot120();
     // Lets the reference adjust the weight of an item it carries (perks and the like).
-    virtual float GetModifiedItemWeight(TESBoundObject* apObject, const BGSInventoryItem::Stack& arStack, float afWeight,
+    virtual float AdjustItemWeight(TESBoundObject* apObject, const BGSInventoryItem::Stack& arStack, float afWeight,
                                         bool* apModifyWholeStack);
 };
 
@@ -1669,7 +1669,7 @@ BSContainer::ForEachResult CalcContainerWeight::operator()(const BGSInventoryIte
         float fModifiedWeight = 0.0f;
         if (pCurrObj && arStack.uiCount > 0) {
             bool bmodifyWholeStack = false;
-            fModifiedWeight = rRef.GetModifiedItemWeight(pCurrObj, arStack, fBaseWeight, &bmodifyWholeStack);
+            fModifiedWeight = rRef.AdjustItemWeight(pCurrObj, arStack, fBaseWeight, &bmodifyWholeStack);
             if (bmodifyWholeStack) {
                 uiModified = arStack.uiCount;
             } else {
@@ -6042,7 +6042,7 @@ public:
     virtual void GetSoundTagComponent();
     virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
-    virtual float GetDistance(void* other, void* origin);
+    virtual float GetDesirability(void* other, void* origin);
 };
 
 struct RangeCandidate {
@@ -6074,7 +6074,7 @@ public:
 
 uint32_t InventoryScoringFunctor::InventoryScoringFunctor_EvaluateObject(void* arItem, const RangeCandidate* arObject) {
     if (Accept(arObject)) {
-        float fcandidateScore = arObject->target->GetDistance(arObject->other, pUser);
+        float fcandidateScore = arObject->target->GetDesirability(arObject->other, pUser);
         if (fcandidateScore > fBestScore) {
             BGSObjectInstance_operator_assign(&BestCandidate, arObject);
             fBestScore = fcandidateScore;
@@ -6294,13 +6294,13 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual void vf140();
+    virtual void Get3D();
 };
 
 
 void TESObjectREFR_Get3D_bool(TESObjectREFR* apArg1)
 {
-    apArg1->vf140();
+    apArg1->Get3D();
 }
 }   // namespace ns_TESObjectREFR_Get3D_bool
 
@@ -6759,13 +6759,13 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual void vf140();
+    virtual void Get3D();
 };
 
 
 void TESObjectREFR_GetCurrent3D(TESObjectREFR* apArg1)
 {
-    apArg1->vf140();
+    apArg1->Get3D();
 }
 }   // namespace ns_TESObjectREFR_GetCurrent3D
 
@@ -9152,7 +9152,7 @@ namespace ns_ExtraInitActions_OnInit {
 // visitor argument, and the node links to the next one at offset 0x08.
 struct InitActionI {
     virtual void unk00();
-    virtual void visit(void* arg);
+    virtual void OnInit(void* arg);
     InitActionI* upNext;
 };
 
@@ -9172,7 +9172,7 @@ void ExtraInitActions::OnInit(void* arRef)
 {
     InitActionI* node = upHead;
     while (node != 0) {
-        node->visit(arRef);
+        node->OnInit(arRef);
         node = node->upNext;
     }
 }

@@ -2615,7 +2615,7 @@ struct Handler
     virtual bool unk38();
     virtual bool unk40();
     virtual bool unk48();
-    virtual bool Check(void* owner);
+    virtual bool FinishSearch(void* owner);
 };
 
 struct State
@@ -2628,7 +2628,7 @@ struct State
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(State* self)
 {
-    if (!self->handler->Check(self))
+    if (!self->handler->FinishSearch(self))
         self->status = 2;
 }
 
@@ -2649,7 +2649,7 @@ public:
     virtual void UpdateRequest();
     virtual void SetupSearch();
     virtual void StartSearch();
-    virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
+    virtual bool FinishSearch(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
 // src: reasoned name. An owner with a checker at +0x170 and a state word at +0x1c8.
@@ -2664,7 +2664,7 @@ public:
 // src: reasoned name (one instance of a template). Sets the owner's state to 2 unless its checker accepts it.
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge(StateCheckOwner* owner)
 {
-    if (!owner->checker->Check(owner)) {
+    if (!owner->checker->FinishSearch(owner)) {
         owner->state = 2;
     }
 }
@@ -2687,7 +2687,7 @@ public:
     virtual void UpdateRequest();
     virtual void SetupSearch();
     virtual void StartSearch();
-    virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
+    virtual bool FinishSearch(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
 // src: reasoned name. An owner with a checker at +0x170 and a state word at +0x1c8.
@@ -2702,7 +2702,7 @@ public:
 // src: reasoned name (one instance of a template). Sets the owner's state to 2 unless its checker accepts it.
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel(StateCheckOwner* owner)
 {
-    if (!owner->checker->Check(owner)) {
+    if (!owner->checker->FinishSearch(owner)) {
         owner->state = 2;
     }
 }
@@ -2725,7 +2725,7 @@ public:
     virtual void UpdateRequest();
     virtual void SetupSearch();
     virtual void StartSearch();
-    virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
+    virtual bool FinishSearch(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
 // src: reasoned name. An owner with a checker at +0x170 and a state word at +0x1c8.
@@ -2740,7 +2740,7 @@ public:
 // src: reasoned name (one instance of a template). Sets the owner's state to 2 unless its checker accepts it.
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw(StateCheckOwner* owner)
 {
-    if (!owner->checker->Check(owner)) {
+    if (!owner->checker->FinishSearch(owner)) {
         owner->state = 2;
     }
 }
@@ -4966,7 +4966,7 @@ void* CombatBehaviorAccessors_GetNode()
 class HighPartSource {
 public:
     virtual void Unk00();
-    virtual uint32_t High();  // 01 (reasoned name)
+    virtual uint32_t QNavmeshID();  // 01 (reasoned name)
 };
 
 // src: reasoned name. A packed id: the source of the high part and the low 16 bits.
@@ -4978,7 +4978,7 @@ struct PackedIdParts {
 // src: reasoned name (the first parameter is the unused owner). Packs the high part and the low 16 bits.
 uint32_t CombatPathingSearchPolicy_GetNodeKey(void* owner, const PackedIdParts* arNode)
 {
-    return (arNode->source->High() << 16) | arNode->low;
+    return (arNode->source->QNavmeshID() << 16) | arNode->low;
 }
 
 // @f4 0x140874c60  game/ai/combat/CombatBehaviorContext.inl:67
@@ -5646,14 +5646,14 @@ public:
     virtual void V07();
     virtual void V08();
     virtual void V09();
-    virtual bool GetValue(float* value);  // 50
+    virtual bool GetPathDistance(float* value);  // 50
 };
 
 // src: reasoned name. The object's value, or -1 when it gives none.
 float CombatPath_GetPathDistance_CombatBehaviorChargingMovement(FloatGiver* giver)
 {
     float fpathDistance = 0.0f;
-    if (giver->GetValue(&fpathDistance)) {
+    if (giver->GetPathDistance(&fpathDistance)) {
         return fpathDistance;
     }
     return -1.0f;
@@ -11190,7 +11190,7 @@ public:
     virtual void Unk17();
     virtual void Unk18();
     virtual void Unk19();
-    virtual void Cancel();  // 1A (reasoned name)
+    virtual void QueueRequest();  // 1A (reasoned name)
 
     char unk08[0xc];        // 08
     uint32_t state;         // 14
@@ -11205,7 +11205,7 @@ void CombatPath_SetState(StatedRequest_b8* request, uint32_t state);  // moves t
 void CombatSharedPathT_CombatCoveredPath_Queue(StatedRequest_b8* request)
 {
     if (request->state - 5 > 1) {
-        request->Cancel();
+        request->QueueRequest();
     }
     CombatPath_SetState(request, 7);
     request->outerState = 7;
@@ -11243,7 +11243,7 @@ public:
     virtual void Unk17();
     virtual void Unk18();
     virtual void Unk19();
-    virtual void Cancel();  // 1A (reasoned name)
+    virtual void QueueRequest();  // 1A (reasoned name)
 
     char unk08[0xc];        // 08
     uint32_t state;         // 14
@@ -11258,7 +11258,7 @@ void CombatPath_SetState(StatedRequest_80* request, uint32_t state);  // moves t
 void CombatSharedPathT_CombatPath_Queue(StatedRequest_80* request)
 {
     if (request->state - 5 > 1) {
-        request->Cancel();
+        request->QueueRequest();
     }
     CombatPath_SetState(request, 7);
     request->outerState = 7;

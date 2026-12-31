@@ -67,7 +67,7 @@ public:
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual void Notify(void* value);  // slot 29
+    virtual void RegisterStreamables(void* value);  // slot 29
 };
 struct NiCollisionObject {
     char pad00[0x10];
@@ -82,7 +82,7 @@ bool NiCollisionObject_RegisterStreamables(NiCollisionObject* object, void* kStr
         return false;
     }
     if (object->m_pkSceneObject) {
-        object->m_pkSceneObject->Notify(kStream);
+        object->m_pkSceneObject->RegisterStreamables(kStream);
     }
     return true;
 }

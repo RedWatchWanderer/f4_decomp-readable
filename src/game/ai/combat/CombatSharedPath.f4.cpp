@@ -109,7 +109,7 @@ public:
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void Update();
-    virtual void finalize();
+    virtual void Queue();
     virtual void Start();
     virtual void slot8();
     virtual void slot9();
@@ -120,7 +120,7 @@ public:
     virtual void slot14();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual PathRequest* request();
+    virtual PathRequest* GetRequest();
     void AddAvoidNode(const AvoidNode& node);
 };
 CombatPath* CombatPathUtilities_CreateFollowPath(Actor*, Actor*, float, int64_t);
@@ -136,9 +136,9 @@ CombatPath* CombatSharedPath::CreatePartnerFollowPath(Actor& arActor, Actor& arP
     const NiPoint3& arDestination, float afSearchDistance) {
     CombatPath* ppath = CombatPathUtilities_CreateFollowPath(&arPartner, &arActor, fCombatSharedPathPartnerFollowDistance_uValue_str, 0x16);
     ppath->AddAvoidNode(CombatPathUtilities_CreateActorAvoidNode(arPartner, FLT_MAX));
-    ppath->request()->searchDistance = afSearchDistance;
-    ppath->request()->SetGoal(BSPathingLocation(arDestination, ppath->request()->goal));
-    ppath->finalize();
+    ppath->GetRequest()->searchDistance = afSearchDistance;
+    ppath->GetRequest()->SetGoal(BSPathingLocation(arDestination, ppath->GetRequest()->goal));
+    ppath->Queue();
     return ppath;
 }
 }   // namespace ns_CombatSharedPath_CreatePartnerFollowPath

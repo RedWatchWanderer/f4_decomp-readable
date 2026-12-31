@@ -5485,7 +5485,7 @@ public:
     virtual void unresolved_vfunc_177();
     virtual void unresolved_vfunc_178();
     virtual void unresolved_vfunc_179();
-    virtual Explosion* AsExplosion();
+    virtual Explosion* IsExplosion();
 };
 
 
@@ -5576,7 +5576,7 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
         NiPointer<TESObjectREFR> spsourceRef;
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSource = arEvent.kHitData.hSourceRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hSource, spsourceRef);
-        Explosion* pExplosion = spsourceRef.m_pObject ? reinterpret_cast<ExplosionCastable*>(spsourceRef.m_pObject)->AsExplosion() : nullptr;
+        Explosion* pExplosion = spsourceRef.m_pObject ? reinterpret_cast<ExplosionCastable*>(spsourceRef.m_pObject)->IsExplosion() : nullptr;
 
         bPreventsDamage = reinterpret_cast<KeywordFormReader*>(static_cast<IKeywordFormBase*>(phitref))->HasKeyword(PowerArmor_GetPreventArmorDamageKeyword(), nullptr);
 

@@ -1372,13 +1372,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // MenuTopic_lambda_8d1841b5_operator_call: notify the optional object, then report success.
 int MenuTopic_lambda_8d1841b5_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -1391,14 +1391,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int MenuTopic_lambda_8d1841b5_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1499,7 +1499,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetFullName() const;
+    virtual const char* GetFormEditorID() const;
 
     char pad8[0x14 - 8];
     uint32_t uiFormID;
@@ -1518,7 +1518,7 @@ void SpeakerMessageFunctor::operator()(BSFixedString& arsStringOut) const
     TESForm* pSpeaker = *ppSpeaker;
     uint32_t uiFormID = pSpeaker->uiFormID;
     char sbuffer[0x100];
-    FormatTextBuffer(sbuffer, sizeof(sbuffer), "%s (%08X) now dialogue speaker", pSpeaker->GetFullName(), uiFormID);
+    FormatTextBuffer(sbuffer, sizeof(sbuffer), "%s (%08X) now dialogue speaker", pSpeaker->GetFormEditorID(), uiFormID);
     arsStringOut = sbuffer;
 }
 }   // namespace ns_MenuTopic_lambda_0183a108_operator_call

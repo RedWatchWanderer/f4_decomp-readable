@@ -348,13 +348,13 @@ public:
     virtual void v08();
     virtual void v10();
     virtual void v18();
-    virtual void Read(uint32_t* out);      // 0x20
+    virtual void DoRead(uint32_t* out);      // 0x20
 };
 
 // Value read from the save stream on construction.
 struct LoadedValue
 {
-    explicit LoadedValue(BSPathingStreamRead* stream) { stream->Read(&value); }
+    explicit LoadedValue(BSPathingStreamRead* stream) { stream->DoRead(&value); }
 
     uint32_t value;
 };
@@ -484,12 +484,12 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_2f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_38 {
 public:
@@ -512,7 +512,7 @@ public:
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetDynamicDataVersionNumber() = 0;
 };
 class DispatchInterface_55 {
 public:
@@ -535,7 +535,7 @@ public:
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetDynamicDataVersionNumber() = 0;
 };
 class DispatchInterface_74 {
 public:
@@ -558,7 +558,7 @@ public:
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetDynamicDataVersionNumber() = 0;
 };
 class DispatchInterface_8a {
 public:
@@ -572,7 +572,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_6b {
 public:
@@ -586,33 +586,33 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 
 uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStream)
 {
     uint8_t bunused;
     uint32_t outputValue2;
-    reinterpret_cast<DispatchInterface_1b*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue2));
+    reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue2));
     const uint32_t value301 = outputValue2;
     *reinterpret_cast<uint32_t*>(self + 0x68) = value301;
-    reinterpret_cast<DispatchInterface_2f*>(arStream)->Invoke(self + 0x74);
-    const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arStream)->Invoke();
+    reinterpret_cast<DispatchInterface_2f*>(arStream)->DoRead(self + 0x74);
+    const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arStream)->GetDynamicDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult561) >= 9)) {
         *reinterpret_cast<uint32_t*>(self + 0x74) = 0x3f800000;
     }
     bunused = 0;
-    const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arStream)->Invoke();
+    const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arStream)->GetDynamicDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult851) >= 0x21)) {
         const uint64_t value961 = *reinterpret_cast<const uint64_t*>(arStream);
-        reinterpret_cast<DispatchInterface_6b*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&bunused));
+        reinterpret_cast<DispatchInterface_6b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
     }
-    const uint64_t callResult1161 = reinterpret_cast<DispatchInterface_74*>(arStream)->Invoke();
+    const uint64_t callResult1161 = reinterpret_cast<DispatchInterface_74*>(arStream)->GetDynamicDataVersionNumber();
     if (static_cast<uint32_t>(callResult1161) >= 2) {
         return callResult1161;
     } else {
         const uint64_t value1271 = *reinterpret_cast<const uint64_t*>(arStream);
-        const uint64_t callResult1381 = reinterpret_cast<DispatchInterface_8a*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&bunused));
+        const uint64_t callResult1381 = reinterpret_cast<DispatchInterface_8a*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
         return callResult1381;
     }
 }
@@ -743,9 +743,9 @@ public:
     virtual void RetrieveIdleData();
     virtual void PlayIdle();
     virtual void StopIdle();
-    virtual void ResetIdleState();      // 0x28
-    virtual bool IsIdlePlaying();       // 0x30
-    virtual bool TrySelectIdle();       // 0x38
+    virtual void FlushIdle();      // 0x28
+    virtual bool IsWaitingForIdle();       // 0x30
+    virtual bool IsPlayingPathingInterruptibleIdle();       // 0x38
 };
 
 class IMovementControllerRegisterInterface
@@ -786,11 +786,11 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
         IMovementSelectIdle* pselectIdleInterface = QueryMovementInterface<IMovementSelectIdle>(pRegisterInterface);
         if (pselectIdleInterface)
         {
-            if (WaitingForAnimation && !pselectIdleInterface->IsIdlePlaying())
+            if (WaitingForAnimation && !pselectIdleInterface->IsWaitingForIdle())
             {
                 WaitingForAnimation = false;
-                pselectIdleInterface->ResetIdleState();
-                result = pselectIdleInterface->TrySelectIdle();
+                pselectIdleInterface->FlushIdle();
+                result = pselectIdleInterface->IsPlayingPathingInterruptibleIdle();
                 if (!result)
                 {
                     NewIdleSelectionDelay = 0.01f;
@@ -799,7 +799,7 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
             }
             else
             {
-                result = pselectIdleInterface->TrySelectIdle();
+                result = pselectIdleInterface->IsPlayingPathingInterruptibleIdle();
             }
         }
     }
@@ -843,14 +843,14 @@ void* MovementHandlerAgentPlayerControls_GetPipelineStageInterface(MovementHandl
 // An object with at least two virtual functions.
 struct VirtualOwner {
     virtual void unk00();
-    virtual void unk08();
+    virtual void GetAgentType();
 };
 
 // MovementHandlerAgentPlayerControls_GetTweenerAgentType: forwards to the object that contains this sub-object, 0x30 bytes before it.  src: reasoned name (placeholder kept)
 void MovementHandlerAgentPlayerControls_GetTweenerAgentType(char* self)
 {
     VirtualOwner* owner = (VirtualOwner*)(self - 0x30);
-    owner->unk08();
+    owner->GetAgentType();
 }
 
 // @f4 0x140284f80  bspathfinding/bspathingstream.h:142
@@ -860,14 +860,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }
@@ -2006,7 +2006,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2018,7 +2018,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -2054,7 +2054,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2066,7 +2066,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -2113,7 +2113,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2125,7 +2125,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -2161,7 +2161,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2173,7 +2173,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -2209,7 +2209,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2221,7 +2221,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -2257,7 +2257,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2269,7 +2269,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -2305,7 +2305,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2317,7 +2317,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -2353,7 +2353,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2365,7 +2365,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

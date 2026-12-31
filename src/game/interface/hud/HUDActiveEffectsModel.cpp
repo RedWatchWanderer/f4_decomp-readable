@@ -774,7 +774,7 @@ public:
     virtual void OnCheckModels();
     virtual void OnCopyReference();
     virtual void OnFinishScale();
-    virtual int32_t GetMagicType() const;
+    virtual int32_t GetSpellType() const;
     uint8_t unk08[0x1a - 0x08];
     uint8_t formType;
 };
@@ -827,7 +827,7 @@ EffectIconColor CalculateIconColor(BSTSmartPointer<ActiveEffect, BSTSmartPointer
         else if (keywords.HasKeyword(HardcoreIconColorKeywordYellow_DO_pForm, 0))
             color = kColor1;
     }
-    else if (arspEffect->source && arspEffect->source->GetMagicType() == 10)
+    else if (arspEffect->source && arspEffect->source->GetSpellType() == 10)
     {
         color = kColor3;
     }

@@ -170,7 +170,7 @@ namespace BSResource
         virtual void v12();
         virtual void v13();
         virtual void v14();
-        virtual bool GetName(BSFixedString& aName) const;
+        virtual bool DoGetName(BSFixedString& aName) const;
 
         ErrorCode Open(bool abWriteable, bool abFullReadHint)
         {
@@ -220,7 +220,7 @@ BSIOStreamTraits::BSIOStreamTraits(const BSTSmartPointer<BSResource::Stream, BST
     : spStream(arspStream), bValid(spStream && spStream->Open(abWriteable, abFullReadHint) == BSResource::kErrorNone)
 {
     if (spStream)
-        spStream->GetName(FileName);
+        spStream->DoGetName(FileName);
 }
 }   // namespace ns_BSIOStreamTraits_ctor_BSTSmartPointer
 
@@ -339,7 +339,7 @@ struct Object
     virtual void slot6();                                  // 0x30
     virtual void slot7();                                  // 0x38
     virtual void slot8();                                  // 0x40
-    virtual int32_t slot9(int64_t index, int32_t mode, int64_t* out);   // 0x48
+    virtual int32_t DoSeek(int64_t index, int32_t mode, int64_t* out);   // 0x48
 };
 
 // The lookup state.
@@ -353,7 +353,7 @@ struct Self
 extern "C" int32_t BSIOStreamTraits_Seek(Self* self, int32_t index, int32_t mode)
 {
     int64_t uipos = 0;
-    if (self->object != 0 && self->object->slot9(index, mode, &uipos))
+    if (self->object != 0 && self->object->DoSeek(index, mode, &uipos))
     {
         self->found = 1;
         return (int32_t)uipos;
@@ -374,7 +374,7 @@ struct Stream
 {
     virtual void Destroy(uint32_t flags) throw();
     virtual void Pad1() throw();
-    virtual void Close() throw();
+    virtual void DoClose() throw();
     char pad08[4];
     volatile long refs;     // 0x0c
 };
@@ -432,7 +432,7 @@ BSOStream::~BSOStream() throw()
             old = s->refs;
             desired = old & 0xfffffff1;
         } while (_InterlockedCompareExchange(&s->refs, desired, old) != old);
-        s->Close();
+        s->DoClose();
     }
 }
 }   // namespace ns_BSOStream_dtor

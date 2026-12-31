@@ -1730,7 +1730,7 @@ struct WicObject
     virtual int32_t unk28() = 0;
     virtual int32_t unk30() = 0;
     virtual int32_t unk38() = 0;
-    virtual int32_t unk40(const uint64_t* guid, void* stream, WicObject** out) = 0;
+    virtual int32_t CreateEncoder(const uint64_t* guid, void* stream, WicObject** out) = 0;
     virtual int32_t unk48() = 0;
     virtual int32_t unk50(WicObject** first, WicObject** second) = 0;
     virtual int32_t unk58() = 0;
@@ -1800,7 +1800,7 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
 
     int32_t hr;
     EncoderPtr encoder;
-    hr = pWIC->unk40(guidContainerFormat, 0, &encoder.object);
+    hr = pWIC->CreateEncoder(guidContainerFormat, 0, &encoder.object);
     if (failed(hr))
         return hr;
 

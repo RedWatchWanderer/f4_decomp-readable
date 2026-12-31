@@ -5330,7 +5330,7 @@ class INISettingCollection
 public:
     virtual ~INISettingCollection();
     virtual void AddSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern const void* SettingT_INISettingCollection_vftable[];
@@ -5344,7 +5344,7 @@ void atexit_BSPrecomputedVisibility_DoMultithreadedVisQuery()
 {
     BSPrecomputedVisibility_DoMultithreadedVisQuery.vtable = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->RemoveSetting(&BSPrecomputedVisibility_DoMultithreadedVisQuery);
+    SettingT_INISettingCollection_pCollection->Remove(&BSPrecomputedVisibility_DoMultithreadedVisQuery);
     Setting_dtor(&BSPrecomputedVisibility_DoMultithreadedVisQuery);
 }
 }   // namespace ns_atexit_BSPrecomputedVisibility_DoMultithreadedVisQuery

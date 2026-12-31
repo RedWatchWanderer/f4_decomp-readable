@@ -543,7 +543,7 @@ void* NiPointer_bhkWorld_ctor_ExtraDataCell_2(void** self) { *self = NULL; retur
 namespace ns_NiPointer_CellHfCollision_dtor {
 struct CellHfCollision {
     virtual void slot0();
-    virtual void destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -555,7 +555,7 @@ void NiPointer_CellHfCollision_dtor(RefPtr* self)
 {
     CellHfCollision* p = self->ptr;
     if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
-        p->destroy();
+        p->DeleteThis();
 }
 }   // namespace ns_NiPointer_CellHfCollision_dtor
 
@@ -563,7 +563,7 @@ void NiPointer_CellHfCollision_dtor(RefPtr* self)
 namespace ns_NiPointer_bhkWorld_dtor {
 struct bhkWorld {
     virtual void slot0();
-    virtual void destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -575,7 +575,7 @@ void NiPointer_bhkWorld_dtor(RefPtr* self)
 {
     bhkWorld* p = self->ptr;
     if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
-        p->destroy();
+        p->DeleteThis();
 }
 }   // namespace ns_NiPointer_bhkWorld_dtor
 

@@ -709,7 +709,7 @@ struct ControlledObject
 	virtual void Unk0A();
 	virtual void Unk0B();
 	virtual void Unk0C();
-	virtual void SetFlags(uint32_t a_flags);  // 68
+	virtual void AddChange(uint32_t a_flags);  // 68
 
 	void TESNPC_SetBodyMorphRegionValue();
 };
@@ -889,7 +889,7 @@ struct ControlOwner
 void ControlOwner::BGSChargenUtils_SetBodyMorphRegionValue()
 {
 	object->TESNPC_SetBodyMorphRegionValue();
-	object->SetFlags(0x4000);
+	object->AddChange(0x4000);
 	marked = true;
 }
 
@@ -4181,7 +4181,7 @@ public:
     virtual void resize10() = 0;
     virtual void resize11() = 0;
     virtual void resize12() = 0;
-    virtual void updateTintingData(unsigned int auiFlags) = 0;
+    virtual void AddChange(unsigned int auiFlags) = 0;
 
     void SetTintingData(unsigned short auiID, float afValue, unsigned int auiExtra);
 
@@ -4241,7 +4241,7 @@ void BGSChargenUtils::SetSkinToneColorIndex(unsigned int auiIndex)
         pNPC->pTintEntries ? BGSCharacterTint_Entries_CopyFrom(pPlayerData->pTintEntries, pNPC->pTintEntries) : PlayerCharacter_FreeTintingData();
     }
 
-    pTargetNPC->updateTintingData(0x800);
+    pTargetNPC->AddChange(0x800);
     bNeedsCustomizationUpdate = true;
 }
 }   // namespace ns_BGSChargenUtils_SetSkinToneColorIndex
@@ -4692,7 +4692,7 @@ class Entry
 {
 public:
     virtual void Slot0();          // 0x00
-    virtual float GetValue();      // 0x08
+    virtual float GetDefaultValue();      // 0x08
 
     uint8_t m_auUnk008[0x14];      // 0x08
     uint16_t m_uiAt1C;             // 0x1c
@@ -4750,7 +4750,7 @@ float BGSChargenUtils::GetFacePartCustomizationEntryValue(uint32_t auiGroupIndex
                 return (float)*(uint8_t*)((char*)pentry + 0x12) * real_3c23d70a;
         }
 
-        return pElement->GetValue();
+        return pElement->GetDefaultValue();
     }
     return 0.0f;
 }

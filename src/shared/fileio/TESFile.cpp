@@ -1347,7 +1347,7 @@ virtual void LoadEdit();
 virtual void CreateDuplicateForm();
 virtual void AddChange();
 virtual void RemoveChange();
-virtual bool CheckFile(TESFile*);
+virtual bool FindInFileFast(TESFile*);
 virtual void CheckSaveGame();
 virtual void SaveGame();
 virtual void LoadGame();
@@ -1357,7 +1357,7 @@ virtual void Revert();
 virtual void InitItemImpl();
 virtual void GetRevertFile();
 virtual void GetDescriptionOwnerFile();
-virtual int GetType();
+virtual int GetSavedFormType();
 virtual void GetFormDetailedString();
 virtual void GetKnown();
 virtual void GetRandomAnim();
@@ -1387,7 +1387,7 @@ virtual void slot51();
 virtual void GetRefCount();
 virtual void GetTextForParsedSubTag();
 virtual void Copy();
-virtual bool CheckGroup(FORM*,bool,bool);
+virtual bool BelongsInGroup(FORM*,bool,bool);
 unsigned int field8,fieldc,field10,formID;};
 struct BSFile {
 unsigned int field0;
@@ -1608,13 +1608,13 @@ bool TESFile::TESFile_FindForm(TESForm* apForm) {
 
     if (apForm && hasGroups && thread && thread->active) {
 
-        if (apForm->CheckFile(this)) return true;
+        if (apForm->FindInFileFast(this)) return true;
 
         TESFile_TESRewind(true);
 
         while (record.type == formEnumString_1_iFormString) TESFile_NextForm(true);
 
-        unsigned int ifileformtype = formEnumString_0_iFormString[apForm->GetType()].formID;
+        unsigned int ifileformtype = formEnumString_0_iFormString[apForm->GetSavedFormType()].formID;
 
         unsigned int ifileformid = apForm->formID;
 
@@ -1624,7 +1624,7 @@ bool TESFile::TESFile_FindForm(TESForm* apForm) {
 
             if (record.type == formEnumString_2_iFormString) {
 
-                if (apForm->CheckGroup(&record, true, false)) TESFile_NextForm(true);
+                if (apForm->BelongsInGroup(&record, true, false)) TESFile_NextForm(true);
 
                 else ExitGroup();
 
@@ -2309,7 +2309,7 @@ struct BSFile {
     virtual void GetBufferInfo();
     virtual void DoRead();
     virtual void DoWrite();
-    virtual void unk38(unsigned long long id, unsigned int flags);
+    virtual void Seek(unsigned long long id, unsigned int flags);
 };
 
 struct TESFile {
@@ -2326,7 +2326,7 @@ unsigned int TESForm_GetFormTypeFromFormString(unsigned int index);
 
 unsigned int TESFile::TESFile_GetFormAtOffset(unsigned int offset)
 {
-    this->m_pFile->unk38(offset, NiFile_ms_iSeekSet);
+    this->m_pFile->Seek(offset, NiFile_ms_iSeekSet);
     if (!TESFile_ReadFormHeader(this)) {
         return NO_FORM;
     }
@@ -2346,7 +2346,7 @@ public:
     virtual void GetBufferInfo();
     virtual unsigned __int64 DoRead(void* apBuffer, unsigned int auiBytes);   // 28
     virtual void DoWrite();
-    virtual void DoSeek(unsigned __int64 aiOffset, int aiWhence);              // 38
+    virtual void Seek(unsigned __int64 aiOffset, int aiWhence);              // 38
     unsigned __int64 Read(void* apBuffer, unsigned int auiBytes) {
         unsigned __int64 uiRead = DoRead(apBuffer, auiBytes);
         uiAbsoluteCurrentPos += uiRead;
@@ -2461,7 +2461,7 @@ unsigned int TESFile::CopyCurrentFormToBuffer(void* apBuffer, unsigned int aiBuf
     if (uiSize > aiBufferSize)
         return 0;
     memcpy(apBuffer, &m_currentform, sizeof(FORM));
-    m_pFile->DoSeek(static_cast<unsigned __int64>(m_fileoffset) + sizeof(FORM), NiFile_ms_iSeekSet);
+    m_pFile->Seek(static_cast<unsigned __int64>(m_fileoffset) + sizeof(FORM), NiFile_ms_iSeekSet);
     unsigned __int64 uiRead = m_pFile->Read(static_cast<char*>(apBuffer) + sizeof(FORM), m_currentform.length);
     if (uiRead != m_currentform.length)
         uiSize = 0;
@@ -4188,7 +4188,7 @@ public:
     virtual void UnknownVirtual10();
     virtual void UnknownVirtual18();
     virtual void UnknownVirtual20();
-    virtual unsigned long long Read(void* pBuffer, unsigned long long uiBytes);
+    virtual unsigned long long DoRead(void* pBuffer, unsigned long long uiBytes);
 
     unsigned long long uiPosition;   // advanced by every read
 };
@@ -4296,7 +4296,7 @@ bool TESFile::ReadChunkHeader()
         }
     } else {
         BSFile* pFile = m_pFile;
-        unsigned long long uiRead = pFile->Read(&tempchunk, 6);
+        unsigned long long uiRead = pFile->DoRead(&tempchunk, 6);
         pFile->uiPosition += uiRead;
         if (uiRead != 6)
             bRead = false;
@@ -4413,7 +4413,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(void* buffer, uint64_t size);   // 0x30
+    virtual uint64_t DoWrite(void* buffer, uint64_t size);   // 0x30
     uint64_t m_uiAbsoluteCurrentPos;      // 0x08
 };
 
@@ -4430,7 +4430,7 @@ int TESFile::TESFile_EasyWrite(void* ptr, uint32_t count)
 {
     if (ptr) {
         BSFile* s = m_pFile;
-        uint64_t written = s->Write(ptr, count);
+        uint64_t written = s->DoWrite(ptr, count);
         s->m_uiAbsoluteCurrentPos += written;
         if (written < count) {
             _errno();
@@ -4826,8 +4826,8 @@ class Table
 {
 public:
     virtual void v00();
-    virtual uint32_t Hash(uint32_t key);
-    virtual bool Equals(uint32_t a, uint32_t b);
+    virtual uint32_t KeyToHashIndex(uint32_t key);
+    virtual bool IsKeysEqual(uint32_t a, uint32_t b);
 
     char pad08[8];
     Node** buckets;       // 0x10
@@ -4841,10 +4841,10 @@ bool TESFile_GetTempIDCanLoadFromFile(uint32_t aiID, TESFile* apFile)
     if (TESFile_pOwnedTempIDMap && aiID)
     {
         Table* table = TESFile_pOwnedTempIDMap;
-        uint32_t index = table->Hash(aiID);
+        uint32_t index = table->KeyToHashIndex(aiID);
         for (Node* node = table->buckets[index]; node; node = node->next)
         {
-            if (table->Equals(aiID, node->key))
+            if (table->IsKeysEqual(aiID, node->key))
             {
                 TESFile* pownerfile = node->owner;
                 if (pownerfile)

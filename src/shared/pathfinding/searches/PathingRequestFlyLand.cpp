@@ -86,12 +86,12 @@ struct Virtual3
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2(void* apOut);
+	virtual void CopyTo(void* apOut);
 };
 
 void* PathingRequestFlyLand_operator_assign(void* apOut, Virtual3* arRequest)
 {
-	arRequest->F2(apOut);
+	arRequest->CopyTo(apOut);
 	return apOut;
 }
 
@@ -331,14 +331,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_LANDING_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

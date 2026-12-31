@@ -1929,7 +1929,7 @@ public:
     virtual ~AtomicPair();
     virtual void reserveSlot();
     virtual void growSlot();
-    virtual void release();
+    virtual void deleteThisReferencedObject();
 
     union {
         struct {
@@ -1968,7 +1968,7 @@ void hkRefPtr_hknpPhysicsSystem_operator_assign(AtomicPair** slot, AtomicPair* n
             }
         }
         if ((unsigned short)updated == 0) {
-            previous->release();
+            previous->deleteThisReferencedObject();
         }
     }
 
@@ -2891,7 +2891,7 @@ public:
     virtual ~hknpPhysicsSystem();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -2917,7 +2917,7 @@ void hkRefPtr_hknpPhysicsSystem_setAndDontIncrementRefCount(hknpPhysicsSystem** 
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }

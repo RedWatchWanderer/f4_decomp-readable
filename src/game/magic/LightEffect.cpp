@@ -191,7 +191,7 @@ struct NiNode {
     virtual void PreAttachUpdate() throw() {}
     virtual void PostAttachUpdate() throw() {}
     virtual void OnVisible() throw() {}
-    virtual void Attach(void* obj, bool flag) throw() {}
+    virtual void AttachChild(void* obj, bool flag) throw() {}
 };
 
 struct NiObject {
@@ -238,7 +238,7 @@ void ActiveEffect::LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* apToNo
         if (result) {
             NiNode* pnode = result->GetNode();
             if (pnode) {
-                pnode->Attach(*(void**)(this + 0x98), true);
+                pnode->AttachChild(*(void**)(this + 0x98), true);
             }
         }
     }
@@ -1270,7 +1270,7 @@ public:
     virtual void ReservedSlot63();
     virtual void ReservedSlot64();
     virtual NiAVObject* GetAttachRoot();
-    virtual bool IsAttached();
+    virtual bool GetAttached();
 };
 
 extern BSFixedString FixedStrings_strAttachLight;
@@ -1286,7 +1286,7 @@ public:
 BSContainer::ForEachResult AttachLightHitEffectVisitor::operator()(ReferenceEffect& effect)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    if (effect.IsAttached()) {
+    if (effect.GetAttached()) {
         NiAVObject* pnode = effect.GetAttachRoot();
         NiAVObject* pnamedAttachNode = pnode->GetObjectByName(FixedStrings_strAttachLight);
         if (pnamedAttachNode)

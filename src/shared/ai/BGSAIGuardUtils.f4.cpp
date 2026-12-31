@@ -296,9 +296,9 @@ public:
     virtual void RecycleChildren();
     virtual void IsInSameSpaceAs();
     virtual void GetRefDistanceSqFrom();
-    virtual bool IsInLocation(Actor* apActor) const;    // +0x28
+    virtual bool IsRefAt(Actor* apActor) const;    // +0x28
     virtual void GetOrientation();
-    virtual const NiPoint3* GetCenter() const;          // +0x38
+    virtual const NiPoint3* GetLocationCoord() const;          // +0x38
 };
 
 extern "C" const float fWarningTimer_uValue_str;
@@ -343,15 +343,15 @@ BSContainer::ForEachResult GuardUtils::FindActorToWarn::operator()(unsigned int,
                     float fDistance2;
                     bool bInLocation = false;
                     if (pWarnAttackLocation) {
-                        bInLocation = pWarnAttackLocation->IsInLocation(pActor);
-                        const NiPoint3* pCenter = pWarnAttackLocation->GetCenter();
+                        bInLocation = pWarnAttackLocation->IsRefAt(pActor);
+                        const NiPoint3* pCenter = pWarnAttackLocation->GetLocationCoord();
                         float fX = pCenter->x - pActor->kPosition.x;
                         float fY = pCenter->y - pActor->kPosition.y;
                         fDistance2 = fY * fY + fX * fX;
                     }
                     if (!bInLocation && pWarnLocation) {
-                        bInLocation = pWarnLocation->IsInLocation(pActor);
-                        const NiPoint3* pCenter = pWarnLocation->GetCenter();
+                        bInLocation = pWarnLocation->IsRefAt(pActor);
+                        const NiPoint3* pCenter = pWarnLocation->GetLocationCoord();
                         float fX = pCenter->x - pActor->kPosition.x;
                         float fY = pCenter->y - pActor->kPosition.y;
                         fDistance2 = fY * fY + fX * fX;

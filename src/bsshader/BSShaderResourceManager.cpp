@@ -173,7 +173,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual NiNode* unk20();
+    virtual NiNode* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -220,7 +220,7 @@ void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResour
         if (!child)
             continue;
 
-        NiNode* pnode = child->unk20();
+        NiNode* pnode = child->IsNode();
         BSTriShape* pgeom = child->IsTriShape();
 
         if (pnode) {

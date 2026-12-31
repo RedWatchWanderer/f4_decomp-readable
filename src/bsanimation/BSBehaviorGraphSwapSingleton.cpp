@@ -3562,7 +3562,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -3589,7 +3589,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -3605,7 +3605,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -3632,7 +3632,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -3648,7 +3648,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -3675,7 +3675,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -3736,7 +3736,7 @@ public:
     virtual void Slot0();
     virtual void Slot1();
     virtual void getClassType();
-    virtual void Release();
+    virtual void deleteThisReferencedObject();
     RefCountWord m_word;
 };
 struct ManagedArray {
@@ -3766,7 +3766,7 @@ void DestroyManagedArray(ManagedArray* self)
     hkReferencedObject* p20 = slot20;
     if (p20 != NULL && p20->m_word.m_valid != 0) {
         if (DecrementRef(&p20->m_word) == 0)
-            p20->Release();
+            p20->deleteThisReferencedObject();
     }
     slot20 = NULL;
 
@@ -3774,7 +3774,7 @@ void DestroyManagedArray(ManagedArray* self)
     hkReferencedObject* p18 = slot18;
     if (p18 != NULL && p18->m_word.m_valid != 0) {
         if (DecrementRef(&p18->m_word) == 0)
-            p18->Release();
+            p18->deleteThisReferencedObject();
     }
     slot18 = NULL;
 
@@ -7723,7 +7723,7 @@ public:
     virtual ~SubGraphCharacterPropertySymbolMap();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -7749,7 +7749,7 @@ void hkRefPtr_SubGraphCharacterPropertySymbolMap_setAndDontIncrementRefCount(Sub
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }
@@ -7765,7 +7765,7 @@ public:
     virtual ~SubGraphEventSymbolMap();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -7791,7 +7791,7 @@ void hkRefPtr_SubGraphEventSymbolMap_setAndDontIncrementRefCount(SubGraphEventSy
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }

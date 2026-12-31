@@ -739,11 +739,11 @@ class CombatBlackboardMemberBase
 {
 public:
     virtual ~CombatBlackboardMemberBase();
-    virtual unsigned int GetSize() const;                                       // 08
-    virtual void CopyConstruct(void* apDest, const void* apSource) const;       // 10
+    virtual unsigned int GetObjectSize() const;                                       // 08
+    virtual void CreateObject(void* apDest, const void* apSource) const;       // 10
     virtual void V18();
     virtual void DestroyObject();
-    virtual void Copy(void* apDest, const void* apSource) const;                // 28
+    virtual void MergeObjects(void* apDest, const void* apSource) const;                // 28
 };
 
 class CombatBehaviorStack
@@ -787,12 +787,12 @@ BSContainer::ForEachResult CopyBlackboardMemberFunctor::CombatBlackboard_lambda_
     unsigned int uioffset;
     if (pDest->MemberOffsets.GetValue(apMember, uioffset))
     {
-        apMember->Copy(pDest->Buffer.pBuffer + uioffset, pSource->Buffer.pBuffer + auiOffset);
+        apMember->MergeObjects(pDest->Buffer.pBuffer + uioffset, pSource->Buffer.pBuffer + auiOffset);
     }
     else
     {
-        uioffset = pDest->Buffer.Allocate(apMember->GetSize());
-        apMember->CopyConstruct(pDest->Buffer.pBuffer + uioffset, pSource->Buffer.pBuffer + auiOffset);
+        uioffset = pDest->Buffer.Allocate(apMember->GetObjectSize());
+        apMember->CreateObject(pDest->Buffer.pBuffer + uioffset, pSource->Buffer.pBuffer + auiOffset);
         pDest->MemberOffsets.SetAt(apMember, uioffset);
     }
     return BSContainer::kContinue;

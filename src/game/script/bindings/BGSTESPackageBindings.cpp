@@ -94,14 +94,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSTESPackageBindings_lambda_6446c955_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -115,14 +115,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -214,13 +214,13 @@ class Source
 {
 public:
     virtual void Unk00();
-    virtual bool IsValid(uint32_t id, void* entry);
+    virtual bool HandleIsType(uint32_t id, void* entry);
     virtual void Unk10();
     virtual void Unk18();
     virtual void Unk20();
     virtual void Unk28();
-    virtual void* GetDefault();
-    virtual void* Lookup(uint32_t type, void* key);
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t type, void* key);
 };
 
 class Context
@@ -238,7 +238,7 @@ public:
     virtual void Unk48();
     virtual void Unk50();
     virtual void Unk58();
-    virtual bool Resolve(uint64_t* key, uint32_t* id);
+    virtual bool GetTypeIDForScriptObject(uint64_t* key, uint32_t* id);
     virtual void Unk68();
     virtual void Unk70();
     virtual void Unk78();
@@ -279,7 +279,7 @@ public:
     virtual void Unk190();
     virtual void Unk198();
     virtual void Unk1A0();
-    virtual void* GetTarget();
+    virtual void* GetObjectBindPolicy();
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* target, Owner* owner, void* entry);
@@ -294,11 +294,11 @@ void BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(Owner* owner
         _InterlockedIncrement(&object->refCount);
     }
 
-    if (context->Resolve(&object->key10, &id))
+    if (context->GetTypeIDForScriptObject(&object->key10, &id))
     {
-        void* entry = source->Lookup(0x52, key);
-        if (source->IsValid(id, entry) || entry == source->GetDefault())
-            BSScript_ObjectBindPolicy_BindObject(context->GetTarget(), owner, entry);
+        void* entry = source->GetHandleForObject(0x52, key);
+        if (source->HandleIsType(id, entry) || entry == source->EmptyHandle())
+            BSScript_ObjectBindPolicy_BindObject(context->GetObjectBindPolicy(), owner, entry);
     }
 
     if (object && _InterlockedDecrement(&object->refCount) == 0)
@@ -606,7 +606,7 @@ struct ScriptObject;
 struct IObjectHandlePolicy
 {
     virtual ~IObjectHandlePolicy();
-    virtual bool IsType(uint32_t formType, uint64_t handle);
+    virtual bool HandleIsType(uint32_t formType, uint64_t handle);
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -626,7 +626,7 @@ bool BSScript_TypeTraits_TESPackage_TypeMatches(const ScriptVariable* akVar)
     if (bisObj)
     {
         ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
-        if (object && BSScript_Object_pHandlePolicy->IsType(0x52, BSScript_Object_GetHandle(object)))
+        if (object && BSScript_Object_pHandlePolicy->HandleIsType(0x52, BSScript_Object_GetHandle(object)))
         {
             return true;
         }

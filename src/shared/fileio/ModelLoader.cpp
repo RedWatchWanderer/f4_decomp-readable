@@ -320,14 +320,14 @@ struct NiRefObject {
 };
 struct vc1 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct IOTask {
     virtual void s0(int);
 };
 struct vc3 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char TESModelDB_TESQueuedHandles_vftable_QueuedFile[];
@@ -435,7 +435,7 @@ void QueuedReference_dtor(__int64 self)
             t22 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
             if (t22 == (unsigned int)0) {
                 v1096 = (__int64)(*(__int64*)((char*)(v1092)));
-                ((vc1*)(v1092))->s1();
+                ((vc1*)(v1092))->DeleteThis();
             }
         }
     }
@@ -456,7 +456,7 @@ void QueuedReference_dtor(__int64 self)
         t35 = (int)_InterlockedDecrement((long*)(t33));
         if (t35 == (int)0) {
             v1128 = (__int64)(*(__int64*)((char*)(v1127)));
-            ((vc3*)(v1127))->s1();
+            ((vc3*)(v1127))->DeleteThis();
         }
     }
     v1142 = (__int64)(v1007 + (__int64)1040);
@@ -1260,7 +1260,7 @@ public:
     virtual void UnusedSlot4();
     virtual void UnusedSlot5();
     virtual void UnusedSlot6();
-    virtual const char* Name() const;
+    virtual const char* GetModel() const;
 };
 
 struct QueuedAnimationObject {
@@ -1272,7 +1272,7 @@ extern const char str_Queued_animation_object_s[];
 int BSsprintf_char_uint64(char* buffer, size_t capacity, const char* format, ...);
 
 bool QueuedAnimationObject_GetDescription(const QueuedAnimationObject* animation, char* apDescription, unsigned int auiBufferSize) {
-    const char* name = animation->resource->Name();
+    const char* name = animation->resource->GetModel();
     BSsprintf_char_uint64(apDescription, auiBufferSize, str_Queued_animation_object_s, name);
     return true;
 }
@@ -1293,7 +1293,7 @@ struct TESModel
     virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
     virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void GetModel();
     virtual void SetModel();
-    virtual Query* GetQuery();    // 0x48
+    virtual Query* GetAsModelMaterialSwap();    // 0x48
 };
 
 struct Params
@@ -1334,7 +1334,7 @@ void QueuedAnimationObject::QueuedAnimationObject_QueueModels()
     args.f3 = 1;
     args.f4 = 0;
     args.f5 = 1;
-    Query* pswap = source->GetQuery();
+    Query* pswap = source->GetAsModelMaterialSwap();
     if (pswap && pswap->handler)
         args.f5 = 0;
     uint32_t saved = HandlesA_iSize;
@@ -1837,7 +1837,7 @@ struct IOTask
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual void PostProcess();
 };
 
 void IOManager_ProcessQueue_Pop(void*, void*);
@@ -1859,7 +1859,7 @@ bool ModelLoader::UpdateAttachDistant3DQueue()
         IOTask* cur = (IOTask*)value2;
         do
         {
-            cur->vf6();
+            cur->PostProcess();
             IOManager_ProcessQueue_Pop(&m80, taskSlot);
             cur = (IOTask*)*taskSlot;
         } while (cur != 0);
@@ -2391,7 +2391,7 @@ extern "C" Manager* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 struct NiAVObject {
     virtual uint32_t unused0();
     virtual uint32_t unused1();
-    virtual const TypeDescriptor* GetType() const;
+    virtual const TypeDescriptor* GetRTTI() const;
 };
 
 extern "C" void BSTreeManager_AddSkinnedTree(Manager* mgr, NiAVObject* subject);
@@ -2405,9 +2405,9 @@ void QueuedTree::QueuedTree_AddTreeToManager(NiAVObject* ap3D)
 {
     if (!ap3D)
         return;
-    if (ap3D->GetType() == &BSTreeNode_ms_RTTI)
+    if (ap3D->GetRTTI() == &BSTreeNode_ms_RTTI)
         return BSTreeManager_AddSkinnedTree(BSTSingletonSDMBase_pinstanceS_BSTreeManager, ap3D);
-    if (ap3D->GetType() == &BSLeafAnimNode_ms_RTTI)
+    if (ap3D->GetRTTI() == &BSLeafAnimNode_ms_RTTI)
         BSTreeManager_AddTree(BSTSingletonSDMBase_pinstanceS_BSTreeManager, ap3D);
 }
 }   // namespace ns_QueuedTree_AddTreeToManager
@@ -3456,7 +3456,7 @@ public:
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
-    virtual TESModel* GetModel();       // 0x480
+    virtual TESModel* GetTESModel();       // 0x480
 };
 
 // src: PC_PDB_2019 0x1400e69c0
@@ -3468,7 +3468,7 @@ TESModel* GetModelForBoundObject(TESBoundObject* apBoundObject, TESObjectREFR* a
         if (aUse1stPersonModelIfAvailable && apBoundObject->formType == 0x2b)
             pmodel = apBoundObject->firstPersonModel;
         else if (apQueuedForRef && apQueuedForRef->pBaseObject == apBoundObject)
-            pmodel = apQueuedForRef->GetModel();
+            pmodel = apQueuedForRef->GetTESModel();
         if (!pmodel)
         {
             pmodel = dynamic_cast<TESModel*>(apBoundObject);
@@ -7405,7 +7405,7 @@ struct TESObjectREFR
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -7427,7 +7427,7 @@ void CancelRefData_dtor(CancelRefData* apThis)
         long result = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value4 = result;
     }
@@ -12317,12 +12317,12 @@ class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRTTI() = 0;
 };
 
 bool NiObject_IsExactKindOf_ModelLoader(uint64_t self, uint64_t pkRTTI)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->GetRTTI();
     return callResult1 == pkRTTI;
 }
 

@@ -728,7 +728,7 @@ public:
     virtual void Slot58();
     virtual void Slot59();
     virtual void Slot60();
-    virtual void Detach(ParticleEffectNode* child);
+    virtual void DetachChild(ParticleEffectNode* child);
 };
 
 class ParticleEffectNode {
@@ -737,7 +737,7 @@ public:
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual ParticleSystem* AsParticleSystem();
+    virtual ParticleSystem* IsNode();
 
     char base[0x20];
     ParticleEffectParent* parent;
@@ -759,9 +759,9 @@ void BSTempEffectParticle_Detach(TempParticleEffect* effect)
 
     BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, effect->node);
     if (effect->node->parent)
-        effect->node->parent->Detach(effect->node);
+        effect->node->parent->DetachChild(effect->node);
 
-    ParticleSystem* pnode = effect->node->AsParticleSystem();
+    ParticleSystem* pnode = effect->node->IsNode();
     if (pnode)
         TESObjectREFR_RemoveMasterParticleAddonNodes(pnode);
 }

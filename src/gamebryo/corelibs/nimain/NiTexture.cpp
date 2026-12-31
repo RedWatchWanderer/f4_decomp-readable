@@ -374,7 +374,7 @@ struct Renderer {
     virtual void v100();
     virtual void v108();
     virtual void v110();
-    virtual unsigned int GetFormat(const void* tex);
+    virtual unsigned int GetTextureFormat(const void* tex);
 };
 
 extern "C" {
@@ -384,7 +384,7 @@ extern "C" {
 
 // src: PC_PDB_2019 0x141ba5350
 const char* LocalFn(const void* tex) {
-    unsigned int fmt = IRendererResourceManager_pInstance->GetFormat(tex);
+    unsigned int fmt = IRendererResourceManager_pInstance->GetTextureFormat(tex);
     unsigned int idx;
     switch (fmt) {
     case 28:

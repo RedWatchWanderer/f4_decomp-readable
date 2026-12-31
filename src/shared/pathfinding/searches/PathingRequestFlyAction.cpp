@@ -163,12 +163,12 @@ struct Virtual3
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2(void* apOut);
+	virtual void CopyTo(void* apOut);
 };
 
 void* PathingRequestFlyAction_operator_assign(void* apOut, Virtual3* arRequest)
 {
-	arRequest->F2(apOut);
+	arRequest->CopyTo(apOut);
 	return apOut;
 }
 

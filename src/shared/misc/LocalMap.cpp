@@ -1557,7 +1557,7 @@ struct SourceObject
     virtual void unknown150();
     virtual void unknown158();
     virtual void unknown160();
-    virtual void unknown168(uint8_t flag);
+    virtual void SetAppCulled(uint8_t flag);
 };
 
 struct TargetObject
@@ -1573,7 +1573,7 @@ TargetObject* ScopedCull_ctor(TargetObject* object, SourceObject* source, uint8_
     if (source != NULL)
         _InterlockedIncrement(&source->refCount);
     object->unknown000 = source->flagState & 1;
-    source->unknown168(flag);
+    source->SetAppCulled(flag);
     return object;
 }
 

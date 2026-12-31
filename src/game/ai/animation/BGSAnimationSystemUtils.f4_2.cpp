@@ -82,7 +82,7 @@ struct IAnimationGraphManagerHolder {
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManager(SpGraphManager& out);
+    virtual bool GetAnimationGraphManagerImpl(SpGraphManager& out);
 };
 
 
@@ -260,7 +260,7 @@ public:
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel();
-    virtual AIProcess* GetMiddleHighProcess();
+    virtual AIProcess* GetVisualsRace();
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
@@ -383,9 +383,9 @@ bool RequestAnimationSubGraph(const Actor& arActorC, const uint32_t& areRole, co
     SpGraphManager spgraphManager;
     SubgraphHandleArray subGraphIDA;
     Actor* actor = (Actor*)&arActorC;
-    if (actor->graphHolder.GetAnimationGraphManager(spgraphManager)) {
+    if (actor->graphHolder.GetAnimationGraphManagerImpl(spgraphManager)) {
         BSAnimationGraphManager* mgr = spgraphManager.p;
-        AIProcess* process = actor->GetMiddleHighProcess();
+        AIProcess* process = actor->GetVisualsRace();
         if (process) {
             bool r;
             {

@@ -185,7 +185,7 @@ public:
     virtual void LoadGame();
     virtual void Start();
     virtual void Update();
-    virtual void Finish();
+    virtual void Clear();
 
     void IncRefCount() { _InterlockedIncrement(&refCount); }
     void DecRefCount()
@@ -227,7 +227,7 @@ void CombatBehaviorContextMovementRequest::SetRequest(CombatMovementRequest* apR
     if (spRequest)
     {
         spRequest->SetState(spRequest->IsDone() ? spRequest->GetState() : 3);
-        spRequest->Finish();
+        spRequest->Clear();
     }
     CombatMovementRequest* old = spRequest;
     if (old != apRequest)
@@ -267,7 +267,7 @@ class BGSLoadFormBuffer;
 // A reference-counted object whose second virtual slot releases it.  src: reasoned name
 struct CombatMovementRequest {
     virtual void slot0();
-    virtual void Release();   // +0x08
+    virtual void DeleteThis();   // +0x08
     int32_t m_uiRefCount;         // +0x08
 };
 
@@ -296,7 +296,7 @@ void CombatBehaviorContextMovementRequest::LoadGame(BGSLoadFormBuffer* apLoadGam
         if (previous != NULL) {
             long count = _InterlockedDecrement((long*)&previous->m_uiRefCount);
             if (count == 0)
-                previous->Release();
+                previous->DeleteThis();
         }
     }
 }
@@ -2690,7 +2690,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -2723,7 +2723,7 @@ LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextMovementRequest(La
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;

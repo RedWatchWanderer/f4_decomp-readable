@@ -569,7 +569,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -596,7 +596,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -1247,7 +1247,7 @@ struct CountedObject
 	virtual void Unk00();
 	virtual void Unk08();
 	virtual void Unk10();
-	virtual void DeleteThis();
+	virtual void deleteThisReferencedObject();
 
 	uint16_t refCount;  // 08
 	uint16_t unk0A;     // 0A
@@ -1272,7 +1272,7 @@ void CountedObjectPtr::hkRefPtr_hkReferencedObject_setAndDontIncrementRefCount(C
 			desired = (expected & 0xFFFF0000) | ((expected - 1) & 0xFFFF);
 		} while ((uint32_t)_InterlockedCompareExchange(countWord, desired, expected) != expected);
 		if ((uint16_t)desired == 0)
-			old->DeleteThis();
+			old->deleteThisReferencedObject();
 	}
 	object = a_object;
 }

@@ -342,7 +342,7 @@ class IFadeDoneCallback
 {
 public:
     virtual ~IFadeDoneCallback();
-    virtual void Stop();
+    virtual void OnFadeComplete();
 
     uint32_t uiRefCount;      // 0x08
 };
@@ -368,7 +368,7 @@ public:
     ~FadeCallbackAccessor() throw()
     {
         if (object.object)
-            object.object->Stop();
+            object.object->OnFadeComplete();
     }
 
     SmartPointer<IFadeDoneCallback> object;
@@ -384,7 +384,7 @@ void FaderMenu_FadeCallbackAccessor_dtor(FadeCallbackAccessor* handle)
 namespace ns_FaderMenu_FadeCallbackAccessor_Set {
 struct IFadeDoneCallback {
     virtual void FUN_0000(int flag);
-    virtual void FUN_0008();
+    virtual void OnFadeComplete();
     volatile long refCount;
 };
 
@@ -392,7 +392,7 @@ extern "C" void FaderMenu_FadeCallbackAccessor_Set(IFadeDoneCallback** self, IFa
 {
     IFadeDoneCallback* old = *self;
     if (old != nullptr) {
-        old->FUN_0008();
+        old->OnFadeComplete();
     }
     IFadeDoneCallback* src = *arCallback;
     IFadeDoneCallback* cur = *self;

@@ -178,10 +178,10 @@ namespace ns_Movie_Play {
 struct MoviePlayer
 {
     virtual void Slot0();
-    virtual void BeginFirst();
-    virtual void EndFirst();
-    virtual void BeginSecond();
-    virtual void EndSecond();
+    virtual void MuteAudio();
+    virtual void UnmuteAudio();
+    virtual void PauseMusic();
+    virtual void UnPauseMusic();
 };
 
 extern MoviePlayer* pMoviePlayer;
@@ -207,9 +207,9 @@ bool SessionProcessor::RunWithSessions(void* arSettings)
     if (bresult) {
 
     if (*(static_cast<char*>(arSettings) + 0x18) & 0x10)
-        pMoviePlayer->BeginFirst();
+        pMoviePlayer->MuteAudio();
     if (*(static_cast<char*>(arSettings) + 0x18) & 0x20)
-        pMoviePlayer->BeginSecond();
+        pMoviePlayer->PauseMusic();
     while (Movie_Update(processor, (*reinterpret_cast<unsigned char*>(static_cast<char*>(arSettings) + 0x18) & 2) != 0, (*reinterpret_cast<unsigned char*>(static_cast<char*>(arSettings) + 0x18) & 8) != 0)) {
     }
 
@@ -219,9 +219,9 @@ bool SessionProcessor::RunWithSessions(void* arSettings)
     bool complete = *reinterpret_cast<unsigned int*>(state + 0x18) >= size;
     Movie_Stop(processor);
     if (*(static_cast<char*>(arSettings) + 0x18) & 0x10)
-        pMoviePlayer->EndFirst();
+        pMoviePlayer->UnmuteAudio();
     if (*(static_cast<char*>(arSettings) + 0x18) & 0x20)
-        pMoviePlayer->EndSecond();
+        pMoviePlayer->UnPauseMusic();
     bresult = complete;
     }
     return bresult;

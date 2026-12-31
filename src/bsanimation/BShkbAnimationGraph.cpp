@@ -3010,10 +3010,10 @@ struct hkbRagdollInterface
     virtual void isInWorld() = 0;
     virtual void clone() = 0;
     virtual void scaleBy() = 0;
-    virtual void* GetBone(int) = 0;
+    virtual void* getRigidBodyOfBone(int) = 0;
     virtual void getConstraintOfBone() = 0;
     virtual void updateConstraints() = 0;
-    virtual RagdollData* GetRagdollData() = 0;
+    virtual RagdollData* getSkeleton() = 0;
 };
 
 struct hkbPhysicsInterface
@@ -3040,7 +3040,7 @@ struct hkbPhysicsInterface
     virtual void setRigidBodyAngularVelocityImpl() = 0;
     virtual void getRigidBodyAngularVelocityImpl() = 0;
     virtual void getRigidBodyTypeImpl() = 0;
-    virtual void RestoreOriginalMass(void*, int, void*) = 0;
+    virtual void setRigidBodyTypeImpl(void*, int, void*) = 0;
 };
 
 struct bhkWorld
@@ -3079,15 +3079,15 @@ void BShkbAnimationGraph::RestoreOriginalMassInRagdollImpl()
       hkbRagdollInterface* pragdollInterface = pRagdollDriver;
       if (pphysInterface != 0 && pragdollInterface != 0)
       {
-          RagdollData* ragdollData = pragdollInterface->GetRagdollData();
+          RagdollData* ragdollData = pragdollInterface->getSkeleton();
           auto* fieldPtr1 = &ragdollData->NumBones;
           const int& numBones = (fieldPtr1)[0];
           if (numBones > 0)
           {
               for (; i < numBones; ++i)
               {
-                  void* rb = pragdollInterface->GetBone(i);
-                  pphysInterface->RestoreOriginalMass(rb, 1, pragdollInterface);
+                  void* rb = pragdollInterface->getRigidBodyOfBone(i);
+                  pphysInterface->setRigidBodyTypeImpl(rb, 1, pragdollInterface);
               }
           }
       }
@@ -3813,7 +3813,7 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void* Slot04(const Block* block);
+    virtual void* WriteImpl(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 4. Name unknown.
@@ -3821,7 +3821,7 @@ void* WriteSavedHavokVectorData(IAnimationStreamWrite* arWriteTo, const void* ar
 {
     Block tempVector;
     memcpy_s(&tempVector, 16, arSavedHavokVectorDataC, 16);
-    return arWriteTo->Slot04(&tempVector);
+    return arWriteTo->WriteImpl(&tempVector);
 }
 }   // namespace ns_WriteSavedHavokVectorData
 
@@ -3841,14 +3841,14 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05(Block* block);
+    virtual void ReadImpl(Block* block);
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 5 into a local block and copies it out. Name unknown.
 int ReadSavedHavokVectorData(IAnimationStreamRead* arReadFrom, void* arSavedHavokVectorData)
 {
     Block tempVector;
-    arReadFrom->Slot05(&tempVector);
+    arReadFrom->ReadImpl(&tempVector);
     return memcpy_s(arSavedHavokVectorData, 16, &tempVector, 16);
 }
 }   // namespace ns_ReadSavedHavokVectorData
@@ -3867,7 +3867,7 @@ public:
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
-    virtual void* Slot03(const Block* block);
+    virtual void* WriteImpl(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 3. Name unknown.
@@ -3875,7 +3875,7 @@ void* WriteSavedHavokQuaternionData(IAnimationStreamWrite* arWriteTo, const void
 {
     Block tempQuaternion;
     memcpy_s(&tempQuaternion, 16, arSavedHavokQuaternionDataC, 16);
-    return arWriteTo->Slot03(&tempQuaternion);
+    return arWriteTo->WriteImpl(&tempQuaternion);
 }
 }   // namespace ns_WriteSavedHavokQuaternionData
 
@@ -3894,14 +3894,14 @@ public:
     virtual void DoGetVersion();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void Slot04(Block* block);
+    virtual void ReadImpl(Block* block);
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 4 into a local block and copies it out. Name unknown.
 int ReadSavedHavokQuaternionData(IAnimationStreamRead* arReadFrom, void* arSavedHavokQuaternionData)
 {
     Block tempQuaternion;
-    arReadFrom->Slot04(&tempQuaternion);
+    arReadFrom->ReadImpl(&tempQuaternion);
     return memcpy_s(arSavedHavokQuaternionData, 16, &tempQuaternion, 16);
 }
 }   // namespace ns_ReadSavedHavokQuaternionData
@@ -3919,7 +3919,7 @@ class IAnimationStreamWrite {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void* Slot02(const Block* block);
+    virtual void* WriteImpl(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 2. Name unknown.
@@ -3927,7 +3927,7 @@ void* WriteSavedHavokQsTransformData(IAnimationStreamWrite* arWriteTo, const voi
 {
     Block tempTransf;
     memcpy_s(&tempTransf, 48, arSavedHavokQsTransformDataC, 48);
-    return arWriteTo->Slot02(&tempTransf);
+    return arWriteTo->WriteImpl(&tempTransf);
 }
 }   // namespace ns_WriteSavedHavokQsTransformData
 
@@ -3945,14 +3945,14 @@ public:
     virtual void Slot00();
     virtual void DoGetVersion();
     virtual void Slot02();
-    virtual void Slot03(Block* block);
+    virtual void ReadImpl(Block* block);
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 3 into a local block and copies it out. Name unknown.
 int ReadSavedHavokQsTransformData(IAnimationStreamRead* arReadFrom, void* arSavedHavokQsTransformData)
 {
     Block tempTransf;
-    arReadFrom->Slot03(&tempTransf);
+    arReadFrom->ReadImpl(&tempTransf);
     return memcpy_s(arSavedHavokQsTransformData, 48, &tempTransf, 48);
 }
 }   // namespace ns_ReadSavedHavokQsTransformData
@@ -10052,7 +10052,7 @@ public:
     virtual void VirtualSlot22();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
-    virtual void* GetWorld();
+    virtual void* IsbhkNPCollisionObject();
 
     volatile long m_uiRefCount;      // 08
     NiAVObject* m_pkSceneObject;     // 10
@@ -10105,7 +10105,7 @@ namespace BSVisit
     {
         __forceinline BSVisitControl operator()(bhkNPCollisionObject* collision) const
         {
-            if (!collision->GetWorld())
+            if (!collision->IsbhkNPCollisionObject())
                 return kContinue;
             if (collision->spSystem == pSystem && collision->m_pkSceneObject == pSceneObject)
                 ruiBodyIdx = collision->uiSystemBodyIdx;
@@ -10163,12 +10163,12 @@ float* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_float(int& reqNumInOut) {
 namespace ns_hkMemoryAllocator_bufAlloc_hkQsTransformf {
 struct hkMemoryAllocator {
     virtual void v0(); virtual void blockAlloc(); virtual void blockFree();
-    virtual void* Allocate(int& bytes);
+    virtual void* bufAlloc(int& bytes);
 };
 struct hkQsTransformf { char data[0x30]; };
 hkQsTransformf* hkMemoryAllocator_bufAlloc_hkQsTransformf(hkMemoryAllocator* a, int& reqNumInOut) {
     int n = reqNumInOut * (int)sizeof(hkQsTransformf);
-    hkQsTransformf* p = (hkQsTransformf*)a->Allocate(n);
+    hkQsTransformf* p = (hkQsTransformf*)a->bufAlloc(n);
     reqNumInOut = n / (int)sizeof(hkQsTransformf);
     return p;
 }

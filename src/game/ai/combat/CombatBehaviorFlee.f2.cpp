@@ -754,7 +754,7 @@ struct Position {
     }
     float Length() const { float sum = x*x; sum += y*y; sum += z*z; return sqrtf(sum); }
 };
-struct BSNavmesh { virtual void Destroy() = 0; virtual unsigned GetID() = 0; };
+struct BSNavmesh { virtual void Destroy() = 0; virtual unsigned QNavmeshID() = 0; };
 struct BSFastNavmeshEdgeHandle { BSNavmesh* mesh; unsigned short index; unsigned edgeData[2]; };
 struct CombatNavmeshSearchNode { BSNavmesh* mesh; unsigned short triangle; unsigned flags; Position position; unsigned nodeData[3]; };
 struct PathNode { float cost, heuristic; CombatNavmeshSearchNode node; BSFastNavmeshEdgeHandle link; void* queueEntry; PathNode* parent; };
@@ -783,7 +783,7 @@ PathNode* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlee(Search* searc
     if (cost > fCombatPathingAddNodeMaxCost_uValue_str) cost = fCombatPathingAddNodeMaxCost_uValue_str;
     else if (!(cost >= 0.0f)) cost = 0.0f;
     float prior = apParentNode->cost;
-    unsigned uikey = (arNode.mesh->GetID() << 16) | arNode.triangle;
+    unsigned uikey = (arNode.mesh->QNavmeshID() << 16) | arNode.triangle;
     float heuristic = CombatPathingGoalPolicyRetreat_GetHeuristic(&search->goal,arNode);
     PathNode* pnode = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(search,uikey,arNode,prior + cost * afCostMult,heuristic);
     if (pnode) {
@@ -827,7 +827,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshEdgeHandle {
@@ -922,7 +922,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStand
         fCost = 0.0f;
     }
     float fParentCost = apParentNode->fCost;
-    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(

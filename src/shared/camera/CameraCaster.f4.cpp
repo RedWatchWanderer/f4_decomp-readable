@@ -809,7 +809,7 @@ public:
     virtual void vf34(); virtual void vf35(); virtual void vf36();
     virtual void GetTransformImpl(hkTransformf& arTransform) const;                    // 0x1b8
     virtual void vf38(); virtual void vf39(); virtual void vf3a(); virtual void vf3b(); virtual void vf3c(); virtual void vf3d(); virtual void vf3e(); virtual void vf3f();
-    virtual void* GetCharacterProxy() const;                                            // 0x200
+    virtual void* GetWorldImpl() const;                                            // 0x200
 
     hknpShape* GetShape() const;
 
@@ -905,7 +905,7 @@ bool CameraCaster::KeepOutOfCharacter(Actor* apActor, NiPoint3& arPoint, float a
     cameraPos(3) = 0.0f;
 
     pcontroller->GetPositionImpl(controllerPos, false);
-    if (pcontroller->GetCharacterProxy())
+    if (pcontroller->GetWorldImpl())
     {
         __declspec(align(16)) hkUint8 shapeBuffer[0x100];
         hknpSphereShape* pShape = new (shapeBuffer) hknpSphereShape(hkVector4f::getConstant<HK_QUADREAL_0>(), afRadius);

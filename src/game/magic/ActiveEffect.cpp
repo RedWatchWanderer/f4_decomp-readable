@@ -513,7 +513,7 @@ class TESObjectREFR;
 struct MagicTarget {
     virtual void Unknown00();
     virtual void AddTarget();
-    virtual void* Get() = 0;  // vtable +0x10
+    virtual void* GetTargetStatsObject() = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0x58.  src: reasoned name
@@ -527,7 +527,7 @@ struct ActiveEffect {
 // The part's value, or null when there is no part.
 void* ActiveEffect::ActiveEffect_GetVisualsTarget()
 {
-    return part ? part->Get() : 0;
+    return part ? part->GetTargetStatsObject() : 0;
 }
 }   // namespace ns_ActiveEffect_GetVisualsTarget
 
@@ -714,7 +714,7 @@ public:
     virtual void v00(); virtual void AddTarget(); virtual void GetTargetStatsObject(); virtual void MagicTargetIsActor();
     virtual void IsInvulnerable(); virtual void InvalidateCommandedActorEffect(); virtual void CanAddActiveEffect(); virtual void GetActiveEffectList();
     virtual void CheckResistance(); virtual void EffectAdded(); virtual void EffectRemoved();
-    virtual void OnActiveChanged(void* effect);     // 0x58
+    virtual void EffectActiveStatusChanged(void* effect);     // 0x58
 };
 
 // src: RTTI
@@ -759,7 +759,7 @@ void AbsorbEffect::ActiveEffect_EvaluateActiveStatus()
     if (listener)
     {
         if (IsActive() != wasActive)
-            listener->OnActiveChanged(this);
+            listener->EffectActiveStatusChanged(this);
     }
 }
 }   // namespace ns_ActiveEffect_EvaluateActiveStatus
@@ -874,7 +874,7 @@ public:
     virtual void VirtualSlot100();
     virtual void VirtualSlot101();
     virtual void VirtualSlot102();
-    virtual int VirtualSlot103() const;
+    virtual int GetSpellType() const;
 };
 
 class EffectSetting {
@@ -926,7 +926,7 @@ public:
 
 bool ActiveEffect::ShouldUpdate() const {
     const bool bUpdate = !GetFlag(31);
-    if (bUpdate && pSpell && IsCheckedSpellType(pSpell->VirtualSlot103()) && pEffect->pEffectSetting->GetFlag(1) && GetFlag(16)) {
+    if (bUpdate && pSpell && IsCheckedSpellType(pSpell->GetSpellType()) && pEffect->pEffectSetting->GetFlag(1) && GetFlag(16)) {
         if (GetFlag(7) || pDisplacementSpell || GetFlag(18) || GetFlag(6) || GetFlag(5)) {
             return true;
         }
@@ -1945,8 +1945,8 @@ public:
     virtual void GetGoryVisuals();
     virtual void RemoveHitEffect();
     virtual void GetTargetReference();
-    virtual void* GetPrimary();
-    virtual void* GetSecondary();
+    virtual void* GetHitEffectArt();
+    virtual void* GetHitEffectShader();
 };
 
 class ActiveEffect {
@@ -1970,7 +1970,7 @@ extern void* TaskQueueInterface_pInstance;
 
 // When the handle holds something and the owner is ready, rebinds the handle to the owner's target and notifies the manager.
 void ActiveEffect::StartHitEffects() {
-    if (HitEffectController.GetPrimary() || HitEffectController.GetSecondary()) {
+    if (HitEffectController.GetHitEffectArt() || HitEffectController.GetHitEffectShader()) {
         if (PlayerCharacter_AllowHitEffects(this)) {
             ActiveEffectReferenceEffectController_SetTarget(&HitEffectController, GetTarget());
             TaskQueueInterface_QueueMHEInstantiateHitEffects(TaskQueueInterface_pInstance, this);
@@ -3140,7 +3140,7 @@ public:
     virtual void OnCheckModels();
     virtual void OnCopyReference();
     virtual void OnFinishScale();
-    virtual int GetType();
+    virtual int GetSpellType();
     unsigned char pad08[0x1a8];
     void* pOwner;
 };
@@ -3165,7 +3165,7 @@ int FindAppropriateDisplaceEffect_operator_call(Matcher* apMatcher, Effect** ars
     Effect* pEffect = *arspEffect;
     apMatcher->bMatched = pEffect && pEffect->IsActive() &&
         (pEffect->pRef == apMatcher->pTarget ||
-         (pEffect->pRef->GetType() == 7 && (*arspEffect)->pRef->pOwner == apMatcher->pOwner));
+         (pEffect->pRef->GetSpellType() == 7 && (*arspEffect)->pRef->pOwner == apMatcher->pOwner));
     return apMatcher->bMatched ? 0 : 1;
 }
 }   // namespace ns_FindAppropriateDisplaceEffect_operator_call

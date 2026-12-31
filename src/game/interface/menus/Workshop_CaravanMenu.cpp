@@ -105,13 +105,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call: notify the optional object, then report success.
 int Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -124,14 +124,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int Workshop_CaravanMenu_lambda_2f8dd3ac_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -975,7 +975,7 @@ struct IVirtualMachine {
     virtual void GetErrorLogger() {}
     virtual void V51() {}
     virtual void V52() {}
-    virtual void* V53() { return 0; }
+    virtual void* GetObjectBindPolicy() { return 0; }
 };
 
 extern void BSScript_ObjectBindPolicy_BindObject(void* obj, LocalA1** a1, void* p);
@@ -990,7 +990,7 @@ void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(LocalA1** ap
     if (arVM->GetTypeIDForScriptObject(&sp->sName, &uitargetTypeID)) {
         void* p = akHandlePolicy->GetHandleForObject(0x6b, akCObj);
         if (akHandlePolicy->HandleIsType(uitargetTypeID, p) || p == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->V53(), apScriptObj, p);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, p);
         }
     }
     if (sp) {

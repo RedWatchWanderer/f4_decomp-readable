@@ -26,15 +26,15 @@ public:
   virtual void getGravity();
   virtual void step();
   virtual void endFrame();
-  virtual void getCenterOfMassLocal(hkReferencedObject *, hkVector4f &) const;
+  virtual void getRigidBodyCenterOfMassImpl(hkReferencedObject *, hkVector4f &) const;
   virtual void setRigidBodyTransformImpl();
-  virtual void getRigidBodyTransform(hkReferencedObject *,
+  virtual void getRigidBodyTransformImpl(hkReferencedObject *,
                                      hkQsTransformf &) const;
   virtual void getRigidBodyFutureTransformImpl();
   virtual void getRigidBodyLocalFrameImpl();
-  virtual void setLinearVelocity(hkReferencedObject *, const hkVector4f &);
+  virtual void setRigidBodyLinearVelocityImpl(hkReferencedObject *, const hkVector4f &);
   virtual void getRigidBodyLinearVelocityImpl();
-  virtual void setAngularVelocity(hkReferencedObject *, const hkVector4f &);
+  virtual void setRigidBodyAngularVelocityImpl(hkReferencedObject *, const hkVector4f &);
 };
 class hkbPhysicsUtils {
 public:
@@ -52,17 +52,17 @@ void hkbPhysicsUtils::applyHardKeyFrame(hkbPhysicsInterface *physicsInterface,
     return;
   hkSimdFloat32 step = hkSimdFloat32::fromFloat(invDeltaTime);
   hkQsTransformf transform;
-  physicsInterface->getRigidBodyTransform(rigidBody, transform);
+  physicsInterface->getRigidBodyTransformImpl(rigidBody, transform);
   {
     hkVector4f linearVelocity;
     hkVector4f oldCenterOfMassLocal, oldCenterOfMassWorld;
-    physicsInterface->getCenterOfMassLocal(rigidBody, oldCenterOfMassLocal);
+    physicsInterface->getRigidBodyCenterOfMassImpl(rigidBody, oldCenterOfMassLocal);
     oldCenterOfMassWorld.setTransformedPos(transform, oldCenterOfMassLocal);
     linearVelocity._setRotatedDir(nextOrientation, oldCenterOfMassLocal);
     linearVelocity.add(nextPosition);
     linearVelocity.sub(oldCenterOfMassWorld);
     linearVelocity.mul(step);
-    physicsInterface->setLinearVelocity(rigidBody, linearVelocity);
+    physicsInterface->setRigidBodyLinearVelocityImpl(rigidBody, linearVelocity);
   }
   {
     hkVector4f angularVelocity;
@@ -77,7 +77,7 @@ void hkbPhysicsUtils::applyHardKeyFrame(hkbPhysicsInterface *physicsInterface,
       quatDif.getAxis(axis);
       angularVelocity.setMul(speed, axis);
     }
-    physicsInterface->setAngularVelocity(rigidBody, angularVelocity);
+    physicsInterface->setRigidBodyAngularVelocityImpl(rigidBody, angularVelocity);
   }
 }
 #pragma pop_macro("g_vectorfConstants")

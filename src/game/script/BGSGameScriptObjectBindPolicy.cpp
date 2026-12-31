@@ -85,14 +85,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -106,14 +106,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -338,7 +338,7 @@ public:
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();
-    virtual IObjectHandlePolicy* GetLookupManager();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 class IObjectHandlePolicy {
@@ -408,7 +408,7 @@ void GameScript_ObjectBindPolicy_ResolveNPCTemplate(BSScript::ObjectBindPolicy* 
     typedef BSScrapArray<BoundScriptPointer> BoundScriptArray;
 
     IVirtualMachine* lookup = static_cast<IVirtualMachine*>(a_self->m_unk08);
-    IObjectHandlePolicy* manager = lookup->GetLookupManager();
+    IObjectHandlePolicy* manager = lookup->GetObjectHandlePolicy();
     TESForm* form = manager->LookupForm(0x2D, auiNPCHandle);
     if (!form)
         return;
@@ -1016,7 +1016,7 @@ struct ObjectBindPolicy
     virtual void slot60();
     virtual void slot68();
     virtual void slot70();
-    virtual void CollectProperties(uint64_t objTarget, void* boundScript, bool postSaveConstOnly, PropertyMap* properties, uint32_t* nonConvertedCount);
+    virtual void ConvertProperties(uint64_t objTarget, void* boundScript, bool postSaveConstOnly, PropertyMap* properties, uint32_t* nonConvertedCount);
 
     void* unk08;
     IVMObjectBindInterface* scriptObject;
@@ -1041,7 +1041,7 @@ void GameScript_ObjectBindPolicy_ResolveProperties_BoundScript(ObjectBindPolicy*
     uinonConvertedProperties = 0;
     kproperties.scrapHeap = scrapHeap;
 
-    policy->CollectProperties(auiCObjTarget, akBoundScript, abPostSaveConstOnly, &kproperties, &uinonConvertedProperties);
+    policy->ConvertProperties(auiCObjTarget, akBoundScript, abPostSaveConstOnly, &kproperties, &uinonConvertedProperties);
 
     policy->scriptObject->Resolve(akObject, &kproperties, uinonConvertedProperties, !abPostSaveConstOnly);
     BSTScatterTableBase_dtor_Variable(&kproperties.unk08);
@@ -1206,7 +1206,7 @@ public:
     virtual void Unk30();
     virtual void Unk31();
     virtual void Unk32();
-    virtual IObjectHandlePolicy* GetHandlePolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 struct LoadContext;
@@ -1226,7 +1226,7 @@ struct ObjectBindPolicy {
 void ObjectBindPolicy::GameScript_ObjectBindPolicy_ReadAliases(LoadContext* arkHandleReaderWriter, uint16_t ausHandleVersion, BSStorage* arkStorage)
 {
     uint16_t count = arkStorage->ReadCount();
-    uint64_t halias = machine->GetHandlePolicy()->EmptyHandle();
+    uint64_t halias = machine->GetObjectHandlePolicy()->EmptyHandle();
     for (uint16_t uscurAlias = 0; uscurAlias < count; ++uscurAlias) {
         BSScript_ObjectBindPolicy_ReadObjectHandle(arkStorage, arkHandleReaderWriter, ausHandleVersion, &halias);
         BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(halias, arkHandleReaderWriter, arkStorage);
@@ -1273,7 +1273,7 @@ struct GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Targ
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(uint64_t, GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Source*, uint64_t*, bool);
+    virtual void ResolveProperties(uint64_t, GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Source*, uint64_t*, bool);
 };
 
 struct GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Object
@@ -1291,7 +1291,7 @@ int GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call(GameScr
         {
             GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Target* target = object->unknown008;
             uint64_t firstArg = object->unknown000;
-            target->unknown060(firstArg, arQueuedObj, second, false);
+            target->ResolveProperties(firstArg, arQueuedObj, second, false);
         }
     }
     return 1;
@@ -1350,7 +1350,7 @@ namespace GameScript
         virtual void Slot9();
         virtual void Slot10();
         virtual void Slot11();
-        virtual void Slot12(unsigned __int64 akHandle, const ObjectPtr& aspObject, const BSScript::MergedBoundScript& akScript, bool abFlag);
+        virtual void ResolveProperties(unsigned __int64 akHandle, const ObjectPtr& aspObject, const BSScript::MergedBoundScript& akScript, bool abFlag);
 
         class ResolveObjectListFunctor;
     };
@@ -1387,7 +1387,7 @@ BSContainer::ForEachResult GameScript::ObjectBindPolicy::ResolveObjectListFuncto
     {
         const QueuedObject& obj = data[i];
         if (obj.spObject.pObject && obj.kScript.IsValid())
-            policy.Slot12(akHandle, obj.spObject, obj.kScript, false);
+            policy.ResolveProperties(akHandle, obj.spObject, obj.kScript, false);
     }
     return BSContainer::kContinue;
 }

@@ -197,14 +197,14 @@ struct hkbProceduralBlenderGenerator
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14(void*);
+    virtual void precompute(void*);
 };
 
 void hkbProceduralBlenderGenerator_updateWeights(hkbProceduralBlenderGenerator*, void*);
 
 void hkbProceduralBlenderGenerator_activate(hkbProceduralBlenderGenerator* apArg1, void* context)
 {
-    apArg1->vf14(context);
+    apArg1->precompute(context);
     hkbProceduralBlenderGenerator_updateWeights(apArg1, context);
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_activate

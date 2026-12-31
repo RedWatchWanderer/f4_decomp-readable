@@ -2069,13 +2069,13 @@ public:
     virtual ~IAIWorldLocation();
     virtual void Clone() const; virtual void RecycleChildren() const; virtual void IsInSameSpaceAs() const;
     virtual void GetRefDistanceSqFrom() const;
-    virtual bool IsRefAtLocation(const TESObjectREFR* apRef) const;     // 05
+    virtual bool IsRefAt(const TESObjectREFR* apRef) const;     // 05
     virtual void GetOrientation() const;
-    virtual const NiPoint3& GetLocation() const;                        // 07
+    virtual const NiPoint3& GetLocationCoord() const;                        // 07
     virtual void GetParentCell() const; virtual void GetWorldSpace() const; virtual void Virtual0A() const;
     virtual void Virtual0B() const; virtual void Virtual0C() const; virtual void Virtual0D() const;
     virtual void Virtual0E() const; virtual void Virtual0F() const; virtual void GetWorldLocation() const;
-    virtual bool UseHeightLimits() const;                               // 11
+    virtual bool IsSpherical() const;                               // 11
 };
 
 // src: PC_PDB_2019 (BGSProcedureSandboxExecState; 0xf0 bytes, only the members used here)
@@ -2107,12 +2107,12 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
     if ((arActor.IsTryingToEnterFurniture() || arActor.IsInSittingSleepingState(false)) && pproc)
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pproc->GetCurrentFurniture(), spfurn);
 
-    bool bActorAtLocation = pLocation->IsRefAtLocation(&arActor);
-    bool bfurnitureWithinSandbox = spfurn && pLocation->IsRefAtLocation(spfurn);
+    bool bActorAtLocation = pLocation->IsRefAt(&arActor);
+    bool bfurnitureWithinSandbox = spfurn && pLocation->IsRefAt(spfurn);
     bool bAtLocation = bActorAtLocation || bfurnitureWithinSandbox;
-    if (bAtLocation && pLocation->UseHeightLimits() && !arActor.IsFlying() && !(arActor.GetFloatHeight() > 0.0f))
+    if (bAtLocation && pLocation->IsSpherical() && !arActor.IsFlying() && !(arActor.GetFloatHeight() > 0.0f))
     {
-        const NiPoint3& rLocation = pLocation->GetLocation();
+        const NiPoint3& rLocation = pLocation->GetLocationCoord();
         float fDelta = arActor.kLocation.z - rLocation.z;
         if (fDelta > HeightUp || !(fDelta >= HeightDown))
         {
@@ -2569,8 +2569,8 @@ public:
     virtual void IsRefAt();
     virtual void GetOrientation();
     virtual void GetLocationCoord();
-    virtual void* GetSecondaryLocation() const;
-    virtual void* GetPrimaryLocation() const;
+    virtual void* GetParentCell() const;
+    virtual void* GetWorldSpace() const;
     virtual void GetOuterBoundRadius();
     virtual void GetRadius();
     virtual void IsMobile();
@@ -2827,7 +2827,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
         }
     }
 
-    if (pLocation && !pLocation->GetPrimaryLocation() && !pLocation->GetSecondaryLocation()) {
+    if (pLocation && !pLocation->GetWorldSpace() && !pLocation->GetParentCell()) {
         BGSAIWorldLocationFactory::DestroySafe(pLocation);
         pLocation = 0;
     }

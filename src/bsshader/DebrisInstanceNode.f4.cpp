@@ -106,7 +106,7 @@ public:
   virtual void CopyMembers();
   virtual void ComputeCRC32();
   virtual void GetDefault();
-  virtual int GetType();
+  virtual int GetFeature();
   char pad8[0x70];
   BSTextureSet *spTextureSet;
 };
@@ -241,7 +241,7 @@ NiPointer<DebrisInstanceNode> DebrisInstanceNode::Interpose(BSGeometry *geom) {
   BSTextureSet *textures = mat->spTextureSet;
   NiPointer<BSTextureSet> keep(textures);
   UIPropCRC db;
-  db.type = mat->GetType();
+  db.type = mat->GetFeature();
   if (textures) {
     BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[0], textures->GetTexturePath(0), 2, 0);
     BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[1], textures->GetTexturePath(1), 2, 0);

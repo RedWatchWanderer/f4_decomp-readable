@@ -1020,7 +1020,7 @@ struct MemoryHeap
     virtual void unk0B();
     virtual void unk0C();
     virtual void unk0D();
-    virtual void* Allocate(void* a, void* b, const int& tag); // slot 14
+    virtual void* AllocAutoHeap(void* a, void* b, const int& tag); // slot 14
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1029,7 +1029,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_AllocatorBaseLH_325_Alloc(void* pheapAddr, void* size, void* c, void* d)
 {
     int tag = 0x145;
-    return Scaleform_Memory_pGlobalHeap->Allocate(pheapAddr, size, tag);
+    return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, size, tag);
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_325_Alloc
 
@@ -1080,7 +1080,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -1101,7 +1101,7 @@ void Scaleform_ArrayBase_Clear_Style(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -1385,7 +1385,7 @@ struct MemoryHeap
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60(void* object) = 0;
+    virtual void Free(void* object) = 0;
 };
 
 extern ReleaseManager* Scaleform_Memory_pGlobalHeap;
@@ -1434,7 +1434,7 @@ void StyleManager::ClearStyle(int type, const String* name)
     if (style != nullptr) {
         Scaleform_Render_Text_ParagraphFormat_dtor(&style->paragraphFormat);
         Scaleform_Render_Text_TextFormat_dtor(style);
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(style);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(style);
     }
 
     Scaleform_HashSetBase_RemoveAlt_StyleKey(&styles, &tempKey);
@@ -1884,7 +1884,7 @@ struct StyleManager {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
-    virtual void* unk18(int value, CountedObject** handle) = 0;
+    virtual void* GetStyle(int value, CountedObject** handle) = 0;
 };
 
 struct MemoryHeap {
@@ -1900,7 +1900,7 @@ struct MemoryHeap {
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60(CountedObject* object) = 0;
+    virtual void Free(CountedObject* object) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1920,14 +1920,14 @@ void* Scaleform_GFx_Text_StyleManager_GetStyle_char(StyleManager* subject, int t
 
     Scaleform_String_ctor_uint64(&handle, name, len);
 
-    void* result = subject->unk18(type, &handle);
+    void* result = subject->GetStyle(type, &handle);
 
     CountedObject* counted =
         (CountedObject*)((uintptr_t)handle & ~(uintptr_t)3);
     long before = _InterlockedExchangeAdd(&counted->refCount, -1);
     long after = before - 1;
     if (after == 0)
-        Scaleform_Memory_pGlobalHeap->unk60(counted);
+        Scaleform_Memory_pGlobalHeap->Free(counted);
 
     return result;
 }
@@ -1961,7 +1961,7 @@ struct StyleManager {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void* Get(uint32_t id, String* name);
+    virtual void* GetStyle(uint32_t id, String* name);
 };
 
 void* Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t(StyleManager* self, uint32_t type, const char* str, unsigned __int64 len)
@@ -1971,7 +1971,7 @@ void* Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t(StyleManager* self, uint3
     String name;
     Scaleform_String_ctor_SF_String_2(&name);
     Scaleform_String_AppendString_wchar_t(&name, str, len);
-    void* result = self->Get(type, &name);
+    void* result = self->GetStyle(type, &name);
     StrData* d = (StrData*)(name.pData & ~3ull);
     if (_InterlockedDecrement(&d->refCount) == 0)
         Scaleform_Memory_pGlobalHeap->Free(d);

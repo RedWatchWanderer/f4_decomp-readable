@@ -462,7 +462,7 @@ struct hkMemoryAllocator {
     virtual void unused1();
     virtual void unused2();
     virtual void unused3();
-    virtual void blockFree(void* p, int numBytes);
+    virtual void bufFree(void* p, int numBytes);
 };
 
 struct hkContainerHeapAllocatorObj : public hkMemoryAllocator {};
@@ -507,7 +507,7 @@ namespace hkcdTreeQueriesStacks {
             alloc->fastBlockFree(p, numBytes);
             m_size = 0;
             if ((m_capacityAndFlags & (int)0x80000000) == 0) {
-                ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->blockFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+                ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
             }
         }
     };

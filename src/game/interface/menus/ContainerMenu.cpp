@@ -582,14 +582,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int ContainerMenu_lambda_5d929b74_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -603,14 +603,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int ContainerMenu_lambda_5d929b74_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1894,7 +1894,7 @@ typedef struct Node {
 
 typedef struct HandleRef {
     virtual void unk00();
-    virtual void releaseRef();
+    virtual void DeleteThis();
     long refCount;
 } HandleRef;
 
@@ -1966,7 +1966,7 @@ void ExtraDataList_ForEachDroppedItem_ContainerMenu(void* extraDataList, Target*
             HandleRef* handleRef = &reference.p->handleRef;
             long remaining = _InterlockedDecrement(&handleRef->refCount);
             if ((remaining & 0x3ff) == 0)
-                handleRef->releaseRef();
+                handleRef->DeleteThis();
         }
         else
         {

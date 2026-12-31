@@ -197,7 +197,7 @@ public:
 class IMovementState {
 public:
     virtual void Unk00();
-    virtual uint32_t GetId();
+    virtual uint32_t DoGetNumericID();
 };
 
 struct MovementHandlerAgentPlayerControlsActionTrigger {
@@ -215,7 +215,7 @@ void PlayerControls_RegisterActor(HandleRegistry* registry, FormHandle* handle);
 
 // Looks up the source's form; for type 0x41 stores its handle and registers it.
 void MovementHandlerAgentPlayerControlsActionTrigger_Activate(MovementHandlerAgentPlayerControlsActionTrigger* watcher) {
-    LinkedForm* form = TESForm_GetFormByNumericID(watcher->pMovementState->GetId());
+    LinkedForm* form = TESForm_GetFormByNumericID(watcher->pMovementState->DoGetNumericID());
     if (form && form->formType == 0x41) {
         watcher->MyHandle = form->Actor_GetActorHandle();
         if (BSTSingletonSDMBase_pinstanceS_PlayerControls) {

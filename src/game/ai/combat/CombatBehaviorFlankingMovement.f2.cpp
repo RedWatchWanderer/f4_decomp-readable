@@ -1761,7 +1761,7 @@ class BSNavmesh
 {
 public:
     virtual void v0();
-    virtual uint32_t GetMeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshTriHandle
@@ -1863,7 +1863,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPol
     else if (fCost < 0.0f)
         fCost = 0.0f;
     float fParentCost = apParentNode->fCost;
-    uint32_t uikey = (arNode.pMesh->GetMeshID() << 16) | arNode.usTriIndex;
+    uint32_t uikey = (arNode.pMesh->QNavmeshID() << 16) | arNode.usTriIndex;
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode = CombatNavmeshSearch::AddNode(uikey, arNode, fCost * afCostMult + fParentCost, 0.0f);
     if (pnode)
     {
@@ -1882,7 +1882,7 @@ namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlankDistant_Co
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetFormID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshTriHandle {
@@ -1895,7 +1895,7 @@ struct BSFastNavmeshTriHandle {
         usTriangle = arHandle.usTriangle;
         return *this;
     }
-    uint32_t GetKey() const { return (pNavmesh->GetFormID() << 16) | usTriangle; }
+    uint32_t GetKey() const { return (pNavmesh->QNavmeshID() << 16) | usTriangle; }
 };
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
@@ -6999,7 +6999,7 @@ public:
     virtual void Reserved0();
     virtual void BuildPath();
     virtual void CheckSearchFinished();
-    virtual float GetEndpointTolerance();
+    virtual float GetGoalRadius();
 };
 
 // src: RTTI.
@@ -7102,7 +7102,7 @@ SearchResult FlankTunnelSearch::UpdatePath()
                     BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(route, static_cast<CombatRoutePoint*>(route.data));
 
                 CombatPathingRequest* pathPolicy = policy;
-                float tolerance = settings->GetEndpointTolerance();
+                float tolerance = settings->GetGoalRadius();
                 CombatPathingSearchArea* queryOwner = pathPolicy->spSearchArea;
                 if (queryOwner)
                 {

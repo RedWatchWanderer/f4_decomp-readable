@@ -63,7 +63,7 @@ public:
 	virtual bool NotifyAnimationGraphImpl();
 	virtual bool EventSuccessfullyProcessed();
 	virtual bool ModifyInitialAnimationStateImpl();
-	virtual bool GetAnimationGraphManager(BSAnimationGraphManagerPtr* apOut);
+	virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManagerPtr* apOut);
 };
 
 class TESObjectREFR
@@ -106,9 +106,9 @@ void AIProcess::SetupAnimationForSitSleep(Actor& arActor, TESObjectREFR* apFurni
 			return;
 	}
 
-	if (!apFurniture->AnimGraphHolder.GetAnimationGraphManager(&spfurnGraph))
+	if (!apFurniture->AnimGraphHolder.GetAnimationGraphManagerImpl(&spfurnGraph))
 		return;
-	if (!arActor.AnimGraphHolder.GetAnimationGraphManager(&spactorGraph))
+	if (!arActor.AnimGraphHolder.GetAnimationGraphManagerImpl(&spactorGraph))
 		return;
 	if (ContainsUntaggedKeyAt58((const unsigned __int64*)spactorGraph.Get(), (const unsigned __int64*)&spfurnGraph))
 		return;

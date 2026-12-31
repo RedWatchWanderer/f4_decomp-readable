@@ -265,7 +265,7 @@ class BGSLoadFormBuffer;
 
 struct NiRefObject {
     virtual void slot0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     unsigned int m_uiRefCount;                 // 0x8
 };
 
@@ -289,7 +289,7 @@ void CombatBehaviorFleeBase::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (previous != nullptr) {
             unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
             if (newRefCount == 0) {
-                previous->Destroy();
+                previous->DeleteThis();
             }
         }
     }
@@ -303,7 +303,7 @@ void CombatBehaviorFleeBase::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (previous != nullptr) {
             unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
             if (newRefCount == 0) {
-                previous->Destroy();
+                previous->DeleteThis();
             }
         }
     }
@@ -12164,14 +12164,14 @@ struct Handler {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard
 
@@ -12235,7 +12235,7 @@ struct CombatPathRequest
 {
     virtual void Delete(unsigned flags);
     virtual void Reset();
-    virtual void CopyStateTo(CombatPathRequest* replacement);
+    virtual void CopyTo(CombatPathRequest* replacement);
 
     volatile long referenceCount;
 };
@@ -12267,7 +12267,7 @@ CombatPathRequest* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFlee(Re
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x198, 0, false);
     CombatPathRequest* pnewRequest = storage ? CombatPathingRequestGeneric_ctor_CombatBehaviorFlee_2(storage) : 0;
 
-    holder->request->CopyStateTo(pnewRequest);
+    holder->request->CopyTo(pnewRequest);
     holder->Assign(pnewRequest);
     return holder->request;
 }
@@ -14524,7 +14524,7 @@ struct CombatPathingRequest
     virtual bool UpdateRequest();
     virtual bool SetupSearch();
     virtual bool StartSearch();
-    virtual bool Check(void* owner);
+    virtual bool FinishSearch(void* owner);
 };
 
 struct State
@@ -14537,7 +14537,7 @@ struct State
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel(State* self)
 {
-    if (!self->handler->Check(self))
+    if (!self->handler->FinishSearch(self))
         self->status = 2;
 }
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel
@@ -14555,12 +14555,12 @@ struct Virtual11
 	virtual void F7();
 	virtual void F8();
 	virtual void F9();
-	virtual bool F10(void* apArg);
+	virtual bool FinishSearch(void* apArg);
 };
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard(char* apThis)
 {
-	if (!(*reinterpret_cast<Virtual11**>(apThis + 0x170))->F10(apThis))
+	if (!(*reinterpret_cast<Virtual11**>(apThis + 0x170))->FinishSearch(apThis))
 		*reinterpret_cast<int*>(apThis + 0x1c8) = 2;
 }
 

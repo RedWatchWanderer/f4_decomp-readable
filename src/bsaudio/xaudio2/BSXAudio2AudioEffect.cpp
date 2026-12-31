@@ -1650,8 +1650,8 @@ namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject {
 struct BSStateVariableFilter_XAPO
 {
     virtual void s0();
-    virtual int s1();
-    virtual void s2();
+    virtual int AddRef();
+    virtual void Release();
     virtual void s3();
     virtual void s4();
     virtual void s5();
@@ -1666,7 +1666,7 @@ struct BSStateVariableFilter_XAPO
     virtual void s14();
     virtual void s15();
     virtual void s16();
-    virtual void s17();
+    virtual void ResetState();
 };
 
 struct BSCXAPOWrapper : BSStateVariableFilter_XAPO
@@ -1698,15 +1698,15 @@ BSCXAPOWrapper* BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(BSCXAPOCa
         BSCXAPOWrapper* e = &self->m_objects[ui];
         if (e->m_state == 1)
         {
-            int r = e->s1();
+            int r = e->AddRef();
             if (r == 2)
             {
                 p = e;
-                e->s17();
+                e->ResetState();
             }
             else
             {
-                e->s2();
+                e->Release();
             }
         }
         ++ui;

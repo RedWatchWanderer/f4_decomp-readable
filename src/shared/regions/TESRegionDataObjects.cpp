@@ -104,7 +104,7 @@ struct Source {
     virtual int slot0();
     virtual void LoadRegionData();
     virtual void Initialize();
-    virtual int kind();
+    virtual int GetID();
     char pad08[8];
     void* ptr10;
     uint8_t flag18;
@@ -132,7 +132,7 @@ TESRegionDataObjects* TESRegionDataObjects_ctor_TESRegionData(TESRegionDataObjec
 {
     TESRegionData_ctor_2(self);
     self->TESRegionDataObjects::TESRegionDataObjects();
-    if (aData->kind() == 2) {
+    if (aData->GetID() == 2) {
         self->ptr10 = TESRegionObjectList_Copy(aData->ptr10, 0);
         self->flag18 = aData->flag18;
         return self;

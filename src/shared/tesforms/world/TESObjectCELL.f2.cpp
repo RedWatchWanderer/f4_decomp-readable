@@ -1493,7 +1493,7 @@ struct NiAVObject
     virtual void DeleteThis() {}
     virtual void GetRTTI() {}
     virtual void V03() {}
-    virtual NiNode* IsNode_2() { return nullptr; }
+    virtual NiNode* IsNode() { return nullptr; }
     virtual void IsSwitchNode() {}
     virtual void IsFadeNode() {}
     virtual void IsMultiBoundNode() {}
@@ -1579,7 +1579,7 @@ int CELLJobs_TransUpdateFunctor_operator_call(TransUpdateFunctor* this_, NiAVObj
     bool update = this_->rData.bAllowTransformUpdates != 0 &&
                   (((unsigned char)(apObject->m_uFlags.Flags >> 2)) & 1) != 0;
 
-    NiNode* pnode = apObject->IsNode_2();
+    NiNode* pnode = apObject->IsNode();
 
     if (update && apObject->m_kWorld.m_fScale <= 0.0f)
         update = false;

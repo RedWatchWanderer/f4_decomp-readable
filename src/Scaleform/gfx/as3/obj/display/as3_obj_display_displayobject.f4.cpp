@@ -41502,7 +41502,7 @@ namespace Scaleform
         virtual void unknownVirtual340();
         virtual void unknownVirtual348();
         virtual void unknownVirtual350();
-            virtual unsigned unknownVirtual358();
+            virtual unsigned GetCurrentFrame();
             virtual bool GetLabeledFrame(const char* plabel, unsigned* frameNumber, bool translateNumbers);
         };
 
@@ -41830,7 +41830,7 @@ namespace Scaleform
                         }
                         else
                         {
-                            const MovieDataDef::SceneInfo* curSceneInfo = GetSceneInfo(spr->unknownVirtual358());
+                            const MovieDataDef::SceneInfo* curSceneInfo = GetSceneInfo(spr->GetCurrentFrame());
                             if (curSceneInfo)
                             {
                                 const MovieDataDef::SceneInfo* targetSceneInfo = GetSceneInfo(*targetFrame);

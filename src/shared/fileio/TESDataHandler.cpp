@@ -243,7 +243,7 @@ struct TESForm {
     virtual void SetOnLocalMap();
     virtual void GetIgnoredBySandbox();
     virtual void SetDelete();
-    virtual void SetFlag(bool value);
+    virtual void SetAltered(bool value);
 
     uint64_t SourceFiles;
     uint32_t iFormFlags;  // +0x10
@@ -259,7 +259,7 @@ bool TESDataHandler_LoadForm(TESForm* apForm, uint32_t* apFile)
         SetDwordBitAt10Mask1((uint32_t*)apForm, true);
     }
     if (TESFile_GetActive(apFile)) {
-        apForm->SetFlag(true);
+        apForm->SetAltered(true);
     }
     return result;
 }
@@ -271,7 +271,7 @@ class IFormFactory {
 public:
     virtual ~IFormFactory();
     virtual void* CreateForm();
-    virtual const char* GetName();
+    virtual const char* GetFormName();
     static IFormFactory* GetFormFactory(unsigned char formType);
 };
 
@@ -283,7 +283,7 @@ const char* TESDataHandler::GetFormName(unsigned char aeType)
 {
     const char* name = 0;
     if (IFormFactory* pfactory = IFormFactory::GetFormFactory(aeType)) {
-        name = pfactory->GetName();
+        name = pfactory->GetFormName();
     }
     return name;
 }
@@ -367,7 +367,7 @@ struct TESForm
     virtual void FUN_v48() {}
     virtual void FUN_v49() {}
     virtual void FUN_v50() {}
-    virtual TESObjectREFRStub* FUN_v51() {}
+    virtual TESObjectREFRStub* IsReference() {}
 
     unsigned __int64 SourceFiles;
     unsigned int iFormFlags;
@@ -417,7 +417,7 @@ void TESDataHandler::CleanUpBadForms()
             if (pp) form = *pp;
             node = node->next;
             form->iFormFlags &= 0xffdfffff;
-            if (TESObjectREFRStub* pref = form->FUN_v51()) {
+            if (TESObjectREFRStub* pref = form->IsReference()) {
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(pref->TESObjectREFR_GetHandle());
             } else {
                 form->FUN_v00(1);
@@ -464,7 +464,7 @@ public:
     virtual const char* GetFormName() const = 0;     // slot 2
     virtual unsigned int GetFormID() const = 0;      // slot 3
     virtual const char* GetObjectName() const;       // slot 4
-    virtual unsigned int GetObjectCategory() const;  // slot 5; reasoned name: the base returns the category count (0x7e)
+    virtual unsigned int GetObjectType() const;  // slot 5; reasoned name: the base returns the category count (0x7e)
 
     static IFormFactory* GetFormFactory(unsigned char eType);
 };
@@ -497,7 +497,7 @@ void TESDataHandler::GetObjectCounts()
         {
             IFormFactory* pfactory = IFormFactory::GetFormFactory(i);
             if (pfactory)
-                count[pfactory->GetObjectCategory()] = pArray->size;
+                count[pfactory->GetObjectType()] = pArray->size;
         }
     }
 }
@@ -4588,14 +4588,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int TESDataHandler_lambda_936d0afb_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -4609,14 +4609,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int TESDataHandler_lambda_936d0afb_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -4881,14 +4881,14 @@ struct TESForm {
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetName();  // vtable slot 0x3a; src: reasoned name
+    virtual const char* GetFormEditorID();  // vtable slot 0x3a; src: reasoned name
 };
 
 // src: reasoned name
 int CompareNamedObjects(TESForm* apFormID1, TESForm* apFormID2)  // SortScriptArray
 {
-    const char* rightName = apFormID2->GetName();
-    int icmp = _stricmp(apFormID1->GetName(), rightName);
+    const char* rightName = apFormID2->GetFormEditorID();
+    int icmp = _stricmp(apFormID1->GetFormEditorID(), rightName);
     if (icmp > 0)
         return 1;
     return (icmp >= 0) - 1;
@@ -5617,7 +5617,7 @@ struct TESObjectREFR {
     virtual void* IsMagicItem() {}
     virtual void* IsWater() {}
     virtual void* slot50() {}
-    virtual TESObjectREFR* IsReference_2() = 0; // slot 51 (offset 0x198)
+    virtual TESObjectREFR* IsReference() = 0; // slot 51 (offset 0x198)
 };
 
 // TESObjectCELL::ClearPreCalcedData  // src: PDB 1.10.155
@@ -5640,7 +5640,7 @@ void TESDataHandler_lambda_38d013ea_operator_call(TESForm* apChildForm, TESObjec
                     char v7 = 1;
                     if (apCell != nullptr) {
                         TESObjectREFR* pRef = (TESObjectREFR*)apCell;
-                        TESObjectREFR* refResult = pRef->IsReference_2();
+                        TESObjectREFR* refResult = pRef->IsReference();
                         if (refResult != nullptr) {
                             v7 = TESObjectREFR_InvalidatesPreCalcDataForCell(apCell, a3);
                         } else {
@@ -5720,15 +5720,15 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetEditorID();
+    virtual const char* GetFormEditorID();
 };
 
 namespace {
 // src: PC_PDB_2019 0x14011ee50
 int SortGlobArray(TESForm* apFormID1, TESForm* apFormID2)
 {
-    const char* a = apFormID2->GetEditorID();
-    const char* b = apFormID1->GetEditorID();
+    const char* a = apFormID2->GetFormEditorID();
+    const char* b = apFormID1->GetFormEditorID();
     int icmp = _stricmp(b, a);
     if (icmp > 0)
         return 1;
@@ -14672,7 +14672,7 @@ extern "C" void BSResource_RHandleType_operator_assign_TESDataHandler(void* self
 
 struct NiTexture {
     virtual void unused0();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -14695,7 +14695,7 @@ extern "C" void BSLensFlareSpriteRenderData_ClearTexture(BSLensFlareSpriteRender
     if (ptr != nullptr) {
         self->spLoadedTexture = nullptr;
         if (_InterlockedDecrement(&ptr->m_uiRefCount) == 0) {
-            ptr->Release();
+            ptr->DeleteThis();
         }
     }
     BSResource_RHandleType_operator_assign_TESDataHandler(&self->hTexture, 0);

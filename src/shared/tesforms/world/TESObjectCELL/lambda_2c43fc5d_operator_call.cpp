@@ -89,7 +89,7 @@ public:
     virtual void OnVisible(); virtual void AttachChild(); virtual void InsertChildAt(); virtual void v60();
     virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
     virtual void v65(); virtual void UpdateUpwardPass();
-    virtual BSMultiBoundRoom* IsMultiBoundRoom(); // +0x218 (slot 67)
+    virtual BSMultiBoundRoom* GetMultiBoundRoom(); // +0x218 (slot 67)
 
     unsigned char pad_0008[0x138];
     BSMultiBound* pMultiBound; // +0x140
@@ -126,7 +126,7 @@ ForEachResult TESObjectCELL_lambda_2c43fc5d_operator_call(AttachVisitorClosure* 
     if (spRef) {
         BSMultiBoundNode* pNode = *aspBoundNode;
         if (pNode && !apClosure->pVisited->QContainsKeyImpl(ahBoundRef)) {
-            if (!*apClosure->pbRoomsOnly || *apClosure->pbAllowNonRoom || pNode->IsMultiBoundRoom()) {
+            if (!*apClosure->pbRoomsOnly || *apClosure->pbAllowNonRoom || pNode->GetMultiBoundRoom()) {
                 if (!*apClosure->pbRoomsOnly) {
                     TESObjectREFR* pRef = *apClosure->ppRef;
                     BSMultiBound* pMB = (*aspBoundNode)->pMultiBound;
@@ -143,7 +143,7 @@ ForEachResult TESObjectCELL_lambda_2c43fc5d_operator_call(AttachVisitorClosure* 
                         goto done;
                     }
                 }
-                if ((*aspBoundNode)->IsMultiBoundRoom()) {
+                if ((*aspBoundNode)->GetMultiBoundRoom()) {
                     *apClosure->pbAttached = apClosure->pCell->AttachObjectToRoom(
                         *apClosure->ppRef, *apClosure->ppObj, spRef, *apClosure->pbOutFlag, *apClosure->pbFlag);
                 }

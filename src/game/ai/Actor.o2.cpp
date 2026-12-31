@@ -4100,7 +4100,7 @@ class PathObject
 {
 public:
     virtual void Delete(uint32_t uiFree);   // +0x00
-    virtual uint32_t GetKind();             // +0x08
+    virtual uint32_t GetType();             // +0x08
 
     long m_iRefCount;                       // +0x08
     char pad0C[0x164];                      // +0x0c
@@ -4133,7 +4133,7 @@ int32_t Actor::GetFlightLandingRequestType()
     int32_t iResult = 0;
     if (pObject != NULL)
     {
-        if (pObject->GetKind() == PathingRequestFlyLand_GetClassType())
+        if (pObject->GetType() == PathingRequestFlyLand_GetClassType())
         {
             if (pObject != NULL)
                 iResult = pObject->m_iField170;
@@ -5167,7 +5167,7 @@ extern char IMovementSetGoal_TypeString;
 struct IMovementSetGoal
 {
     virtual void v0(); virtual void SetGoal(); virtual void SetRequestRestrictions(); virtual void SetPath(); virtual void ClearGoal();
-    virtual void Notify();     // slot 5 (0x28)
+    virtual void ForceRepath();     // slot 5 (0x28)
 };
 
 struct MovementControllerNPC
@@ -5199,7 +5199,7 @@ void Actor::Actor_ForceRepath()
     {
         IMovementSetGoal* psetGoal = provider->Find(&IMovementSetGoal_TypeString);
         if (psetGoal)
-            psetGoal->Notify();
+            psetGoal->ForceRepath();
     }
 }
 }   // namespace ns_Actor_ForceRepath
@@ -6077,7 +6077,7 @@ struct CombatController {
     virtual void unk00();
     virtual void RegisterInterface();
     virtual void unk10();
-    virtual IMovementQueryState* GetFaceTargetProvider(void* arg) const;
+    virtual IMovementQueryState* GetInterface(void* arg) const;
 };
 
 struct IMovementState {
@@ -6129,7 +6129,7 @@ bool Actor::GetLookAtVector(NiPoint3& arVector) const
     CombatController* link = *(CombatController**)((uint8_t*)this + 0x318);
     bool result = false;
     if (link) {
-        IMovementQueryState* provider = link->GetFaceTargetProvider(IMovementQueryState_TypeString);
+        IMovementQueryState* provider = link->GetInterface(IMovementQueryState_TypeString);
         if (provider) {
             FaceTargetInfo* faceTarget = provider->GetFaceTargetInfo();
             int32_t type = faceTarget->type;
@@ -7581,12 +7581,12 @@ public:
     virtual void Write();
     virtual void Read();
     virtual void FixupNumericID();
-    virtual void GetPathFollowerActionInterface();    virtual void Visit(void* object); // 0x38
+    virtual void GetPathFollowerActionInterface();    virtual void ProcessMessage(void* object); // 0x38
 };
 
 int32_t Actor_OnCombatPathMovementMessage(Actor* object, CombatPathMovementMessage* arMessage)
 {
-    arMessage->Visit(object);
+    arMessage->ProcessMessage(object);
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_OnCombatPathMovementMessage
@@ -8489,7 +8489,7 @@ namespace ns_Actor_IsOnFlyingMount {
 class Actor;
 struct NiRefObject {
     virtual void Slot0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -8516,7 +8516,7 @@ bool Actor_IsOnFlyingMount(void* object)
         NiRefObject* rc = (NiRefObject*)((char*)spmount + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1) - 1;
         if ((old & 0x3FF) == 0) {
-            rc->Destroy();
+            rc->DeleteThis();
         }
     }
 
@@ -18689,13 +18689,13 @@ struct BGSBaseAlias {
     virtual void QType() = 0;
     virtual void QExternalQuest() = 0;
     virtual void ClearExternalQuest() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // Actor_lambda_0e9ff3fb_operator_call: notify the optional object, then report success.
 int Actor_lambda_0e9ff3fb_operator_call(void* self, BGSBaseAlias* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_0e9ff3fb_operator_call
@@ -18709,14 +18709,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int Actor_lambda_0e9ff3fb_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -21669,16 +21669,16 @@ struct bhkCharacterController
     virtual void setShapeImpl() = 0;                   // 43
     virtual void getVDBAlpha() = 0;                    // 44
     virtual void getCurrentCollisionsImpl() = 0;       // 45
-    virtual bool hasPhysicsStepSubscriptionsImpl() = 0;// 46 (0x230)
+    virtual bool HasPhysicsStepSubscriptionsImpl() = 0;// 46 (0x230)
     virtual void addPhysicsStepSubscriptionsImpl() = 0;// 47
-    virtual void removePhysicsStepSubscriptionsImpl()= 0;// 48 (0x240)
+    virtual void RemovePhysicsStepSubscriptionsImpl()= 0;// 48 (0x240)
 };
 
 // `anonymous namespace'::UnsubscribeControllerFromWorld: unsubscribes a character controller from the
 // physics world's step subscriptions.  // src: PDB 1.10.155
 void UnsubscribeControllerFromWorld(bhkCharacterController* arCon)
 {
-    if (!arCon->hasPhysicsStepSubscriptionsImpl())
+    if (!arCon->HasPhysicsStepSubscriptionsImpl())
         return;
 
     void* world = bhkNPCollisionObject_GetWorld(arCon);
@@ -21694,7 +21694,7 @@ void UnsubscribeControllerFromWorld(bhkCharacterController* arCon)
         unlockMode = 2;
     }
 
-    arCon->removePhysicsStepSubscriptionsImpl();
+    arCon->RemovePhysicsStepSubscriptionsImpl();
 
     if (world != nullptr)
     {
@@ -21872,7 +21872,7 @@ public:
     virtual void Unk029();
     virtual void Unk02A();
     virtual void Unk02B();
-    virtual void Unk02C();    virtual void Receive(void* value); // 0x168
+    virtual void Unk02C();    virtual void CreateInstance(void* value); // 0x168
 };
 
 struct Actor_lambda_9f4591ff_operator_call_Owner
@@ -21882,7 +21882,7 @@ struct Actor_lambda_9f4591ff_operator_call_Owner
 
 int32_t Actor_lambda_9f4591ff_operator_call(Actor_lambda_9f4591ff_operator_call_Owner* owner, Actor_lambda_9f4591ff_operator_call_Target* target)
 {
-    target->Receive(owner->value);
+    target->CreateInstance(owner->value);
     return 0;
 }
 

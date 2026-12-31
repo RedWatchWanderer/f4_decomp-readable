@@ -119,7 +119,7 @@ namespace BSScript
         virtual void UnknownVirtual28();
         virtual void UnknownVirtual30();
         virtual void UnknownVirtual38();
-        virtual void UnknownVirtual40(const BSTSmartPointer<Object>& akObject);
+        virtual void UnbindObject(const BSTSmartPointer<Object>& akObject);
     };
 
     class Stack : public BSIntrusiveRefCounted
@@ -176,7 +176,7 @@ void BSScript::Stack::SetState(State aeState, IVMObjectBindInterface& akVMBindIn
         }
         if (kObjToUnbind)
         {
-            akVMBindInterface.UnknownVirtual40(kObjToUnbind);
+            akVMBindInterface.UnbindObject(kObjToUnbind);
             kObjToUnbind = 0;
         }
     }

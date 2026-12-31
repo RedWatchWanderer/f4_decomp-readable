@@ -792,7 +792,7 @@ public:
   virtual void magicitem_vfunc_6d();
   virtual float GetRange() const;
   virtual void magicitem_vfunc_6f();
-  virtual bool IgnoresLineOfSight() const;
+  virtual bool IgnoreLOS() const;
   void Traverse(MagicItemTraversalFunctor& arFunctor) const;
   bool HasSummonedActorEffect();
   uint64_t unk020;
@@ -1481,7 +1481,7 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
         if (!dc.GetExplosionEffect()->GetEffectSetting()->DoesExplosionHandleMagicFindTargets())
         {
           float farea = dc.fExplosionArea;
-          bool bignoreLOS = pspell->IgnoresLineOfSight();
+          bool bignoreLOS = pspell->IgnoreLOS();
           if (farea != 0.0f)
           {
             farea *= fMagicUnitsPerFoot_uValue_str;

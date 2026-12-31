@@ -5072,7 +5072,7 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke(uint64_t, int64_t) = 0;
+    virtual uint64_t setInt64(uint64_t, int64_t) = 0;
 };
 
 uint64_t VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64_t val)
@@ -5085,7 +5085,7 @@ uint64_t VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, ui
         return value2;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(self)->Invoke(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(self)->setInt64(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
     *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
     return callResult1;
 }
@@ -6572,7 +6572,7 @@ struct hkDataArrayImpl
     virtual void reserve();
     virtual void setSize();
     virtual void getSize();
-    virtual unsigned __int64 getKey();
+    virtual unsigned __int64 getClass();
 };
 
 struct ObjectTracker
@@ -6584,7 +6584,7 @@ struct ObjectTracker
 
 void ObjectTracker::untrackStructArray(hkDataArrayImpl* a)
 {
-    PointerMap* inner = (PointerMap*)m_arraysFromClass.hkMapBase_getWithDefault_uint64(a->getKey(), 0);
+    PointerMap* inner = (PointerMap*)m_arraysFromClass.hkMapBase_getWithDefault_uint64(a->getClass(), 0);
     inner->hkMapBase_remove_uint64_hkMapOperations((unsigned __int64)a);
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_untrackStructArray

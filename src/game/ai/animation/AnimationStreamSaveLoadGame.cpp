@@ -298,7 +298,7 @@ public:
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
-    virtual void ReadHandle(void** value);
+    virtual void ReadImpl(void** value);
 };
 
 extern SubgraphIdentifier* SubgraphIdentifier_ctor_uint64(SubgraphIdentifier* handle, void* value);
@@ -306,7 +306,7 @@ extern SubgraphIdentifier* SubgraphIdentifier_ctor_uint64(SubgraphIdentifier* ha
 bool AnimationStreamLoadGame_ReadImpl_SubgraphIdentifier(AnimationStreamLoadGame* stream, SubgraphIdentifier* arIdentifier)
 {
     void* ulidentifier;
-    stream->ReadHandle(&ulidentifier);
+    stream->ReadImpl(&ulidentifier);
 
     SubgraphIdentifier handle;
     *arIdentifier = *SubgraphIdentifier_ctor_uint64(&handle, ulidentifier);
@@ -750,7 +750,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t WriteImpl(uint64_t) = 0;
 };
 
 uint8_t AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier(uint64_t self, uint64_t arIdentifierC)
@@ -758,7 +758,7 @@ uint8_t AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier(uint64_t self, uint
     uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arIdentifierC);
     outputValue1 = value1;
-    reinterpret_cast<DispatchInterface_14*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_14*>(self)->WriteImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     return 1;
 }
 

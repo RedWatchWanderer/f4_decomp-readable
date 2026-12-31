@@ -1540,7 +1540,7 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual MemoryHeap* GetHeapByAddress(const void* p);
+    virtual MemoryHeap* GetAllocHeap(const void* p);
 };
 
 class Range
@@ -1912,7 +1912,7 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
             const Style* pALinkStyle =
                 self->pCSSData->GetTextStyleManager()->GetStyle(StyleManagerBase::CSS_Tag, str_a_link);
 
-            TextFormat fmt(Scaleform_Memory_pGlobalHeap->GetHeapByAddress(this));
+            TextFormat fmt(Scaleform_Memory_pGlobalHeap->GetAllocHeap(this));
             if (pAstyle)
                 fmt = fmt.Merge(pAstyle->mTextFormat);
             if (pALinkStyle)
@@ -3898,7 +3898,7 @@ struct MemoryHeap {
     virtual void unk0c();
     virtual void unk0d();
     virtual void unk0e();
-    virtual void* unk78(TextField* object);
+    virtual void* GetAllocHeap(TextField* object);
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
@@ -3938,7 +3938,7 @@ static inline void UpdateColor(ColorState* state, uint32_t rgb)
 
 void TextField::SetTextColor(unsigned long rgb)
 {
-    ColorState colorTextFmt((*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk78(this));
+    ColorState colorTextFmt((*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->GetAllocHeap(this));
 
     UpdateColor(&colorTextFmt, rgb);
     Scaleform_Render_Text_DocView_SetTextFormat(component, &colorTextFmt, 0, -1);

@@ -483,7 +483,7 @@ public:
     virtual void Unk_014();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual BSPathingRequest* QPathingRequest();
+    virtual BSPathingRequest* GetRequest();
 
     ActorHandle hActor;                                      // +0x010
     unsigned int eState;                                     // +0x014
@@ -750,7 +750,7 @@ void CombatBehaviorGroundAttack::Update()
             {
                 spPath = CombatPathUtilities::CreatePath(pattacker, ptarget,
                                                         pInventory->fOptimalMinRange, 5);
-                BSPathingRequest* const pRequest = spPath->QPathingRequest();
+                BSPathingRequest* const pRequest = spPath->GetRequest();
                 pRequest->bAllowRotation = 0;
                 pRequest->bAllowPartialPath = 1;
                 spPath->Start();

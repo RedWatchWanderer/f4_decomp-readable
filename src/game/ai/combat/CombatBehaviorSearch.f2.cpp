@@ -830,7 +830,7 @@ public:
 
     virtual void Unk0C5();
 
-    virtual float GetHeadingAngle() const;
+    virtual float GetHeading() const;
 
 };
 
@@ -1147,7 +1147,7 @@ void CombatBehaviorSearchInvestigateDoor::Exit() throw()
 
         if (spattacker) {
 
-            float fHeading = fmodf(spattacker->GetHeadingAngle() + DEG_180_CombatBehaviorSearch, DEG_360_CombatBehaviorSearch);
+            float fHeading = fmodf(spattacker->GetHeading() + DEG_180_CombatBehaviorSearch, DEG_360_CombatBehaviorSearch);
 
             if (!(fHeading >= 0.0f)) {
 
@@ -2194,7 +2194,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshEdgeHandle {
@@ -2300,7 +2300,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSe
         fCost = 0.0f;
     }
     float fParentCost = apParentNode->fCost;
-    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
@@ -2344,7 +2344,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshEdgeHandle {
@@ -2438,7 +2438,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSe
         fCost = 0.0f;
     }
     float fParentCost = apParentNode->fCost;
-    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
@@ -2479,7 +2479,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshEdgeHandle {
@@ -2590,7 +2590,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyTun
         fCost = 0.0f;
     }
     float fTotalCost = fCost * afCostMult + apParentNode->fCost;
-    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
@@ -2631,7 +2631,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshEdgeHandle {
@@ -2736,7 +2736,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicySta
         fCost = 0.0f;
     }
     float fTotalCost = fCost * afCostMult + apParentNode->fCost;
-    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
@@ -2885,7 +2885,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const;
+    virtual uint32_t QNavmeshID() const;
 };
 
 struct BSFastNavmeshEdgeHandle {
@@ -2984,7 +2984,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander, CombatPathingSearchPol
         fCost = 0.0f;
     }
     float fParentCost = apParentNode->fCost;
-    uint32_t uikey = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    uint32_t uikey = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode =
         AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
@@ -6936,7 +6936,7 @@ struct SearchFace {
 };
 struct BSNavmesh {
   virtual ~BSNavmesh();
-  virtual unsigned GetID() const = 0;
+  virtual unsigned QNavmeshID() const = 0;
   char meshData[8];
   NiPoint3 *vertices;
   char vertexData[0x10];
@@ -6985,7 +6985,7 @@ enum VisitResult { Reject, Continue, Finish };
 VisitResult CombatPathingGoalPolicySearch_IsGoal(CombatPathingGoalPolicySearch *search, const CombatNavmeshSearchNode &arNode) {
   VisitResult result = Reject;
   NavigationQuery *query = search->spLOSMap;
-  if (BSPathingLOSMap_GetAt(query, arNode.pNavMesh->GetID(), arNode.usTriangle) & 128) {
+  if (BSPathingLOSMap_GetAt(query, arNode.pNavMesh->QNavmeshID(), arNode.usTriangle) & 128) {
     ThreatManager *manager = BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
     float cost = arNode.cost;
     CombatPathingRequest *agent = search->pSearch->spRequest;

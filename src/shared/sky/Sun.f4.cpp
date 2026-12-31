@@ -133,7 +133,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetFlag(bool abFlag);    // 0x168
+    virtual void SetAppCulled(bool abFlag);    // 0x168
 };
 
 class BSTriShape : public BSGeometry
@@ -189,9 +189,9 @@ void Sun::CalculateSunGlare(unsigned int aiTestNumber, BSShaderAccumulator* apAc
     {
         spSunAccumulator = apAccumulator;
         BSTriShape* query = spSunQuery;
-        query->SetFlag(false);
+        query->SetAppCulled(false);
         apAccumulator->DoSunOcclusionQueury(query, aiTestNumber, apCamera);
-        query->SetFlag(true);
+        query->SetAppCulled(true);
     }
 }
 }   // namespace ns_Sun_CalculateSunGlare

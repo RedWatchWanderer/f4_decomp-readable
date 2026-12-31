@@ -317,7 +317,7 @@ struct ListNode {
 class MemVisitor {
 public:
     virtual void V00();
-    virtual void VisitNode(ListNode* node, void* first, void* second, int kind);  // +0x08
+    virtual void Visit(ListNode* node, void* first, void* second, int kind);  // +0x08
 };
 
 struct FreeBin {
@@ -341,7 +341,7 @@ void Collection::Accept(MemVisitor* visitor, uint32_t flags)
         ListNode* it = (ListNode*)sentinel.next;
         ListNode* end = (ListNode*)&sentinel;
         while (it != end) {
-            visitor->VisitNode(it, it->second, it->first, 4);
+            visitor->Visit(it, it->second, it->first, 4);
             it = (ListNode*)it->link.next;
         }
         if (flags & 8)

@@ -112,15 +112,15 @@ struct DispatchObject
     virtual void vf09() = 0;
     virtual void vf0a() = 0;
     virtual void vf0b() = 0;
-    virtual void first(void* value) = 0;
-    virtual void second() = 0;
+    virtual void garbageCollectThread(void* value) = 0;
+    virtual void garbageCollectShared() = 0;
 };
 
 void hkMemorySystem_garbageCollect(DispatchObject* self)
 {
     void* value = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    self->first(value);
-    self->second();
+    self->garbageCollectThread(value);
+    self->garbageCollectShared();
 }
 
 // @f4 0x141a7ead0  Havok/common/base/memory/system/hkMemorySystem.cpp:20

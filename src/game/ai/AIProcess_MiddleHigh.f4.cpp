@@ -118,12 +118,12 @@ inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryM
 TESForm* TESForm_GetFormByNumericID(unsigned);
 class BGSLoadFormBuffer{public:void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);};class EquippedItem;
 struct Instance{void* base;void* extra;void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(BGSLoadFormBuffer*);};struct Index{unsigned value;void BGSEquipIndex_LoadGame(BGSLoadFormBuffer*);};
-class EquippedWeaponData{public:virtual void Delete();virtual void Release();virtual void Save();virtual void Load(BGSLoadFormBuffer*,EquippedItem*);long count;unsigned unk0c;
+class EquippedWeaponData{public:virtual void Delete();virtual void DeleteThis();virtual void Save();virtual void LoadGame(BGSLoadFormBuffer*,EquippedItem*);long count;unsigned unk0c;
 unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;unsigned long long unk80;unsigned long long unk88;unsigned long long unk90;unsigned long long unk98;unsigned long long unka0;EquippedWeaponData();static void* operator new(size_t n){return Allocate(n);}};
 extern unsigned EquippedWeaponData_GetClassType_local_static_guard,EquippedWeaponData_GetClassType_uitype;extern char str_EquippedWeaponData[];void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned*,const char*,unsigned,bool);
 class EquippedItem{public:Instance item;BGSEquipSlot* slot;Index index;EquippedWeaponData* data;void LoadGame(BGSLoadFormBuffer*);};
 // src: PC_PDB_2019 0x140e6e8c0
-void EquippedItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){item.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(apLoadGameBuffer);unsigned formid=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&formid);slot=dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(formid));index.BGSEquipIndex_LoadGame(apLoadGameBuffer);unsigned uidataType=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&uidataType,4,4);if(uidataType){unsigned crc;if(!(EquippedWeaponData_GetClassType_local_static_guard&1)){EquippedWeaponData_GetClassType_local_static_guard|=1;unsigned generated;BSCRC32_GenerateCRC_char_ForceCaseMode(&generated,str_EquippedWeaponData,BSCRC32::FORCE_CASE_NONE,false);crc=generated;EquippedWeaponData_GetClassType_uitype=crc;}else crc=EquippedWeaponData_GetClassType_uitype;EquippedWeaponData* created=0;if(uidataType==crc)created=new EquippedWeaponData;EquippedWeaponData* old=data;if(old!=created){if(created)_InterlockedIncrement(&created->count);data=created;if(old&&!_InterlockedDecrement(&old->count))old->Release();}data->Load(apLoadGameBuffer,this);}}
+void EquippedItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){item.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(apLoadGameBuffer);unsigned formid=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&formid);slot=dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(formid));index.BGSEquipIndex_LoadGame(apLoadGameBuffer);unsigned uidataType=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&uidataType,4,4);if(uidataType){unsigned crc;if(!(EquippedWeaponData_GetClassType_local_static_guard&1)){EquippedWeaponData_GetClassType_local_static_guard|=1;unsigned generated;BSCRC32_GenerateCRC_char_ForceCaseMode(&generated,str_EquippedWeaponData,BSCRC32::FORCE_CASE_NONE,false);crc=generated;EquippedWeaponData_GetClassType_uitype=crc;}else crc=EquippedWeaponData_GetClassType_uitype;EquippedWeaponData* created=0;if(uidataType==crc)created=new EquippedWeaponData;EquippedWeaponData* old=data;if(old!=created){if(created)_InterlockedIncrement(&created->count);data=created;if(old&&!_InterlockedDecrement(&old->count))old->DeleteThis();}data->LoadGame(apLoadGameBuffer,this);}}
 }   // namespace ns_EquippedItem_LoadGame
 
 // @f4 0x140e6ee50  game/ai/AIProcess_MiddleHigh.cpp:751
@@ -421,12 +421,12 @@ public:
     virtual NiAVObject* Get3D() const;
     virtual NiAVObject* Get3D(bool abFirstPerson) const;
     virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad(); virtual void GetTESModel();
-    virtual TESRace* GetRace() const;
+    virtual TESRace* GetVisualsRace() const;
     virtual void GetPhysicsTransform(); virtual void GetBoundMin(); virtual void GetBoundMax(); virtual void GetBehaviorRootNameOverrides();
     virtual void GetBehaviorRootNameReplacement(); virtual void GetBehaviorRootData(); virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation();
     virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData(); virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving();
     virtual void ShouldPerformRevert(); virtual void UpdateAnimation(); virtual void CollectPickNodes(); virtual void vfunc508();
-    virtual const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const;
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const;
 
     unsigned long long unk008;
     unsigned long long unk010;
@@ -686,8 +686,8 @@ void EquippedWeaponData::GenerateFireLocationData(
     {
         NiPoint3 fireLocationOffset = NiPoint3::ZERO;
         BGSEquipIndex equipIdx = aEquipIndex; // Q14: local copy keeps equip index in register across GetCurrentBiped/GetRace
-        const BSTSmartPointer<BipedAnim>& spBiped = arActor.GetCurrentBiped();
-        const BSFixedString& weaponBoneName = ActorUtils::GetWeaponBoneName(*arActor.GetRace(), equipIdx);
+        const BSTSmartPointer<BipedAnim>& spBiped = arActor.GetBiped();
+        const BSFixedString& weaponBoneName = ActorUtils::GetWeaponBoneName(*arActor.GetVisualsRace(), equipIdx);
         NiAVObject* pWeaponNode = spBiped ? BSUtilities::GetObjectByName(spBiped->pRoot, weaponBoneName, true, true) : 0;
         NiAVObject* pFire = pFireNode;
         if (!pFire) {
@@ -2795,7 +2795,7 @@ public:
     VSLOT(170) VSLOT(171) VSLOT(172) VSLOT(173) VSLOT(174) VSLOT(175) VSLOT(176) VSLOT(177) VSLOT(178) VSLOT(179)
     VSLOT(180) VSLOT(181) VSLOT(182) VSLOT(183) VSLOT(184) VSLOT(185) VSLOT(186) VSLOT(187) VSLOT(188) VSLOT(189)
     VSLOT(190) VSLOT(191)
-    virtual bool QKnockStateBlocked(bool abCheck);   // +0x600 (stand-in name)
+    virtual bool IsDead(bool abCheck);   // +0x600 (stand-in name)
 
     uint8_t pad008[0x48 - 0x8];
 };
@@ -2851,7 +2851,7 @@ void AIProcess::ClearKnockState(Actor& arActor, bool aQueryMobilityForKnockState
 {
     if (!pMiddleHigh || !arActor.GetKnockState() || arActor.m_uFlags.GetBit31())
         return;
-    if (arActor.QKnockStateBlocked(true))
+    if (arActor.IsDead(true))
     {
         arActor.SetKnockState(KNOCK_STATE_NORMAL);
         return;

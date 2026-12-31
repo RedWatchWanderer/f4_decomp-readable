@@ -265,12 +265,12 @@ uint64_t PathingRequest_Write();
 class DispatchInterface_23 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_34 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_44 {
 public:
@@ -284,7 +284,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 class DispatchInterface_54 {
 public:
@@ -298,7 +298,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 uint64_t BSPathingLocation_Write(uint64_t, uint64_t);
 class DispatchInterface_73 {
@@ -313,7 +313,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 class DispatchInterface_8d {
 public:
@@ -327,25 +327,25 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t DoWrite(uint32_t) = 0;
 };
 
 uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
     const float value3 = *reinterpret_cast<const float*>(self + 0x178);
-    reinterpret_cast<DispatchInterface_23*>(arStream)->Invoke(value3);
+    reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(value3);
     const float value6 = *reinterpret_cast<const float*>(self + 0x17c);
-    reinterpret_cast<DispatchInterface_34*>(arStream)->Invoke(value6);
+    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value6);
     const uint8_t value9 = *reinterpret_cast<const uint8_t*>(self + 0x180);
-    reinterpret_cast<DispatchInterface_44*>(arStream)->Invoke(static_cast<uint32_t>(value9));
+    reinterpret_cast<DispatchInterface_44*>(arStream)->DoWrite(static_cast<uint32_t>(value9));
     const uint8_t value12 = *reinterpret_cast<const uint8_t*>(self + 0x181);
-    reinterpret_cast<DispatchInterface_54*>(arStream)->Invoke(static_cast<uint32_t>(value12));
+    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(static_cast<uint32_t>(value12));
     BSPathingLocation_Write(self + 0x148, arStream);
     const uint8_t value16 = *reinterpret_cast<const uint8_t*>(self + 0x182);
-    reinterpret_cast<DispatchInterface_73*>(arStream)->Invoke(static_cast<uint32_t>(value16));
+    reinterpret_cast<DispatchInterface_73*>(arStream)->DoWrite(static_cast<uint32_t>(value16));
     const uint8_t value19 = *reinterpret_cast<const uint8_t*>(self + 0x183);
-    return reinterpret_cast<DispatchInterface_8d*>(arStream)->Invoke(static_cast<uint32_t>(value19));
+    return reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(value19));
 }
 
 // @f4 0x14078e920  shared/pathfinding/searches/PathingRequestClosePoint.cpp:119

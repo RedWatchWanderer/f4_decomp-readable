@@ -297,7 +297,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk8B();
-    virtual NiObject* GetPreviewModel();
+    virtual NiObject* Get3D();
 };
 
 class ExamineMenu {
@@ -328,7 +328,7 @@ void PowerArmorModMenu::HighlightWeaponPart()
         CollectModsFunctor functor = { &possibleObjectModsA };
         item->BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(functor);
     }
-    NiObject* model = pPreview->GetPreviewModel();
+    NiObject* model = pPreview->Get3D();
     if (model) {
         NiNode* root = model->GetRootNode();
         if (root) {
@@ -1000,7 +1000,7 @@ struct NiAVObject2 {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void* vf8();
+    virtual void* IsGeometry();
     uint8_t pad8[0x100];
     uint8_t flags;
 };
@@ -1059,7 +1059,7 @@ struct SmartPtr {
 };
 
 int PowerArmorModMenu_lambda_c0906444_operator_call(LambdaCtx* ctx, NiAVObject2* obj) {
-    if (obj && obj->vf8()) {
+    if (obj && obj->IsGeometry()) {
         if ((obj->flags & 1) == 0) {
             NiExtraData* extra = (NiExtraData*)NiObjectNET_GetExtraData(obj, &BSConnectPoint_ChildOrigin_TagS);
             if (extra) {

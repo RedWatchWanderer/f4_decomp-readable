@@ -216,7 +216,7 @@ public:
     virtual void BuildCanceled();
     virtual void BuildConfirmed();
     virtual void GetWorkbenchHasInventory();
-    virtual CraftingEntry* CurrentEntry();
+    virtual CraftingEntry* QCurrentModChoiceData();
 
     char viewData[0x450];
     ExtraDataList* spExtraDataList;
@@ -233,7 +233,7 @@ void CookingMenu_CreateModdedInventoryItem(CookingMenu* menu)
 {
     CraftingEntry* pdata = 0;
     if (menu->bSelectedValidRecipe)
-        pdata = menu->CurrentEntry();
+        pdata = menu->QCurrentModChoiceData();
     void* item = pdata ? pdata->item : 0;
     void* inventory = menu->spExtraDataList;
     menu->ModdedInventoryItem_pObject = item;
@@ -1876,11 +1876,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -1898,9 +1898,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_d922b752(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = CookingMenu_lambda_d922b752_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

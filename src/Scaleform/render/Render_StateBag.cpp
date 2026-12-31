@@ -881,7 +881,7 @@ public:
     virtual void V11();
     virtual void V12();
     virtual void V13();
-    virtual void* Alloc(const void* owner, unsigned __int64 size, const int* alignment);
+    virtual void* AllocAutoHeap(const void* owner, unsigned __int64 size, const int* alignment);
 };
 
 extern "C" MemoryRouter* Scaleform_Memory_pGlobalHeap;
@@ -889,7 +889,7 @@ extern "C" MemoryRouter* Scaleform_Memory_pGlobalHeap;
 StateData::ArrayData* StateBag::allocData(State* source, unsigned __int64 count, unsigned __int64 extra)
 {
     unsigned __int64 size = sizeof(ArrayData) + sizeof(State) * (count + extra);
-    ArrayData* data = (ArrayData*)Scaleform_Memory_pGlobalHeap->Alloc(this, size, 0);
+    ArrayData* data = (ArrayData*)Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, size, 0);
     if (!data)
         return 0;
 
@@ -971,7 +971,7 @@ void StateData::assignBag(const StateData& src) {
 struct PairObject
 {
     virtual void unk00();
-    virtual void unk08(void* other, int flags) = 0;
+    virtual void AddRef(void* other, int flags) = 0;
 };
 
 struct SrcPair
@@ -994,7 +994,7 @@ void Scaleform_Render_StateBag_copyArrayAddRef(DestPair* dest, SrcPair* src, uin
         void* second = src->second;
         dest->first = first;
         dest->second = second;
-        first->unk08(src->second, 1);
+        first->AddRef(src->second, 1);
         ++src;
         ++dest;
     }

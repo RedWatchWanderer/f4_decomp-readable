@@ -219,7 +219,7 @@ public:
     virtual void v41();
     virtual void v42();
     virtual void v43();
-    virtual bool v44(float time, NiObjectNET* target, float* value);
+    virtual bool Update(float time, NiObjectNET* target, float* value);
     virtual void v45();
     virtual void IsBoolValueSupported();
     virtual void IsFloatValueSupported();
@@ -273,7 +273,7 @@ void Update(NiFloatExtraDataController* controller, const float& UpdateData)
     }
     if (controller->m_spInterpolator) {
         float fValue;
-        if (controller->m_spInterpolator->v44(controller->m_fScaledTime, controller->m_pkTarget, &fValue) && controller->m_spExtraData) {
+        if (controller->m_spInterpolator->Update(controller->m_fScaledTime, controller->m_pkTarget, &fValue) && controller->m_spExtraData) {
             controller->m_spExtraData->value = fValue;
         }
     }

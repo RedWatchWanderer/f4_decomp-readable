@@ -672,14 +672,14 @@ struct Virtual3
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
+	virtual void Release();
 };
 
 void ScopedObject_IWICPixelFormatInfo_dtor(Virtual3** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }

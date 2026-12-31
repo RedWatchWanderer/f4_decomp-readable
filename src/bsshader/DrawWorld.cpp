@@ -2975,7 +2975,7 @@ public:
     virtual void RegisterObjectArray();
     virtual void StartGroupingAlphas();
     virtual void StopGroupingAlphas();
-    virtual void SetActiveShadowSceneNodeFlag(bool abFlag);
+    virtual void SetAppCulled(bool abFlag);
 
     void* apAccumState[32];
     uint8_t bFlag : 1;
@@ -3073,7 +3073,7 @@ void DrawWorld::Render_PreUI() {
         BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
     }
     DrawWorld_VATSEffectRenderFunc(DrawWorld_pCamera);
-    DrawWorld_p1stPerson->SetActiveShadowSceneNodeFlag(bFlag);
+    DrawWorld_p1stPerson->SetAppCulled(bFlag);
 }
 }   // namespace ns_DrawWorld_Render_PreUI
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -4375,11 +4375,11 @@ struct NiAVObject {
     virtual void UnusedVf1() = 0;
     virtual void UnusedVf2() = 0;
     virtual void UnusedVf3() = 0;
-    virtual NiAVObject* GetNode() = 0;
+    virtual NiAVObject* IsNode() = 0;
     virtual void UnusedVf5() = 0;
     virtual void UnusedVf6() = 0;
     virtual void UnusedVf7() = 0;
-    virtual NiAVObject* GetGeometry() = 0;
+    virtual NiAVObject* IsGeometry() = 0;
 
     char reserved0[0xa0 - 8];
     float worldTranslateX;
@@ -4409,7 +4409,7 @@ BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject,
 {
     BSVisitControl econtrol = VisitContinue;
     if (apAVObject) {
-        NiAVObject* pgeom = apAVObject->GetGeometry();
+        NiAVObject* pgeom = apAVObject->IsGeometry();
         if (pgeom) {
             // Clear the geometry's fade flag and nudge its world translation.
             pgeom->flags &= 0xfffffffffffff7ffULL;
@@ -4420,7 +4420,7 @@ BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject,
             pgeom->worldTranslateX = newX;
             pgeom->worldTranslateY = newY;
         } else {
-            NiAVObject* pnode = apAVObject->GetNode();
+            NiAVObject* pnode = apAVObject->IsNode();
             if (pnode) {
                 uint32_t i = 0;
                 uint32_t icount = pnode->childCount;
@@ -4470,11 +4470,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -4493,9 +4493,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             pgeom->translate = pgeom->translate - NiTransform_PlayerAdjust;
-        } else if (Node* pnode = apAVObject->AsNode()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

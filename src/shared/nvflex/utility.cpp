@@ -1108,7 +1108,7 @@ struct hkMemoryAllocator
     virtual void* AllocateBlock(int32_t bytes);
     virtual void FreeBlock(void* block, int32_t bytes);
     virtual void* AllocateBuffer(int32_t& bytes);
-    virtual void FreeBuffer(void* buffer, int32_t bytes);
+    virtual void bufFree(void* buffer, int32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1128,7 +1128,7 @@ void hkArray_int_hkContainerHeapAllocator_dtor(HavokIndexArray* array)
     {
         const int32_t capacity = capacityAndFlags & 0x3fffffff;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->FreeBuffer(array->entries, capacity * sizeof(*array->entries));
+        allocator->bufFree(array->entries, capacity * sizeof(*array->entries));
     }
     array->entries = 0;
     array->capacityAndFlags = INT32_MIN;
@@ -2193,7 +2193,7 @@ struct hkMemoryAllocator
     virtual void* AllocateBuffer(int32_t& bytes) = 0;
     virtual void Free(void* buffer, int32_t bytes) = 0;
     virtual void* ResizeBuffer(void* buffer, int32_t oldBytes, int32_t& newBytes) = 0;
-    virtual void FreeBuffer(void* buffer, int32_t bytes) = 0;
+    virtual void bufFree(void* buffer, int32_t bytes) = 0;
 };
 
 struct BufferArray
@@ -2210,7 +2210,7 @@ void BufferArray::hkArrayBase_unsigned_char_clearAndDeallocate_utility(hkMemoryA
     int32_t capacity = capacityAndFlags;
     size = 0;
     if (capacity >= 0)
-        alloc->FreeBuffer(data, capacity & 0x3fffffff);
+        alloc->bufFree(data, capacity & 0x3fffffff);
     data = 0;
     capacityAndFlags = INT32_MIN;
 }
@@ -2224,7 +2224,7 @@ struct hkMemoryAllocator
     virtual void* AllocateBuffer(int32_t& bytes) = 0;
     virtual void Free(void* buffer, int32_t bytes) = 0;
     virtual void* ResizeBuffer(void* buffer, int32_t oldBytes, int32_t& newBytes) = 0;
-    virtual void FreeBuffer(void* buffer, int32_t bytes) = 0;
+    virtual void bufFree(void* buffer, int32_t bytes) = 0;
 };
 
 struct IndexArray
@@ -2243,7 +2243,7 @@ void IndexArray::hkArrayBase_int_clearAndDeallocate(hkMemoryAllocator* alloc)
     if (capacity >= 0)
     {
         const uint32_t bytes = (capacity & 0x3fffffffu) * sizeof(*data);
-        alloc->FreeBuffer(data, static_cast<int32_t>(bytes));
+        alloc->bufFree(data, static_cast<int32_t>(bytes));
     }
     data = 0;
     capacityAndFlags = INT32_MIN;
@@ -2264,7 +2264,7 @@ public:
     virtual void* BlockAlloc(int32_t numBytes);
     virtual void BlockFree(void* block, int32_t numBytes);
     virtual void* BufAlloc(int32_t& numBytes);
-    virtual void BufFree(void* buffer, int32_t numBytes);
+    virtual void bufFree(void* buffer, int32_t numBytes);
 };
 
 struct Triangle
@@ -2294,7 +2294,7 @@ void hkArray::hkArrayBase_hkGeometry_Triangle_clearAndDeallocate(hkMemoryAllocat
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
-        alloc.BufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(Triangle));
+        alloc.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(Triangle));
     _data = 0;
     _capacityAndFlags = kDontDeallocate;
 }
@@ -2477,7 +2477,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2491,7 +2491,7 @@ void hkArray_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

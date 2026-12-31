@@ -382,7 +382,7 @@ struct IPackageData
     virtual void Copy();
     virtual void Compare();
     virtual void Validate();
-    virtual void Notify(unsigned int a, unsigned int b, unsigned int* value);
+    virtual void RemapInterruptData(unsigned int a, unsigned int b, unsigned int* value);
 };
 
 struct BGSPackageDataList
@@ -401,7 +401,7 @@ void BGSPackageDataList::RemapInterruptData(unsigned int aeTargetData, unsigned 
         if (element != 0)
         {
             unsigned int argument = *ahRef;
-            element->Notify(aeTargetData, aeLocationData, &argument);
+            element->RemapInterruptData(aeTargetData, aeLocationData, &argument);
         }
     }
 }
@@ -424,7 +424,7 @@ public:
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual bool unknown060();
+    virtual bool QIsCurrLoc();
 };
 
 struct BGSPackageDataList
@@ -442,7 +442,7 @@ bool BGSPackageDataList::QUsesCurrLoc()
     while (index < count)
     {
         Entry* entry = entries[index];
-        if (entry && entry->unknown060())
+        if (entry && entry->QIsCurrLoc())
         {
             index = count;
             bresult = true;

@@ -199,7 +199,7 @@ public:
     virtual void GetMagicCaster();
     virtual void GetMagicTarget();
     virtual void IsChild();
-    virtual TESBoundObject* GetLeveledBaseObject();   // slot 127 (+0x3f8)
+    virtual TESBoundObject* GetTemplateActorBase();   // slot 127 (+0x3f8)
 };
 
 // src: PC_PDB_2019 0x140da4320
@@ -227,7 +227,7 @@ bool DoorLock::IsAnOwner(Actor* apActor, bool abUseFaction) const
         // Q14: a meaning-preserving def of the flag through a merge node: it keeps the flag a value the compiler reads
         // back (dil) at every return instead of folding it to a constant true.
         bIsOwner = pDoorCell != nullptr ? true : bIsOwner;
-        TESBoundObject* pbase = reinterpret_cast<TESObjectREFRVirtuals*>(apActor)->GetLeveledBaseObject();
+        TESBoundObject* pbase = reinterpret_cast<TESObjectREFRVirtuals*>(apActor)->GetTemplateActorBase();
         if (!pbase)
         {
             pbase = apActor->data.pObjectReference;

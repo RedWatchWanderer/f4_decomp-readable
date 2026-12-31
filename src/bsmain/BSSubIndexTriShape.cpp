@@ -244,7 +244,7 @@ public:
 	virtual void V27();
 	virtual void V28();
 	virtual void V29();
-	virtual void V30(unsigned __int64);
+	virtual void SaveBinary(unsigned __int64);
 };
 
 void BSTriShape_SaveBinary();
@@ -252,7 +252,7 @@ void BSTriShape_SaveBinary();
 void BSSubIndexTriShape_SaveBinary(BSSubIndexTriShape* apThis, unsigned __int64 kStream)
 {
 	BSTriShape_SaveBinary();
-	apThis->spSegmentData->V30(kStream);
+	apThis->spSegmentData->SaveBinary(kStream);
 }
 }   // namespace ns_BSSubIndexTriShape_SaveBinary
 

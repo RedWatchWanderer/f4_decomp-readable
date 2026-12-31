@@ -188,7 +188,7 @@ struct ArgsType {
 // A reference-counted object whose second virtual slot releases it.  src: reasoned name
 struct NiRefObject {
     virtual void slot0();
-    virtual void Release();   // +0x08
+    virtual void DeleteThis();   // +0x08
     int32_t m_uiRefCount;         // +0x08
 };
 
@@ -199,7 +199,7 @@ extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(NiRefObjec
 static __forceinline void ReleaseObject(NiRefObject* object)
 {
     if (object != NULL && _InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
-        object->Release();
+        object->DeleteThis();
 }
 
 // Looks the object up and, when found, hands it to the follow-up step.

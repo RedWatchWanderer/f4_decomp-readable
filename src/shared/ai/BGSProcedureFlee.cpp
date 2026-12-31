@@ -1666,7 +1666,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -1734,7 +1734,7 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, Cu
     bool bhasLocation = pLocation != 0;
     apSaveGameBuffer->Write(bhasLocation);
     if (bhasLocation) {
-        apSaveGameBuffer->SaveString(pLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pLocation->QType().QString(), 0);
         pLocation->SaveGame(apSaveGameBuffer);
     }
     bool btravelExecState = pTravelExecState != 0;
@@ -2127,7 +2127,7 @@ struct IAIWorldLocation {
     virtual void QType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -2142,7 +2142,7 @@ struct BGSProcedureFleeExecState {
 void BGSProcedureFleeExecState::BGSProcedureFleeExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
     if (part)
-        part->Handle(apLoadGameBuffer);
+        part->InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_BGSProcedureFleeExecState_InitLoadGame
 
@@ -3673,14 +3673,14 @@ struct vc0 {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual void s11();
+    virtual void DoGetMovementRadius();
 };
 
 
 void IMovementState_GetMovementRadius(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s11();
+    ((vc0*)((__int64)(self)))->DoGetMovementRadius();
     return;
 }
 

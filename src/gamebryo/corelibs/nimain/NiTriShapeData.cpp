@@ -16,10 +16,10 @@ struct NiBinaryStream
 {
     virtual void Dummy0();
     virtual void Dummy1();
-    virtual void Advance(uint64_t size);  // vtable +0x10
+    virtual void Seek(uint64_t size);  // vtable +0x10
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint64_t size);  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint64_t size);  // vtable +0x28
 
     uint64_t m_uiAbsoluteCurrentPos;  // 8
 };
@@ -56,23 +56,23 @@ void NiTriShapeData::LoadBinary(NiStream& kStream)
     NiTriBasedGeomData::LoadBinary(kStream);
 
     NiBinaryStream* reader = kStream.reader;
-    reader->m_uiAbsoluteCurrentPos += reader->Read(&vertexCount, 4);
+    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&vertexCount, 4);
 
     uint8_t bHasList;
     reader = kStream.reader;
-    reader->m_uiAbsoluteCurrentPos += reader->Read(&bHasList, 1);
+    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&bHasList, 1);
 
     if (bHasList && vertexCount)
     {
         void* buffer = NiMalloc_uint64((uint64_t)vertexCount * 2);
         vertices = buffer;
         reader = kStream.reader;
-        reader->m_uiAbsoluteCurrentPos += reader->Read(buffer, (uint64_t)vertexCount * 2);
+        reader->m_uiAbsoluteCurrentPos += reader->DoRead(buffer, (uint64_t)vertexCount * 2);
     }
 
     uint16_t num;
     reader = kStream.reader;
-    reader->m_uiAbsoluteCurrentPos += reader->Read(&num, 2);
+    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&num, 2);
 
     if (num)
     {
@@ -80,12 +80,12 @@ void NiTriShapeData::LoadBinary(NiStream& kStream)
         {
             NiBinaryStream* r = kStream.reader;
             uint16_t usCount;
-            r->m_uiAbsoluteCurrentPos += r->Read(&usCount, 2);
+            r->m_uiAbsoluteCurrentPos += r->DoRead(&usCount, 2);
             if (usCount)
             {
                 NiBinaryStream* reader2 = kStream.reader;
                 uint64_t size = (uint64_t)usCount * 2;
-                reader2->Advance(size);
+                reader2->Seek(size);
             }
         }
     }

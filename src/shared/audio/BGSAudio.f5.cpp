@@ -70,7 +70,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -86,7 +86,7 @@ int init_fSidechainAttackSecs()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fSidechainAttackSecs);
+	SettingT_INISettingCollection_pCollection->Add(&fSidechainAttackSecs);
 	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fSidechainAttackSecs_Audio);
 }
@@ -100,7 +100,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -116,7 +116,7 @@ int init_fSidechainReleaseSecs()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fSidechainReleaseSecs);
+	SettingT_INISettingCollection_pCollection->Add(&fSidechainReleaseSecs);
 	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fSidechainReleaseSecs_Audio);
 }
@@ -130,7 +130,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -146,7 +146,7 @@ int init_fSidechainThresholdMaxDB()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fSidechainThresholdMaxDB);
+	SettingT_INISettingCollection_pCollection->Add(&fSidechainThresholdMaxDB);
 	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fSidechainThresholdMaxDB_Audio);
 }

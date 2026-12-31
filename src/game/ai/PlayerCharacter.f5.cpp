@@ -40,7 +40,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -56,7 +56,7 @@ int init_fFirstPersonLookAtVertOffset()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
-	SettingT_GameSettingCollection_pCollection->Register(&fFirstPersonLookAtVertOffset);
+	SettingT_GameSettingCollection_pCollection->Add(&fFirstPersonLookAtVertOffset);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyGameSetting_fFirstPersonLookAtVertOffset);
 }
@@ -141,7 +141,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -157,7 +157,7 @@ int init_fMaxCommandTravelShiftMult()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fMaxCommandTravelShiftMult);
+	SettingT_INISettingCollection_pCollection->Add(&fMaxCommandTravelShiftMult);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fMaxCommandTravelShiftMult_Pathing);
 }
@@ -301,7 +301,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -317,7 +317,7 @@ int init_fPlayerGrabThrowStrengthMult()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fPlayerGrabThrowStrengthMult);
+	SettingT_INISettingCollection_pCollection->Add(&fPlayerGrabThrowStrengthMult);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fPlayerGrabThrowStrengthMult_Gameplay);
 }
@@ -352,7 +352,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -368,7 +368,7 @@ int init_fPlayerThirdPowerArmorAccelerationDampenTimeS()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fPlayerThirdPowerArmorAccelerationDampenTimeS);
+	SettingT_INISettingCollection_pCollection->Add(&fPlayerThirdPowerArmorAccelerationDampenTimeS);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fPlayerThirdPowerArmorAccelerationDampenTime_Controls);
 }
@@ -382,7 +382,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
@@ -398,7 +398,7 @@ int init_fPlayerThirdPowerArmorDecelerationDampenTimeS()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fPlayerThirdPowerArmorDecelerationDampenTimeS);
+	SettingT_INISettingCollection_pCollection->Add(&fPlayerThirdPowerArmorDecelerationDampenTimeS);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fPlayerThirdPowerArmorDecelerationDampenTime_Controls);
 }

@@ -809,7 +809,7 @@ namespace BSScript
         virtual void unresolved_vfunc_5();
         virtual void unresolved_vfunc_6();
         virtual void unresolved_vfunc_7();
-        virtual unsigned __int64 GetObjectID(const Object* apObject) const;   // +0x40
+        virtual unsigned __int64 GetSaveHandleForObject(const Object* apObject) const;   // +0x40
     };
 }
 
@@ -837,7 +837,7 @@ struct lambda_54439b4d1d3f6dc4c3608b3e9e7cfa5a
 
     __forceinline BSContainer::ForEachResult operator()(const ScriptObjectPointer& arObject) const
     {
-        *pbSuccess = (pStorage->Write(pSaveLoad->GetObjectID(arObject.pObject)) == BSStorageDefs::kSuccess);
+        *pbSuccess = (pStorage->Write(pSaveLoad->GetSaveHandleForObject(arObject.pObject)) == BSStorageDefs::kSuccess);
         return *pbSuccess ? BSContainer::kContinue : BSContainer::kStop;
     }
 };

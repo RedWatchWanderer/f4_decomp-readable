@@ -55,8 +55,8 @@ struct MovementStateQueries {
 class IMovementQueryState {
   public:
     virtual void unresolved_vfunc_0();
-    virtual const BSPathingFaceTarget *GetFaceTarget() const;
-    virtual bool IsFaceTargetDone() const;
+    virtual const BSPathingFaceTarget *QFaceTarget() const;
+    virtual bool CanIgnoreFaceTarget() const;
 };
 class IMovementControllerRegisterInterface {
   public:
@@ -128,8 +128,8 @@ void MovementTweenerAgentTargetPosAndVel::Update(
     if (UpdateToFaceTarget && pRegisterInterface) {
         IMovementQueryState *pqueryState =
             pRegisterInterface->QueryInterface(IMovementQueryState_TypeString);
-        if (pqueryState && !pqueryState->IsFaceTargetDone()) {
-            const BSPathingFaceTarget *faceTarget = pqueryState->GetFaceTarget();
+        if (pqueryState && !pqueryState->CanIgnoreFaceTarget()) {
+            const BSPathingFaceTarget *faceTarget = pqueryState->QFaceTarget();
             faceTarget->ComputeTargetAngle(*pMovementState, GoalRotation);
         }
     }

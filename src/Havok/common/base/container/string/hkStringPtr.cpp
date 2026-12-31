@@ -321,7 +321,7 @@ struct ReleaseAllocator {
     virtual void slot1() = 0;
     virtual void slot2() = 0;
     virtual void slot3() = 0;
-    virtual void release(void* ptr, uint32_t count) = 0;
+    virtual void bufFree(void* ptr, uint32_t count) = 0;
 };
 
 struct ReleaseHandle {
@@ -339,7 +339,7 @@ void releaseHandle(ReleaseHandle* self, ReleaseAllocator* alloc)
     if (flags >= 0) {
         void* p = self->data;
         flags &= 0x3fffffff;
-        a->release(p, (uint32_t)flags);
+        a->bufFree(p, (uint32_t)flags);
         h->data = nullptr;
         h->flags = 0x80000000;
     } else {

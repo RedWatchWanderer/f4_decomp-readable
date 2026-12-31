@@ -616,7 +616,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -641,7 +641,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -1691,7 +1691,7 @@ namespace ns_hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations {
 struct hkMemoryAllocator {
     virtual void unk00();
     virtual void blockAlloc();
-    virtual void Append(void* data, uint32_t size);
+    virtual void blockFree(void* data, uint32_t size);
 };
 
 struct Buffer {
@@ -1709,7 +1709,7 @@ void hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations(Buffer* bu
     if ((buffer->flags & 0x80000000) == 0) {
         uint32_t elementCount = (uint32_t)buffer->count;
         ++elementCount;
-        alloc->Append(buffer->data, elementCount << 5);
+        alloc->blockFree(buffer->data, elementCount << 5);
     }
 
     buffer->count = -1;

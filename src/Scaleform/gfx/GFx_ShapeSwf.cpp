@@ -777,7 +777,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* data);
+    virtual void Free(void* data);
 };
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
@@ -796,7 +796,7 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(Owner* owner)
         --count;
     }
     if (owner->data)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->data);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(owner->data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_259
 
@@ -873,7 +873,7 @@ struct Vtable {
 struct MeshProvider_RCImpl {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void Release();
 };
 
 struct ShapeMeshProvider {
@@ -906,7 +906,7 @@ void Scaleform_GFx_ImageShapeCharacterDef_dtor(ImageShapeCharacterDef* self)
 
     ShapeMeshProvider* target = self->pShapeMeshProvider;
     if (target)
-        target->inner.unk10();
+        target->inner.Release();
 
     self->vtable = (const Vtable*)&Scaleform_GFx_Resource_vftable;
 }
@@ -1256,7 +1256,7 @@ public:
     virtual void Func09();
     virtual void Func10();
     virtual void Func11();
-    virtual void Deallocate(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1286,7 +1286,7 @@ void Scaleform_HashSetBase_Clear_uint_FixedSizeHash(TableOwner* owner)
                 owner->data->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Deallocate(owner->data);
+        Scaleform_Memory_pGlobalHeap->Free(owner->data);
         owner->data = 0;
     }
 }
@@ -1557,12 +1557,12 @@ public:
     virtual void GetType();
     virtual void Display();
     virtual void DefPointTestLocal();
-    virtual void Apply(void* target, float value);
+    virtual void GetBoundsLocal(void* target, float value);
 };
 
 void* Scaleform_GFx_ImageShapeCharacterDef_GetRectBoundsLocal(ImageShapeCharacterDef* object, void* target)
 {
-    object->Apply(target, 0.0f);
+    object->GetBoundsLocal(target, 0.0f);
     return target;
 }
 }   // namespace ns_Scaleform_GFx_ImageShapeCharacterDef_GetRectBoundsLocal

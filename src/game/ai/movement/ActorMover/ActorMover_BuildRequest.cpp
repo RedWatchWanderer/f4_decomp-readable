@@ -337,7 +337,7 @@ public:
     virtual void ActorVirtual142();
     virtual void ActorVirtual143();
     virtual void ActorVirtual144();
-    virtual ActorTurnSource* GetTurnSource();
+    virtual ActorTurnSource* GetVisualsRace();
 };
 
 class TESRace
@@ -425,8 +425,8 @@ void ActorMover::BuildRequest(Actor* apActor, const BSTSmartPointer<BSPathingReq
     } else {
         rfGoalRadius = afTargetRadius;
     }
-    if (pvirt->GetTurnSource()) {
-        float fTurn = DEG_TO_RAD_ActorMover * pvirt->GetTurnSource()->fTurnRate;
+    if (pvirt->GetVisualsRace()) {
+        float fTurn = DEG_TO_RAD_ActorMover * pvirt->GetVisualsRace()->fTurnRate;
         aspRequest->fMoveSpeed = fSmallAngleS_ActorMover > fTurn ? fSmallAngleS_ActorMover : fTurn;
     }
     if (pprocess) {

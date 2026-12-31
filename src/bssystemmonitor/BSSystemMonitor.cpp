@@ -597,12 +597,12 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsTriShape() = 0;
 };
 
 uint32_t BSSystemMonitor_lambda_1e10ab1c_operator_call(uint64_t self, uint64_t apGeometry)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apGeometry)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apGeometry)->IsTriShape();
     if (!(callResult1 == 0)) {
         const uint16_t value3 = *reinterpret_cast<const uint16_t*>(callResult1 + 0x164);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);

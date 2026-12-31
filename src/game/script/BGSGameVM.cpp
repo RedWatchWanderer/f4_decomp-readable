@@ -112,14 +112,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSGameVM_lambda_f2f156f7_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -135,14 +135,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSGameVM_lambda_f2f156f7_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -370,10 +370,10 @@ struct IVirtualMachine {
     virtual void v0();
     virtual void v8();
     virtual void v10();
-    virtual void v18(float f);
+    virtual void Update(float f);
     virtual void v20();
     virtual void v28();
-    virtual uint8_t v30();
+    virtual uint8_t IsCompletelyFrozen();
 };
 
 struct Obj_1371c50 {
@@ -406,11 +406,11 @@ void __fastcall LocalTarget(Obj_1371c50* self) {
     int64_t t0 = BSPrecisionTimer_GetTimer();
     int64_t timeout = static_cast<int64_t>(real_46ea6000 * BSPrecisionTimer_fFrequencyMS);
     uint8_t logged = 0;
-    while (!self->vobj->v30()) {
+    while (!self->vobj->IsCompletelyFrozen()) {
         if (logged) {
             break;
         }
-        self->vobj->v18(fVMUpdateBudgetMS_uValue_str);
+        self->vobj->Update(fVMUpdateBudgetMS_uValue_str);
         if (BSPrecisionTimer_GetTimer() - t0 > timeout) {
             StrRef_1371c50 s;
             BSScript_ICachedErrorMessage_ctor(&s);
@@ -574,13 +574,13 @@ void GameVM::UpdateGameTime() {
 // @f4 0x1413723b0  game/script/BGSGameVM.cpp:1146
 namespace ns_GameVM_UpdateTasklets {
 extern float fVMExtraTaskletBudgetMS_uValue_str;
-struct IVirtualMachine { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void Start(float); };
+struct IVirtualMachine { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void UpdateTasklets(float); };
 struct GameVM {
     char pad[0xb0]; IVirtualMachine* fader;
     void GameVM_UpdateTasklets(float duration);
 };
 void GameVM::GameVM_UpdateTasklets(float afTimeOverrideMS) {
-    if (fader) fader->Start(afTimeOverrideMS > 0.0f ? afTimeOverrideMS : fVMExtraTaskletBudgetMS_uValue_str);
+    if (fader) fader->UpdateTasklets(afTimeOverrideMS > 0.0f ? afTimeOverrideMS : fVMExtraTaskletBudgetMS_uValue_str);
 }
 }   // namespace ns_GameVM_UpdateTasklets
 
@@ -718,7 +718,7 @@ namespace BSScript
 			virtual void unk08();
 			virtual void unk10();
 			virtual void unk18();
-			virtual void Update( float afUpdateBudget );   // 20
+			virtual void UpdateTasklets( float afUpdateBudget );   // 20
 	};
 }
 
@@ -749,7 +749,7 @@ void GameVM::ForceFullUpdate( float aTimeInMS )
 		Update( fUpdate );
 		DispatchRenderSafeCalls( dispatchTime );
 		DispatchPostRenderCalls( dispatchTime );
-		pImpl->Update( 0.0f );
+		pImpl->UpdateTasklets( 0.0f );
 	}
 }
 }   // namespace ns_GameVM_ForceFullUpdate
@@ -948,7 +948,7 @@ public:
     virtual void vf01();
     virtual void vf02();
     virtual void vf03();
-    virtual void Update(float afUpdateBudget);
+    virtual void UpdateTasklets(float afUpdateBudget);
     virtual void vf05();
     virtual bool IsCompletelyFrozen() const;
 };
@@ -1003,7 +1003,7 @@ void GameVM::FreezeAndWait() {
         if (bVMFrozen || bTimedOut)
             break;
         Update(0.0f);
-        pImpl->Update(0.0f);
+        pImpl->UpdateTasklets(0.0f);
         if (BSPrecisionTimer::GetTimer() - start > timeout) {
             kLogger.PostError("error: VM timed out while waiting to freeze!", BSScript::ErrorLogger::kError);
             bTimedOut = true;
@@ -1069,7 +1069,7 @@ struct IVirtualMachine
     virtual bool unk18();
     virtual bool unk20();
     virtual bool unk28();
-    virtual bool unk30();
+    virtual bool IsCompletelyFrozen();
 };
 
 struct GameVM
@@ -1091,7 +1091,7 @@ bool GameVM::IsCompletelyFrozen()
 
     if (bFrozen != 0)
     {
-        bretVal = pImpl->unk30();
+        bretVal = pImpl->IsCompletelyFrozen();
     }
 
     if (lock != 0)
@@ -1459,8 +1459,8 @@ struct IVMSaveLoadInterface
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
+    virtual void CleanupSave();
+    virtual void CleanupLoad();
 };
 
 struct GameVM
@@ -1486,9 +1486,9 @@ void GameVM::EndSaveLoad()
 {
     IVMSaveLoadInterface* sub = pSaveLoadInterface;
     if (sub) {
-        sub->unk30();
+        sub->CleanupLoad();
         sub = pSaveLoadInterface;
-        sub->unk28();
+        sub->CleanupSave();
     }
 
     GameVM_RegisterForAllGameEvents(this);
@@ -2088,7 +2088,7 @@ public:
   virtual ~IStackCallbackFunctor() throw();
   virtual void operator()(BSScript::Variable);
   virtual bool CanSave() const;
-  virtual void BeginMultiDispatch();
+  virtual void StartMultiDispatch();
   virtual void EndMultiDispatch();
   long refCount;
 };
@@ -2215,7 +2215,7 @@ void GameVM::SendEventToRelated(uint64_t ahObject,
                                 const EventFilter &aFilter,
                                 const CallbackPtr &apCallback) const throw() {
   if (apCallback.pPtr)
-    apCallback.pPtr->BeginMultiDispatch();
+    apCallback.pPtr->StartMultiDispatch();
   TESObjectREFR *ref = pImpl->policy()->resolve(ahObject);
   if (ref) {
     if (TESObjectREFR_HasAlias(ref)) {
@@ -4048,7 +4048,7 @@ struct HandlePolicy {
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
-    virtual uint64_t GetCurrent();      // slot 6 (0x30)
+    virtual uint64_t EmptyHandle();      // slot 6 (0x30)
 };
 
 struct IVirtualMachine {
@@ -4084,7 +4084,7 @@ struct IVirtualMachine {
     virtual void unkE8();
     virtual void unkF0();
     virtual void unkF8();
-    virtual void Changed(uint64_t first, uint64_t second);  // slot 0x20 (0x100)
+    virtual void MoveBoundObjects(uint64_t first, uint64_t second);  // slot 0x20 (0x100)
 };
 
 struct GameVM {
@@ -4108,12 +4108,12 @@ void GameScript_LOSEventHandler_HandleChanged(void* target, uint64_t first, uint
 
 void GameVM::HandleChanged(uint64_t aOldHandle, uint64_t aNewHandle)
 {
-    if (aOldHandle == kHandlePolicy.GetCurrent())
+    if (aOldHandle == kHandlePolicy.EmptyHandle())
         return;
-    if (aNewHandle == kHandlePolicy.GetCurrent())
+    if (aNewHandle == kHandlePolicy.EmptyHandle())
         return;
     GameScript_Profiler_HandleObjectMove(tracker, aOldHandle, aNewHandle);
-    pImpl->Changed(aOldHandle, aNewHandle);
+    pImpl->MoveBoundObjects(aOldHandle, aNewHandle);
     GameScript_CombatEventHandler_HandleChanged(BSTSingletonSDMBase_pinstanceS_CombatEventHandler, aOldHandle, aNewHandle);
     GameScript_DistanceEventHandler_HandleChanged(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, aOldHandle, aNewHandle);
     GameScript_LOSEventHandler_HandleChanged(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, aOldHandle, aNewHandle);
@@ -5848,13 +5848,13 @@ struct Wrapper
 struct IObjectHandlePolicy
 {
     virtual void slot_00();
-    virtual bool slot_08(uint32_t value, void* item);
+    virtual bool HandleIsType(uint32_t value, void* item);
     virtual void slot_10();
     virtual void slot_18();
     virtual void slot_20();
     virtual void slot_28();
-    virtual void* slot_30();
-    virtual void* slot_38(uint32_t size, void* owner);
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t size, void* owner);
 };
 
 struct Registry;
@@ -5874,7 +5874,7 @@ struct IVirtualMachine
     virtual void slot_48();
     virtual void slot_50();
     virtual void slot_58();
-    virtual bool slot_60(void* key, uint32_t* result);
+    virtual bool GetTypeIDForScriptObject(void* key, uint32_t* result);
     virtual void slot_68();
     virtual void slot_70();
     virtual void slot_78();
@@ -5915,7 +5915,7 @@ struct IVirtualMachine
     virtual void slot_190();
     virtual void slot_198();
     virtual void slot_1a0();
-    virtual Registry* slot_1a8();
+    virtual Registry* GetObjectBindPolicy();
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
@@ -5927,10 +5927,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(Wrapper* wrapper, voi
         shared = wrapper->node->pType;
         _InterlockedIncrement(&shared->uiRefCount);
     }
-    if (arVM->slot_60(&shared->field_10, &value)) {
-        void* item = akHandlePolicy->slot_38(0x40, akCObj);
-        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
+    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
+        if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
         }
     }
     if (shared) {
@@ -11554,7 +11554,7 @@ struct BGSBaseAlias {
     virtual void Unk00();
     virtual void Load();
     virtual void InitItem();
-    virtual ScriptTypeInfo* GetTypeInfo();
+    virtual ScriptTypeInfo* QType();
 };
 
 // Converts game objects to script handles.
@@ -11575,7 +11575,7 @@ struct FunctionImpl {
     virtual void _Move();
     virtual void _Do_call();
     virtual void _Target_type();
-    virtual void DeleteThis(bool deallocate);
+    virtual void _Delete_this(bool deallocate);
 };
 
 // Empty allocator object handed to the callable's storage.
@@ -11674,7 +11674,7 @@ struct ScriptEventSender {
 // Sends the event to the script attached to object; typed objects get arguments built from this sender.
 uint32_t ScriptEventSender::EventRelayFunctor_operator_call(BGSBaseAlias* arRefAlias) {
     BGSBaseAlias* typed = 0;
-    if (arRefAlias && arRefAlias->GetTypeInfo()->id == BGSRefAlias_CollType) typed = arRefAlias;
+    if (arRefAlias && arRefAlias->QType()->id == BGSRefAlias_CollType) typed = arRefAlias;
     IObjectHandlePolicy* policy = vm->GetObjectHandlePolicy();
     uint64_t hobjHandle = policy->EmptyHandle();
     if (typed) {
@@ -11684,7 +11684,7 @@ uint32_t ScriptEventSender::EventRelayFunctor_operator_call(BGSBaseAlias* arRefA
             ::new (&builder) ArgsImpl(this);
             builder.impl = reinterpret_cast<FunctionImpl*>(&builder);
             vm->DispatchMethodCall(hobjHandle, objectName, builder, functionName, callback);
-            if (builder.impl) builder.impl->DeleteThis(builder.impl != reinterpret_cast<FunctionImpl*>(&builder));
+            if (builder.impl) builder.impl->_Delete_this(builder.impl != reinterpret_cast<FunctionImpl*>(&builder));
         }
     } else {
         hobjHandle = policy->GetHandle(0xA1, arRefAlias);

@@ -463,7 +463,7 @@ public:
     virtual void Dummy56(); virtual void Dummy57(); virtual void Dummy58(); virtual void Dummy59();
     virtual void Dummy60(); virtual void Dummy61(); virtual void Dummy62(); virtual void Dummy63();
     virtual void Dummy64(); virtual void Dummy65();
-    virtual NamedObject* GetCharacterDef();         // 0x210
+    virtual NamedObject* GetResourceMovieDef();         // 0x210
 
     char pad08[0x65];
     uint8_t AvmObjOffset;                           // 0x6d
@@ -523,7 +523,7 @@ void DoAbc::Execute(DisplayObjContainer* m)
         Log* log = ((StateBag*)(avm->pDispObj->pHolder->pMovie + 0x10))->GetLog();
         if (log)
         {
-            NamedObject* obj = m->GetCharacterDef();
+            NamedObject* obj = m->GetResourceMovieDef();
             ((StateBag*)(avm->pDispObj->pHolder->pMovie + 0x10))->GetLog()->LogError(str_Can_t_execute_ABC_from_s, obj->GetName());
         }
     }

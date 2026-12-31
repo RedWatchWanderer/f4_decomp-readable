@@ -1094,7 +1094,7 @@ public:
 	virtual void Unk39();
 	virtual void Unk3A();
 	virtual void Unk3B();
-	virtual void PostError(const BSScript::ICachedErrorMessage& a_message, uint32_t a_stackID, uint32_t a_severity);  // 1E0
+	virtual void PostCachedErrorToLogger(const BSScript::ICachedErrorMessage& a_message, uint32_t a_stackID, uint32_t a_severity);  // 1E0
 };
 
 struct Profiler
@@ -1115,7 +1115,7 @@ void GameScript_st_Debug_StopScriptProfiling(IVirtualMachine* apVM, uint32_t aui
 		pprofiler->GameScript_Profiler_UnregisterScriptForProfile(arg1);
 	} else {
 		BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Script_profiling_is_disabled_profiling_r);
-		apVM->PostError(message, auiStackID, 1);
+		apVM->PostCachedErrorToLogger(message, auiStackID, 1);
 	}
 }
 }   // namespace ns_GameScript_st_Debug_StopScriptProfiling
@@ -3838,7 +3838,7 @@ public:
     virtual void Slot170();
     virtual void Slot178();
     virtual void Slot180();
-    virtual void ReturnLatentResult(unsigned int auiStackID, Variable& arResult);
+    virtual void ReturnFromLatent(unsigned int auiStackID, Variable& arResult);
 
     unsigned int uiRefCount;
 };
@@ -3931,7 +3931,7 @@ BSEventNotifyControl LatentPlayerMover::ProcessEvent(const BGSActorCellEvent& ar
             float fElapsed = (float)(BSPrecisionTimer::GetTimer() - iStartTime) * BSPrecisionTimer_fFrequencyMSRecip * real_3a83126f;
             BSScript::Variable kResult(BSScript::TypeInfo::kFloat);
             kResult.SetFloat(fElapsed);
-            pVM->ReturnLatentResult(uiStackID, kResult);
+            pVM->ReturnFromLatent(uiStackID, kResult);
         }
         spVM.Reset();
         uiStackID = 0;
@@ -4048,7 +4048,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -4082,7 +4082,7 @@ bool LatentPlayerMover::TryMovePlayer(const BSFixedString& astrDest, MOVE_TYPE a
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Destination_string_is_empty_or_already_t), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Destination_string_is_empty_or_already_t), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }

@@ -12,7 +12,7 @@ class BSPathingStreamRead
 {
 public:
     virtual bool unknown000();
-    virtual bool unknown008(float& value);
+    virtual bool DoRead(float& value);
 };
 
 class MovementParametersFixed   // src: RTTI
@@ -32,12 +32,12 @@ public:
 
 void MovementParametersFixed::Read(BSPathingStreamRead& arStream)
 {
-    arStream.unknown008(fMaxSpeed);
-    arStream.unknown008(fAcceleration);
-    arStream.unknown008(fDeceleration);
-    arStream.unknown008(MaxRotationSpeedMult_x);
-    arStream.unknown008(MaxRotationSpeedMult_y);
-    arStream.unknown008(MaxRotationSpeedMult_z);
+    arStream.DoRead(fMaxSpeed);
+    arStream.DoRead(fAcceleration);
+    arStream.DoRead(fDeceleration);
+    arStream.DoRead(MaxRotationSpeedMult_x);
+    arStream.DoRead(MaxRotationSpeedMult_y);
+    arStream.DoRead(MaxRotationSpeedMult_z);
     if (MaxRotationSpeedMult_x > 1.0f)
         MaxRotationSpeedMult_x = 1.0f;
     else if (MaxRotationSpeedMult_x < 0.0f)
@@ -50,5 +50,5 @@ void MovementParametersFixed::Read(BSPathingStreamRead& arStream)
         MaxRotationSpeedMult_z = 1.0f;
     else if (MaxRotationSpeedMult_z < 0.0f)
         MaxRotationSpeedMult_z = 0.0f;
-    arStream.unknown008(fAngleAcceleration);
+    arStream.DoRead(fAngleAcceleration);
 }

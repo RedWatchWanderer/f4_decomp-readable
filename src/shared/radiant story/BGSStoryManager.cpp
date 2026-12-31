@@ -937,13 +937,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // BGSStoryManager_lambda_91f50bad_operator_call: notify the optional object, then report success.
 int BGSStoryManager_lambda_91f50bad_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -957,14 +957,14 @@ public:
     virtual void InitItem();
     virtual void QType();
     virtual void QExternalQuest();
-    virtual void ClearExternalQuest();    virtual void Run(); // 0x30
+    virtual void ClearExternalQuest();    virtual void UpdateFromExternalAlias(); // 0x30
 };
 
 // Reasoned: runs the object, if any; returns 1.
 uint32_t BGSStoryManager_lambda_91f50bad_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias)
-        apAlias->Run();
+        apAlias->UpdateFromExternalAlias();
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSStoryManager_lambda_91f50bad_helper_func_cdecl

@@ -20,7 +20,7 @@ public:
     virtual void Realloc();
     virtual void Free();
     virtual void V13();
-    virtual void* Alloc(const void* p, unsigned __int64 size, const int* alignment);  // 0x70
+    virtual void* AllocAutoHeap(const void* p, unsigned __int64 size, const int* alignment);  // 0x70
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -35,7 +35,7 @@ public:
     static void* Alloc(const void* pheapAddr, unsigned __int64 size, const char* file, int line)
     {
         int alignment = Alignment;
-        return Scaleform_Memory_pGlobalHeap->Alloc(pheapAddr, size, &alignment);
+        return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, size, &alignment);
     }
 };
 

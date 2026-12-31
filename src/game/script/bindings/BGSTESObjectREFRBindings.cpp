@@ -1350,7 +1350,7 @@ public:
 	virtual void ShouldBackgroundClone();
 	virtual void IsReadyForAttach();
 	virtual void V139();
-	virtual unsigned __int64 V140();
+	virtual unsigned __int64 Get3D();
 	char pad08[0xb0];
 	unsigned __int64 pParentCell;
 };
@@ -1361,7 +1361,7 @@ unsigned char TESObjectCELL_CheckRefWants3D(unsigned __int64, TESObjectREFR*);
 
 unsigned char GameScript_IsRefLoadedOrWontLoad(TESObjectREFR* aObj)
 {
-	unsigned __int64 r0 = aObj->V140();
+	unsigned __int64 r0 = aObj->Get3D();
 	if (!r0)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes_2, aObj->pParentCell, 0);
@@ -4310,7 +4310,7 @@ struct IAnimationGraphManagerHolder {
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& out);
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& out);
 };
 
 class TESObjectREFR {
@@ -4319,7 +4319,7 @@ public:
     virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData();
     virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void Notify(unsigned int flags);
+    virtual void AddChange(unsigned int flags);
     char pad[0xf8];
     ExtraDataList* pExtraDataList;
 };
@@ -4359,14 +4359,14 @@ bool GameScript_mem_ObjectReference_AddDependentAnimatedObjectReference(BSScript
     bool result = false;
 
     if (((IAnimationGraphManagerHolder*)((char*)apSelf + 0x48))
-            ->GetAnimationGraphManager(spselfManager)) {
+            ->GetAnimationGraphManagerImpl(spselfManager)) {
         if (arg1) {
             if (((IAnimationGraphManagerHolder*)((char*)arg1 + 0x48))
-                    ->GetAnimationGraphManager(spdependentManager)) {
+                    ->GetAnimationGraphManagerImpl(spdependentManager)) {
                 result = spselfManager.m_pObject->AddDependentManager(
                     spdependentManager, false);
                 apSelf->pExtraDataList->AddScriptedAnimDependentRefr(*arg1);
-                apSelf->Notify(0x80000000);
+                apSelf->AddChange(0x80000000);
             } else {
                 GameScript::LogFormError(
                     (TESForm const*)arg1,
@@ -5009,7 +5009,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetFullName() const; // 0x1d0
+    virtual const char* GetFormEditorID() const; // 0x1d0
 
     unsigned int GetFormID() const { return iFormID; }
 
@@ -5110,13 +5110,13 @@ bool GameScript_ModifyInventoryItemMod_BSScript(BSScript::IVirtualMachine* apVM,
         if (uiitemCount == 0)
         {
             char ptemp[1024];
-            FormatTextBuffer(ptemp, sizeof(ptemp), str_does_not_contain_item_s_08X_for_modifica, apBaseObject->GetFullName(), apBaseObject->GetFormID());
+            FormatTextBuffer(ptemp, sizeof(ptemp), str_does_not_contain_item_s_08X_for_modifica, apBaseObject->GetFormEditorID(), apBaseObject->GetFormID());
             GameScript::LogFormError(reinterpret_cast<TESForm*>(apContainer), ptemp, apVM, auiStackID, BSScript::ErrorLogger::Severity_Error);
         }
         else if (uiitemCount > 1)
         {
             char ptemp[1024];
-            FormatTextBuffer(ptemp, sizeof(ptemp), str_contains_too_many_s_08X_Can_only_mod_sin, apBaseObject->GetFullName(), apBaseObject->GetFormID());
+            FormatTextBuffer(ptemp, sizeof(ptemp), str_contains_too_many_s_08X_Can_only_mod_sin, apBaseObject->GetFormEditorID(), apBaseObject->GetFormID());
             GameScript::LogFormError(reinterpret_cast<TESForm*>(apContainer), ptemp, apVM, auiStackID, BSScript::ErrorLogger::Severity_Error);
         }
         else
@@ -5579,7 +5579,7 @@ struct IVirtualMachine {
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void LogError(const ICachedErrorMessage& message, unsigned int stackId, int severity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& message, unsigned int stackId, int severity);
 };
 
 struct BTreeNode {
@@ -5617,7 +5617,7 @@ unsigned int GameScript_mem_ObjectReference_CountLinkedRefChain(IVirtualMachine*
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_7e875a23_vftable;
         message.lambda = &lambda;
         BSFixedString_ctor(&message.name);
-        apVM->LogError(message, auiStackID, 1);
+        apVM->PostCachedErrorToLogger(message, auiStackID, 1);
         BSFixedString_dtor(&message.name);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -5741,7 +5741,7 @@ struct IVirtualMachine {
     virtual void Slot57() {}
     virtual void Slot58() {}
     virtual void Slot59() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+    virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
 struct CachedErrorMessageBase {
@@ -5781,7 +5781,7 @@ void GameScript_mem_ObjectReference_CreateDetectionEvent(IVirtualMachine* apVM, 
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         errorMessage.message = &str_Cannot_generate_a_detection_event_with_a;
         BSFixedString_ctor(&errorMessage.name);
-        apVM->LogError(&errorMessage, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
     }
@@ -6704,7 +6704,7 @@ public:
     virtual void v18();
     virtual void v19();
     virtual void v20();
-    virtual bool V21(void* key, bool* result);
+    virtual bool GetGraphVariableImpl(void* key, bool* result);
 };
 
 struct Context
@@ -6726,7 +6726,7 @@ bool Owner::GameScript_mem_ObjectReference_GetAnimationVariableBool(int auiStack
 {
     char smessageBuffer[0x400];
     bool bret = false;
-    if (!ctx->source.V21(arg1, &bret))
+    if (!ctx->source.GetGraphVariableImpl(arg1, &bret))
     {
         FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer), str_cannot_fetch_variable_named_s_of_type_bo, BSFixedString_QString(arg1));
         GameScript_LogFormError_TESForm(ctx, smessageBuffer, this, auiStackID, 2);
@@ -6847,7 +6847,7 @@ public:
     virtual void Function016();
     virtual void Function017();
     virtual void Function018();
-    virtual bool GetValue(TESForm* form, float* value);
+    virtual bool GetGraphVariableImpl(TESForm* form, float* value);
 };
 
 // Object that owns a value provider at 0x48 and reports errors.
@@ -6868,7 +6868,7 @@ void GameScript_LogFormError_TESForm(ValueOwner* owner, const char* message, Err
 float GameScript_mem_ObjectReference_GetAnimationVariableFloat(ErrorSource* apVM, uint32_t auiStackID, ValueOwner* owner, TESForm* arg1)
 {
     float fret = 0.0f;
-    if (!owner->provider.GetValue(arg1, &fret))
+    if (!owner->provider.GetGraphVariableImpl(arg1, &fret))
     {
         char smessageBuffer[1024];
         FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer), str_cannot_fetch_variable_named_s_of_type_fl, BSFixedString_QString(arg1));
@@ -9023,7 +9023,7 @@ struct IVirtualMachine {
     virtual void Slot57() {}
     virtual void Slot58() {}
     virtual void Slot59() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+    virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
 struct CachedErrorMessageBase {
@@ -9062,7 +9062,7 @@ bool GameScript_mem_ObjectReference_IsWithinBuildableArea(IVirtualMachine* apVM,
     errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     errorMessage.message = &str_Cannot_check_the_buildable_area_of_a_Non;
     BSFixedString_ctor(&errorMessage.name);
-    apVM->LogError(&errorMessage, auiStackID, 2);
+    apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
     BSFixedString_dtor(&errorMessage.name);
     BSScript_ICachedErrorMessage_dtor(&errorMessage);
     return false;
@@ -9443,7 +9443,7 @@ struct FixedStringBuffer260 {
 
 struct IAnimationGraphManagerHolder {
     virtual void Slot00();
-    virtual bool NotifyAnimationGraph(const BSFixedString& eventName);
+    virtual bool NotifyAnimationGraphImpl(const BSFixedString& eventName);
 };
 
 union TypeInfo {
@@ -9514,7 +9514,7 @@ struct IVirtualMachine {
     virtual void Slot46();
     virtual void Slot47();
     virtual void Slot48();
-    virtual void SetResult(uint32_t stackId, const Variable& value);
+    virtual void ReturnFromLatent(uint32_t stackId, const Variable& value);
 };
 
 struct AnimEvent {
@@ -9561,7 +9561,7 @@ bool GameScript_latentMem_ObjectReference_PlayAnimationAndWait(IVirtualMachine* 
     bool result = false;
     TESObjectREFR* actor = self->formType == 0x41 ? self : 0;
     if (!actor) {
-        result = self->animGraph.NotifyAnimationGraph(arg1);
+        result = self->animGraph.NotifyAnimationGraphImpl(arg1);
         if (result) {
             AnimEvent event;
             event.id = self->refId;
@@ -9601,7 +9601,7 @@ bool GameScript_latentMem_ObjectReference_PlayAnimationAndWait(IVirtualMachine* 
         Variable value(info);
         if (BSScript_TypeInfo_GetRawType(&value.type) == 5)
             value.data = result != 0;
-        apVM->SetResult(auiStackID, value);
+        apVM->ReturnFromLatent(auiStackID, value);
         BSScript_Variable_Cleanup(&value);
 
     }
@@ -10572,7 +10572,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone() = 0;
     virtual void IsReadyForAttach() = 0;
     virtual void unk458() = 0;
-    virtual void* unk460() = 0;
+    virtual void* Get3D() = 0;
 
     uint8_t unk08[8];
     uint32_t iFormFlags;
@@ -10598,7 +10598,7 @@ void GameScript_A0x4e78afc4_Reload3DHelper(TESObjectREFR* arRef)
     if (!TES_IsCellLoaded(tes_2, initialTarget, 0))
         return;
 
-    if (arRef->unk460())
+    if (arRef->Get3D())
         return;
 
     if (ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, arRef))
@@ -10972,7 +10972,7 @@ struct TESObjectREFR
     virtual void FadeCurrentDialogue();
     virtual void PauseCurrentDialogue();
     virtual void ResumeCurrentDialogue();
-    virtual void Slot(void* arg);
+    virtual void SetActorCause(void* arg);
 };
 
 void* ActorCause_ctor_Actor(void* memory, void* arg) throw();
@@ -10987,7 +10987,7 @@ inline void* NewItem(void* source)
 
 void GameScript_mem_ObjectReference_SetActorCause(void* apVM, void* auiStackID, TESObjectREFR* apSelf, void* arg1)
 {
-    apSelf->Slot(arg1 ? NewItem(arg1) : 0);
+    apSelf->SetActorCause(arg1 ? NewItem(arg1) : 0);
 }
 }   // namespace ns_GameScript_mem_ObjectReference_SetActorCause
 
@@ -12310,7 +12310,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void unk458();
-    virtual void* unk460();
+    virtual void* Get3D();
 
     uint64_t SourceFiles;
     uint32_t iFormFlags;
@@ -12369,7 +12369,7 @@ struct IVirtualMachine
     virtual void unk170();
     virtual void unk178();
     virtual void unk180();
-    virtual void unk188(int value, LocalVariable* variable);
+    virtual void ReturnFromLatent(int value, LocalVariable* variable);
 };
 
 extern void* tes_2;
@@ -12402,7 +12402,7 @@ bool GameScript_latentMem_ObjectReference_WaitFor3DLoad(IVirtualMachine* apVM, i
     if (form == 0)
         goto assignment;
 
-    if (form->unk460() == 0)
+    if (form->Get3D() == 0)
     {
         bit = (uint8_t)(form->iFormFlags >> 0xB);
         if ((bit & 1) != 0)
@@ -12444,7 +12444,7 @@ assignment:
     if (BSScript_TypeInfo_GetRawType(&var.type) == 5)
         (&var.value)[0] = isOther ? 1 : 0ull;
 
-    apVM->unk188(auiStackID, &var);
+    apVM->ReturnFromLatent(auiStackID, &var);
     BSScript_Variable_Cleanup((Variable*)&var);
 
     return true;
@@ -13979,13 +13979,13 @@ struct Wrapper
 struct IObjectHandlePolicy
 {
     virtual void slot_00();
-    virtual bool slot_08(uint32_t value, void* item);
+    virtual bool HandleIsType(uint32_t value, void* item);
     virtual void slot_10();
     virtual void slot_18();
     virtual void slot_20();
     virtual void slot_28();
-    virtual void* slot_30();
-    virtual void* slot_38(uint32_t size, void* owner);
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t size, void* owner);
 };
 
 struct Registry;
@@ -14005,7 +14005,7 @@ struct IVirtualMachine
     virtual void slot_48();
     virtual void slot_50();
     virtual void slot_58();
-    virtual bool slot_60(void* key, uint32_t* result);
+    virtual bool GetTypeIDForScriptObject(void* key, uint32_t* result);
     virtual void slot_68();
     virtual void slot_70();
     virtual void slot_78();
@@ -14046,7 +14046,7 @@ struct IVirtualMachine
     virtual void slot_190();
     virtual void slot_198();
     virtual void slot_1a0();
-    virtual Registry* slot_1a8();
+    virtual Registry* GetObjectBindPolicy();
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
@@ -14058,10 +14058,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSTESObjectREFRBindings(Wrappe
         shared = wrapper->node->shared;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
     }
-    if (arVM->slot_60(&shared->field_10, &value)) {
-        void* item = akHandlePolicy->slot_38(0x40, akCObj);
-        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
+    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
+        if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
         }
     }
     if (shared) {
@@ -14095,12 +14095,12 @@ struct Owner {
 
 struct IObjectHandlePolicy {
     virtual void Unk00();
-    virtual bool IsValidIndex(uint32_t index, void* item);  // 08
+    virtual bool HandleIsType(uint32_t index, void* item);  // 08
     virtual void Unk10();
     virtual void Unk18();
     virtual void Unk20();
     virtual void Unk28();
-    virtual void* GetEnd();                       // 30
+    virtual void* EmptyHandle();                       // 30
     virtual void* Find(void* key, void* value);   // 38
 };
 
@@ -14117,7 +14117,7 @@ struct Registry {
     virtual void Unk48();
     virtual void Unk50();
     virtual void Unk58();
-    virtual bool Lookup(BSFixedString* name, uint32_t* index);  // 60
+    virtual bool GetTypeIDForScriptObject(BSFixedString* name, uint32_t* index);  // 60
 };
 
 struct IVirtualMachine : Registry {
@@ -14131,7 +14131,7 @@ struct IVirtualMachine : Registry {
     virtual void Unk148(); virtual void Unk150(); virtual void Unk158(); virtual void Unk160();
     virtual void Unk168(); virtual void Unk170(); virtual void Unk178(); virtual void Unk180();
     virtual void Unk188(); virtual void Unk190(); virtual void Unk198(); virtual void Unk1A0();
-    virtual void* GetManager();  // 1A8
+    virtual void* GetObjectBindPolicy();  // 1A8
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
@@ -14144,10 +14144,10 @@ void BSScript_Internal_BindCObject_TESForm_BGSTESObjectREFRBindings(Owner* owner
         object = owner->data->object;
         _InterlockedIncrement(&object->refCount);
     }
-    if (arVM->Lookup(&object->name, &index)) {
+    if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
         void* item = akHandlePolicy->Find(0, akCObj);
-        if (akHandlePolicy->IsValidIndex(index, item) || item == akHandlePolicy->GetEnd()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetManager(), owner, item);
+        if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
         }
     }
     if (object) {
@@ -14299,13 +14299,13 @@ struct Holder {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool v1(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
     virtual void v2();
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual void* v6();
-    virtual void* v7(uint32_t tag, void* key);
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t tag, void* key);
 };
 
 struct IVirtualMachine {
@@ -14321,7 +14321,7 @@ struct IVirtualMachine {
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool Resolve(const char* name, uint32_t* outId);
+    virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
         typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
@@ -14343,9 +14343,9 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->Resolve(sp->data, &id)) {
-        void* val = akHandlePolicy->v7(0x2d, akCObj);
-        if (akHandlePolicy->v1(id, val) || val == akHandlePolicy->v6()) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
+        void* val = akHandlePolicy->GetHandleForObject(0x2d, akCObj);
+        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -14511,7 +14511,7 @@ struct IVirtualMachine {
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool Resolve(const char* name, uint32_t* outId);
+    virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
         return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
@@ -14532,7 +14532,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->Resolve(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
         void* val = akHandlePolicy->GetHandleForObject(0x7e, akCObj);
         if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
@@ -14584,7 +14584,7 @@ struct IVirtualMachine {
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool Resolve(const char* name, uint32_t* outId);
+    virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
         return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
@@ -14605,7 +14605,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->Resolve(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
         void* val = akHandlePolicy->GetHandleForObject(0x6a, akCObj);
         if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
@@ -14657,7 +14657,7 @@ struct IVirtualMachine {
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool Resolve(const char* name, uint32_t* outId);
+    virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
         typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
@@ -14679,7 +14679,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->Resolve(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
         void* val = akHandlePolicy->GetHandleForObject(0xe, akCObj);
         if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
@@ -14731,7 +14731,7 @@ struct IVirtualMachine {
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool Resolve(const char* name, uint32_t* outId);
+    virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
         return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
@@ -14752,7 +14752,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->Resolve(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
         void* val = akHandlePolicy->GetHandleForObject(0x2f, akCObj);
         if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
@@ -14804,7 +14804,7 @@ struct IVirtualMachine {
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool Resolve(const char* name, uint32_t* outId);
+    virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
         return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
@@ -14825,7 +14825,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->Resolve(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
         void* val = akHandlePolicy->GetHandleForObject(0x3f, akCObj);
         if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
@@ -14861,13 +14861,13 @@ class IObjectHandlePolicy
 {
 public:
     virtual ~IObjectHandlePolicy();
-    virtual bool IsValidIndex(uint32_t index, ScriptValue* value);
+    virtual bool HandleIsType(uint32_t index, ScriptValue* value);
     virtual void GetHandleType();
     virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
-    virtual ScriptValue* GetDefault();
-    virtual ScriptValue* GetValue(uint32_t kind, void* key);
+    virtual ScriptValue* EmptyHandle();
+    virtual ScriptValue* GetHandleForObject(uint32_t kind, void* key);
 };
 
 struct ValueSink;
@@ -14888,7 +14888,7 @@ public:
     virtual void Slot09();
     virtual void Slot10();
     virtual void Slot11();
-    virtual bool FindIndex(void* identity, uint32_t* index);
+    virtual bool GetTypeIDForScriptObject(void* identity, uint32_t* index);
     virtual void GetScriptObjectsWithATypeID();
     virtual void GetParentNativeType();
     virtual void TypeIsValid();
@@ -14929,7 +14929,7 @@ public:
     virtual void GetErrorLogger();
     virtual void Slot51();
     virtual void Slot52();
-    virtual ValueSink* GetSink();
+    virtual ValueSink* GetObjectBindPolicy();
 };
 
 // Binding from a source record to a value.
@@ -14952,11 +14952,11 @@ void ValueBinding::BSScript_Internal_BindCObject_BGSVoiceType(void* akCObj, IObj
         object = source->pType;
         _InterlockedIncrement(&object->refCount);
     }
-    if (arVM->FindIndex(object->identity, &index))
+    if (arVM->GetTypeIDForScriptObject(object->identity, &index))
     {
-        ScriptValue* value = akHandlePolicy->GetValue(0x65, akCObj);
-        if (akHandlePolicy->IsValidIndex(index, value) || value == akHandlePolicy->GetDefault())
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetSink(), this, value);
+        ScriptValue* value = akHandlePolicy->GetHandleForObject(0x65, akCObj);
+        if (akHandlePolicy->HandleIsType(index, value) || value == akHandlePolicy->EmptyHandle())
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), this, value);
     }
     if (object && _InterlockedDecrement(&object->refCount) == 0)
         delete object;
@@ -15003,7 +15003,7 @@ struct IVirtualMachine {
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool Resolve(const char* name, uint32_t* outId);
+    virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
         return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
@@ -15024,7 +15024,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->Resolve(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
         void* val = akHandlePolicy->GetHandleForObject(0x4a, akCObj);
         if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
@@ -15487,7 +15487,7 @@ struct IVirtualMachine {
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool Resolve(const char* name, uint32_t* outId);
+    virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
         return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
@@ -15508,7 +15508,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->Resolve(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
         void* val = akHandlePolicy->GetHandleForObject(5, akCObj);
         if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);

@@ -241,7 +241,7 @@ public:
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
-    virtual void* CreateTriShapeRendererData(NiStream& kStream, uint64_t auiVertexDesc, uint32_t auiVertexCount, uint32_t auiIndexCount, void** appDynData);
+    virtual void* CreateTriShape(NiStream& kStream, uint64_t auiVertexDesc, uint32_t auiVertexCount, uint32_t auiIndexCount, void** appDynData);
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
@@ -262,7 +262,7 @@ void BSTriShape::LoadBinary(NiStream& kStream)
     NiStreamLoadBinary(kStream, uidatasize);
     if (uidatasize) {
         void* pdyndata = 0;
-        SetRendererData(IRendererResourceManager_pInstance->CreateTriShapeRendererData(kStream, GetVertexDesc(), VertexCount, (ucType == 0xf ? 2 : 1) * TriangleCount * 3, &pdyndata));
+        SetRendererData(IRendererResourceManager_pInstance->CreateTriShape(kStream, GetVertexDesc(), VertexCount, (ucType == 0xf ? 2 : 1) * TriangleCount * 3, &pdyndata));
         if (pdyndata)
             AddExtraData(new (HeapAllocate(sizeof(BSDynPosData))) BSDynPosData(pdyndata));
     } else {

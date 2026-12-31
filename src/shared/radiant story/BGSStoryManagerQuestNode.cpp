@@ -1275,7 +1275,7 @@ class BGSStoryManagerQuestNode_AcceptVisitor_Visitor
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Visit(void* object, bool flag); // 0x10
+    virtual void VisitQuestNode(void* object, bool flag); // 0x10
 };
 
 // Reasoned: presents this object to a visitor (with the flag set).
@@ -1286,7 +1286,7 @@ struct BGSStoryManagerQuestNode_AcceptVisitor_Object
 
 void BGSStoryManagerQuestNode_AcceptVisitor_Object::BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerQuestNode_AcceptVisitor_Visitor* aVisitor)
 {
-    aVisitor->Visit(this, true);
+    aVisitor->VisitQuestNode(this, true);
 }
 
 // @f4 0x1407f5fa0  shared/radiant story/BGSStoryManagerQuestNode.cpp:461
@@ -1563,13 +1563,13 @@ struct BGSBaseAlias {
     virtual void QType() = 0;
     virtual void QExternalQuest() = 0;
     virtual void ClearExternalQuest() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // BGSStoryManagerQuestNode_lambda_44efb4e8_operator_call: notify the optional object, then report success.
 int BGSStoryManagerQuestNode_lambda_44efb4e8_operator_call(void* self, BGSBaseAlias* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSStoryManagerQuestNode_lambda_44efb4e8_operator_call
@@ -1583,14 +1583,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSStoryManagerQuestNode_lambda_44efb4e8_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

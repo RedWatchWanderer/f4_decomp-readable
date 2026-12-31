@@ -47,7 +47,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoReadNumericID(uint64_t) = 0;
 };
 class DispatchInterface_26 {
 public:
@@ -57,7 +57,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_2f {
 public:
@@ -79,7 +79,7 @@ public:
     virtual void ReservedSlot15() = 0;
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetStaticDataVersionNumber() = 0;
 };
 class DispatchInterface_50 {
 public:
@@ -91,17 +91,17 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 
 uint64_t BSNavmeshTriangleEdgePortal_Read(uint64_t self, uint64_t arStream)
 {
-    reinterpret_cast<DispatchInterface_19*>(arStream)->Invoke(self);
-    reinterpret_cast<DispatchInterface_26*>(arStream)->Invoke(self + 0x4);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_2f*>(arStream)->Invoke();
+    reinterpret_cast<DispatchInterface_19*>(arStream)->DoReadNumericID(self);
+    reinterpret_cast<DispatchInterface_26*>(arStream)->DoRead(self + 0x4);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_2f*>(arStream)->GetStaticDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult3) < 0x80)) {
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arStream);
-        return reinterpret_cast<DispatchInterface_50*>(arStream)->Invoke(self + 0x6);
+        return reinterpret_cast<DispatchInterface_50*>(arStream)->DoRead(self + 0x6);
     }
     *reinterpret_cast<uint8_t*>(self + 0x6) = 3;
     return callResult3;
@@ -110,13 +110,13 @@ uint64_t BSNavmeshTriangleEdgePortal_Read(uint64_t self, uint64_t arStream)
 // @f4 0x142510020  bspathfinding/BSNavmeshPortal.cpp:73
 struct Visitor {
     virtual void Unused0();
-    virtual void Visit(void* object);
+    virtual void FixupNumericID(void* object);
 };
 
 // Lets the visitor it is given visit the object (the visitor's second virtual function).
 void BSNavmeshTriangleEdgePortal_FixupNumericID(void* object, Visitor* arVisitor)
 {
-    arVisitor->Visit(object);
+    arVisitor->FixupNumericID(object);
 }
 
 // @f4 0x142510040  bspathfinding/BSNavmeshPortal.cpp:82
@@ -185,7 +185,7 @@ struct BSPathingStreamRead {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void Write(void* value);
+    virtual void DoRead(void* value);
 };
 
 void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* stream, void* object);
@@ -193,7 +193,7 @@ void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* stream, vo
 // Writes the object's member at +0x8 to the stream (its seventh virtual function), then the rest with BSTPathingFactoryManager_Read_BSPathingDoor.
 void BSNavmeshTriangleDoorPortal_Read(char* object, BSPathingStreamRead& arStream)
 {
-    arStream.Write(object + 8);
+    arStream.DoRead(object + 8);
     BSTPathingFactoryManager_Read_BSPathingDoor(&arStream, object);
 }
 

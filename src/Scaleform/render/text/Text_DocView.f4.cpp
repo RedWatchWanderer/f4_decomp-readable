@@ -577,7 +577,7 @@ namespace Scaleform
         virtual void unknown048() = 0;
         virtual void unknown050() = 0;
         virtual void* unknown058(void* p, size_t newSize) = 0;
-        virtual void unknown060(void* p) = 0;
+        virtual void Free(void* p) = 0;
     };
 
     // The library's global heap pointer has no name in the shared map.
@@ -587,7 +587,7 @@ namespace Scaleform
     template <int StatId>
     struct NewOverrideBase
     {
-        static void operator delete(void* p) { Scaleform_Memory_pGlobalHeap->unknown060(p); }
+        static void operator delete(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
     };
 
     // src: PDB 1.10.155 (class template Ptr: the smart pointer; the assignment from a reference takes no new reference)

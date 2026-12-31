@@ -894,7 +894,7 @@ public:
     virtual void generate();
     virtual void canRecycleOutput();
     virtual void updateSync();
-    virtual void SetLoadedValue(const hkbContext& arContext, float afValue);    // d0
+    virtual void setLocalTime(const hkbContext& arContext, float afValue);    // d0
 };
 
 namespace
@@ -911,7 +911,7 @@ namespace
         const BSFixedString* const& rpName = &arPrependedGeneratorName;
         float fValue;
         if (arSequenceGeneratorData.GetValue(*rpName, fValue))
-            arSequenceGeneratorToLoad.SetLoadedValue(arContext, fValue);
+            arSequenceGeneratorToLoad.setLocalTime(arContext, fValue);
     }
 }
 
@@ -1099,7 +1099,7 @@ public:
     virtual void getChildren();
     virtual void isValid();
     virtual void precompute();
-    virtual hkbTransitionEffect* clone(hkbBehaviorGraph* behavior);
+    virtual hkbTransitionEffect* cloneNode(hkbBehaviorGraph* behavior);
 
     hkUint8 m_pad8[0x38];
     hkUint16 m_id;
@@ -1216,7 +1216,7 @@ void restoreStateMachineTransitions(
 
         hkbGenerator* toGen = ((hkUint32)toIdx < (hkUint32)arManualSelector->m_states.getSize()) ? arManualSelector->m_states[toIdx] : 0;
         if (pfromGenerator && toGen) {
-            hkbTransitionEffect* te = arManualSelector->m_wildcardTransition->clone(arContext.getBehavior());
+            hkbTransitionEffect* te = arManualSelector->m_wildcardTransition->cloneNode(arContext.getBehavior());
             te->m_fromGenerator = pfromGenerator;
             te->m_toGenerator = toGen;
             te->m_id = arContext.getBehavior()->getUniqueIdForTransitionEffect();

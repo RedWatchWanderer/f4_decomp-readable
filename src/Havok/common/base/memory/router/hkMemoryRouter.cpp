@@ -180,7 +180,7 @@ class hkMemoryAllocator
 public:
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* block, uint32_t size);
+    virtual void blockFree(void* block, uint32_t size);
 };
 
 // Header stored just before the user pointer.
@@ -199,7 +199,7 @@ void hkMemoryRouter_alignedFree(hkMemoryAllocator& b, char* p)
         uint32_t size = header->size;
         int32_t offset = header->offset;
         header->reserved = 0;
-        b.Free(p - offset, size + sizeof(BlockHeader));
+        b.blockFree(p - offset, size + sizeof(BlockHeader));
     }
 }
 }   // namespace ns_hkMemoryRouter_alignedFree

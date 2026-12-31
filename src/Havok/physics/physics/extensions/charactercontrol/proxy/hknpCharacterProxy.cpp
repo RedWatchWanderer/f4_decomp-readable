@@ -2561,7 +2561,7 @@ struct hkMemoryAllocator
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
-    virtual void BufferFree(void* memory, int32_t bytes);
+    virtual void bufFree(void* memory, int32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2583,7 +2583,7 @@ void HavokArray::hkArray_dtor_hknpCharacterProxyInternals()
     if (capacity >= 0)
     {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->BufferFree(elements, (capacity & 0x3fffffff) * elementSize);
+        heap->bufFree(elements, (capacity & 0x3fffffff) * elementSize);
     }
     elements = 0;
     capacityAndFlags = INT32_MIN;
@@ -3052,7 +3052,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     Element* data;
@@ -3064,7 +3064,7 @@ struct Array {
 void Array::hkArrayBase_hknpCharacterProxyListener_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }
@@ -3080,7 +3080,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -3094,7 +3094,7 @@ void Array::hkArrayBase_hknpCharacterProxy_Contact_clearAndDeallocate(hkMemoryAl
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Contact));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Contact));
     data = 0;
     capacity = 0x80000000;
 }
@@ -3108,7 +3108,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     TriggerHit* data;
@@ -3120,7 +3120,7 @@ struct Array {
 void Array::hkArrayBase_hknpCharacterProxyInternals_TriggerHit_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(TriggerHit));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(TriggerHit));
     data = 0;
     capacity = 0x80000000;
 }
@@ -3130,7 +3130,7 @@ void Array::hkArrayBase_hknpCharacterProxyInternals_TriggerHit_clearAndDeallocat
 // Clears the count and returns owned storage through the allocator.
 struct MemoryInterface {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
- virtual void returnStorage(void*, int);
+ virtual void bufFree(void*, int);
 };
 struct Buffer {
  void* storage; int used; int capacityFlags;
@@ -3138,7 +3138,7 @@ struct Buffer {
 };
 void Buffer::hkArrayBase_hknpCharacterProxy_TriggerShape_clearAndDeallocate(MemoryInterface& memory) {
  used=0;
- if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*12);
+ if((capacityFlags&0x80000000)==0) memory.bufFree(storage,(capacityFlags&0x3fffffff)*12);
  storage=0; capacityFlags=0x80000000;
 }
 
@@ -3152,7 +3152,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -3166,7 +3166,7 @@ void Array::hkArrayBase_hkSurfaceConstraintInfo_clearAndDeallocate(hkMemoryAlloc
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkSurfaceConstraintInfo));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(hkSurfaceConstraintInfo));
     data = 0;
     capacity = 0x80000000;
 }
@@ -3179,7 +3179,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array {
     hkSurfaceConstraintInteraction* data;
@@ -3191,7 +3191,7 @@ struct Array {
 void Array::hkArrayBase_hkSurfaceConstraintInteraction_clearAndDeallocate(hkMemoryAllocator& alloc) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkSurfaceConstraintInteraction));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(hkSurfaceConstraintInteraction));
     data = 0;
     capacity = 0x80000000;
 }

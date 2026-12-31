@@ -323,7 +323,7 @@ class TESRegionData
 {
 public:
     virtual ~TESRegionData();
-    virtual bool LoadHeader(const RegionDataHeader* header);      // slot 1  src: reasoned name
+    virtual bool LoadRegionData(const RegionDataHeader* header);      // slot 1  src: reasoned name
     virtual void Initialize();
     virtual void GetID();
     virtual void Copy();
@@ -437,7 +437,7 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* apRegion)
         file->GetChunkData(&header, sizeof(header));
         pRegData = CreateData(header.m_type);
         if (pRegData) {
-            pRegData->LoadHeader(&header);
+            pRegData->LoadRegionData(&header);
             apRegion->m_dataList->PushFront(pRegData);
         }
         break;

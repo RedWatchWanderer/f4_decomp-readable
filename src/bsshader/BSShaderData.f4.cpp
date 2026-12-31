@@ -631,7 +631,7 @@ public:
     virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary();
     virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
     virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void GetTextureFilenameFS();
-    virtual const char* GetTexturePath(unsigned int auiIndex);
+    virtual const char* GetTextureFilename(unsigned int auiIndex);
 };
 
 
@@ -665,11 +665,11 @@ public:
 void BSShaderData::SetupDataEffectMaterial(BSEffectShaderProperty* apShaderProp) {
     BSEffectShaderMaterial mat;
     if (pTextureSet) {
-        mat.strSourceTexture = pTextureSet->GetTexturePath(0);
-        mat.strGreyscaleTexture = pTextureSet->GetTexturePath(1);
-        mat.strEnvMapTexture = pTextureSet->GetTexturePath(2);
-        mat.strEnvMapMaskTexture = pTextureSet->GetTexturePath(3);
-        mat.strNormalTexture = pTextureSet->GetTexturePath(4);
+        mat.strSourceTexture = pTextureSet->GetTextureFilename(0);
+        mat.strGreyscaleTexture = pTextureSet->GetTextureFilename(1);
+        mat.strEnvMapTexture = pTextureSet->GetTextureFilename(2);
+        mat.strEnvMapMaskTexture = pTextureSet->GetTextureFilename(3);
+        mat.strNormalTexture = pTextureSet->GetTextureFilename(4);
         mat.ucEffectFlags = ucEffectFlags;
     }
     mat.fFalloffStartAngle = fFalloffStartAngle;

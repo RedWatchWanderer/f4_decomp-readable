@@ -20,7 +20,7 @@ class TESRegionGrassObject {
 public:
     struct REGION_GRASS_OBJECT_FILE_DATA { unsigned formID, flags; };
     TESRegionGrassObject(REGION_GRASS_OBJECT_FILE_DATA*);
-    virtual ~TESRegionGrassObject(); virtual void CopyData(); virtual void* GetGrass();
+    virtual ~TESRegionGrassObject(); virtual void CopyData(); virtual void* GetObjectA();
     static void* operator new(size_t n) { return MemoryManager::Get().Allocate(n,0,false); }
 };
 class TESRegionGrassObjectList { public: void AddTailSimple(TESRegionGrassObject*); };
@@ -42,7 +42,7 @@ bool TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile) {
         for (unsigned i=0;i<count;++i) {
             TESRegionGrassObject* object=new TESRegionGrassObject(records+i);
             if (object) {
-                if (object->GetGrass()) GetObjects()->AddTailSimple(object);
+                if (object->GetObjectA()) GetObjects()->AddTailSimple(object);
                 else delete object;
             }
         }

@@ -2423,7 +2423,7 @@ namespace ns_CombatGroup_ForEachTargetT_lambda_e926cdb3 {
 // src: reasoned from the interlocked decrement and the virtual call
 struct NiRefObject {
     virtual void firstSlot() {}
-    virtual void onCountReached() {}
+    virtual void DeleteThis() {}
     long m_uiRefCount;                 // +8
 };
 
@@ -2506,7 +2506,7 @@ uint32_t CombatGroup::ForEachTargetT(void* arFunctor, void* apIgnoreTarget)
 
             NiRefObject* lock = &found->lock;
             if ((_InterlockedDecrement(&lock->m_uiRefCount) & 0x3ff) == 0)
-                lock->onCountReached();
+                lock->DeleteThis();
         }
     }
     return result;
@@ -3748,7 +3748,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -3781,7 +3781,7 @@ LayoutData30* CombatStaticBlackboard_ctor_CombatBehaviorContextGrenade(LayoutDat
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;

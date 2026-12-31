@@ -215,13 +215,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // Main_lambda_f5be4cdf_operator_call: notify the optional object, then report success.
 int Main_lambda_f5be4cdf_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -235,14 +235,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int Main_lambda_f5be4cdf_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -2949,7 +2949,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Slot08B();
-    virtual void* GetOwner();
+    virtual void* Get3D();
 
     char unknownB0[0xb0];
     TESObjectCELL* pParentCell;
@@ -2968,7 +2968,7 @@ extern uint32_t Main_iSceneIsComplex;
 // Counts the actor when it has an owner or is in mode 1 and carries a kind-8 marker; otherwise raises the fallback flag.
 int Main_lambda_5101354c_helper_func_cdecl_Holder::Main_lambda_5101354c_helper_func_cdecl(uint8_t* abRemove)
 {
-    if (actor && (actor->GetOwner() || actor->eModelState == 1)) {
+    if (actor && (actor->Get3D() || actor->eModelState == 1)) {
         TESObjectCELL* current = actor->pParentCell;
         if (current) {
             if (current->cCellState == 8) {
@@ -3184,7 +3184,7 @@ uint32_t Main_lambda_cacd573c_helper_func_cdecl()
 struct vc0 {
     virtual void s0();
     virtual void s1();
-    virtual __int64 s2();
+    virtual __int64 GetRTTI();
 };
 struct vc1 {
     virtual void s0();
@@ -3195,7 +3195,7 @@ struct vc1 {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual __int64 s8();
+    virtual __int64 IsGeometry();
 };
 
 extern unsigned char BSFlattenedBoneTree_ms_RTTI[];
@@ -3252,7 +3252,7 @@ void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
             *(int*)((char*)(v1008) + 188) = (int)((int)1065353216);
             (*(__int64*)((char*)(v1017)));
             v1028 = (__int64)(v1017);
-            v1033 = (__int64)((vc0*)(v1028))->s2();
+            v1033 = (__int64)((vc0*)(v1028))->GetRTTI();
             v1042 = (__int64)((__int64)BSFlattenedBoneTree_ms_RTTI);
             if (v1033 == v1042) {
                 v1043 = (__int64)(v1007);
@@ -3273,7 +3273,7 @@ void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
         } else {
             (*(__int64*)((char*)(v1008)));
             v1079 = (__int64)(v1008);
-            v1084 = (__int64)((vc1*)(v1079))->s8();
+            v1084 = (__int64)((vc1*)(v1079))->IsGeometry();
             if (v1084 != (__int64)0) {
                 *(__int64*)((char*)(v1008) + 264) |= (__int64)2048;
                 *(int*)((char*)(v1008) + 188) = (int)((int)1065353216);
@@ -5712,7 +5712,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Register(void* setting) = 0;
+    virtual void __fastcall Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_RegSettingCollection_pCollection;
@@ -5732,7 +5732,7 @@ Setting::Setting(void* apID, void* apString)
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_RegSettingCollection_InitCollection();
-    SettingT_RegSettingCollection_pCollection->Register(this);
+    SettingT_RegSettingCollection_pCollection->Add(this);
     etMemContextS = saved;
 }
 }   // namespace ns_SettingT_RegSettingCollection_ctor

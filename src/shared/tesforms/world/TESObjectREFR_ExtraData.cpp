@@ -3544,7 +3544,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t RemoveChange(uint32_t) = 0;
 };
 uint64_t ExtraDataList_SetLeveledCreature(uint64_t, uint64_t, uint64_t);
 uint64_t TESForm_ForceChange(uint64_t, uint32_t);
@@ -3558,7 +3558,7 @@ uint64_t TESObjectREFR_SetLeveledCreature(uint64_t self, uint64_t apOriginalBase
     } else {
         if ((apOriginalBase == 0) || (appTemplateA == 0)) {
             const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self);
-            reinterpret_cast<DispatchInterface_43*>(self)->Invoke(0x40000);
+            reinterpret_cast<DispatchInterface_43*>(self)->RemoveChange(0x40000);
         } else {
             TESForm_ForceChange(self, 0x40000);
         }
@@ -5323,7 +5323,7 @@ struct Object4
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual void* vf140();
+    virtual void* Get3D();
 };
 
 struct Object5
@@ -5468,7 +5468,7 @@ struct Object5
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual void* vf140();
+    virtual void* Get3D();
     uint8_t pad8[0xe8];
     Object6* pLoadedData;
 };
@@ -5690,7 +5690,7 @@ void TESObjectREFR::AttachAllChildRef3D()
                     if (spchild != 0)
                     {
                         Object5* value7 = (Object5*)spchild;
-                        void* result6 = spchild->vf140();
+                        void* result6 = spchild->Get3D();
                         if (result6 != 0)
                         {
                             if (bUseAttachRefController_uValue_str != 0)
@@ -5699,7 +5699,7 @@ void TESObjectREFR::AttachAllChildRef3D()
                             }
                             else
                             {
-                                void* result8 = value7->vf140();
+                                void* result8 = value7->Get3D();
                                 AttachRef3DToParent3D(this, ud, value7, result8);
                                 if (value7->pLoadedData != 0)
                                 {
@@ -7908,7 +7908,7 @@ struct NiCollisionObject {
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* GetBody();
+    virtual void* IsbhkNPCollisionObject();
 };
 
 // collision object query, bhkNPCollisionObject::SetMotionType
@@ -7942,7 +7942,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_bd2b512d(NiAVObject* apAVObject
     int result = 0;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->spCollisionObject;
-        if (pcolObj && pcolObj->GetBody() && !bhkNPCollisionObject_IsBodyConstrainedChild(pcolObj)) {
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject() && !bhkNPCollisionObject_IsBodyConstrainedChild(pcolObj)) {
             bhkNPCollisionObject_SetMotionType(pcolObj, hknpMotionPropertiesId::PRESET_KEYFRAMED);
         }
         NiNode* node = apAVObject->IsNode();

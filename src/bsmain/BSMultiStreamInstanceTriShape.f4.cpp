@@ -328,7 +328,7 @@ struct IRendererResourceManager {
     virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
     virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
     virtual void s40();
-    virtual void DetachInstance(void*);
+    virtual void DecRefVertexBuffer(void*);
 };
 extern "C" IRendererResourceManager* IRendererResourceManager_pInstance;
 
@@ -372,7 +372,7 @@ BSMultiStreamInstanceTriShape::~BSMultiStreamInstanceTriShape() {
         InstanceGroup* group = static_cast<InstanceGroup**>(groups.allocator.data)[i];
         if (!group)
             continue;
-        IRendererResourceManager_pInstance->DetachInstance(group->attachNode);
+        IRendererResourceManager_pInstance->DecRefVertexBuffer(group->attachNode);
         typedef ns_BSMultiStreamInstanceTriShape_dtor::NiRefObject Base;
         group->Base::~Base();
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -873,7 +873,7 @@ public:
     virtual void UnknownVirtual110() = 0; virtual void UnknownVirtual118() = 0; virtual void UnknownVirtual120() = 0;
     virtual void UnknownVirtual128() = 0; virtual void UnknownVirtual130() = 0; virtual void UnknownVirtual138() = 0;
     // Creates the buffer of the instance data (reasoned name; 0x148 releases it).
-    virtual void* CreateInstanceBuffer(const unsigned int& auiSize, void* apData, unsigned int auiFlags, void* apInitData) = 0;
+    virtual void* CreateVertexBuffer(const unsigned int& auiSize, void* apData, unsigned int auiFlags, void* apInitData) = 0;
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
@@ -978,7 +978,7 @@ public:
               bVisible(abVisible), bCulled(false)
         {
             unsigned int uiSize = auiNumInstances * auiFloatsPerInstance * 2;
-            pInstanceBuffer = IRendererResourceManager_pInstance->CreateInstanceBuffer(uiSize, apfInstanceData, 0, 0);
+            pInstanceBuffer = IRendererResourceManager_pInstance->CreateVertexBuffer(uiSize, apfInstanceData, 0, 0);
         }
 
         BSMultiBoundAABB kBound;     // 0x00

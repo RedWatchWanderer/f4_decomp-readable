@@ -760,7 +760,7 @@ public:
   virtual void BSFile8();
   virtual void BSFile9();
   virtual void BSFile10();
-  virtual unsigned GetFileSize();
+  virtual unsigned GetSize();
 };
 struct FILE_HEADER {
   float fVersion;
@@ -879,7 +879,7 @@ TES_RETURN_CODE TESFile::LoadTESInfo(TESFile *apParentFile) {
   } else {
     SetOffsetToStart();
   }
-  m_filesize = m_pFile->GetFileSize();
+  m_filesize = m_pFile->GetSize();
   if (m_currentform.form != formEnumString_1_iFormString)
     return TES_NOT_TES;
   if (apParentFile)

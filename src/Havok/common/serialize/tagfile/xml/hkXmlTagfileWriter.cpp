@@ -281,7 +281,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkDataClass_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -291,7 +291,7 @@ void hkArrayBase_hkDataClass_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAll
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -621,7 +621,7 @@ struct Entry
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010(uint64_t, int);
+    virtual void blockFree(uint64_t, int);
 };
 
 void hkMapBase_hkDataObject_Handle_int_HandleOps_clear();
@@ -631,7 +631,7 @@ void hkMapBase_hkDataObject_Handle_int_HandleOps_clearAndDeallocate(Object* obje
     hkMapBase_hkDataObject_Handle_int_HandleOps_clear();
     if ((object->unknown008 & 0x80000000) == 0)
     {
-        alloc->unknown010(object->unknown000, (object->unknown00c + 1) * 0x18);
+        alloc->blockFree(object->unknown000, (object->unknown00c + 1) * 0x18);
     }
     object->unknown00c = 0xffffffff;
     object->unknown000 = 0;

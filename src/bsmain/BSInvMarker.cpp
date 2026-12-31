@@ -146,7 +146,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual size_t Read(void* buffer, size_t size);   // 0x30
+    virtual size_t DoWrite(void* buffer, size_t size);   // 0x30
 
     uint64_t m_uiAbsoluteCurrentPos;                                // 0x08
 };
@@ -160,7 +160,7 @@ struct NiStream
     void LoadBinary(T& value)
     {
         NiBinaryStream* stream = m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->Read(&value, sizeof(T));
+        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&value, sizeof(T));
     }
 };
 

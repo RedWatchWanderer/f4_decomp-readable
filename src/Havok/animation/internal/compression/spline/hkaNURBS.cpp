@@ -1479,7 +1479,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1493,7 +1493,7 @@ void hkaMatrix_float_dtor(ValueBuffer* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -2059,7 +2059,7 @@ struct BlockAllocator
     virtual void* AllocateBuffer(uint32_t& bytes);
     virtual void Free(void* block, uint32_t bytes);
     virtual void* Resize(void* block, uint32_t oldBytes, uint32_t newBytes);
-    virtual void FreeBuffer(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 struct ArrayStorage
@@ -2076,7 +2076,7 @@ void ArrayStorage::hkArrayBase_hkaNURBS_Point_clearAndDeallocate(BlockAllocator*
     const int32_t capacity = capacityAndFlags;
     length = 0;
     if (capacity >= 0)
-        allocator->FreeBuffer(entries, (static_cast<uint32_t>(capacity) & 0x3fffffffu) * 16);
+        allocator->bufFree(entries, (static_cast<uint32_t>(capacity) & 0x3fffffffu) * 16);
     entries = 0;
     capacityAndFlags = INT32_MIN;
 }

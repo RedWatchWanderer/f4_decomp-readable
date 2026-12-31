@@ -644,8 +644,8 @@ struct BSResourceNiBinaryStream
     virtual void unk08();
     virtual void Seek();
     virtual void GetPosition();
-    virtual void GetInfo(StreamInfo* info);
-    virtual uint64_t ReadBytes(void* buffer, uint64_t size);
+    virtual void GetBufferInfo(StreamInfo* info);
+    virtual uint64_t DoRead(void* buffer, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -710,12 +710,12 @@ bool BSGraphics_LoadTextureDataToArraySlice(Texture* target, const uint8_t* data
 bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiBinaryStream* stream, Texture* apTexture, uint32_t auiSlice, TextureHeader* apOutSourceHeader)
 {
     StreamInfo kfileinfo;
-    stream->GetInfo(&kfileinfo);
+    stream->GetBufferInfo(&kfileinfo);
     const uint32_t size = (uint32_t)kfileinfo.size;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     uint8_t* pbuffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    stream->m_uiAbsoluteCurrentPos += stream->ReadBytes(pbuffer, size);
+    stream->m_uiAbsoluteCurrentPos += stream->DoRead(pbuffer, size);
 
     const DDSFile* file = (const DDSFile*)pbuffer;
     const bool isDX10 = (file->pixelFormat.flags & 4) && file->pixelFormat.fourCC == 0x30315844;
@@ -2074,7 +2074,7 @@ public:
     virtual void Seek(int64_t aiOffset);
     virtual uint64_t GetPosition() const;
     virtual void GetBufferInfo(BufferInfo& arInfo);
-    virtual uint64_t Read(void* apBuffer, uint64_t auiSize);
+    virtual uint64_t DoRead(void* apBuffer, uint64_t auiSize);
 
     uint64_t m_uiAbsoluteCurrentPos;    // 8: running total of the bytes Read() handed out
 };
@@ -2202,7 +2202,7 @@ BSGraphics::Texture* BSGraphics::CreateLooseDDSTexture(BSResourceNiBinaryStream*
         // Q14: the file buffer never overlaps the local texture header, and __restrict says so; with it the
         // mip-count load is hoisted up to the width load.
         DdsFile* __restrict pbuffer = static_cast<DdsFile*>(MemoryManager::Instance().Allocate(uiTotalSize, 0, false));
-        apStream->m_uiAbsoluteCurrentPos += apStream->Read(pbuffer, uiTotalSize);
+        apStream->m_uiAbsoluteCurrentPos += apStream->DoRead(pbuffer, uiTotalSize);
 
         const DdsPixelFormat& pixelFormat = pbuffer->header.ddspf;
         const bool bDX10 = (pixelFormat.dwFlags & DDPF_FOURCC) != 0 && pixelFormat.dwFourCC == DDS_FOURCC_DX10;

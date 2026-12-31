@@ -282,7 +282,7 @@ public:
     virtual void Unk2C();
     virtual void Unk2D();
     virtual void Unk2E();
-    virtual void Unk2F();  // 178
+    virtual void IsFloatValueSupported();  // 178
 };
 
 struct Object {
@@ -293,7 +293,7 @@ struct Object {
 
 void Object::NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->Unk2F();
+    a_object->IsFloatValueSupported();
 }
 
 // @f4 0x141c256d0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:155

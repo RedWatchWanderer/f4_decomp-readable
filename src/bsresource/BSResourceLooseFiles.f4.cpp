@@ -726,7 +726,7 @@ namespace BSResource
         virtual void Unknown38();
         virtual void Unknown40();
         virtual void Unknown48();
-        virtual unsigned int GetSize();   // slot 10
+        virtual unsigned int DoQBufferHint();   // slot 10
     };
 
     namespace
@@ -788,7 +788,7 @@ namespace BSResource
             if (!pMemory)
             {
                 ScopedMemoryContext kHeapContext(MEMORY_CONTEXT_FILES);
-                uiBufferSize = arStream.pFile->GetSize();
+                uiBufferSize = arStream.pFile->DoQBufferHint();
                 const unsigned __int64 uiAllocSize = uiBufferSize + sizeof(Buffer);   // Q14: 64-bit size local, as the game keeps it
                 pMemory = MemoryManager::Instance().Allocate(uiAllocSize, 0, false);
             }

@@ -1788,14 +1788,14 @@ struct hknpVehicleSuspension {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Handle(float time, void* owner, void* context, void* value);
+    virtual void calcSuspension(float time, void* owner, void* context, void* value);
 };
 
 // Passes the call on to the handler at +0x58 (its fifth virtual function) with the time, the object, the context and
 // the value the holder points to.
 void hknpVehicleInstance_updateSuspension(char* object, float deltaTime, void* cdInfo, void* const* suspensionForces)
 {
-    (*reinterpret_cast<hknpVehicleSuspension**>(object + 0x58))->Handle(deltaTime, object, cdInfo, *suspensionForces);
+    (*reinterpret_cast<hknpVehicleSuspension**>(object + 0x58))->calcSuspension(deltaTime, object, cdInfo, *suspensionForces);
 }
 }   // namespace ns_hknpVehicleInstance_updateSuspension
 
@@ -1806,13 +1806,13 @@ struct hknpVehicleAerodynamics {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Handle(float time, void* owner, void* context);
+    virtual void calcAerodynamics(float time, void* owner, void* context);
 };
 
 // Passes the call on to the handler at +0x60 (its fifth virtual function) with the time, the object and the context.
 void hknpVehicleInstance_updateAerodynamics(char* object, float deltaTime, void* aerodynamicsDragInfo)
 {
-    (*reinterpret_cast<hknpVehicleAerodynamics**>(object + 0x60))->Handle(deltaTime, object, aerodynamicsDragInfo);
+    (*reinterpret_cast<hknpVehicleAerodynamics**>(object + 0x60))->calcAerodynamics(deltaTime, object, aerodynamicsDragInfo);
 }
 }   // namespace ns_hknpVehicleInstance_updateAerodynamics
 
@@ -5460,7 +5460,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -5474,7 +5474,7 @@ void hkInplaceArray_float_32_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -5565,7 +5565,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -5585,7 +5585,7 @@ void hknpVehicleSteering_SteeringAnglesOutput_dtor(SteeringAnglesOutput* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->Deallocate(buffer->m_wheelsSteeringAngle_m_data, bytes);
+        allocator->bufFree(buffer->m_wheelsSteeringAngle_m_data, bytes);
     }
     buffer->m_wheelsSteeringAngle_m_data = 0;
     buffer->m_wheelsSteeringAngle_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

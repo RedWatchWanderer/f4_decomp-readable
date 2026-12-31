@@ -2231,7 +2231,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool IsPlayable() const;
+    virtual bool IsBoundObject() const;
 };
 
 class TBO_InstanceData;
@@ -2277,7 +2277,7 @@ void BipedAnim::BuildObjectArray(BSTArray<BGSObjectInstance, BSTArrayHeapAllocat
 {
     for (int i = 0; i < 44; ++i) {
         BGSObjectInstance& rItem = kObjects[i].kItem;
-        if (rItem.pObject && rItem.pObject->IsPlayable()) {
+        if (rItem.pObject && rItem.pObject->IsBoundObject()) {
             if (arObjectArray.Find(rItem) == 0xffffffff)
                 arObjectArray.Add(rItem);
         }
@@ -2297,7 +2297,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -2321,7 +2321,7 @@ void BipedAnim_HideShowBufferedSkin(BipedAnim* ctx, NiAVObject* apObj, uint32_t 
     if (apObj == 0)
         return;
 
-    Node* pnode = apObj->unk20();
+    Node* pnode = apObj->IsNode();
     if (pnode != 0)
     {
         for (uint32_t i = 0; i < pnode->childCount; ++i)
@@ -2739,7 +2739,7 @@ public:
 	virtual void DeleteThis();
 	virtual void GetRTTI();
 	virtual void V3();
-	virtual unsigned __int64 V4();
+	virtual unsigned __int64 IsNode();
 };
 
 struct Object
@@ -2771,7 +2771,7 @@ unsigned int BipedAnim_lambda_8a2b0c07_operator_call(Object* apThis, NiObject* a
 {
 	if (apObject)
 	{
-	unsigned __int64 r0 = apObject->V4();
+	unsigned __int64 r0 = apObject->IsNode();
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
@@ -2953,10 +2953,10 @@ struct bhkNPCollisionObject {
     virtual void Initialize();
     virtual void Convert();
     virtual void LockMotionImpl();
-    virtual void WritePointer(void* value);   // +0x168
+    virtual void CreateInstance(void* value);   // +0x168
     virtual void AddToWorld();
     virtual void RemoveFromWorld();
-    virtual void WriteUInt(uint32_t value);   // +0x180
+    virtual void SetCollisionFilterInfo(uint32_t value);   // +0x180
 };
 
 struct Record {
@@ -2968,8 +2968,8 @@ void bhkNPCollisionObject_SetMotionType(bhkNPCollisionObject* stream, uint32_t k
 
 uint32_t BipedAnim_lambda_1de7ca08_operator_call(Record* record, bhkNPCollisionObject* apColObj)
 {
-    apColObj->WritePointer(record->pointer);
-    apColObj->WriteUInt(record->value);
+    apColObj->CreateInstance(record->pointer);
+    apColObj->SetCollisionFilterInfo(record->value);
     bhkNPCollisionObject_SetMotionType(apColObj, 2);
     return BSVisit::Continue;
 }
@@ -4234,7 +4234,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual void* v4();
+    virtual void* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -4265,7 +4265,7 @@ int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** visi
         if (result == 2) {
             result = 0;
         } else {
-            void* inner = this->v4();
+            void* inner = this->IsNode();
             if (inner) {
                 uint32_t icount = *(uint16_t*)((uint8_t*)inner + 0x132);
                 if (icount != 0) {
@@ -4417,7 +4417,7 @@ struct NiAVObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Object3* unk20();  // +0x20
+    virtual Object3* IsNode();  // +0x20
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -4463,7 +4463,7 @@ BSVisitControl BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(NiAVObject* a
         if (result == kSkipChildren) {
             result = kContinue;
         } else {
-            Object3* pnode = apAVObject->unk20();
+            Object3* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->count;
                 for (unsigned int i = 0; i < icount && result != kStop; ++i)
@@ -4547,11 +4547,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -4569,9 +4569,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_79cae000(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BipedAnim_lambda_79cae000_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -4663,11 +4663,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -4685,9 +4685,9 @@ int BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion(NiAVObject* apAV
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = DoAdjustSkinComplexion_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -4712,7 +4712,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -4736,7 +4736,7 @@ int BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor(NiAVObject* apAVObj
     if (apAVObject) {
         if (Leaf* leaf = apAVObject->IsGeometry()) {
             BGSDecalManager_RemoveAllDecalsFrom3D(BSTSingletonSDMBase_pinstanceS_BGSDecalManager, leaf);
-        } else if (Node* node = apAVObject->unk20()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
@@ -6774,7 +6774,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -6786,7 +6786,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

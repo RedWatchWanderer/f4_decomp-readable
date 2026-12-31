@@ -464,7 +464,7 @@ public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
     virtual void v10(); virtual void v11(); virtual void v12();
-    virtual MagicItem* v13();
+    virtual MagicItem* GetCasterAsActor();
 
     uint8_t unk08[0x20];
     MagicItem* actor;   // 28
@@ -490,7 +490,7 @@ void ActorMagicCaster_StartReadyImpl(ActorMagicCaster* caster)
         return;
     }
     int32_t slot = caster->slot;
-    MagicItem* spell = caster->v13();
+    MagicItem* spell = caster->GetCasterAsActor();
     uint32_t id;
     if (static_cast<uint32_t>(slot - 3) <= 1 || (id = gSourceActionMap_0_eReadyAction[slot].id) == 0x18a || !SourceActionMap_DoAction(spell, id)) {
         MagicCaster_StartCast(caster);
@@ -928,9 +928,9 @@ public:
     virtual void OnCheckModels(); virtual void OnCopyReference(); virtual void OnFinishScale();
     virtual int GetSpellType() const;
     virtual void SetCastingType(); virtual void v105(); virtual void SetDelivery();
-    virtual int GetCastingType() const;
+    virtual int GetDelivery() const;
     virtual void IsValidDelivery(); virtual void GetFixedCastDuration(); virtual void GetRange(); virtual void IgnoreResistance(); virtual void IgnoreLOS();
-    virtual bool IgnoresResourceCost() const;
+    virtual bool IsFood() const;
 
     char pad08[0xc];
     uint32_t formID;
@@ -1079,8 +1079,8 @@ void ActorMagicCaster::SpellCast(bool abSuccess, unsigned int auiTargetCount, Ma
             if (type == 2 || type == 3) {
                 pCasterActor->AddCastPower(static_cast<SpellItem*>(apSpell));
             }
-            if (!apSpell->IgnoresResourceCost()
-                && !(type == 6 && apSpell->GetCastingType() == 1 && auiTargetCount == 0)
+            if (!apSpell->IsFood()
+                && !(type == 6 && apSpell->GetDelivery() == 1 && auiTargetCount == 0)
                 && MagicUtilities::UsesResourceOnRelease(apSpell, eCastingSource)) {
                 float fcost = apSpell->GetCost(pCasterActor);
                 if (IsDualCasting()) {
@@ -1462,7 +1462,7 @@ struct MagicItem
 struct ActorValueOwner
 {
     virtual void slot0();
-    virtual float GetValue(const ActorValueInfo* resource);
+    virtual float GetActorValue(const ActorValueInfo* resource);
 };
 
 struct TESObjectREFR
@@ -1705,7 +1705,7 @@ void ActorMagicCaster::AttachEnchantmentVisuals()
     const ActorValueInfo* resource = MagicUtilities_GetAssociatedResource(pselectedSpell, eCastingSource);
     if (resource)
     {
-        if (!(pCasterActor->GetValue(resource) >= MagicItem_GetCost(pselectedSpell, pCasterActor)))
+        if (!(pCasterActor->GetActorValue(resource) >= MagicItem_GetCost(pselectedSpell, pCasterActor)))
             return;
     }
 
@@ -4702,7 +4702,7 @@ class GameEvent {
 public:
     virtual void v00();
     virtual void DeleteThis();
-    virtual EventNode* GetChain();
+    virtual EventNode* GetRTTI();
 
     uint8_t unk08[0x28];
     void* owner;
@@ -4717,7 +4717,7 @@ struct OwnerSink {
 // Clears the event owner when the event chain contains the watched node.
 uint32_t OwnerSink::ClearControllerEnchantmentEffectsVisitor_operator_call(GameEvent* apEffect) {
     if (apEffect) {
-        for (EventNode* node = apEffect->GetChain(); node; node = node->next) {
+        for (EventNode* node = apEffect->GetRTTI(); node; node = node->next) {
             if (node == &ReferenceEffect_ms_RTTI) {
                 if (apEffect->owner != owner) {
                     return BSContainer::Continue;

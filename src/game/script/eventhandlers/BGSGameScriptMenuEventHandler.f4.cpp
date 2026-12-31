@@ -1331,7 +1331,7 @@ public:
     virtual void CleanupSave() = 0;
     virtual void CleanupLoad() = 0;
     virtual void DropAllRunningData() = 0;
-    virtual uint64_t GetHandle(Unknown_Object* object) = 0;
+    virtual uint64_t GetSaveHandleForObject(Unknown_Object* object) = 0;
 };
 
 // The visitor: saves one object's handle and records whether the write succeeded.
@@ -1346,7 +1346,7 @@ struct Unknown_Visitor
 
 int Unknown_Visitor::BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(Unknown_Ref apObj)
 {
-    *success = *success && storage->WriteValue(handles->GetHandle(apObj.object)) == 0;
+    *success = *success && storage->WriteValue(handles->GetSaveHandleForObject(apObj.object)) == 0;
     return *success ? 1 : 0;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call

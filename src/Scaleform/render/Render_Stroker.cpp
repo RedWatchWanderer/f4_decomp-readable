@@ -3000,7 +3000,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(float x, float y);
+    virtual void AddVertex(float x, float y);
 };
 
 class Stroker : public TessBase
@@ -3025,7 +3025,7 @@ void Stroker::calcArc(TessBase* tess, float x, float y, float dx1, float dy1, fl
     float a2 = atan2f(dy2, dx2);
     float da = acosf(Width / (Width + CurveTolerance * 0.25f)) * 2.0f;
 
-    tess->unk20(x + dx1, y + dy1);
+    tess->AddVertex(x + dx1, y + dy1);
     if (a1 > a2)
         a2 += 6.2831855f;
 
@@ -3034,10 +3034,10 @@ void Stroker::calcArc(TessBase* tess, float x, float y, float dx1, float dy1, fl
     a1 += da;
     for (int i = 0; i < n; i++)
     {
-        tess->unk20(x + cosf(a1) * Width, y + sinf(a1) * Width);
+        tess->AddVertex(x + cosf(a1) * Width, y + sinf(a1) * Width);
         a1 += da;
     }
-    tess->unk20(x + dx2, y + dy2);
+    tess->AddVertex(x + dx2, y + dy2);
 }
 
 }

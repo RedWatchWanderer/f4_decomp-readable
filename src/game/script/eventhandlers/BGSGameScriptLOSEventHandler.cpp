@@ -848,7 +848,7 @@ public:
     virtual void GetSaveHandleForObject(); virtual void SetSaveHandleForObject(); virtual void V10(); virtual void V11();
     virtual void GetSaveHandleForStruct(); virtual void SetSaveHandleForStruct(); virtual void GetStructBySaveHandle(); virtual void GetSaveHandleForArray();
     virtual void SetSaveHandleForArray(); virtual void GetArrayBySaveHandle(); virtual void GetStackByID(); virtual void V19();
-    virtual WritableStringTable* V20();
+    virtual WritableStringTable* GetWritableStringTable();
 };
 
 // The LOS event data base.  src: PC_PDB_2019
@@ -875,8 +875,8 @@ extern "C" void BSScript_Internal_WritableStringTable_AddToStringTable(WritableS
 // src: PC_PDB_2019 0x141331d80
 void LOSDirectEventData::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) const
 {
-    BSScript_Internal_WritableStringTable_AddToStringTable(arSaveLoadInterface.V20(), sViewerNode);
-    BSScript_Internal_WritableStringTable_AddToStringTable(arSaveLoadInterface.V20(), sTargetNode);
+    BSScript_Internal_WritableStringTable_AddToStringTable(arSaveLoadInterface.GetWritableStringTable(), sViewerNode);
+    BSScript_Internal_WritableStringTable_AddToStringTable(arSaveLoadInterface.GetWritableStringTable(), sTargetNode);
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_PreSave
 
@@ -1106,7 +1106,7 @@ public:
     virtual void GetStackByID();
     virtual void Slot19();
     virtual void Slot20();
-    virtual void* GetStorage();
+    virtual void* GetReadableStringTable();
 };
 
 // Object that saves two handles after its base class data.  src: reasoned name
@@ -1125,8 +1125,8 @@ bool GameScript_Internal_LOSDirectEventData_Load(LOSDirectEventData* object, voi
     uint16_t aLoadedVersion, void* arVM)
 {
     return GameScript_Internal_LOSEventData_Load(object, aStorage, aSaveLoadInterface, aHandleReaderWriter, aLoadedVersion, arVM)
-        && BSScript_Internal_ReadableStringTable_ReadString(aSaveLoadInterface->GetStorage(), aStorage, &object->sViewerNode)
-        && BSScript_Internal_ReadableStringTable_ReadString(aSaveLoadInterface->GetStorage(), aStorage, &object->sTargetNode);
+        && BSScript_Internal_ReadableStringTable_ReadString(aSaveLoadInterface->GetReadableStringTable(), aStorage, &object->sViewerNode)
+        && BSScript_Internal_ReadableStringTable_ReadString(aSaveLoadInterface->GetReadableStringTable(), aStorage, &object->sTargetNode);
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_Load
 
@@ -1204,7 +1204,7 @@ struct IObjectHandlePolicy
     virtual void unused12() = 0;
     virtual void unused13() = 0;
     virtual void unused14() = 0;
-    virtual void SetStringArgument(void* value, BSFixedString* text) = 0;
+    virtual void ConvertHandleToString(void* value, BSFixedString* text) = 0;
 };
 
 struct ObjectHolder
@@ -1246,8 +1246,8 @@ void FormatLOSDetectionMessage(MessageArgs* args, BSFixedString* arMessage)
     BSFixedString_ctor(&viewerString);
     BSFixedString_ctor(&targetString);
 
-    args->scriptObject->SetStringArgument(args->targetEntry->viewerValue, &viewerString);
-    args->scriptObject->SetStringArgument(args->targetEntry->targetValue, &targetString);
+    args->scriptObject->ConvertHandleToString(args->targetEntry->viewerValue, &viewerString);
+    args->scriptObject->ConvertHandleToString(args->targetEntry->targetValue, &targetString);
 
     buffer.pString = nullptr;
     buffer.sLen = 0;
@@ -1315,7 +1315,7 @@ struct IObjectHandlePolicy {
     virtual void GetObjectForHandle();
     virtual void PersistHandle();
     virtual void ReleaseHandle();
-    __declspec(nothrow) virtual void GetName(void* handle, BSFixedString* out);
+    __declspec(nothrow) virtual void ConvertHandleToString(void* handle, BSFixedString* out);
 };
 
 struct LOSHandle {
@@ -1353,8 +1353,8 @@ void LOSMessageLambda::operator()(BSFixedString& arMessage) const throw()
     (*object)->CastToString(objectName, 0x400, false);
     BSFixedString viewerString;
     BSFixedString targetString;
-    vm->GetName(event->handleA, &viewerString);
-    vm->GetName(event->handleB, &targetString);
+    vm->ConvertHandleToString(event->handleA, &viewerString);
+    vm->ConvertHandleToString(event->handleB, &targetString);
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
     buffer.SPrintF(str_s_s_registered_for_direct_LOS_s_between, formatArg, objectName, event->lost == 0 ? str_gained : str_lost,
                  viewerString.QString(), event->targetString.QString(), targetString.QString(),
@@ -1780,7 +1780,7 @@ struct IVirtualMachine
     virtual void GetErrorLogger();
     virtual void slot_198();
     virtual void slot_1a0();
-    virtual Registry* slot_1a8();
+    virtual Registry* GetObjectBindPolicy();
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
@@ -1795,7 +1795,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler(Wr
     if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
         }
     }
     if (shared) {

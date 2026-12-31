@@ -52,9 +52,9 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void Seek();
-    virtual uint64_t GetRemaining();    // 0x18
+    virtual uint64_t GetPosition();    // 0x18
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* apBuffer, uint64_t aSize);   // 0x28
+    virtual uint64_t DoRead(void* apBuffer, uint64_t aSize);   // 0x28
     uint64_t uiBytesRead;               // 0x08
 };
 
@@ -88,9 +88,9 @@ bool BSStreamParser<wchar_t>::BufferStream()
     if (pstream)
     {
         uint64_t uiMax = 0x1fe;
-        uint64_t uiLeft = StreamSizeInBytes - pstream->GetRemaining();
+        uint64_t uiLeft = StreamSizeInBytes - pstream->GetPosition();
         uint64_t uiToRead = uiLeft > uiMax ? uiMax : uiLeft;
-        uint64_t uiRead = pstream->Read(pReadBufferA, uiToRead);
+        uint64_t uiRead = pstream->DoRead(pReadBufferA, uiToRead);
         pstream->uiBytesRead += uiRead;
         uicharsRead = uiRead >> 1;
         pReadBufferA[uicharsRead] = 0;

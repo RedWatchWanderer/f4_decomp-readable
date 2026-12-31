@@ -50,7 +50,7 @@ struct NiObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Dummy3();
-    virtual Target* Get();
+    virtual Target* IsNode();
 };
 
 struct Item
@@ -122,7 +122,7 @@ struct NiNode
     virtual void PreAttachUpdate();
     virtual void PostAttachUpdate();
     virtual void OnVisible();
-    virtual void Attach(Item* item, bool flag);
+    virtual void AttachChild(Item* item, bool flag);
 };
 
 class BGSAttachTechniquesUtil
@@ -156,14 +156,14 @@ bool RefAttachTechniqueInput::BGSAttachTechniques_AttachItem()
         ScopedMemoryContext guard(0x5c);
         BGSAttachTechniquesUtil::AttachTechniquesFunctor functor;
         BGSAttachTechniquesUtil_ProcessAttachTechniques(this, &functor);
-        Item* item = (Item*)((NiObject*)source)->Get();
+        Item* item = (Item*)((NiObject*)source)->IsNode();
         if (item && !item->link)
         {
             bool found = item->Has();
             if (!found)
                 found = NiControllerManager_GetNiControllerManager(item) != 0;
             if (found)
-                owner->Attach(item, true);
+                owner->AttachChild(item, true);
         }
         BGSAttachTechniques_AddLightsAndAddonNodes(item);
     }

@@ -1473,7 +1473,7 @@ namespace BSScript
         virtual void Unk1D0();
         virtual void Unk1D8();
         virtual void Unk1E0();
-        virtual void PostError(const EventTypeErrorMessage& message, int32_t severity);
+        virtual void PostCachedErrorToLogger(const EventTypeErrorMessage& message, int32_t severity);
     };
 }
 
@@ -1600,7 +1600,7 @@ namespace GameScript
                 message.vftable = BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_vftable;
                 message.eventType = &capturedType;
                 BSFixedString_ctor(&message.text);
-                arVM.PostError(message, 2);
+                arVM.PostCachedErrorToLogger(message, 2);
                 BSFixedString_dtor(&message.text);
                 BSScript_ICachedErrorMessage_dtor(&message);
                 result = false;
@@ -1693,14 +1693,14 @@ namespace BSScript {
         virtual void v8();
         virtual void v9();
         virtual void v10();
-        virtual bool GetReadableObject(uint64_t a_handle, Object*& a_outObj) const;
+        virtual bool GetObjectBySaveHandle(uint64_t a_handle, Object*& a_outObj) const;
     };
 
     struct IHandleReaderWriter {
         virtual void v0();
         virtual void GetSize();
         virtual void GetPosition();
-        virtual bool ParseHandle(const BSStorage& a_storage, uint64_t& a_outHandle) const;
+        virtual bool ReadHandle(const BSStorage& a_storage, uint64_t& a_outHandle) const;
     };
 
     class IVirtualMachine {
@@ -1721,7 +1721,7 @@ namespace BSScript {
         virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
         virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
         virtual void v60();
-        virtual void ReportError(const ICachedErrorMessage& a_msg, uint32_t a_severity);
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& a_msg, uint32_t a_severity);
     };
 }
 
@@ -1819,8 +1819,8 @@ bool GameScript::Internal::LOSEventData::Load(
         }
     } else {
         if (!ok ||
-            !aHandleReaderWriter.ParseHandle(a_storage, viewerHandle) ||
-            !aHandleReaderWriter.ParseHandle(a_storage, targetHandle)) {
+            !aHandleReaderWriter.ReadHandle(a_storage, viewerHandle) ||
+            !aHandleReaderWriter.ReadHandle(a_storage, targetHandle)) {
             ok = false;
         }
     }
@@ -1835,7 +1835,7 @@ bool GameScript::Internal::LOSEventData::Load(
         }
     }
 
-    if (!aSaveLoadInterface.GetReadableObject(uiobjectID, object)) {
+    if (!aSaveLoadInterface.GetObjectBySaveHandle(uiobjectID, object)) {
         BSScript::Object* old = object;
         if (old) {
             object = 0;
@@ -1847,7 +1847,7 @@ bool GameScript::Internal::LOSEventData::Load(
 
         HandleRefCapture cap = { &uiobjectID };
         CachedErrorMessageStub errMsg(cap);
-        arVM.ReportError(errMsg.base.base, 2);
+        arVM.PostCachedErrorToLogger(errMsg.base.base, 2);
     }
 
     return ok;

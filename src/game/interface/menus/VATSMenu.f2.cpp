@@ -116,7 +116,7 @@ extern InputQueue* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuff
 struct InputEvent {
     virtual ~InputEvent();
     virtual void HasIDCode();
-    virtual const BSFixedString* GetControlID();
+    virtual const BSFixedString* QUserEvent();
 
     void* unk08;
     void* unk10;
@@ -197,7 +197,7 @@ void VATSMenu::VATSMenu_HandleEvent_ButtonEvent(InputEvent* apEvent)
         BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
         atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
     }
-    if (apEvent->GetControlID()->pData != UserEvents_QZoomIn_ZoomInStr.pData)
+    if (apEvent->QUserEvent()->pData != UserEvents_QZoomIn_ZoomInStr.pData)
         return;
     if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
         return;

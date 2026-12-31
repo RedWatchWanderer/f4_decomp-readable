@@ -74,7 +74,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -87,7 +87,7 @@ void Scaleform_Render_TGA_TGAFileImageSource_dtor(TGAFileImageSource* owner)
     if (block != 0)
     {
         if (_InterlockedDecrement(&block->refCount) == 0)
-            Scaleform_Memory_pGlobalHeap->unk60(block);
+            Scaleform_Memory_pGlobalHeap->Free(block);
     }
     Scaleform_Render_FileImageSource_dtor(owner);
 }

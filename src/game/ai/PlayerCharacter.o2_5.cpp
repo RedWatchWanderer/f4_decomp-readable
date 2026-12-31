@@ -865,7 +865,7 @@ struct PlayerCharacter {
     virtual void VirtualSlot139();
     virtual void VirtualSlot140();
     virtual void VirtualSlot141();
-    virtual bool HasOverridePath();
+    virtual bool Is3rdPersonVisible();
 };
 
 extern bool Actor_GetBehaviorRootNameReplacement(PlayerCharacter* player, BSFixedString* result);
@@ -880,7 +880,7 @@ extern void BSFixedString_dtor(BSFixedString* string);
 
 bool PlayerCharacter_GetBehaviorRootNameReplacement(PlayerCharacter* player, BSFixedString* arRootNameReplacement) {
     bool resolved = false;
-    if (player->HasOverridePath())
+    if (player->Is3rdPersonVisible())
         return Actor_GetBehaviorRootNameReplacement(player, arRootNameReplacement);
     PathOwner* pactorProject = BGSAnimationSystemUtils_GetProjectForActor(player);
     BSFixedString firstPersonProject;
@@ -1707,7 +1707,7 @@ public:
     virtual void a136(); virtual void a137(); virtual void a138(); virtual void a139();
     virtual void a140(); virtual void a141();
 
-    virtual bool Target() const;   // slot 0x8e
+    virtual bool Is3rdPersonVisible() const;   // slot 0x8e
 
     bhkCharacterController* GetCharController() const;
 };
@@ -1722,7 +1722,7 @@ public:
 bool PlayerCharacter::ShouldPlayLargeDeltas() const
 {
     const Actor* pActor = (const Actor*)((const char*)this - 0x4c0);
-    if (pActor->Target() && pActor->GetCharController() &&
+    if (pActor->Is3rdPersonVisible() && pActor->GetCharController() &&
         pActor->GetCharController()->m_context.getState() == 0)
         return true;
     return false;
@@ -1932,7 +1932,7 @@ public:
     virtual void Unk08A();
     virtual void Unk08B();
     virtual void Unk08C();
-    virtual void Unk08D();    virtual void Run();
+    virtual void Unk08D();    virtual void Is3rdPersonVisible();
 };
 
 struct PlayerCharacter_IsInThirdPerson_Inner
@@ -1942,7 +1942,7 @@ struct PlayerCharacter_IsInThirdPerson_Inner
 
 void PlayerCharacter_IsInThirdPerson_Inner::PlayerCharacter_IsInThirdPerson()
 {
-    reinterpret_cast<PlayerCharacter_IsInThirdPerson_Outer*>(reinterpret_cast<char*>(this) - 0x4c0)->Run();
+    reinterpret_cast<PlayerCharacter_IsInThirdPerson_Outer*>(reinterpret_cast<char*>(this) - 0x4c0)->Is3rdPersonVisible();
 }
 
 // @f4 0x140ec1d50  game/ai/PlayerCharacter.cpp:15875
@@ -2354,13 +2354,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // PlayerCharacter_lambda_831ba88d_operator_call: notify the optional object, then report success.
 int PlayerCharacter_lambda_831ba88d_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -2376,13 +2376,13 @@ public:
     virtual void Unk_03();
     virtual void Unk_04();
     virtual void Unk_05();
-    virtual void Update();
+    virtual void UpdateFromExternalAlias();
 };
 
 unsigned int PlayerCharacter_lambda_831ba88d_helper_func_cdecl(SlotSixObject* apAlias)
 {
     if (apAlias) {
-        apAlias->Update();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -4992,7 +4992,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual NiAVObject* GetAudioObject();
+    virtual NiAVObject* IsNode();
 };
 
 class BSAudioManager
@@ -5011,7 +5011,7 @@ namespace {
     NiAVObject* pFound;
     if (apObject == 0)
         return 0;
-    pFound = apObject->GetAudioObject();
+    pFound = apObject->IsNode();
     if (pFound == 0 || *(unsigned short*)((char*)pFound + 0x132) <= 0)
         return 0;
     return **(NiAVObject***)((char*)pFound + 0x128);
@@ -5088,7 +5088,7 @@ struct NiAVObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual ElementList* unk20();
+    virtual ElementList* IsNode();
 };
 
 struct Manager;
@@ -5101,7 +5101,7 @@ static inline NiAVObject* FirstElement(NiAVObject* node)
 {
     if (node != 0)
     {
-        ElementList* list = node->unk20();
+        ElementList* list = node->IsNode();
         if (list != 0)
             return (NiAVObject*)list->GetAt(0);
     }
@@ -5435,7 +5435,7 @@ public:
     virtual void Unk029();
     virtual void Unk02A();
     virtual void Unk02B();
-    virtual void Unk02C();    virtual void SetEnabled(bool enabled); // 0x168
+    virtual void Unk02C();    virtual void SetAppCulled(bool enabled); // 0x168
 };
 
 // Reasoned: functor; enables the target when the setting is clear; continues.
@@ -5447,7 +5447,7 @@ struct PlayerCharacter_lambda_06eeb997_operator_call_Functor
 
 int32_t PlayerCharacter_lambda_06eeb997_operator_call_Functor::PlayerCharacter_lambda_06eeb997_operator_call(PlayerCharacter_lambda_06eeb997_operator_call_Target* target)
 {
-    target->SetEnabled(*disabled == 0);
+    target->SetAppCulled(*disabled == 0);
     return 0;
 }
 
@@ -12615,7 +12615,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual void GetTarget(TargetPtr* out);   // 0x20
+    virtual void GetAnimationGraphManagerImpl(TargetPtr* out);   // 0x20
 };
 
 struct TESObjectREFR
@@ -12633,7 +12633,7 @@ bool TESObjectREFR::AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransf
     TargetPtr ptr;
     uint32_t targetId = 0;
     ptr.target = 0;
-    provider.GetTarget(&ptr);
+    provider.GetAnimationGraphManagerImpl(&ptr);
     if (auiGraph == -1)
     {
         if (ptr.target)

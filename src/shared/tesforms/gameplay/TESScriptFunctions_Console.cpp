@@ -6228,7 +6228,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk458();
-    virtual NiAVObject* Unk460() const;
+    virtual NiAVObject* Get3D() const;
 };
 
 // src: PC_PDB_2019 bhkUtilFunctions, f4decomp_symbols.json
@@ -6265,7 +6265,7 @@ bool Script::SetVelFunction(const SCRIPT_PARAMETER* apParameters, const char* ap
             pos.z = fPos;
             break;
         }
-        bhkUtilFunctions::AddVelocity(apRefObject->Unk460(), pos, true);
+        bhkUtilFunctions::AddVelocity(apRefObject->Get3D(), pos, true);
     }
     return true;
 }
@@ -7330,7 +7330,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetEditorID();
+    virtual const char* GetFormEditorID();
 
     bool FillAliases(const BGSStoryEvent* event, PeriodicUpdateTimer* timer, bool* out);
 };
@@ -7360,7 +7360,7 @@ bool Script::SetQuestAliasesFunction(const SCRIPT_PARAMETER* apParameters, const
     {
         bool ok = pquest->FillAliases(0, 0, 0);
         ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        console->PrintLine(str_SetQuestAliases_s_s, pquest->GetEditorID(), ok ? str_succeeded : str_failed);
+        console->PrintLine(str_SetQuestAliases_s_s, pquest->GetFormEditorID(), ok ? str_succeeded : str_failed);
     }
     return true;
 }
@@ -7605,7 +7605,7 @@ public:
     virtual void SetOnLocalMap();
     virtual void GetIgnoredBySandbox();
     virtual void SetDelete();
-    virtual void Update3D(bool unk);  // 41
+    virtual void SetAltered(bool unk);  // 41
 };
 
 // A scene graph object's virtual functions up to slot 4 (vtable offset 0x20); the earlier slots are not used here.
@@ -7719,7 +7719,7 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* apParameters, const char*
                 }
             }
         }
-        reinterpret_cast<TESObjectREFRVirtuals41*>(apRefObject)->Update3D(true);
+        reinterpret_cast<TESObjectREFRVirtuals41*>(apRefObject)->SetAltered(true);
     }
     return true;
 }
@@ -8818,7 +8818,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk458();
-    virtual NiAVObject* Unk460();
+    virtual NiAVObject* Get3D();
 
     uint64_t unk20;
     uint64_t unk28;
@@ -8879,7 +8879,7 @@ public:
 bool Script::RenderTestHereFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     if (pPlayer_2->parentCell) {
-        NiPoint3 playerloc = pPlayer_2->Unk460()->m_kWorld.m_Translate;
+        NiPoint3 playerloc = pPlayer_2->Get3D()->m_kWorld.m_Translate;
         TESObjectCELL::RenderTestCell(pPlayer_2->parentCell, nullptr, &playerloc);
         ConsoleLog::GetSingleton()->PrintLine("RenderTestCell complete. Check warnings file for more info.");
     } else {
@@ -11756,7 +11756,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual Slots* GetSlots();
+    virtual Slots* Get3D();
     char pad[0xe0 - 8];
     TESBoundObject* data_pObjectReference;  // 0xe0
 };
@@ -11772,7 +11772,7 @@ bool Script_SetTreeBranchAnimationRange(void* apParameters, void* apCompiledPara
     if (apRefObject)
     {
         TESObjectTREE* tree = dynamic_cast<TESObjectTREE*>(apRefObject->data_pObjectReference);
-        Slots* slots = apRefObject->GetSlots();
+        Slots* slots = apRefObject->Get3D();
         if (tree && slots)
         {
             if (uistart < slots->limit && uicount + uistart <= slots->limit)
@@ -12022,7 +12022,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual Object3* vf140();
+    virtual Object3* Get3D();
     uint8_t pad8[0xd8];
     TESBoundObject* data_pObjectReference;
 };
@@ -12042,7 +12042,7 @@ bool Script_SetTreeLeafAmplitude(const SCRIPT_PARAMETER* apParameters, const cha
     if (apRefObject != nullptr)
     {
         Object2* result2 = (Object2*)__RTDynamicCast(apRefObject->data_pObjectReference, 0, TESBoundObject_RTTI_Type_Descriptor, TESObjectTREE_RTTI_Type_Descriptor, 0);
-        Object3* result3 = apRefObject->vf140();
+        Object3* result3 = apRefObject->Get3D();
         if (result2 != nullptr && result3 != nullptr)
         {
             result2->m100 = fvalue;
@@ -12203,7 +12203,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk_8B();
-    virtual NiAVObject* Unk_8C();
+    virtual NiAVObject* Get3D();
 
     TESBoundObject* GetBaseObject() const { return *reinterpret_cast<TESBoundObject* const*>(reinterpret_cast<const uint8_t*>(this) + 0xe0); }
 };
@@ -12221,7 +12221,7 @@ bool Cmd_SetTreeLeafFrequency_Execute(const SCRIPT_PARAMETER* apParameters, cons
         return false;
     if (apRefObject) {
         TESObjectTREE* tree = dynamic_cast<TESObjectTREE*>(apRefObject->GetBaseObject());
-        NiAVObject* node = apRefObject->Unk_8C();
+        NiAVObject* node = apRefObject->Get3D();
         if (tree && node) {
             *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(tree) + 0x104) = fvalue;
             *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(node) + 0x1c8) = fvalue;
@@ -13665,7 +13665,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetName() const;
+    virtual const char* GetFormEditorID() const;
     unsigned char pad8[0x12];
     unsigned char formType;
 };
@@ -13747,7 +13747,7 @@ bool Script::ChangeAnimationArchetype(const SCRIPT_PARAMETER* apParameters, cons
             {
                 size_t len = strlen(archetype);
                 ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                pLog->PrintLine(str_ChangeAnimArchetype_s_was_changed_to_ani, actor->GetName(), len ? archetype : "NeutralAnims");
+                pLog->PrintLine(str_ChangeAnimArchetype_s_was_changed_to_ani, actor->GetFormEditorID(), len ? archetype : "NeutralAnims");
             }
             else
             {
@@ -13839,7 +13839,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetName() const;
+    virtual const char* GetFormEditorID() const;
     unsigned char pad8[0x12];
     unsigned char formType;
 };
@@ -13921,7 +13921,7 @@ bool Script::ChangeAnimationFlavor(const SCRIPT_PARAMETER* apParameters, const c
             {
                 size_t len = strlen(flavortype);
                 ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                pLog->PrintLine(str_ChangeAnimFlavor_s_was_changed_to_s, actor->GetName(), len ? flavortype : str_normal_i_e_no_flavor);
+                pLog->PrintLine(str_ChangeAnimFlavor_s_was_changed_to_s, actor->GetFormEditorID(), len ? flavortype : str_normal_i_e_no_flavor);
             }
             else
             {
@@ -14928,7 +14928,7 @@ public:
     virtual void UnequipArmorFromSlot();
     virtual void RemoveAllObjectsWorn();
     virtual void PostRemoveWornObject();
-    virtual void HandleChange(uint32_t change);  // 119
+    virtual void Set3DUpdateFlag(uint32_t change);  // 119
 };
 
 // The reference class's virtual functions up to slot 136 (vtable offset 0x440); the earlier slots are not used here.
@@ -15070,7 +15070,7 @@ public:
     virtual void InitHavok();
     virtual void Load3D();
     virtual void Release3DRelatedData();
-    virtual void Reset3D(void* unk1, bool unk2);  // 136
+    virtual void Set3D(void* unk1, bool unk2);  // 136
 };
 
 // The reference as an actor (form type 0x41), or NULL.
@@ -15121,10 +15121,10 @@ bool Cmd_RemoveMod_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
                 ExtraDataList_RemoveExtra_uchar(ExtraListOf(apRefObject), 0xBA);
                 ExtraDataList_CreateInstanceData(ExtraListOf(apRefObject), pobj, true);
                 if (AsActor(apRefObject)) {
-                    reinterpret_cast<TESObjectREFRVirtuals119*>(apRefObject)->HandleChange(0x37);
+                    reinterpret_cast<TESObjectREFRVirtuals119*>(apRefObject)->Set3DUpdateFlag(0x37);
                     return true;
                 }
-                reinterpret_cast<TESObjectREFRVirtuals136*>(apRefObject)->Reset3D(NULL, true);
+                reinterpret_cast<TESObjectREFRVirtuals136*>(apRefObject)->Set3D(NULL, true);
                 *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(apRefObject) + 0x10) |= 0x8000000;
                 TESObjectCELL* cell = *reinterpret_cast<TESObjectCELL**>(reinterpret_cast<char*>(apRefObject) + 0xB8);
                 if (cell && TES_IsCellLoaded(tes_2, cell, false) &&

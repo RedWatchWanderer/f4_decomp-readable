@@ -2077,7 +2077,7 @@ class BSNavmesh
 public:
     virtual ~BSNavmesh();
     // src: reasoned name (slot 1, the ID the LOS map is keyed by)
-    virtual uint32_t GetNavmeshID() const = 0;
+    virtual uint32_t QNavmeshID() const = 0;
 };
 
 // src: PC_PDB_2019 (BSFastNavmeshTriLocation)
@@ -2177,7 +2177,7 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicySearchWander::IsGoal(cons
         const CombatThreatMap* threatMap = BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
         const float radius = request->fActorRadius;
         if (!threatMap->CheckLocationForThreats(request->hActor, arNode.Location, radius, distance / request->GetSpeed())) {
-            if (spLOSMap.get() && spLOSMap.get()->GetAt(arNode.pNavmesh->GetNavmeshID(), arNode.usTriangle) == 0x7f) {
+            if (spLOSMap.get() && spLOSMap.get()->GetAt(arNode.pNavmesh->QNavmeshID(), arNode.usTriangle) == 0x7f) {
                 if (!pSearch->pGoalNode)
                     return RESULT_GOAL;
             } else {
@@ -4284,7 +4284,7 @@ class CombatCoverSearch
 {
 public:
     virtual void Dummy0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -4348,7 +4348,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyInvestigateLo
     c.t = *arSearchPolicy;
     void* result = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation(apActor, &c, arDestination, aParameters);
     if (c.ref && _InterlockedDecrement(&c.ref->refCount) == 0)
-        c.ref->Destroy();
+        c.ref->DeleteThis();
     if (c.owned && _InterlockedDecrement(&c.owned->refCount) == 0)
         c.owned->Delete(1);
     return result;
@@ -9780,7 +9780,7 @@ public:
     virtual void V05() {}
     virtual void V06() {}
     virtual void V07() {}
-    virtual bool V08(CombatNavmeshSearch* search) { return false; }
+    virtual bool SetupSearch(CombatNavmeshSearch* search) { return false; }
 };
 
 class CombatNavmeshSearch
@@ -9930,7 +9930,7 @@ CombatNavmeshSearchT<GoalPolicy, SearchPolicy>::CombatNavmeshSearchT(
     const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest)
     : CombatNavmeshSearch(apBuilder, arspRequest)
 {
-    if (!this->unk170->V08(this))
+    if (!this->unk170->SetupSearch(this))
     {
         this->unk1c8 = 2;
     }
@@ -14782,7 +14782,7 @@ struct ChildLink {
     virtual void GetObjectSize() = 0;
     virtual void Slot2() = 0;
     virtual void Slot3() = 0;
-    virtual void Visit(void* target) = 0;
+    virtual void DestroyObject(void* target) = 0;
 
     uint64_t Name_pData;
     uint32_t offset;
@@ -14795,7 +14795,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextSearch(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
-            pmember->Visit(static_cast<char*>(object) + pmember->offset);
+            pmember->DestroyObject(static_cast<char*>(object) + pmember->offset);
         }
     }
 }

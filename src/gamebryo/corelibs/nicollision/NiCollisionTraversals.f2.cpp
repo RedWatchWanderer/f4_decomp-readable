@@ -13,7 +13,7 @@
 // Reference: FNV nicollisiontraversals.cpp; target dispatch and point-picking fallback.
 struct Vector {float x,y,z;Vector(){}Vector(const Vector& a):x(a.x),y(a.y),z(a.z){}Vector(float a,float b,float c):x(a),y(b),z(c){}Vector operator-(const Vector& b)const{return Vector(x-b.x,y-b.y,z-b.z);}Vector operator+(const Vector& b)const{return Vector(x+b.x,y+b.y,z+b.z);}Vector operator*(float s)const{Vector value(*this);value.x*=s;value.y*=s;value.z*=s;return value;}float Dot(const Vector& b)const{return x*b.x+y*b.y+z*b.z;}Vector& operator=(const Vector& b){x=b.x;y=b.y;z=b.z;return *this;}};
 struct Type {const char* name;const Type* base;};extern const Type NiParticles_ms_RTTI;extern bool NiCollisionTraversals_sbPickParticles;
-struct Node {virtual void slot0();virtual void DeleteThis();virtual const Type* GetType()const;virtual void slot3();virtual Node* GetReference();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void* GetFallback();virtual void* GetShape();
+struct Node {virtual void slot0();virtual void DeleteThis();virtual const Type* GetType()const;virtual void slot3();virtual Node* IsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void* IsMultiBoundNode();virtual void* IsGeometry();
 unsigned int m_uiRefCount;
 unsigned int fieldc;
 unsigned int field10;
@@ -86,10 +86,10 @@ bool NiCollisionTraversals_FindIntersectionsTriBasedGeom(const Vector*,const Vec
 bool NiCollisionTraversals_FindIntersections(const Vector* kOrigin,const Vector* kDir,Context* kPick,Node* pkRoot){
  if(!pkRoot)return false;
  if(kPick->ignoreHidden&&(pkRoot->flags&1))return false;
- Node* pnode=pkRoot->GetReference();if(pnode&&(unsigned char)(pnode->flags>>44)&1)return false;
- if(!NiCollisionUtils_FindBoundIntersect(pkRoot,kOrigin,kDir)&&(!pnode||(!((unsigned char)(pnode->flags>>13)&1)&&!pnode->GetFallback())))return false;
+ Node* pnode=pkRoot->IsNode();if(pnode&&(unsigned char)(pnode->flags>>44)&1)return false;
+ if(!NiCollisionUtils_FindBoundIntersect(pkRoot,kOrigin,kDir)&&(!pnode||(!((unsigned char)(pnode->flags>>13)&1)&&!pnode->IsMultiBoundNode())))return false;
  if(pnode)return NiCollisionTraversals_FindIntersectionsNode(kOrigin,kDir,kPick,pkRoot);
- if(pkRoot->GetShape())return NiCollisionTraversals_FindIntersectionsTriBasedGeom(kOrigin,kDir,kPick,pkRoot);
+ if(pkRoot->IsGeometry())return NiCollisionTraversals_FindIntersectionsTriBasedGeom(kOrigin,kDir,kPick,pkRoot);
  if(NiCollisionTraversals_sbPickParticles){if(pkRoot->IsKindOf(&NiParticles_ms_RTTI)){Vector delta=pkRoot->position-*kOrigin;if(kDir->Dot(delta)<0.0f)return false;
  Entry* pkRecord=kPick->list.NiPick_Results_AddNew(pkRoot);float length=(float)sqrt(delta.Dot(delta));pkRecord->distance=length;
  if(kPick->mode==1)pkRecord->position=*kOrigin+*kDir*length;

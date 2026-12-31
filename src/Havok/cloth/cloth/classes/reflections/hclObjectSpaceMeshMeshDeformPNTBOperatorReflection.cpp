@@ -191,7 +191,7 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void FreeBuffer(void* buffer, int size);
+    virtual void bufFree(void* buffer, int size);
 };
 
 // A 0x200-byte element.
@@ -215,7 +215,7 @@ void LargeElementArray::hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearA
 {
     size = 0;
     if ((capacityAndFlags & 0x80000000) == 0)
-        allocator->FreeBuffer(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(LargeElement));
+        allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(LargeElement));
     data = 0;
     capacityAndFlags = 0x80000000;
 }
@@ -228,7 +228,7 @@ public:
     virtual void Unknown08();
     virtual void Unknown10();
     virtual void Unknown18();
-    virtual void Free(void* p, uint32_t count);     // 0x20
+    virtual void bufFree(void* p, uint32_t count);     // 0x20
 };
 
 struct Element
@@ -251,7 +251,7 @@ void hkArray::hkArrayBase_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUn
 {
     m_size = 0;
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc.Free(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(Element));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(Element));
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }

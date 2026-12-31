@@ -825,7 +825,7 @@ extern "C" PlayerCharacter* pPlayer_2;
 struct Palette
 {
     virtual void firstVirtual() {}
-    virtual float release() {}
+    virtual float GetDefaultValue() {}
     char pad0[0x18 - 0x08];
     uint32_t eSlot;            // 0x18
     uint16_t usUniqueID;       // 0x1c
@@ -940,7 +940,7 @@ void BGSChargenUtils::SetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntr
                 if (colorIndex == 0xFFFFFFFF)
                 {
                     defaultColor = BGSCharacterTint_Template_Palette_GetDefaultColor(ptemplate);
-                    defaultIntensity = ptemplate->release();
+                    defaultIntensity = ptemplate->GetDefaultValue();
                 }
                 else
                 {

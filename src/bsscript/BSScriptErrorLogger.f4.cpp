@@ -930,7 +930,7 @@ private:
 class ICachedErrorMessage {
 public:
     virtual ~ICachedErrorMessage();
-    virtual void GetMessage(BSFixedString& message) = 0;
+    virtual void GetErrorMsg(BSFixedString& message) = 0;
 };
 
 #define BSsprintf FormatTextBuffer
@@ -972,7 +972,7 @@ void lambda_96ccd3487d363b9ff44245908443dff5::operator()(BSFixedString& arsMessa
     }
 
     BSFixedString errMessage;
-    source->GetMessage(errMessage);
+    source->GetErrorMsg(errMessage);
 
     char messageBuffer[0x400];
     BSsprintf(messageBuffer, sizeof(messageBuffer), "%s : %s: %s", sourceName, severityString.QString(), errMessage.QString());

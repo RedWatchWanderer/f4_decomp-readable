@@ -302,17 +302,17 @@ struct TESObjectREFR {
     virtual void ShouldBackgroundClone() = 0;
     virtual void IsReadyForAttach() = 0;
     virtual void unk458() = 0;
-    virtual Object* unk460() = 0;
+    virtual Object* Get3D() = 0;
 };
 
 void BSMagicShaderParticles_Apply_NiNode(void* self, void* value, uint32_t arg3);
 
 void BSMagicShaderParticles::Apply(TESObjectREFR* provider, uint32_t auiBoneDepth)
 {
-    Object* object = provider->unk460();
+    Object* object = provider->Get3D();
     if (object != 0) {
         _InterlockedIncrement(&object->refCount);
-        Object* current = provider->unk460();
+        Object* current = provider->Get3D();
         void* value;
         if (((uint8_t)(current->flags >> 14) & 1) != 0)
             value = current->unk30();
@@ -1157,7 +1157,7 @@ struct NiObject {
     virtual void IsNiTriBasedGeom();
     virtual void IsNiTriShape();
     virtual void IsParticlesGeom();
-    virtual NiParticleSystem* AsParticleSystem();
+    virtual NiParticleSystem* IsParticleSystem();
 };
 
 struct NiAVObject : NiObject {
@@ -1271,7 +1271,7 @@ struct NiPSysMeshEmitter : NiPSysModifier {
 // src: reasoned name (release mesh attachments used by particle emitters)
 int ReleaseParticleMeshAttachments(void*, NiObject* apObj)
 {
-    NiParticleSystem* system = apObj->AsParticleSystem();
+    NiParticleSystem* system = apObj->IsParticleSystem();
     if (system) {
         ParticleModifierEntry* position = system->modifiers;
         while (position) {
@@ -1656,7 +1656,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Slot03();
-    virtual NiNode* AsNode();  // slot 4
+    virtual NiNode* IsNode();  // slot 4
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -1670,7 +1670,7 @@ public:
     virtual void IsNiTriBasedGeom();
     virtual void IsNiTriShape();
     virtual void IsParticlesGeom();
-    virtual ObjectExtra* GetExtra();  // slot 18
+    virtual ObjectExtra* IsParticleSystem();  // slot 18
 };
 
 // The node's child list (NiTObjectArray<NiAVObject>, public modding-community layout).
@@ -1695,10 +1695,10 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(NiAVObject* apAVObject, 
     int result = 0;
     if (apAVObject)
     {
-        if (apAVObject->GetExtra())
-            apAVObject->GetExtra()->counter = 0;
+        if (apAVObject->IsParticleSystem())
+            apAVObject->IsParticleSystem()->counter = 0;
 
-        NiNode* node = apAVObject->AsNode();
+        NiNode* node = apAVObject->IsNode();
         if (node)
         {
             unsigned int icount = node->children.firstFree;

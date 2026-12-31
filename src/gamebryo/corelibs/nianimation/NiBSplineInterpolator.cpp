@@ -314,7 +314,7 @@ public:
     virtual void Slot03();
     virtual void Slot04();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t bytesDone;  // 08
 };
@@ -337,7 +337,7 @@ template <class T>
 inline void SplineSaveBinary(SplineStream& stream, const T& value)
 {
     SplineBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    output->bytesDone += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiBSplineInterpolator@@); the fields this function streams

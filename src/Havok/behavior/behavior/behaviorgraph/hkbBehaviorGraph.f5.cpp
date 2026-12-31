@@ -41,7 +41,7 @@ public:
     virtual void getMaxChildren();
     virtual void isValid();
     virtual void getNodeType();
-    virtual int getNumChildren(int) const;
+    virtual int getMaxNumChildren(int) const;
     virtual void getChildren(int, ChildrenInfo&) const;
     char nodeData[0x3b];
     unsigned char type;
@@ -106,7 +106,7 @@ int hkbBehaviorGraph::collectStateMachinesRootFirstInternal(hkbGenerator* genera
         }
     } else {
         generatorToIndexMap.insert(generator, generatorToIndexMap.getSize());
-        hkLocalArray<ChildInfo> childInfos(generator->getNumChildren(4));
+        hkLocalArray<ChildInfo> childInfos(generator->getMaxNumChildren(4));
         ChildrenInfo childrenInfo = { &childInfos };
         generator->getChildren(4, childrenInfo);
         int count = childInfos.getSize();

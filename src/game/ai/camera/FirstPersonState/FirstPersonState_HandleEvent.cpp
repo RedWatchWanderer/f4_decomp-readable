@@ -22,7 +22,7 @@ class ButtonEvent
 public:
     virtual void unk00();
     virtual void HasIDCode();
-    virtual BSFixedString const* getName() const;
+    virtual BSFixedString const* QUserEvent() const;
 
     uint8_t pAssocMsg[0x1c];
     mutable uint32_t result;
@@ -134,7 +134,7 @@ void FirstPersonState::HandleEvent(ButtonEvent const* apEvent) throw()
             new (&UserEvents_QZoomOut_ZoomOutStr) BSFixedString(str_ZoomOut);
             atexit(&atexit_UserEvents_QZoomOut_ZoomOutStr);
         }
-        if (apEvent->getName()->pData == UserEvents_QZoomOut_ZoomOutStr.pData)
+        if (apEvent->QUserEvent()->pData == UserEvents_QZoomOut_ZoomOutStr.pData)
         {
             camera->Force3rdPerson();
             Set3rdPersonSittingValues();
@@ -149,7 +149,7 @@ void FirstPersonState::HandleEvent(ButtonEvent const* apEvent) throw()
         new (&UserEvents_QTogglePOV_TogglePOVStr) BSFixedString(str_TogglePOV);
         atexit(&atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }
-    if (apEvent->getName()->pData != UserEvents_QTogglePOV_TogglePOVStr.pData)
+    if (apEvent->QUserEvent()->pData != UserEvents_QTogglePOV_TogglePOVStr.pData)
         goto done;
 
     if (!BSTSingletonSDMBase_pinstanceS_PlayerControls->Data_bVanityModeEnabled)

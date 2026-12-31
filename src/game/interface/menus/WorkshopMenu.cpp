@@ -145,7 +145,7 @@ namespace ns_WorkshopMenu_AdvanceMovie {
 // The object ExamineConfirmMenu_pConfirmCallback points to; slot 1 is called when the workshop closes.
 struct ICallback {
     virtual void Slot0();
-    virtual void OnWorkshopClosed();
+    virtual void OnAccept();
 };
 
 struct WorkshopMenu {
@@ -178,7 +178,7 @@ void WorkshopMenu::WorkshopMenu_AdvanceMovie()
     {
         if (ExamineConfirmMenu_QLastResult())
         {
-            ExamineConfirmMenu_pConfirmCallback->OnWorkshopClosed();
+            ExamineConfirmMenu_pConfirmCallback->OnAccept();
         }
         ExamineConfirmMenu_SetConfirmCallback(false);
     }
@@ -5937,11 +5937,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -5959,9 +5959,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_aedd03bc(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = WorkshopMenu_lambda_aedd03bc_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

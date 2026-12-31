@@ -378,7 +378,7 @@ extern TypeDescriptor BSSkyShaderProperty_ms_RTTI;
 struct NiObject {
     virtual void slotZero() = 0;
     virtual void slotOne() = 0;
-    virtual TypeDescriptor* getType() = 0;
+    virtual TypeDescriptor* GetRTTI() = 0;
 };
 
 // Object with the interface vtable at offset zero and a float payload.
@@ -402,7 +402,7 @@ struct Sun {
 
 float Sun::GetIntensity() {
     if (spSunGlare->queryable != nullptr &&
-        spSunGlare->queryable->getType() == &BSSkyShaderProperty_ms_RTTI &&
+        spSunGlare->queryable->GetRTTI() == &BSSkyShaderProperty_ms_RTTI &&
         spSunGlare->queryable != nullptr)
         return spSunGlare->queryable->value;
     return 0.0f;
@@ -1270,7 +1270,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1282,7 +1282,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -1318,7 +1318,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1330,7 +1330,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

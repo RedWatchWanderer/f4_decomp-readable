@@ -1117,7 +1117,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1128,7 +1128,7 @@ void* Scaleform_GFx_DrawTextManager_scalar_deleting_dtor(void* apArg1, int apArg
     Scaleform_GFx_DrawTextManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1152,7 +1152,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1163,7 +1163,7 @@ void* Scaleform_GFx_DrawTextManagerImpl_scalar_deleting_dtor(void* apArg1, int a
     Scaleform_GFx_DrawTextManagerImpl_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1916,7 +1916,7 @@ struct StateBag
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void* vf3(int);
+    virtual void* GetStateAddRef(int);
 };
 
 struct Object2
@@ -1927,7 +1927,7 @@ struct Object2
 
 void* Scaleform_GFx_StateBag_GetFontProvider(StateBag* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = apArg1->vf3(0x16);
+    apArg2->m0 = apArg1->GetStateAddRef(0x16);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetFontProvider

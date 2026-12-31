@@ -175,7 +175,7 @@ struct hkTypeInfoRegistry {
   virtual void getClassType();
   virtual void deleteThisReferencedObject();
   virtual void registerTypeInfo();
-  virtual void finishLoadedObjectWithName(void *object, const char *name);
+  virtual void finishLoadedObject(void *object, const char *name);
 };
 struct hkVtableClassRegistry {
   virtual void slot0();
@@ -296,7 +296,7 @@ void hkbVariableBindingSetUtils::copyVariablesToMembersInternal(hkbSyncVariableS
       hkString_memSet(newObject, 0, size);
       newObject->setMemorySizeFlagsAndReferenceCount(size, 1);
       hkTypeInfoRegistry *typeReg = hkSingleton_hkTypeInfoRegistry_s_instance;
-      typeReg->finishLoadedObjectWithName(newObject, hkClass_getName(memberClass));
+      typeReg->finishLoadedObject(newObject, hkClass_getName(memberClass));
 
       variableValues->setObject(variableIndex, newObject);
       newObject->removeReference();

@@ -939,11 +939,11 @@ public:
     virtual void V00(); virtual void SaveGame(); virtual void LoadGame(); virtual void MarkSaveInvalid();
     virtual void GetSaveGameVersion(); virtual void CleanupSave(); virtual void CleanupLoad(); virtual void DropAllRunningData();
     virtual void GetSaveHandleForObject(); virtual void SetSaveHandleForObject(); virtual void V0a();
-    virtual bool GetTypeInfo(uint64_t typeID, TypePtr* out);
+    virtual bool GetObjectBySaveHandle(uint64_t typeID, TypePtr* out);
     virtual void GetSaveHandleForStruct(); virtual void SetSaveHandleForStruct(); virtual void GetStructBySaveHandle(); virtual void GetSaveHandleForArray();
     virtual void SetSaveHandleForArray(); virtual void GetArrayBySaveHandle(); virtual void GetStackByID(); virtual void V13();
     virtual void V14();
-    virtual StringTable* GetStrings();
+    virtual StringTable* GetReadableStringTable();
 };
 
 class IVirtualMachine {
@@ -964,7 +964,7 @@ public:
     virtual void V34(); virtual void V35(); virtual void V36(); virtual void V37();
     virtual void V38(); virtual void V39(); virtual void V3a(); virtual void V3b();
     virtual void V3c();
-    virtual void PostError(const ErrorMessage_BSScript_ICachedErrorMessage_dtor& error, int severity);
+    virtual void PostCachedErrorToLogger(const ErrorMessage_BSScript_ICachedErrorMessage_dtor& error, int severity);
 };
 
 bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterface* akSaveLoadInterface, IVirtualMachine* arkVM, bool* arbDataValid, TypeMapPtr* arkNewRelay)
@@ -977,7 +977,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
             break;
         CachedString_BSFixedString_ctor seventName;
         uint32_t typeCount = 0;
-        ok = BSScript_Internal_ReadableStringTable_ReadString(akSaveLoadInterface->GetStrings(), akStorage, &seventName) && ReadValue(akStorage, typeCount);
+        ok = BSScript_Internal_ReadableStringTable_ReadString(akSaveLoadInterface->GetReadableStringTable(), akStorage, &seventName) && ReadValue(akStorage, typeCount);
         TypeSet ktargetSet(typeCount);
         uint32_t j = 0; uint32_t* apJ[1] = { &j }; for (; *apJ[0] < typeCount; ++(*apJ[0])) {
             if (!ok)
@@ -986,7 +986,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
             ok = ReadValue(akStorage, typeID);
             if (ok) {
                 TypePtr ptarget;
-                if (akSaveLoadInterface->GetTypeInfo(typeID, &ptarget)) {
+                if (akSaveLoadInterface->GetObjectBySaveHandle(typeID, &ptarget)) {
                     uint32_t hash;
                     BSCRC32_GenerateCRC_uint64(&hash, ptarget.ptr, 0);
                     for (;;) {
@@ -1041,7 +1041,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
                 } else {
                     char sbuffer[0x400];
                     BSsprintf_char_uint64(sbuffer, 0x400, str_Object_save_handle_0x_016I64X_doesn_t_ex_2, typeID);
-                    arkVM->PostError(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 2);
+                    arkVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 2);
                     *arbDataValid = false;
                 }
             }
@@ -1059,7 +1059,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
                     BSTScatterTableBase_Rehash_TargetList(&kevents.base);
             }
         } else {
-            arkVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_load_event_target_list_for_eve), 2);
+            arkVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_load_event_target_list_for_eve), 2);
         }
     }
     if (ok && (kevents.base.capacity - kevents.base.free) != 0) {

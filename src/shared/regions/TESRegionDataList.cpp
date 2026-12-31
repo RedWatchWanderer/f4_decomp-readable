@@ -51,7 +51,7 @@ struct TESRegionData
     virtual void v00();
     virtual void LoadRegionData();
     virtual void Initialize();
-    virtual uint32_t GetKey();
+    virtual uint32_t GetID();
 };
 
 struct Node
@@ -81,7 +81,7 @@ bool TESRegionDataList::Add(TESRegionData* apData)
 {
     if (apData)
     {
-        uint32_t key = apData->GetKey();
+        uint32_t key = apData->GetID();
         if (!TESRegionDataList_Find(this, key))
         {
             if (m_item)
@@ -223,7 +223,7 @@ public:
     virtual ~TESRegionData();
     virtual void LoadRegionData();
     virtual void Initialize();
-    virtual REGION_DATA_ID GetType() const;
+    virtual REGION_DATA_ID GetID() const;
 };
 
 void BSSimpleList_TESRegionData_RemoveAll(BSSimpleList<TESRegionData*>* apList, void (*apFunc)(TESRegionData*, void*), void* apArg);
@@ -236,7 +236,7 @@ public:
         TESRegionData* pRet = 0;
         for (BSSimpleList<TESRegionData*>* pNode = this; pNode; pNode = pNode->m_pkNext) {
             TESRegionData* pItem = pNode->m_item;
-            if (pItem && pItem->GetType() == aId) {
+            if (pItem && pItem->GetID() == aId) {
                 pRet = pItem;
                 break;
             }
@@ -501,7 +501,7 @@ class Member {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Detach(Context* context);
+    virtual void Initialize(Context* context);
 };
 
 // A list that only remembers its first member.
@@ -515,7 +515,7 @@ void TESRegionDataList_Initialize(MemberList* list, Context* apRegion)
     if (list) {
         Member* member = list->first;
         if (member) {
-            member->Detach(apRegion);
+            member->Initialize(apRegion);
             TESRegionDataList_Initialize(list, apRegion);
         }
     }

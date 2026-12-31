@@ -436,7 +436,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetName();
+    virtual const char* GetFormEditorID();
 };
 
 // A singly linked list node.  src: modding community (BSSimpleList)
@@ -457,7 +457,7 @@ TESRegion*TESRegionList::Find(const char* apName) {
     if (apName && pcurrent) {
         do {
             TESRegion* item = pcurrent->item;
-            if (item && !_stricmp(item->GetName(), apName)) {
+            if (item && !_stricmp(item->GetFormEditorID(), apName)) {
                 return pcurrent->item;
             }
             pcurrent = pcurrent->next;

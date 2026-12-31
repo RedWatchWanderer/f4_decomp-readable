@@ -1278,12 +1278,12 @@ struct IFunction
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual Ident* unk20(void* out) = 0;
-    virtual uint32_t unk28() = 0;
-    virtual void unk30(uint32_t index, BSFixedString* key, uint32_t* out) = 0;
+    virtual Ident* GetReturnType(void* out) = 0;
+    virtual uint32_t GetParamCount() = 0;
+    virtual void GetParam(uint32_t index, BSFixedString* key, uint32_t* out) = 0;
     virtual void unk38() = 0;
     virtual void unk40() = 0;
-    virtual bool unk48() = 0;
+    virtual bool GetIsStatic() = 0;
 };
 
 extern "C" void BSFixedString_ctor(String*);
@@ -1292,14 +1292,14 @@ bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void* unused, IFunction* f
 {
     Slot slotFirst;
     Slot slotSecond;
-    Ident* identSecond = second->unk20(&slotFirst);
-    Ident* identFirst = first->unk20(&slotSecond);
+    Ident* identSecond = second->GetReturnType(&slotFirst);
+    Ident* identFirst = first->GetReturnType(&slotSecond);
 
     bool bsigsMatch = (identSecond->value == identFirst->value)
-             && (first->unk48() == second->unk48())
-             && (first->unk28() == second->unk28());
+             && (first->GetIsStatic() == second->GetIsStatic())
+             && (first->GetParamCount() == second->GetParamCount());
 
-    for (uint32_t uicurParam = 0; bsigsMatch && uicurParam < first->unk28(); ++uicurParam)
+    for (uint32_t uicurParam = 0; bsigsMatch && uicurParam < first->GetParamCount(); ++uicurParam)
     {
         BSFixedString sname;
         BSFixedString_ctor(reinterpret_cast<String*>(&sname));
@@ -1309,8 +1309,8 @@ bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void* unused, IFunction* f
         slotFirst.low = 0;
         slotSecond.low = 0;
 
-        first->unk30(uicurParam, &sname, &slotFirst.low);
-        second->unk30(uicurParam, &sname, &slotSecond.low);
+        first->GetParam(uicurParam, &sname, &slotFirst.low);
+        second->GetParam(uicurParam, &sname, &slotSecond.low);
 
         bsigsMatch = (slotSecond.all == slotFirst.all);
     }

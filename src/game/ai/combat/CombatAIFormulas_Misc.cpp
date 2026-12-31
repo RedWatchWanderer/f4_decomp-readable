@@ -91,7 +91,7 @@ public:
     VPAD50(a); VPAD50(b); VPAD50(c); VPAD50(d);
     VPAD10(e); VPAD10(f); VPAD10(g); VPAD10(h);
     virtual void v_last();
-    virtual Slot790Ret* GetSlot790();
+    virtual Slot790Ret* GetCombatGroup();
 
     uint64_t f08[(0x328 - 0x08) / 8];
     CombatController* p328;
@@ -121,7 +121,7 @@ float CombatAIFormulas::CalcOptimalRangeMult(Actor* apActor)
         fCombatOptimalRangeMultMid_uValue_str,
         fCombatOptimalRangeMultMax_uValue_str);
     float fExtraMult = 1.0f;
-    if (apActor->p328 && apActor->GetSlot790()->ui30 >= iCombatOptimalRangeTargetVisibilityGroupCount_uValue_str) {
+    if (apActor->p328 && apActor->GetCombatGroup()->ui30 >= iCombatOptimalRangeTargetVisibilityGroupCount_uValue_str) {
         fExtraMult = MapRangeClamped(
             apActor->p328->pCombatState->fTargetVisibility,
             fCombatOptimalRangeTargetVisibilityThresholdMin_uValue_str,

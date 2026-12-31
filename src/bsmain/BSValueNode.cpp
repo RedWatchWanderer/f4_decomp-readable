@@ -437,7 +437,7 @@ class ValueObject {
 public:
     virtual void Unknown00();   // +0x00
     virtual void DeleteThis();   // +0x08
-    virtual ValueObject* GetBase();  // +0x10
+    virtual ValueObject* GetRTTI();  // +0x10
 
     char pad08[0x138];          // +0x08
     uint8_t m_ucFlags140;       // +0x140
@@ -475,7 +475,7 @@ BSValueNode* BSValueNode_ctor_NiNode(BSValueNode* pNode, ValueObject* apNode)
 
     if (apNode != NULL)
     {
-        ValueObject* pInfo = apNode->GetBase();
+        ValueObject* pInfo = apNode->GetRTTI();
         if (pInfo != NULL)
         {
             while (pInfo != NULL)
@@ -921,13 +921,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->Op(apValue, auiNumEls);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, auiNumEls);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode
 
@@ -941,13 +941,13 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual void DoRead();
-	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* os, const void* pValue, unsigned int uiNumEls)
 {
-	os->m_uiAbsoluteCurrentPos += os->Op(pValue, uiNumEls);
+	os->m_uiAbsoluteCurrentPos += os->DoWrite(pValue, uiNumEls);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode
 

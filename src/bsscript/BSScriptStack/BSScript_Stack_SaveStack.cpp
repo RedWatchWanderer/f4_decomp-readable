@@ -103,7 +103,7 @@ public:
     virtual void v5() const = 0;
     virtual void v6() const = 0;
     virtual void v7() const = 0;
-    virtual unsigned __int64 GetObjectHandle(const Object* apObj) const = 0;
+    virtual unsigned __int64 GetSaveHandleForObject(const Object* apObj) const = 0;
 };
 
 class IStackCallbackSaveInterface {
@@ -197,7 +197,7 @@ bool Stack::SaveStack(
     }
 
     bSuccess = bSuccess && akStackCallbackSaveInterface.SaveStackCallback(arkStorage, kCallback);
-    bSuccess = bSuccess && (arkStorage.Write<unsigned __int64>(akSaveLoadInterface.GetObjectHandle(kObjToUnbind.get())) == BSStorageDefs::kNone);
+    bSuccess = bSuccess && (arkStorage.Write<unsigned __int64>(akSaveLoadInterface.GetSaveHandleForObject(kObjToUnbind.get())) == BSStorageDefs::kNone);
     bSuccess = bSuccess && (arkStorage.Write<unsigned int>(uiFrames) == BSStorageDefs::kNone);
 
     if (bSuccess && uiFrames > 0) {

@@ -177,7 +177,7 @@ struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
-    virtual void Unk_03(__int64);
+    virtual void UpdateMesh(__int64);
 };
 typedef void (*Callback)(__int64, int, int, __int64);
 
@@ -196,7 +196,7 @@ void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
     if ((value & (unsigned int)1024) != 0) {
         ptr = *(__int64*)(obj + 0x98);
         if (ptr != 0) {
-            ((VObject*)ptr)->Unk_03(obj + 112);
+            ((VObject*)ptr)->UpdateMesh(obj + 112);
         }
         Scaleform_Render_TextMeshProvider_Clear(obj + 192);
     }
@@ -328,12 +328,12 @@ class TreeCacheText
 
 public:
 	virtual void V0();
-	virtual void V1(unsigned int);
+	virtual void HandleChanges(unsigned int);
 };
 
 void Scaleform_Render_TreeCacheText_forceUpdateImages(TreeCacheText* apThis)
 {
-	apThis->V1(0x400);
+	apThis->HandleChanges(0x400);
 }
 }   // namespace ns_Scaleform_Render_TreeCacheText_forceUpdateImages
 

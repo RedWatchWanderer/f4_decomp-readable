@@ -1040,7 +1040,7 @@ public:
 class IGCQueue
 {
 public:
-    virtual bool IsEnabled();
+    virtual bool IsDeletingDefferred();
 };
 
 class CleanupQueue : public IGCQueue
@@ -1052,7 +1052,7 @@ public:
 
 void IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData(IGCQueue* collection, const NiPointer<BSSubBehaviorGraphSingletonData>& aObject, CleanupQueue& aQueue)
 {
-    if (collection->IsEnabled())
+    if (collection->IsDeletingDefferred())
     {
         ScopedMemoryContext scope(0x73);
         aQueue.ItemQueue.Push(aObject);
@@ -2476,7 +2476,7 @@ struct hkbAnimationBindingWithTriggers
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     long m_memSizeAndRefCount;
 };
@@ -2504,7 +2504,7 @@ void NameRefHolder::BSTScatterTableEntry_dtor_hkbAnimationBindingWithTriggers()
             newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
         } while (_InterlockedCompareExchange(&obj->m_memSizeAndRefCount, newValue, oldValue) != oldValue);
         if (static_cast<unsigned short>(newValue) == 0) {
-            obj->DeleteThis();
+            obj->deleteThisReferencedObject();
         }
     }
     BSFixedString_dtor(this);
@@ -4140,7 +4140,7 @@ public:
     virtual void Unk00() = 0;
     virtual void Unk08() = 0;
     virtual void getClassType() = 0;
-    virtual void DeleteThis() throw() = 0;
+    virtual void deleteThisReferencedObject() throw() = 0;
 
     union {
         long m_memSizeAndRefCount;  // 08
@@ -4165,7 +4165,7 @@ public:
                 now = ((old - 1) ^ old) & 0xffff ^ old;
             } while (_InterlockedCompareExchange(&shared->m_memSizeAndRefCount, now, old) != old);
             if (static_cast<uint16_t>(now) == 0)
-                shared->DeleteThis();
+                shared->deleteThisReferencedObject();
         }
     }
 

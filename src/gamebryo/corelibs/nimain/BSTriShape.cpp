@@ -27,8 +27,8 @@ struct IRendererResourceManager {  // src: reasoned name (global memory manager 
     virtual void reserve3() = 0;
     virtual void reserve4() = 0;
     virtual void reserve5() = 0;
-    virtual void releaseA(void* p) = 0;
-    virtual void releaseB(void* p) = 0;
+    virtual void IncRefTriShape(void* p) = 0;
+    virtual void DecRefTriShape(void* p) = 0;
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
@@ -47,9 +47,9 @@ void TransferTrackedRecord(TrackedRecord* src, TrackedRecord* pkDest)  // src: r
     if (src->ptr != pkDest->ptr)
     {
         if (src->ptr)
-            IRendererResourceManager_pInstance->releaseA(src->ptr);
+            IRendererResourceManager_pInstance->IncRefTriShape(src->ptr);
         if (pkDest->ptr)
-            IRendererResourceManager_pInstance->releaseB(pkDest->ptr);
+            IRendererResourceManager_pInstance->DecRefTriShape(pkDest->ptr);
         BSGeometry_SetRendererData(pkDest, src->ptr);
     }
     pkDest->count = src->count;

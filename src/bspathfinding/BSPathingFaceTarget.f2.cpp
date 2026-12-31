@@ -116,7 +116,7 @@ struct IMovementState {
     virtual void DoGetNumericID();
     virtual void DoGetPathingLocation();
     virtual void DoGetLocation();
-    virtual void GetRotation(Vec* out);
+    virtual void DoGetEulerAngles(Vec* out);
 };
 
 struct BSPathingFaceTarget {
@@ -133,7 +133,7 @@ bool BSPathingFaceTarget::BSPathingFaceTarget_IsWithinTolerance(IMovementState* 
     Vec targetAngle;
     Vec euler;
     BSPathingFaceTarget_ComputeTargetAngle_IMovementState(this, arState, &targetAngle);
-    arState->GetRotation(&euler);
+    arState->DoGetEulerAngles(&euler);
     float fdeltaAngle = targetAngle.z - euler.z;
     if (fdeltaAngle > real_40490fdb)
         fdeltaAngle = fmodf(fdeltaAngle - real_c0490fdb, real_40c90fdb) - real_40490fdb;

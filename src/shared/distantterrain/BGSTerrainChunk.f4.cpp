@@ -229,7 +229,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetEditorName();
+    virtual const char* GetFormEditorID();
 };
 
 class BGSTerrainManager {
@@ -255,7 +255,7 @@ namespace BGSBtrDB {
 // src: PC_PDB_2019 0x1407b8e10
 BSResource::ErrorCode BGSBtrDB::Request(BGSBtrDB::ChunkHandle& arResult, BGSTerrainNode* apNode, int aiLevel, short asCellX, short asCellY) {
     char name[0x104];
-    BGSTerrainUtils::BuildMeshFileName(name, 0x104, apNode->pManager->pWorldSpace->GetEditorName(), asCellX, asCellY, aiLevel);
+    BGSTerrainUtils::BuildMeshFileName(name, 0x104, apNode->pManager->pWorldSpace->GetFormEditorID(), asCellX, asCellY, aiLevel);
     BSResource::EntryDB<BGSBtrDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     BSResource::ErrorCode err;
     (err = pDB->Request(name + 5, BSResource::ID(name + 5), arResult, false, 0, BGSBtrDB::DBTraits::ArgsType(apNode, aiLevel, asCellX, asCellY))) == BSResource::ERR_PENDING ? BSResource_IEntryDB_QRequestQueuedCB_instance() : (void)0;

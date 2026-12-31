@@ -108,7 +108,7 @@ class BSBoneSwitchGenerator;
 // src: reasoned. The node visitor handed down the behavior graph; vtable slot 0 visits one node.
 class hkbBindableCollector {
 public:
-    virtual void Visit(BSBoneSwitchGenerator* node);
+    virtual void collectBindable(BSBoneSwitchGenerator* node);
 };
 
 // src: reasoned. A child generator; vtable slot 4 passes a visitor through it.
@@ -118,7 +118,7 @@ public:
     virtual void Unk01();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void Accept(hkbBindableCollector& visitor);
+    virtual void collectBindables(hkbBindableCollector& visitor);
 };
 
 // src: RTTI (.?AVBSBoneSwitchGenerator@@); fields from this function
@@ -156,10 +156,10 @@ public:
 // visitor through each of its child generators.
 void Accept(BSBoneSwitchGenerator* generator, hkbBindableCollector& arCollector)
 {
-    arCollector.Visit(generator);
+    arCollector.collectBindable(generator);
     int64_t count = generator->childCount;
     for (int64_t i = 0; i < count; ++i) {
-        generator->children[i]->Accept(arCollector);
+        generator->children[i]->collectBindables(arCollector);
     }
 }
 }   // namespace ns_BSBoneSwitchGenerator_collectBindables
@@ -191,7 +191,7 @@ public:
 	virtual void V10();
 	virtual void V11();
 	virtual void V12();
-	virtual void V13(unsigned __int64, void*);
+	virtual void isValid(unsigned __int64, void*);
 };
 
 struct Arg1
@@ -206,7 +206,7 @@ void BSBoneSwitchGenerator_activate(Object* apThis, Arg1* apArg1)
 {
 	Local8 kLocal8;
 	hkStringPtr_ctor(&kLocal8);
-	apThis->V13(apArg1->u0, &kLocal8);
+	apThis->isValid(apArg1->u0, &kLocal8);
 	hkStringPtr_dtor(&kLocal8);
 }
 
@@ -307,7 +307,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thre
 
 struct hkMemoryAllocator {
     virtual void Unused0();
-    virtual void* BlockAlloc(int size);
+    virtual void* blockAlloc(int size);
 };
 
 struct LocalBSBoneSwitchGenerator;
@@ -319,7 +319,7 @@ void* BSBoneSwitchGenerator_ctor(void* memory, const LocalBSBoneSwitchGenerator*
 void* BSBoneSwitchGenerator_cloneNode(const LocalBSBoneSwitchGenerator* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->BlockAlloc(0xB0);
+    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0xB0);
     if (memory) {
         return BSBoneSwitchGenerator_ctor(memory, object);
     }
@@ -571,7 +571,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -585,7 +585,7 @@ void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(hkMemor
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
     data = 0;
     capacity = 0x80000000;
 }

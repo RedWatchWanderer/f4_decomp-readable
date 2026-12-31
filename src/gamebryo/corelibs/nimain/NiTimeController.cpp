@@ -270,7 +270,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface141ba6680_3c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiTimeController_LinkObject(uint64_t self, uint64_t kStream)
@@ -286,7 +286,7 @@ uint64_t NiTimeController_LinkObject(uint64_t self, uint64_t kStream)
             const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
             if (!(atomicValue511 != 0)) {
                 const uint64_t value571 = *reinterpret_cast<const uint64_t*>(value241);
-                reinterpret_cast<DispatchInterface141ba6680_3c*>(value241)->Invoke();
+                reinterpret_cast<DispatchInterface141ba6680_3c*>(value241)->DeleteThis();
             }
         }
     }
@@ -756,7 +756,7 @@ struct Node_141ba6c40
     virtual void unk130();
     virtual void unk138();
     virtual void unk140();
-    virtual void unk148();
+    virtual void Stop();
     uint8_t unk08data[0x38];
     Node_141ba6c40* next;
 };
@@ -780,11 +780,11 @@ struct Self_141ba6c40
     virtual void* unk08();
     virtual void* unk10();
     virtual void* unk18();
-    virtual void* unk20();
+    virtual void* IsNode();
     virtual void* unk28();
     virtual void* unk30();
     virtual void* unk38();
-    virtual Result_141ba6c40* unk40();
+    virtual Result_141ba6c40* IsGeometry();
     uint8_t unk08data[0x10];
     Node_141ba6c40* chain;
     uint8_t unk20data[0x108];
@@ -801,11 +801,11 @@ void NiTimeController_StopAnimations(Self_141ba6c40* self)
 {
     Node_141ba6c40* pkControl = self->chain;
     while (pkControl != 0) {
-        pkControl->unk148();
+        pkControl->Stop();
         pkControl = pkControl->next;
     }
 
-    Result_141ba6c40* pgeom = self->unk40();
+    Result_141ba6c40* pgeom = self->IsGeometry();
     if (pgeom != 0) {
         SubObject_141ba6c40* pshadeprop = pgeom->sub138;
         if (pshadeprop != 0 && pshadeprop->unk18 != 0)
@@ -815,7 +815,7 @@ void NiTimeController_StopAnimations(Self_141ba6c40* self)
             NiTimeController_StopAnimations_notify130(palphaprop);
     }
 
-    if (self->unk20() != 0) {
+    if (self->IsNode() != 0) {
         for (uint32_t i = 0; i < self->childCount; ++i) {
             void* pkChild = self->children[i];
             if (pkChild != 0)
@@ -962,13 +962,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiTimeController(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiTimeController
 

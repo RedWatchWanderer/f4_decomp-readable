@@ -85,8 +85,8 @@ public:
 	virtual void V0();
 	virtual void V1();
 	virtual void V2();
-	virtual void V3(Object*);
-	virtual void V4(void*);
+	virtual void DoGetLocation(Object*);
+	virtual void DoGetEulerAngles(void*);
 };
 
 Object* PathFollowerStateUpdateData_ctor(Object* apThis, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, float afArg6, float afArg7, float afArg8)
@@ -109,8 +109,8 @@ Object* PathFollowerStateUpdateData_ctor(Object* apThis, Arg1* apArg1, Arg2* apA
 	apThis->f4c = afArg7;
 	apThis->u40 = auiArg5;
 	apThis->f50 = afArg8;
-	apArg3->V3(apThis);
-	apThis->p30->V4(&apThis->k10);
+	apArg3->DoGetLocation(apThis);
+	apThis->p30->DoGetEulerAngles(&apThis->k10);
 	return apThis;
 }
 

@@ -1017,7 +1017,7 @@ public:
     virtual void CopyComponent4(BaseFormComponent* apCopy);
     virtual void CopyComponent5(BaseFormComponent* apCopy);
     virtual void CopyComponent6(BaseFormComponent* apCopy);
-    virtual const BGSModelMaterialSwap* GetMaterialSwap() const;
+    virtual const BGSModelMaterialSwap* GetAsModelMaterialSwap() const;
 };
 
 class TESModel : public BaseFormComponent {
@@ -1103,7 +1103,7 @@ void LoadingMenu::SetForegroundModel(const TESModel* apNIFModel, float afScale, 
         unsigned int uiPriority = ModelLoader_uiTextureLoadLevel;
         apNIFModel->QueueChildData(0, uiPriority);
         ThreadFlag_Set(0);
-        pModelMaterialSwap = apNIFModel->GetMaterialSwap();
+        pModelMaterialSwap = apNIFModel->GetAsModelMaterialSwap();
         ModelScale = afScale;
         ModelInitialRotation = akInitialRotation;
         ModelTranslationOffset = akTranslationOffset;
@@ -1731,11 +1731,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -1753,9 +1753,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(NiAVObject* apAVObject,
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = LoadingMenu_lambda_b09249c7_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

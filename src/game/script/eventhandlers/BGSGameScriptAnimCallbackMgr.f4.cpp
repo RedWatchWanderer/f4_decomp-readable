@@ -582,7 +582,7 @@ public:
     virtual void UnknownVirtual170(); virtual void UnknownVirtual178(); virtual void UnknownVirtual180();
     virtual void UnknownVirtual188(); virtual void UnknownVirtual190();
     // Returns the form as a reference: null in TESForm, the object itself in TESObjectREFR.
-    virtual TESObjectREFR* UnknownVirtual198();
+    virtual TESObjectREFR* IsReference();
 
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
@@ -645,7 +645,7 @@ void GameScript::Internal::AnimationEventCallback::SendGraphDead() const
     TESForm* pform = TESForm::GetFormByNumericID(uiSenderFormID);
     if (pform)
     {
-        TESObjectREFR* pRef = pform->UnknownVirtual198();
+        TESObjectREFR* pRef = pform->IsReference();
         if (pRef)
         {
             AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(18), false, 0, 0);
@@ -5406,7 +5406,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void GetObject(ObjectPointer& object);
+    virtual void GetAnimationGraphManagerImpl(ObjectPointer& object);
 };
 
 // What the containment visitor looks for, and whether it found it.
@@ -5425,7 +5425,7 @@ struct VisitorOwner {
 // True when the owner's current object contains target.
 bool AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR(VisitorOwner* owner, void* target) {
     ObjectPointer object;
-    owner->source.GetObject(object);
+    owner->source.GetAnimationGraphManagerImpl(object);
     bool found = false;
     if (object) {
         ContainsVisitor visitor = { target, found };

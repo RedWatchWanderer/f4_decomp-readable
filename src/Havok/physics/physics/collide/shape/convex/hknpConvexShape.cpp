@@ -695,7 +695,7 @@ struct hknpCollisionFilter {
     virtual void d2() {}
     virtual void d3() {}
     virtual void d4() {}
-    virtual bool queryAabb(unsigned int type, bool aabbOnly,
+    virtual bool isCollisionEnabled(unsigned int type, bool aabbOnly,
         const FilterInput& queryInput, const FilterInput& targetInput) { return false; }
 };
 struct hknpConvexShape {
@@ -760,7 +760,7 @@ void hknpScaledConvexShapeBase::hknpConvexShape_queryAabbImpl(hknpCollisionQuery
     shapeFilterInputB.m_shapeKeyPath = *(const hkUint32*)((const char*)&targetShapeInfo + 0x18);
     shapeFilterInputB.m_shape = this;
 
-    if (!dispatcher->queryAabb(5, true, shapeFilterInputA, shapeFilterInputB))
+    if (!dispatcher->isCollisionEnabled(5, true, shapeFilterInputA, shapeFilterInputB))
         return;
 
 appendHit:

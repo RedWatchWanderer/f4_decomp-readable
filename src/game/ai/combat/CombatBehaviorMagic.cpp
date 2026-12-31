@@ -827,7 +827,7 @@ public:
     virtual void DeselectSpellImpl();
     virtual void SetSkipCheckCast();
     virtual void SetCastingTimerForCharge();
-    virtual uint32_t GetID();
+    virtual uint32_t GetCastingSource();
 };
 
 void BGSSaveGameBuffer_SaveDataEndian(SaveStream* stream, void* data, uint32_t size, uint32_t count, uint32_t flags);
@@ -851,7 +851,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(CombatBehaviorCo
 void CombatBehaviorContextMagic::CombatBehaviorContextMagic_SaveGame(SaveStream* apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(this, apSaveGameBuffer);
-    uint32_t esource = owner->GetID();
+    uint32_t esource = owner->GetCastingSource();
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &esource, 4, 4, 0);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pMagic, 0);
     CombatObjectT_Save_CombatFormObject(apSaveGameBuffer, spCaster);
@@ -3462,7 +3462,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -3495,7 +3495,7 @@ LayoutData20* CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(LayoutData2
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -3597,7 +3597,7 @@ struct CombatStaticBlackboard_dtor_CombatBehaviorContextMagic_Member {
     virtual void GetObjectSize();
     virtual void Unknown02();
     virtual void Unknown03();
-    virtual void Visit(void* target);
+    virtual void DestroyObject(void* target);
 
     uint64_t reserved;
     uint32_t offset;
@@ -3618,7 +3618,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextMagic(CombatStaticBlackboa
     if (list->size) {
         for (uint32_t i = 0; i < list->size; ++i) {
             CombatStaticBlackboard_dtor_CombatBehaviorContextMagic_Member* pmember = list->data[i];
-            pmember->Visit((char*)owner + pmember->offset);
+            pmember->DestroyObject((char*)owner + pmember->offset);
         }
     }
 }

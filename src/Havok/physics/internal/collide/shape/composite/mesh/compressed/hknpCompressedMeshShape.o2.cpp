@@ -3150,7 +3150,7 @@ struct hknpCompressedMeshShapeCinfo
     virtual void unknown008(int, int*);
     virtual void unknown010(int, int*);
     virtual void unknown018(int, int*);
-    virtual void unknown020(int, int*);
+    virtual void getIndices(int, int*);
 };
 
 struct GeometryProvider
@@ -3176,7 +3176,7 @@ struct BuildGeometryProvider
 
 void BuildGeometryProvider::getIndices(int ti, int* indices) const
 {
-    provider->provider->unknown020(ti, indices);
+    provider->provider->getIndices(ti, indices);
     indices[0] = vMap.data[indices[0]];
     indices[1] = vMap.data[indices[1]];
     indices[2] = vMap.data[indices[2]];

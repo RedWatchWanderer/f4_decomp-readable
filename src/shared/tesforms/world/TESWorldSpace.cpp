@@ -11537,7 +11537,7 @@ namespace ns_init_uDefaultLevelZone01max {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11552,7 +11552,7 @@ int RegisteruDefaultLevelZone01max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone01max);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone01max);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone01max);
 }
@@ -11565,7 +11565,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 class StaticRegistry {
 public:
     virtual void Unknown0();
-    virtual void Register(void* entry);
+    virtual void Add(void* entry);
 };
 
 extern StaticRegistry* SettingT_GameSettingCollection_pCollection;
@@ -11580,7 +11580,7 @@ int RegisterStaticEntry()
     uint32_t savedContext = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone01min);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone01min);
     etMemContextS = savedContext;
     return atexit_atonexit(atexit_uDefaultLevelZone01min);
 }
@@ -11591,7 +11591,7 @@ namespace ns_init_uDefaultLevelZone02max {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11606,7 +11606,7 @@ int RegisteruDefaultLevelZone02max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone02max);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone02max);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone02max);
 }
@@ -11617,7 +11617,7 @@ namespace ns_init_uDefaultLevelZone02min {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11632,7 +11632,7 @@ int RegisteruDefaultLevelZone02min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone02min);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone02min);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone02min);
 }
@@ -11643,7 +11643,7 @@ namespace ns_init_uDefaultLevelZone03max {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11658,7 +11658,7 @@ int RegisteruDefaultLevelZone03max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone03max);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone03max);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone03max);
 }
@@ -11669,7 +11669,7 @@ namespace ns_init_uDefaultLevelZone03min {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11684,7 +11684,7 @@ int RegisteruDefaultLevelZone03min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone03min);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone03min);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone03min);
 }
@@ -11695,7 +11695,7 @@ namespace ns_init_uDefaultLevelZone04max {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11710,7 +11710,7 @@ int RegisteruDefaultLevelZone04max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone04max);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone04max);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone04max);
 }
@@ -11721,7 +11721,7 @@ namespace ns_init_uDefaultLevelZone04min {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11736,7 +11736,7 @@ int RegisteruDefaultLevelZone04min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone04min);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone04min);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone04min);
 }
@@ -11794,7 +11794,7 @@ namespace ns_init_uDefaultLevelZone05min {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11809,7 +11809,7 @@ int RegisteruDefaultLevelZone05min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone05min);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone05min);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone05min);
 }
@@ -11820,7 +11820,7 @@ namespace ns_init_uDefaultLevelZone06max {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11835,7 +11835,7 @@ int RegisteruDefaultLevelZone06max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone06max);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone06max);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone06max);
 }
@@ -11846,7 +11846,7 @@ namespace ns_init_uDefaultLevelZone06min {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11861,7 +11861,7 @@ int RegisteruDefaultLevelZone06min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone06min);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone06min);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone06min);
 }
@@ -11872,7 +11872,7 @@ namespace ns_init_uDefaultLevelZone07max {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11887,7 +11887,7 @@ int RegisteruDefaultLevelZone07max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone07max);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone07max);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone07max);
 }
@@ -11898,7 +11898,7 @@ namespace ns_init_uDefaultLevelZone07min {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11913,7 +11913,7 @@ int RegisteruDefaultLevelZone07min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone07min);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone07min);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone07min);
 }
@@ -11924,7 +11924,7 @@ namespace ns_init_uDefaultLevelZone08max {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11939,7 +11939,7 @@ int RegisteruDefaultLevelZone08max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone08max);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone08max);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone08max);
 }
@@ -11950,7 +11950,7 @@ namespace ns_init_uDefaultLevelZone08min {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11965,7 +11965,7 @@ int RegisteruDefaultLevelZone08min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone08min);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone08min);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone08min);
 }
@@ -11976,7 +11976,7 @@ namespace ns_init_uDefaultLevelZone09max {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -11991,7 +11991,7 @@ int RegisteruDefaultLevelZone09max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(uDefaultLevelZone09max);
+    SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone09max);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_uDefaultLevelZone09max);
 }
@@ -12102,7 +12102,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -12114,7 +12114,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -12150,7 +12150,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -12162,7 +12162,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };
@@ -12198,7 +12198,7 @@ class INISettingCollection {
 public:
     virtual ~INISettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -12210,7 +12210,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        SettingT_INISettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

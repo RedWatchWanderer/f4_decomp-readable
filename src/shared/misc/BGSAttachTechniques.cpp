@@ -327,7 +327,7 @@ struct NiAVObject {
     virtual void DeleteThis() {}
     virtual void GetRTTI() {}
     virtual void slot3() {}
-    virtual NiNode* IsNode_2() { return nullptr; }
+    virtual NiNode* IsNode() { return nullptr; }
 };
 
 
@@ -365,7 +365,7 @@ void BGSAttachTechniques_AddLightsAndAddonNodes(NiAVObject* apAttaching)
     }
     if (baddAddons)
     {
-        NiNode* pnode = apAttaching->IsNode_2();
+        NiNode* pnode = apAttaching->IsNode();
         if (pnode != nullptr)
         {
             TESObjectREFR_AddAddonNodes(pnode);
@@ -3436,7 +3436,7 @@ class NiAVObject : public NiObjectNET {
 public:
     virtual void GetRTTI();
     virtual void unk18();
-    virtual NiNode* GetNiNode();   // +0x20
+    virtual NiNode* IsNode();   // +0x20
 };
 
 class NiIntegerExtraData : public NiExtraData {
@@ -3505,7 +3505,7 @@ public:
 bool BGSMultiTechniqueAttach::IsValidMultiAttach(RefAttachTechniqueInput& arData)
 {
     NiAVObject* pObject = arData.object;
-    NiNode* pattachNode = pObject ? pObject->GetNiNode() : nullptr;
+    NiNode* pattachNode = pObject ? pObject->IsNode() : nullptr;
     bool bValid = pattachNode != nullptr;
     if (pattachNode)
     {
@@ -3572,7 +3572,7 @@ static inline void* HeapAllocate(size_t size) {
 struct OwnerInfo;
 struct NiObject {
     virtual void V0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void V3();
-    virtual OwnerInfo* GetInfo();
+    virtual OwnerInfo* IsNode();
 };
 struct RefAttachTechniqueInput { void* f0; void* f8; NiObject* owner; };
 
@@ -3596,7 +3596,7 @@ bool BGSMultiTechniqueAttach_AttachPolicy_Process(void* ctx, void** arpAttachObj
         BGSMultiTechniqueAttach_PerformMultiAttach(obj, &arData);
         BGSMultiTechniqueAttach_AttachUnmoved(*arpAttachObjsA, &arData);
     }
-    OwnerInfo* info = arData.owner->GetInfo();
+    OwnerInfo* info = arData.owner->IsNode();
     return *(uint16_t*)((char*)info + 0x134) == 0;
 }
 }   // namespace ns_BGSMultiTechniqueAttach_AttachPolicy_Process
@@ -3863,7 +3863,7 @@ public:
     virtual void w58();
     virtual void w59();
     virtual void w60();
-    virtual void Attach(void* arg);       // slot 61
+    virtual void DetachChild(void* arg);       // slot 61
 };
 
 namespace BSUtilitiesNs {}
@@ -3913,7 +3913,7 @@ bool BGSNamedNodeAttach::DetachPolicy::Process(RefAttachTechniqueInput& arData)
         NiNode* target = node ? (NiNode*)node->GetAsNiNode() : arData.pRoot;
         if (target)
         {
-            target->Attach(arData.pArg);
+            target->DetachChild(arData.pArg);
             result = true;
         }
     }
@@ -4398,7 +4398,7 @@ namespace ns_init_BGSParticleArrayAttach_sParticleArrayAttachExcludeList {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4413,7 +4413,7 @@ int RegisterSParticleArrayAttachExcludeList() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(BGSParticleArrayAttach_sParticleArrayAttachExcludeList);
+    SettingT_GameSettingCollection_pCollection->Add(BGSParticleArrayAttach_sParticleArrayAttachExcludeList);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_BGSParticleArrayAttach_sParticleArrayAttachExcludeList);
 }
@@ -4636,7 +4636,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -4648,7 +4648,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

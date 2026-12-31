@@ -13,7 +13,7 @@ public:
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void WriteUInt32(uint32_t value);
+    virtual void DoWrite(uint32_t value);
 };
 
 struct MovementAvoidancePriority
@@ -26,8 +26,8 @@ struct MovementAvoidancePriority
 
 void MovementAvoidancePriority::MovementAvoidancePriority_Write(BSPathingStreamWrite& arStream)
 {
-    arStream.WriteUInt32(iPriority);
-    arStream.WriteUInt32(iTieBreaker);
+    arStream.DoWrite(iPriority);
+    arStream.DoWrite(iTieBreaker);
 }
 
 // @f4 0x14253a260  bspathfinding/MovementAvoidancePriority.cpp:34
@@ -36,14 +36,14 @@ struct BSPathingStreamRead {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Write(void* value);
+    virtual void DoRead(void* value);
 };
 
 // Writes the object's first two 32-bit members to the stream, one after the other (its fifth virtual function).
 void MovementAvoidancePriority_Read(uint32_t* object, BSPathingStreamRead& arStream)
 {
-    arStream.Write(object);
-    arStream.Write(object + 1);
+    arStream.DoRead(object);
+    arStream.DoRead(object + 1);
 }
 
 // @f4 0x142b3cae0  bspathfinding/MovementAvoidancePriority.cpp:20

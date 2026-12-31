@@ -210,7 +210,7 @@ public:
   virtual void IncRefDynamicTriShape();
   virtual void DecRefDynamicTriShape();
   virtual void ConvertBSTriShapeToBSDynamicTriShape();
-  virtual void Process(BSGeometry *apGeom);
+  virtual void ApplyMaterials(BSGeometry *apGeom);
 };
 extern IRendererResourceManager *IRendererResourceManager_pInstance;
 
@@ -295,7 +295,7 @@ int lambda_c3b424f439fe39a17dbd1b48dabfcd62::operator()(
       if (!bApplied) {
         NiAVObject *node = *root;
         if (!node->IsFlagged() && node->IsFadeNode() && !*handles)
-          IRendererResourceManager_pInstance->Process(apGeom);
+          IRendererResourceManager_pInstance->ApplyMaterials(apGeom);
       }
     }
     if (!*handles) {

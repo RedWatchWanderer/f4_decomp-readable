@@ -74,7 +74,7 @@ struct InputEvent
 {
 	virtual ~InputEvent();
 	virtual void HasIDCode();
-	virtual EventData* GetData();
+	virtual EventData* QData();
 
 	void* unk08;        // 08
 	uint32_t m_type;    // 10
@@ -96,7 +96,7 @@ uint32_t EventHandler::CreditsMenu_ProcessMessage(InputEvent* arMessage)
 	if (arMessage->m_type != 5) {
 		return IMenu_ProcessMessage(this, arMessage);
 	}
-	if (arMessage->GetData()->m_state->m_code == 3) {
+	if (arMessage->QData()->m_state->m_code == 3) {
 		eresult = 2;
 	}
 	IMenu_ProcessMessage(this, arMessage);

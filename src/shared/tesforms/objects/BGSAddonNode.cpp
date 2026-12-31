@@ -453,7 +453,7 @@ struct BSValueNode
 {
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
-    virtual const RuntimeType* GetRuntimeType() const = 0;
+    virtual const RuntimeType* GetRTTI() const = 0;
 
     uint8_t sceneState[0x13c];
     uint32_t iValue;
@@ -475,7 +475,7 @@ const RuntimeType* AddOnNodeAddingVisitor(BSValueNode* apObject)
 {
     if (apObject)
     {
-        const RuntimeType* type = apObject->GetRuntimeType();
+        const RuntimeType* type = apObject->GetRTTI();
         if (type)
         {
             do

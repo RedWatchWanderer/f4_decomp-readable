@@ -4853,7 +4853,7 @@ public:
     virtual void deleteThisReferencedObject();
     virtual void getType();
     virtual void calcSize();
-    virtual void Apply(const void* what, void* value);   // 0x30
+    virtual void calcAabb(const void* what, void* value);   // 0x30
 };
 
 struct Object;
@@ -4878,7 +4878,7 @@ int Functor::Workshop_lambda_a927b49a_operator_call(Object* apColObj)
         hknpShape* pshape = bhkNPCollisionObject_GetShape(apColObj);
         if (pshape && bhkNPCollisionObject_GetAabb(apColObj, key))
         {
-            pshape->Apply(&g_vectorfConstants_29_m128_f32_0, value);
+            pshape->calcAabb(&g_vectorfConstants_29_m128_f32_0, value);
             aabbSet = 1;
         }
     }
@@ -5423,7 +5423,7 @@ namespace ns_SplineUtils_HasSplineBetweenReferences {
 struct NiRefObject
 {
     virtual void Destroy();
-    virtual void ReleaseObject();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -5454,7 +5454,7 @@ struct ReferencePointer
             NiRefObject* counter = &object->counter;
             if (!(_InterlockedDecrement(&counter->m_uiRefCount) & 0x3ff))
             {
-                counter->ReleaseObject();
+                counter->DeleteThis();
             }
         }
     }
@@ -5748,7 +5748,7 @@ struct TESObjectREFR {
   virtual void U00();
   virtual void U08();
   virtual void U10();
-  virtual float ClearDataComponent(void *value);
+  virtual float GetBaseActorValue(void *value);
 };
 
 bool PowerUtils_ItemGeneratesPower(void *arRefr) {
@@ -5756,7 +5756,7 @@ bool PowerUtils_ItemGeneratesPower(void *arRefr) {
   TESObjectREFR *nested =
       reinterpret_cast<TESObjectREFR *>(static_cast<char *>(arRefr) + 0x58);
   void *value = *reinterpret_cast<void **>(global + 0x340);
-  return nested->ClearDataComponent(value) > 0.0f;
+  return nested->GetBaseActorValue(value) > 0.0f;
 }
 }   // namespace ns_PowerUtils_ItemGeneratesPower
 
@@ -8352,7 +8352,7 @@ struct BGSKeyword {
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetName();
+    virtual const char* GetFormEditorID();
 };
 
 extern const char* sTerminalLinkKeywordPrefix_uValue_str;
@@ -8362,7 +8362,7 @@ bool TerminalUtils_IsTerminalLinkKeyword(BGSKeyword* apKeyword)
 {
     if (apKeyword) {
         const char* prefix = sTerminalLinkKeywordPrefix_uValue_str;
-        if (_strnicmp(apKeyword->GetName(), prefix, strlen(prefix)) == 0) {
+        if (_strnicmp(apKeyword->GetFormEditorID(), prefix, strlen(prefix)) == 0) {
             return true;
         }
     }
@@ -8797,7 +8797,7 @@ public:
     virtual void IsBSCombinedTriShape();
     virtual void IsBSMergeInstancedTriShape();
     virtual void IsMultiIndexTriShape();
-    virtual int GetValue(int aiKind);
+    virtual int GetRenderableTris(int aiKind);
 
     uint32_t QType() const { return ucType; }
 
@@ -8843,7 +8843,7 @@ uint32_t LocalTotals::Workshop_lambda_0ea8e36a_operator_call(Item* apGeometry)
         if (bOwnValue)
             *piValue += apGeometry->iValue;
         else
-            *piValue += apGeometry->GetValue(3);
+            *piValue += apGeometry->GetRenderableTris(3);
     }
     return BSVisit::Continue;
 }
@@ -9873,7 +9873,7 @@ public:
     virtual void GetMustUpdate();
     virtual void SetOnLocalMap();
     virtual void GetIgnoredBySandbox();
-    virtual void FUN_Wants(bool flag);   // 0x140
+    virtual void SetDelete(bool flag);   // 0x140
     virtual void SetAltered();
     virtual void SaveObjectBound();
     virtual void LoadObjectBound();
@@ -10009,7 +10009,7 @@ public:
     virtual void ApplyMovementDelta();
     virtual void SetActionComplete();
     virtual void SetMovementComplete();
-    virtual void FUN_Final();            // 0x580
+    virtual void Disable();            // 0x580
 
     char pad08[0x12];
     uint8_t formType;       // 0x1a
@@ -10038,10 +10038,10 @@ void Workshop_DeleteWorkshopItem(TESObjectREFR* ref)
             SetReferenceWantsDelete(ref, true);
             actor = ref->formType == 0x41 ? ref : 0;
             if (actor)
-                ref->FUN_Wants(true);
+                ref->SetDelete(true);
             if (TESObjectREFR_GetRefPersists(ref))
             {
-                ref->FUN_Final();
+                ref->Disable();
             }
             else
             {
@@ -10050,7 +10050,7 @@ void Workshop_DeleteWorkshopItem(TESObjectREFR* ref)
             }
         }
         else
-            ref->FUN_Wants(true);
+            ref->SetDelete(true);
     }
 }
 }   // namespace ns_Workshop_DeleteWorkshopItem
@@ -12954,7 +12954,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetName();
+    virtual const char* GetFormEditorID();
 };
 
 struct Request
@@ -12976,7 +12976,7 @@ int Workshop_lambda_74f91fcb_operator_call(void* unused, Request* arItem)
         const char* prefix = Workshop_sWorkshopItemsUsed_uValue_str;
         if (prefix && *prefix) {
             char ptemp[0x104];
-            FormatTextBuffer(ptemp, sizeof(ptemp), "%s %s %u", prefix, arItem->target->GetName(), arItem->count);
+            FormatTextBuffer(ptemp, sizeof(ptemp), "%s %s %u", prefix, arItem->target->GetFormEditorID(), arItem->count);
             SendHUDMessage_ShowHUDMessage(ptemp, 0, true, true);
         }
     }

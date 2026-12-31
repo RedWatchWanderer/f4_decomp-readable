@@ -689,7 +689,7 @@ public:
     virtual void GetDesirability();
     virtual void QChildCount();
     virtual void GetChild();
-    virtual TESCondition* GetConditions() const;   // +0x260
+    virtual TESCondition* QConditions() const;   // +0x260
     char pad08[0x10 - 0x08];
     unsigned int iFormFlags;   // +0x10
 };
@@ -738,7 +738,7 @@ bool TESTopic::GetAllMatchingInfos(BSTArray<TESTopicInfo*, BSTArrayHeapAllocator
     if (!static_cast<bool>((iFormFlags >> 5) & 1) && pInfoTree) {
         const TESQuest* pQuest = pOwnerQuest;
         ConditionCheckParams conditionParams(apSpeaker, apTarget, pQuest);
-        if (apSpeaker == TESObjectREFR_pPlayerRefr || pQuest->GetConditions()->IsTrue(conditionParams))
+        if (apSpeaker == TESObjectREFR_pPlayerRefr || pQuest->QConditions()->IsTrue(conditionParams))
             bResult = GetAllMatchingInfosHelper(apAddToArray, abDispositionFailure, apSpeaker, apTarget, abIsConversation, apPreviousTopic, 0);
     }
     return bResult;

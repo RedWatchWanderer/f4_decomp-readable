@@ -2290,7 +2290,7 @@ void MovieImpl::ShutdownTimers()
 namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef {
 struct ASIntervalTimerIntf {
     virtual void v0(); virtual void Start(); virtual void Invoke(); virtual void IsActive(); virtual void Clear();
-    virtual bool Process(void* owner, void* arg);
+    virtual bool ClearFor(void* owner, void* arg);
 };
 
 void Scaleform_RefCountImpl_Release(ASIntervalTimerIntf* h);
@@ -2307,7 +2307,7 @@ void MovieImpl::Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef(void* defimpl)
 {
     uint64_t n = count;
     for (uint64_t i = 0; i < n; ++i) {
-        if (handlers[i]->Process(this, defimpl)) {
+        if (handlers[i]->ClearFor(this, defimpl)) {
             ASIntervalTimerIntf* h = handlers[i];
             ASIntervalTimerIntf** slot = &handlers[i];
             if (h)

@@ -4235,7 +4235,7 @@ public:
     virtual void EndDialogue();
     virtual void SetUpTalkingActivatorActor();
     virtual void InitiateFlee();
-    virtual void StopPathing();     // slot 249
+    virtual void InitiateGetUpPackage();     // slot 249
     char pad08[0x110 - 8];
 };
 
@@ -4301,7 +4301,7 @@ bool AIProcess::SetupPathFinding(Actor* apActor, const NiPoint3& aDestPoint, TES
     bool result = false;
     int state = apActor->GetSitSleepState();
     if (state == 3 || state == 7)
-        apActor->StopPathing();
+        apActor->InitiateGetUpPackage();
     else
         result = apActor->SetPathfindingGoal(aDestPoint, apDestIntCell, apDestWorld, -1.0f, 0);
     return result;
@@ -5227,13 +5227,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // AIProcess_lambda_2620f1c6_operator_call: notify the optional object, then report success.
 int AIProcess_lambda_2620f1c6_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -5246,14 +5246,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int AIProcess_lambda_2620f1c6_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

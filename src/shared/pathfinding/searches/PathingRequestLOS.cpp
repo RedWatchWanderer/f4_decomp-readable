@@ -78,12 +78,12 @@ struct Virtual3
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2(void* apOut);
+	virtual void CopyTo(void* apOut);
 };
 
 void* PathingRequestLOS_operator_assign(void* apOut, Virtual3* aRequest)
 {
-	aRequest->F2(apOut);
+	aRequest->CopyTo(apOut);
 	return apOut;
 }
 
@@ -245,27 +245,27 @@ uint64_t BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(uin
 class BSPathingStreamWrite {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_43 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_54 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_65 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 class DispatchInterface_80 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t DoWrite(float) = 0;
 };
 
 uint64_t PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
@@ -273,15 +273,15 @@ uint64_t PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
     PathingRequest_Write();
     BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(arStream, self + 0x148);
     const float value4 = *reinterpret_cast<const float*>(self + 0x160);
-    reinterpret_cast<BSPathingStreamWrite*>(arStream)->Invoke(value4);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value4);
     const float value7 = *reinterpret_cast<const float*>(self + 0x164);
-    reinterpret_cast<DispatchInterface_43*>(arStream)->Invoke(value7);
+    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(value7);
     const float value10 = *reinterpret_cast<const float*>(self + 0x168);
-    reinterpret_cast<DispatchInterface_54*>(arStream)->Invoke(value10);
+    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(value10);
     const float value13 = *reinterpret_cast<const float*>(self + 0x16c);
-    reinterpret_cast<DispatchInterface_65*>(arStream)->Invoke(value13);
+    reinterpret_cast<DispatchInterface_65*>(arStream)->DoWrite(value13);
     const float value16 = *reinterpret_cast<const float*>(self + 0x170);
-    return reinterpret_cast<DispatchInterface_80*>(arStream)->Invoke(value16);
+    return reinterpret_cast<DispatchInterface_80*>(arStream)->DoWrite(value16);
 }
 }   // namespace ns_PathingRequestLOS_Write
 

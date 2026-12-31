@@ -196,7 +196,7 @@ struct MemoryHeap
     virtual void AllocateAlignImpl();
     virtual void DeallocateAlignImpl();
     virtual void TryAllocateImpl();
-    virtual void Hook();
+    virtual void GetName();
 };
 
 void* MemoryHeap_DoHeapAllocation(MemoryHeap* alloc, size_t aiSize, size_t aiInitialSize)
@@ -204,7 +204,7 @@ void* MemoryHeap_DoHeapAllocation(MemoryHeap* alloc, size_t aiSize, size_t aiIni
     void* base = VirtualAlloc(nullptr, aiSize, 0x2000, 4);
     if (base && aiInitialSize)
     {
-        alloc->Hook();
+        alloc->GetName();
         void* result = VirtualAlloc(base, aiInitialSize, 0x1000, 4);
         if (!result)
         {

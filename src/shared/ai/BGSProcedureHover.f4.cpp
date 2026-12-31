@@ -159,8 +159,8 @@ public:
     virtual ~IMovementQueryPathingState();
     virtual bool GetCurrentRequest(BSTSmartPointer<BSPathingRequest>& request) const = 0;
     virtual void ReservedRequestQuery() = 0;
-    virtual REQUEST_QUERY_RESULT IsRequestComplete(const BSTSmartPointer<BSPathingRequest>& request) const = 0;
-    virtual REQUEST_QUERY_RESULT CanRetryRequest(const BSTSmartPointer<BSPathingRequest>& request) const = 0;
+    virtual REQUEST_QUERY_RESULT DidRequestComplete(const BSTSmartPointer<BSPathingRequest>& request) const = 0;
+    virtual REQUEST_QUERY_RESULT DidRequestFail(const BSTSmartPointer<BSPathingRequest>& request) const = 0;
 };
 
 class IMovementControllerRegisterInterface {
@@ -358,13 +358,13 @@ void BGSProcedureHover::ProcessHigh(BGSProcessContext& arContext) const {
             BSTSmartPointer<BSPathingRequest> sprequest;
             pqueryPathingState->GetCurrentRequest(sprequest);
             if (sprequest.get() && state->activeRequest.get() == sprequest.get()) {
-                if (pqueryPathingState->IsRequestComplete(sprequest) == IMovementQueryPathingState::kYes) {
+                if (pqueryPathingState->DidRequestComplete(sprequest) == IMovementQueryPathingState::kYes) {
                     checkGoal = false;
                     if (atGoal) {
                         arContext.SetNodeSucceeded();
                     }
                 } else {
-                    checkGoal = pqueryPathingState->CanRetryRequest(sprequest) == IMovementQueryPathingState::kYes;
+                    checkGoal = pqueryPathingState->DidRequestFail(sprequest) == IMovementQueryPathingState::kYes;
                 }
             }
         }

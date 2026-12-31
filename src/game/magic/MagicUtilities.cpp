@@ -1242,9 +1242,9 @@ public:
     virtual void OnCheckModels();
     virtual void OnCopyReference();
     virtual void OnFinishScale();
-    virtual int GetKind();
+    virtual int GetSpellType();
     virtual void SetCastingType();
-    virtual int GetCount();
+    virtual int GetCastingType();
 };
 
 struct Source {
@@ -1260,7 +1260,7 @@ void* GetAssociatedResourceHelper(MagicItem* apSpell, int aeSource, bool abForCo
 {
     if (!apSpell)
         return 0;
-    switch (apSpell->GetKind()) {
+    switch (apSpell->GetSpellType()) {
     case 0:
     case 3:
     case 5:
@@ -1271,7 +1271,7 @@ void* GetAssociatedResourceHelper(MagicItem* apSpell, int aeSource, bool abForCo
     default:
         return 0;
     }
-    if (!apSpell->GetCount())
+    if (!apSpell->GetCastingType())
         return 0;
     if (abForConsumption && aeSource == MagicSystem::INSTANT)
         return 0;

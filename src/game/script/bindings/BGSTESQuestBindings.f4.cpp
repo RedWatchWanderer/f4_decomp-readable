@@ -141,7 +141,7 @@ public:
     virtual void Slot170();
     virtual void Slot178();
     virtual void Slot180();
-    virtual void ReturnLatentResult(unsigned int auiStackID, Variable& arResult);
+    virtual void ReturnFromLatent(unsigned int auiStackID, Variable& arResult);
     virtual void Slot190();
     virtual void Slot198();
     virtual void Slot1A0();
@@ -262,7 +262,7 @@ bool latentMem_Quest_SetCurrentStageID(BSScript::IVirtualMachine* apVM, unsigned
     {
         BSScript::Variable kResult(BSScript::TypeInfo::kBool);
         kResult.SetBool(false);
-        apVM->ReturnLatentResult(auiStackID, kResult);
+        apVM->ReturnFromLatent(auiStackID, kResult);
     }
     return true;
 }
@@ -389,7 +389,7 @@ public:
     virtual void Slot170();
     virtual void Slot178();
     virtual void Slot180();
-    virtual void ReturnLatentResult(unsigned int auiStackID, Variable& arResult);
+    virtual void ReturnFromLatent(unsigned int auiStackID, Variable& arResult);
     virtual void Slot190();
     virtual void Slot198();
     virtual void Slot1A0();
@@ -492,7 +492,7 @@ bool latentMem_Quest_Start(BSScript::IVirtualMachine* apVM, unsigned int auiStac
     {
         BSScript::Variable kResult(BSScript::TypeInfo::kBool);
         kResult.SetBool(bResult);
-        apVM->ReturnLatentResult(auiStackID, kResult);
+        apVM->ReturnFromLatent(auiStackID, kResult);
     }
     return true;
 }

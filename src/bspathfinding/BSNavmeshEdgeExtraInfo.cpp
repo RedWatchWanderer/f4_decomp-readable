@@ -9,7 +9,7 @@ struct BSPathingStreamWrite {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Write(uint32_t value);
+    virtual void DoWrite(uint32_t value);
 };
 
 void BSNavmeshTriangleEdgePortal_Write(void* member, BSPathingStreamWrite* stream);
@@ -18,7 +18,7 @@ void BSNavmeshTriangleEdgePortal_Write(void* member, BSPathingStreamWrite* strea
 // BSNavmeshTriangleEdgePortal_Write.
 void BSNavmeshEdgeExtraInfo_Write(uint32_t* object, BSPathingStreamWrite& arStream)
 {
-    arStream.Write(object[0]);
+    arStream.DoWrite(object[0]);
     BSNavmeshTriangleEdgePortal_Write(object + 1, &arStream);
 }
 
@@ -28,7 +28,7 @@ struct BSPathingStreamRead {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Read(uint32_t* value);
+    virtual void DoRead(uint32_t* value);
 };
 
 void BSNavmeshTriangleEdgePortal_Read(void* member, BSPathingStreamRead* stream);
@@ -38,7 +38,7 @@ void BSNavmeshTriangleEdgePortal_Read(void* member, BSPathingStreamRead* stream)
 void BSNavmeshEdgeExtraInfo_Read(uint32_t* object, BSPathingStreamRead& arStream)
 {
     uint32_t itype;
-    arStream.Read(&itype);
+    arStream.DoRead(&itype);
     object[0] = itype;
     BSNavmeshTriangleEdgePortal_Read(object + 1, &arStream);
 }

@@ -104,7 +104,7 @@ public:
 	virtual void Unk04();
 	virtual void Unk05();
 	virtual void Unk06();
-	virtual void Register(uint32_t a_formType, const char* a_name);  // slot 7
+	virtual void RegisterObjectType(uint32_t a_formType, const char* a_name);  // slot 7
 };
 
 struct RegisterLeveledSpell
@@ -116,7 +116,7 @@ struct RegisterLeveledSpell
 
 void RegisterLeveledSpell::GameScript_BindTESLevSpellTypeToScript()
 {
-	registry->Register(0x55, "LeveledSpell");
+	registry->RegisterObjectType(0x55, "LeveledSpell");
 }
 
 // @f4 0x1413f38f0  game/script/bindings/BGSTESLevSpellBindings.cpp:54
@@ -637,7 +637,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -649,7 +649,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x55, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x55, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }

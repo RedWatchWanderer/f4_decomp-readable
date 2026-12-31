@@ -241,7 +241,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(MeshKeySet*);
+	virtual void Free(MeshKeySet*);
 };
 
 extern char Scaleform_Render_MeshKeySet_vftable[];
@@ -262,7 +262,7 @@ MeshKeySet* Scaleform_Render_MeshKeySet_scalar_deleting_dtor(MeshKeySet* apThis,
 	apThis->p0 = Scaleform_Render_MeshProvider_vftable;
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }

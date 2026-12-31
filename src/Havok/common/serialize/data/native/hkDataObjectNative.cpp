@@ -1523,7 +1523,7 @@ struct hkDataArrayNative {
     virtual void getType();
     virtual void clear();
     virtual void reserve();
-    virtual void getInfo(int mode);
+    virtual void setSize(int mode);
     uint64_t unk08_data;
     uint64_t m_world;
     void* m_address;
@@ -1548,7 +1548,7 @@ void hkDataArrayNative_setAll_hkClassMember(hkDataArrayNative* object, int type,
 
     if (effectiveMode == object->m_nativeType)
     {
-        object->getInfo(n);
+        object->setSize(n);
         Info* info = reinterpret_cast<Info*>(hkClassMember_getClassMemberTypeProperties(effectiveMode));
         hkString_memCpy(object->m_address, reinterpret_cast<const uint16_t*>(v), info->value * n);
     }

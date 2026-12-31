@@ -6522,7 +6522,7 @@ public:
     virtual void unresolved_vfunc_form_077();
     virtual void unresolved_vfunc_form_078();
     virtual void unresolved_vfunc_form_079();
-    virtual bool IsLightOn() const;   // slot 80 (+0x280): name assumed
+    virtual bool IsMarker() const;   // slot 80 (+0x280): name assumed
 
     char cData08[0x10 - 0x08];
     unsigned int uiFormFlags;       // 0x10
@@ -6753,7 +6753,7 @@ void TESObjectREFR::RegisterWithPrecomputedVisibility() const
     NiAVObject* p3D = Get3D();
     if (pObjectReference->ucFormType == FORM_TYPE_LIGH)
     {
-        if (pObjectReference->IsLightOn())
+        if (pObjectReference->IsMarker())
         {
             REFR_LIGHT light;
             TryCopyExtraDataValue(pExtraList, &light);
@@ -8773,7 +8773,7 @@ public:
     virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform();
     virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void IsBoundAnimObject();
     virtual void GetWaterType(); virtual void IsAutoCalc(); virtual void SetAutoCalc(); virtual void Clone3D(); virtual void UnClone3D();
-    virtual bool IsLoaded();     // slot 80
+    virtual bool IsMarker();     // slot 80
 
     uint64_t SourceFiles;
     uint32_t iFormFlags;              // +0x10
@@ -8873,10 +8873,10 @@ public:
     virtual void ClearAll3DUpdateFlags(); virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation(); virtual void GetMagicCaster();
     virtual void GetMagicTarget(); virtual void IsChild(); virtual void GetTemplateActorBase(); virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned();
     virtual void GetFaceNode(); virtual void ClampToGround(); virtual void DetachHavok();
-    virtual void Update3DPosition();         // slot 133
+    virtual void InitHavok();         // slot 133
     virtual void Load3D(); virtual void Release3DRelatedData(); virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach();
     virtual void V139();
-    virtual NiAVObject* GetScriptHolder(); // slot 140
+    virtual NiAVObject* Get3D(); // slot 140
 
     uint64_t     SourceFiles_pArray;
     uint32_t     flags;          // +0x10
@@ -9012,7 +9012,7 @@ static inline bool IsDisabledActor(ObjectRef* ref)
 void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
 {
     bool bskipmarker = false;
-    if (!bLoadMarkers_uValue_str && ref->parentCell && ref->parentCell->IsLoaded()) {
+    if (!bLoadMarkers_uValue_str && ref->parentCell && ref->parentCell->IsMarker()) {
         TESObject* cell = ref->parentCell;
         if (cell && cell->cFormType != 0x22 && cell != pPortalMarker && cell != pRoomMarker && cell != pPlaneMarker
             && cell != pCollisionMarker)
@@ -9046,7 +9046,7 @@ void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
         NiAVObject_Update(Get3D(ref), &UpdateData);
 
         if (!Workshop_IsSelectedWorkshopItem(ref))
-            ref->Update3DPosition();
+            ref->InitHavok();
 
         ObjectRef* actor = AsActor(ref);
         if (actor) {
@@ -9078,13 +9078,13 @@ void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
             ExtraDataList_RestoreSavedHavokData(ref->extraList, ref);
         }
     } else if (ExtraDataList_GetPrimitive(ref->extraList)) {
-        ref->Update3DPosition();
+        ref->InitHavok();
     }
 
-    if (ref->parentCell && ref->parentCell->IsLoaded()) {
+    if (ref->parentCell && ref->parentCell->IsMarker()) {
         TESObject* cell = ref->parentCell;
-        if (cell && cell->cFormType != 0x22 && ref->GetScriptHolder())
-            ref->GetScriptHolder()->Refresh(!bShowMarkersGame_uValue_str);
+        if (cell && cell->cFormType != 0x22 && ref->Get3D())
+            ref->Get3D()->Refresh(!bShowMarkersGame_uValue_str);
     }
 }
 }   // namespace ns_TESObjectREFR_UpdateReference3D
@@ -9688,7 +9688,7 @@ struct TESBoundObject {
     virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void IsBoundAnimObject(); virtual void GetWaterType(); virtual void IsAutoCalc(); virtual void SetAutoCalc(); virtual void v78(); virtual void UnClone3D();
     virtual void IsMarker(); virtual void IsOcclusionMarker(); virtual void v82(); virtual void IncRef(); virtual void DecRef(); virtual void LoadGraphics(); virtual void CreateInstanceData(); virtual void GetBaseInstanceData(); virtual void GetAttachedMarkersVisible(); virtual void SetAttachedMarkersVisible();
     virtual void QSupportsCountPerInstance(); virtual void SetObjectVoiceType(); virtual void GetObjectVoiceType(); virtual void GetSoundForTag(); virtual void v94(); virtual void v95();
-    virtual bool vfn300(TESObjectREFR* obj, void* arg2);
+    virtual bool GetActivateText(TESObjectREFR* obj, void* arg2);
 };
 
 struct TESObjectREFR {
@@ -9717,7 +9717,7 @@ bool LocalFn(TESObjectREFR* self, void* arstrResultString) {
         BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, str_s_s_2, s, r);
         return true;
     }
-    return self->data_pObjectReference->vfn300(self, arstrResultString);
+    return self->data_pObjectReference->GetActivateText(self, arstrResultString);
 }
 }   // namespace ns_TESObjectREFR_GetActivateText
 
@@ -9925,7 +9925,7 @@ public:
     virtual const TESObjectREFR* AsReference() const;
     FORM_SLOT(63) FORM_SLOT(64) FORM_SLOT(65) FORM_SLOT(66) FORM_SLOT(67)
     FORM_SLOT(70) FORM_SLOT(71) FORM_SLOT(72) FORM_SLOT(73) FORM_SLOT(74) FORM_SLOT(75) FORM_SLOT(76)
-    virtual bool ActivateDefault(TESObjectREFR* target, TESObjectREFR* activator);
+    virtual bool LoopingActivate(TESObjectREFR* target, TESObjectREFR* activator);
     virtual bool Activate(TESObjectREFR* target, TESObjectREFR* activator, TESBoundObject* object, int count);
 
     enum RecordFlags {
@@ -10387,7 +10387,7 @@ ashPileDone:
 
     {
         int itemCount;
-        if (abLooping && baseObject->ActivateDefault(this, apActionRef)) {
+        if (abLooping && baseObject->LoopingActivate(this, apActionRef)) {
             itemCount = aiCount;
         } else {
             itemCount = aiCount;

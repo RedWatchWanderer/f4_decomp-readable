@@ -1918,11 +1918,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -1940,9 +1940,9 @@ int BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(NiAVObject* apAVObj
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->AsLeaf()) {
+        if (Leaf* leaf = apAVObject->IsGeometry()) {
             result = SetEmittanceFunctor_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -1968,11 +1968,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -1990,9 +1990,9 @@ int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(NiAVObject*
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = SetExternalEmittanceFunctor_operator_call(visitor, pgeom);
-        } else if (Node* pnode = apAVObject->AsNode()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == 1)
@@ -2064,7 +2064,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Register(void* setting) = 0;
+    virtual void __fastcall Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_INIPrefSettingCollection_pCollection;
@@ -2084,7 +2084,7 @@ Setting::Setting(void* apID, void* apString)
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->Register(this);
+    SettingT_INIPrefSettingCollection_pCollection->Add(this);
     etMemContextS = saved;
 }
 }   // namespace ns_SettingT_INIPrefSettingCollection_ctor_BSShaderManager
@@ -2476,7 +2476,7 @@ struct BSTextureSet {
 
 struct BSLightingShaderMaterial {
     virtual void v00(); virtual void Create(); virtual void CopyMembers(); virtual void ComputeCRC32(); virtual void GetDefault();
-    virtual uint32_t GetType();
+    virtual uint32_t GetFeature();
     char pad08[0x70];
     BSTextureSet* spTextureSet; // +0x78
 };
@@ -2607,7 +2607,7 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
                         _InterlockedIncrement(&textureSet->m_uiRefCount);
 
                     MaterialKey db;
-                    db.type = pmat->GetType();
+                    db.type = pmat->GetFeature();
                     if (textureSet) {
                         BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[0], textureSet->GetTexturePath(0), 2, 0);
                         BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[1], textureSet->GetTexturePath(1), 2, 0);
@@ -2695,7 +2695,7 @@ class Target
 public:
     virtual void Slot0();        // 0x00
     virtual void DeleteThis();        // 0x08
-    virtual void* GetType();     // 0x10
+    virtual void* GetRTTI();     // 0x10
 
     uint8_t m_auUnk008[0x28];    // 0x18
     volatile uint32_t m_uiFlags; // 0x30
@@ -2727,7 +2727,7 @@ int32_t SetEmittanceFunctor_operator_call(Source* pSource, Arg* apGeometry)
         uint64_t uiFlags = pshaderProperty->m_uiFlags;
         if ((uiFlags & 0x20000000) > 0)
         {
-            if (pshaderProperty->GetType() == &BSLightingShaderProperty_ms_RTTI)
+            if (pshaderProperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
             {
                 Triple* pDst = pshaderProperty->m_pTriple;
                 Triple* pSrc = pSource->m_pTriple;
@@ -3822,7 +3822,7 @@ struct IniSetting;
 struct IniSettingCollection
 {
     virtual void Destroy();
-    virtual void Register(IniSetting* setting);
+    virtual void Add(IniSetting* setting);
 };
 
 extern IniSetting iTrilinearThreshold;
@@ -3839,7 +3839,7 @@ void init_iTrilinearThreshold()
     int32_t previous = etMemContextS;
     *context = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&iTrilinearThreshold);
+    SettingT_INISettingCollection_pCollection->Add(&iTrilinearThreshold);
     *context = previous;
     return atexit_atonexit(atexit_iTrilinearThreshold);
 }

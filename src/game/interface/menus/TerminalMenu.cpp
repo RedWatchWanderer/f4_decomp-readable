@@ -109,13 +109,13 @@ struct BGSBaseAlias {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // TerminalMenu_lambda_c8d06e01_operator_call: notify the optional object, then report success.
 int TerminalMenu_lambda_c8d06e01_operator_call(void* self, BGSBaseAlias* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return BSContainer::Continue;
 }
 }   // namespace ns_TerminalMenu_lambda_c8d06e01_operator_call
@@ -129,14 +129,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int TerminalMenu_lambda_c8d06e01_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1436,7 +1436,7 @@ public:
     virtual void SetPlayState();  // 0x30
     virtual void GetPlayState();  // 0x38
     virtual void IsValid();  // 0x40
-    virtual void SetFlag(bool enabled);  // 0x48
+    virtual void SetVisible(bool enabled);  // 0x48
 };
 
 // The owner carrying the lookup member at 0x48.  src: reasoned name
@@ -1448,13 +1448,13 @@ struct JobOwner {
 // Toggles both jobs around the owner lookup, feeding the found entry to the callback.  src: reasoned name
 void JobOwner_Sync(JobOwner* self, Movie* arMovieToAdd, Movie* arMovieToRemove)
 {
-    arMovieToAdd->SetFlag(true);
+    arMovieToAdd->SetVisible(true);
 
     void* prenderer = Interface3D_Renderer_GetByName(self->lookup);
     if (prenderer != NULL)
         Interface3D_Renderer_SetViewport(prenderer, arMovieToAdd, TerminalMenuUtils_RenderArea);
 
-    arMovieToRemove->SetFlag(false);
+    arMovieToRemove->SetVisible(false);
 }
 }   // namespace ns_TerminalMenu_SwapMovies
 
@@ -2509,7 +2509,7 @@ struct NiAVObject {
     virtual void AttachProperty() = 0;
     virtual void SetMaterialNeedsUpdate() = 0;
     virtual void SetDefaultMaterialNeedsUpdateFlag() = 0;
-    virtual void setActive(bool active) = 0;
+    virtual void SetAppCulled(bool active) = 0;
 
     uint32_t m_uiRefCount;
     uint32_t unk0c;
@@ -2596,7 +2596,7 @@ int TerminalMenu_lambda_a6a7630a_operator_call(Registry* self, NiAVObject* apObj
             continue;
         bcull = BSstristr(name, *it) != 0;
         if (bcull) {
-            apObject->setActive(true);
+            apObject->SetAppCulled(true);
 
             Holder* holder = self->holder;
             EntryArray* array = &holder->array;

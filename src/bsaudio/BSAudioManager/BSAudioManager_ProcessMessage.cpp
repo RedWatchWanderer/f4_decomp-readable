@@ -709,7 +709,7 @@ public:
     virtual bool HandleExternalOpen();                            // +0x48
     virtual void Prepare();
     virtual void Copy(BSGameSound* apOther, bool abKeepState);    // +0x58
-    virtual void UpdateLooping();                                 // +0x60
+    virtual void UpdateEmitterPosition();                                 // +0x60
     virtual void Update();
     virtual void DoApplyFrequency();
     virtual void Seek();
@@ -1410,7 +1410,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
     case MSG_SET_LOOPING:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             ptmpSound->SetLooping(apMsg->iData != 0);
-            ptmpSound->UpdateLooping();
+            ptmpSound->UpdateEmitterPosition();
         }
         break;
 

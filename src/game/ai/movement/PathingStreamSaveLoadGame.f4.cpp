@@ -167,7 +167,7 @@ public:
     virtual ~IMovementPlayIdleResult();
     virtual void GetResult() = 0;
     virtual unsigned IncRef() = 0;
-    virtual unsigned DecRef() = 0;
+    virtual unsigned SelectIdleResultDecRef() = 0;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -181,7 +181,7 @@ public:
     }
     ~BSTSmartPointer() {
         T* previous = pPtr;
-        if (previous && previous->DecRef() == 0)
+        if (previous && previous->SelectIdleResultDecRef() == 0)
             delete previous;
     }
     T* pPtr;
@@ -537,8 +537,8 @@ class IMovementPlayIdleResult
 public:
     virtual ~IMovementPlayIdleResult();
     virtual void OnPlayIdleResult();
-    virtual void IncRef();             // src: reasoned name (vtable +0x10, called to acquire)
-    virtual unsigned int DecRef();     // src: reasoned name (vtable +0x18, the count left after a release)
+    virtual void SelectIdleResultIncRef();             // src: reasoned name (vtable +0x10, called to acquire)
+    virtual unsigned int SelectIdleResultDecRef();     // src: reasoned name (vtable +0x18, the count left after a release)
 };
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount<T>: static Acquire/Release)
@@ -548,11 +548,11 @@ struct BSTSmartPointerIntrusiveRefCount
     static void Acquire(T* apPtr)
     {
         if (apPtr)
-            apPtr->IncRef();
+            apPtr->SelectIdleResultIncRef();
     }
     static void Release(T* apPtr)
     {
-        if (apPtr && apPtr->DecRef() == 0)
+        if (apPtr && apPtr->SelectIdleResultDecRef() == 0)
             delete apPtr;
     }
 };
@@ -769,7 +769,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void WriteUInt32(unsigned int auiValue);   // src: reasoned name (writes the 4-byte identifier of the object)
+    virtual void DoWrite(unsigned int auiValue);   // src: reasoned name (writes the 4-byte identifier of the object)
 };
 
 template <class T, unsigned int N>
@@ -818,7 +818,7 @@ bool BSTPathingSmartPointerMap<BSPathingRequest, BSTSmartPointerPathingFactoryMa
     // lists, its address goes to SetAt) lives in a stack slot
     BSPathingRequest* pObject = aspObject.pPtr;
     BSPathingRequest* pptr = pObject;
-    arStream.WriteUInt32(static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(pObject)));
+    arStream.DoWrite(static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(pObject)));
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spObject;
     bool bResult = true;
     if (pObject && !GetAt(pObject, spObject))
@@ -932,7 +932,7 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void WriteUInt32(uint32_t auiValue);    // slot 0x20 (name guessed)
+    virtual void DoWrite(uint32_t auiValue);    // slot 0x20 (name guessed)
 };
 
 template <class T, class RefCount, int N>
@@ -995,7 +995,7 @@ template <>
 bool BSTPathingSmartPointerMap<BSPathingSolution, BSTSmartPointerPathingFactoryManager<BSPathingSolution, 64>, BSScrapArrayAllocator>::Write(BSPathingStreamWrite& arStream, const SmartPointer& aspObject)
 {
     BSPathingSolution* pObject = aspObject.get();
-    arStream.WriteUInt32((uint32_t)(uintptr_t)pObject);
+    arStream.DoWrite((uint32_t)(uintptr_t)pObject);
     bool bResult = true;
     if (pObject)
     {
@@ -1022,7 +1022,7 @@ public:
     virtual ~IMovementPlayIdleResult();
     virtual void OnPlayIdleResult();
     virtual void IncRef();
-    virtual int DecRef();
+    virtual int SelectIdleResultDecRef();
 };
 
 struct IMovementPlayIdleResultDummyFactory
@@ -1033,7 +1033,7 @@ struct IMovementPlayIdleResultDummyFactory
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T> static void Acquire(T* p) { p->IncRef(); }
-    template <class T> static void Release(T* p) { if (!p->DecRef()) delete p; }
+    template <class T> static void Release(T* p) { if (!p->SelectIdleResultDecRef()) delete p; }
 };
 
 template <class T, class RefManager>
@@ -1062,7 +1062,7 @@ public:
     virtual void v08();
     virtual void v10();
     virtual void v18();
-    virtual void WriteUInt32(uint32_t a);
+    virtual void DoWrite(uint32_t a);
 };
 
 template <class K, class V>
@@ -1107,7 +1107,7 @@ bool BSTPathingSmartPointerMap<T, Factory, Allocator>::Write(BSPathingStreamWrit
 {
     T* const p = aspObject.pPtr;
     T* pptr = p;
-    arStream.WriteUInt32((uint32_t)(uintptr_t)p);
+    arStream.DoWrite((uint32_t)(uintptr_t)p);
     if (p)
     {
         SP spFound;

@@ -24,7 +24,7 @@ public:
     virtual void vf11();
     virtual void Free(void* data);
     virtual void vf13();
-    virtual void* Alloc(void* owner, uint64_t size, AllocInfo* info);
+    virtual void* AllocAutoHeap(void* owner, uint64_t size, AllocInfo* info);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -59,7 +59,7 @@ void ArrayUnsafeBase<unsigned char, AllocatorLH_POD<unsigned char, 261> >::Reser
         {
             AllocInfo info;
             info.heapId = 261;
-            unsigned char* newData = (unsigned char*)Scaleform_Memory_pGlobalHeap->Alloc(this, cap + extraTail, &info);
+            unsigned char* newData = (unsigned char*)Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, cap + extraTail, &info);
             Data = (Size = 0, newData);
         }
         else

@@ -313,7 +313,7 @@ public:
 	V(40); V(41); V(42); V(43); V(44); V(45); V(46); V(47); V(48); V(49);
 	V(50); V(51); V(52); V(53); V(54); V(55); V(56); V(57);
 #undef V
-	virtual const char* GetName();
+	virtual const char* GetFormEditorID();
 
 	unsigned char _pad08[8];
 	unsigned int uiFormFlags;
@@ -405,11 +405,11 @@ bool ScriptRunner::GetNextLine(
 					apScript,
 					str_Unknown_reference_object_for_function_s_global,
 					pFunctionDef->pFunctionName,
-					apScript->GetName());
+					apScript->GetFormEditorID());
 			}
 			else
 			{
-				ScriptError(apScript, str_Unknown_reference_object_Execution_of_sc_global, apScript->GetName());
+				ScriptError(apScript, str_Unknown_reference_object_Execution_of_sc_global, apScript->GetFormEditorID());
 			}
 			return false;
 		}
@@ -882,14 +882,14 @@ struct Closable21e {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int TESScriptRunManager_lambda_5d2862b5_operator_call(void* self, Closable21e* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -903,14 +903,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int TESScriptRunManager_lambda_5d2862b5_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

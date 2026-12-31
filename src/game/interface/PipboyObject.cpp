@@ -1675,7 +1675,7 @@ struct TargetInterface
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
     virtual void unknown010() = 0;
-    virtual void unknown018(void* value, uint8_t flag) = 0;
+    virtual void SerializeChanges(void* value, uint8_t flag) = 0;
 
     uint8_t unknown008_data[0x05];
     uint8_t unknown00d;
@@ -1686,7 +1686,7 @@ int PipboyObject_lambda_63c61677_operator_call(SourceObject* object, void* owner
     uint8_t flag = object->unknown000->value;
     if (flag != 0 || apMember->unknown00d != 0)
     {
-        apMember->unknown018(object->unknown008, flag);
+        apMember->SerializeChanges(object->unknown008, flag);
     }
     return 1;
 }

@@ -248,8 +248,8 @@ public:
     virtual void SetupMaterial() = 0;
     virtual void RestoreMaterial() = 0;
     virtual void SetupMaterialSecondary() = 0;
-    virtual void preDraw(BSRenderPass* pass) = 0;
-    virtual void postDraw(BSRenderPass* pass) = 0;
+    virtual void SetupGeometry(BSRenderPass* pass) = 0;
+    virtual void RestoreGeometry(BSRenderPass* pass) = 0;
 
     void SetupGeometryAlphaBlending(NiAlphaProperty const* alpha, BSShaderProperty* prop);
 };
@@ -290,9 +290,9 @@ void BSBatchRenderer::RenderPassImmediately_Standard(BSRenderPass* apRenderPass,
         NiAlphaProperty* alpha = apRenderPass->GetAlphaProperty();
         pShader->SetupGeometryAlphaBlending(alpha, apRenderPass->pShaderProperty);
     }
-    pShader->preDraw(apRenderPass);
+    pShader->SetupGeometry(apRenderPass);
     Draw(apRenderPass);
-    pShader->postDraw(apRenderPass);
+    pShader->RestoreGeometry(apRenderPass);
 }
 }   // namespace ns_BSBatchRenderer_RenderPassImmediately_Standard
 

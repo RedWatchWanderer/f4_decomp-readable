@@ -290,7 +290,7 @@ public:
     virtual void vf03();
     virtual void vf04();
     virtual void vf05();
-    virtual bool ReallocSegment(void* oldPtr, UPInt oldSize, UPInt newSize, UPInt alignSize);
+    virtual bool ReallocInPlace(void* oldPtr, UPInt oldSize, UPInt newSize, UPInt alignSize);
 };
 
 template <class T, class Accessor>
@@ -423,7 +423,7 @@ bool Granulator::ReallocInPlace(void* oldPtr, UPInt oldSize, UPInt newSize, UPIn
         {
             newSegSize = buffer + newEnd - UPInt(segBase);
             Allocator.TrimAt(seg, (UByte*)(buffer + newEnd));
-            if (pSysAlloc->ReallocSegment(segBase, oldSegSize, newSegSize,
+            if (pSysAlloc->ReallocInPlace(segBase, oldSegSize, newSegSize,
                                           UPInt(1) << seg->AlignShift))
             {
                 Footprint -= oldSegSize - newSegSize;
@@ -443,7 +443,7 @@ bool Granulator::ReallocInPlace(void* oldPtr, UPInt oldSize, UPInt newSize, UPIn
             newEnd += Granularity;
         }
         newSegSize = buffer + newEnd - UPInt(segBase);
-        if (pSysAlloc->ReallocSegment(segBase, oldSegSize, newSegSize,
+        if (pSysAlloc->ReallocInPlace(segBase, oldSegSize, newSegSize,
                                       UPInt(1) << seg->AlignShift))
         {
             Footprint += newSegSize - oldSegSize;

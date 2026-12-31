@@ -645,7 +645,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetFullName() = 0;
 };
 uint64_t BGSSaveGameBuffer_SaveString(uint64_t, uint64_t, uint32_t);
 
@@ -659,7 +659,7 @@ void TESActorBase_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     if ((static_cast<uint8_t>((value5 >> 5)) & 1) == 0) {
         return;
     }
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_53*>(self + 0x120)->Invoke();
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_53*>(self + 0x120)->GetFullName();
     BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult5, 0);
     return;
 }

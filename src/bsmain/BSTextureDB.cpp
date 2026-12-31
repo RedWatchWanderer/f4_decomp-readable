@@ -4243,7 +4243,7 @@ struct RefCountedObject {
     virtual void slot_12();
     virtual void slot_13();
     virtual void slot_14();
-    virtual bool Matches(BSFixedString* name);
+    virtual bool DoGetName(BSFixedString* name);
 
     uint32_t field_08;
     uint32_t refCount;
@@ -4278,7 +4278,7 @@ int BSResource_EntryDBBase_DemandEntry_BSTextureDB(void* first, const char* apNa
         BSFixedString streamName;
         BSFixedString_ctor(&streamName);
         if (apNameText == nullptr || *apNameText == 0) {
-            if (pcurr->Matches(&streamName)) {
+            if (pcurr->DoGetName(&streamName)) {
                 apNameText = BSFixedString_QString(&streamName);
             }
         }

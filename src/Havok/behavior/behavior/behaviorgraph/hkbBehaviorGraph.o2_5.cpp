@@ -816,15 +816,15 @@ struct hkbNode {
     virtual void getClassType();
     virtual void DeleteThis();
     virtual void collectBindables();
-    virtual int Synchronize(hkbSyncVariableSetup*,hkbBehaviorGraph*,bool) = 0;
+    virtual int copyVariablesToMembers(hkbSyncVariableSetup*,hkbBehaviorGraph*,bool) = 0;
     virtual void copyVariableToEnable();
     virtual void activate();
     virtual void update();
     virtual void handleEvent();
-    virtual void Deactivate(hkbContext&) = 0;
+    virtual void deactivate(hkbContext&) = 0;
     virtual void getMaxNumChildren();
     virtual void getChildren();
-    virtual bool IsValid(hkbCharacter*, ErrorString&) = 0;
+    virtual bool isValid(hkbCharacter*, ErrorString&) = 0;
     union { volatile long countAndFlags; struct { unsigned short refCount, memFlags; }; };
     char bindableData[0x24];
     uint64_t m_userData;
@@ -889,15 +889,15 @@ void hkbBehaviorGraph::hkbBehaviorGraph_removeNodeReference(hkbContext& context,
     if (--info->m_numParents) return;
     ErrorString errorString;
     errorString.hkStringPtr_ctor();
-    if (!m_checkNodeValidity || nodeClone->IsValid(context.character, errorString)) {
+    if (!m_checkNodeValidity || nodeClone->isValid(context.character, errorString)) {
         hkbBehaviorGraph* previousBehavior = context.currentBehavior;
         if (nodeClone->type == 1) context.SetBehavior(static_cast<hkbBehaviorGraph*>(nodeClone));
         for (int i = 0, count = info->children.size; i < count; ++i)
             hkbBehaviorGraph_removeNodeReference(context, info->children.data[i].clone);
         context.SetBehavior(previousBehavior);
-        int synchronized = nodeClone->Synchronize(context.setup, context.GetRoot(), false);
-        nodeClone->Deactivate(context);
-        if (synchronized) nodeClone->Synchronize(context.setup, context.GetRoot(), true);
+        int synchronized = nodeClone->copyVariablesToMembers(context.setup, context.GetRoot(), false);
+        nodeClone->deactivate(context);
+        if (synchronized) nodeClone->copyVariablesToMembers(context.setup, context.GetRoot(), true);
     }
     if (info->activeIndex >= 0) m_activeNodes->data[info->activeIndex] = 0;
     if (nodeClone->IsState()) {

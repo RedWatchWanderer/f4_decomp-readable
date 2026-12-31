@@ -251,7 +251,7 @@ class MovementPlannerAgentNavmeshBounds;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual uint32_t GetValue();
+    virtual uint32_t DoGetNumericID();
 };
 
 // src: RTTI (slot 6 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Caches the value the object at +0x10
@@ -259,7 +259,7 @@ struct IMovementState {
 void MovementPlannerAgentNavmeshBounds_Activate(MovementPlannerAgentNavmeshBounds* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x28) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x28) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->DoGetNumericID();
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_Activate
 
@@ -313,12 +313,12 @@ unsigned char MovementPlannerAgentNavmeshBounds_QClassAgentSaveType() { return 1
 struct Virtual2
 {
 	virtual void F0();
-	virtual void F1();
+	virtual void GetAgentType();
 };
 
 void MovementPlannerAgentNavmeshBounds_GetPlannerAgentType(char* apThis)
 {
-	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
+	reinterpret_cast<Virtual2*>(apThis - 0x18)->GetAgentType();
 }
 
 // @f4 0x142549390  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:175
@@ -362,7 +362,7 @@ struct IMovementState {
     virtual void Unused19();
     virtual void Unused20();
     virtual void Unused21();
-    virtual bool IsActive();
+    virtual bool DoGetUseVelocityObstacles();
 };
 
 void BSTArray_AppendTo_VelocityObstacle(void* bounds, void* navmesh);
@@ -372,7 +372,7 @@ void BSTArray_AppendTo_VelocityObstacle(void* bounds, void* navmesh);
 void MovementPlannerAgentNavmeshBounds_UpdateSmallDelta(char* base, void* unused, char* arRetData)
 {
     IMovementState* owner = *reinterpret_cast<IMovementState**>(base - 8);
-    if (owner->IsActive()) {
+    if (owner->DoGetUseVelocityObstacles()) {
         BSTArray_AppendTo_VelocityObstacle(base + 0x40, *reinterpret_cast<void**>(arRetData + 0x58));
     }
 }
@@ -390,9 +390,9 @@ void MovementPlannerAgentNavmeshBounds_UpdateLargeDelta(MovementPlannerAgentNavm
 class NavmeshBoundsData {
 public:
     virtual void Slot00();
-    virtual float Slot01();  // slot 1
+    virtual float GetMaxSpeed();  // slot 1
     virtual void Slot02();
-    virtual float Slot03();  // slot 3
+    virtual float GetDeceleration();  // slot 3
 };
 
 // src: reasoned layout from this function: the movement agent (its data at +0x100)
@@ -417,11 +417,11 @@ void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(voi
 // planner from the agent: two of the agent data's values, FLT_MAX, and the member at +0x2E8 from the argument.
 void MovementPlannerAgentNavmeshBounds_SetNewPath(NavmeshBoundsPlannerView* planner, NavmeshBoundsAgent** agent, void* value)
 {
-    float first = (*agent)->data->Slot03();
+    float first = (*agent)->data->GetDeceleration();
     planner->unk28 = FLT_MAX;
     planner->unk24 = first;
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(planner->unk2E8, value);
-    planner->unk2F0 = (*agent)->data->Slot01();
+    planner->unk2F0 = (*agent)->data->GetMaxSpeed();
 }
 
 // @f4 0x142549700  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:512
@@ -2006,7 +2006,7 @@ struct BSPathingStreamRead {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(uint32_t* outCount);
+    virtual void DoRead(uint32_t* outCount);
 };
 
 void BSTArray_SetSize_VelocityObstacle(Array* array, uint32_t count);
@@ -2015,7 +2015,7 @@ void VelocityObstacle_ObstaclePolygon_Read(Element* element, BSPathingStreamRead
 bool BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* source, Array* arRetVal)
 {
     uint32_t isize;
-    source->unk20(&isize);
+    source->DoRead(&isize);
     BSTArray_SetSize_VelocityObstacle(arRetVal, isize);
 
     for (uint32_t i = 0; i < isize; i++)
@@ -2199,7 +2199,7 @@ namespace ns_BSPathingStream_Trait_Write_VelocityObstacle {
 class BSPathingStreamWrite {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void WriteCount(unsigned int n);
+    virtual void DoWrite(unsigned int n);
 };
 namespace VelocityObstacle {
 struct ObstaclePolygon {
@@ -2217,7 +2217,7 @@ struct SmallArr_x {
 bool BSPathingStream_Trait_Write_VelocityObstacle(BSPathingStreamWrite& arStream, SmallArr_x& arVal)
 {
     unsigned int n = arVal.size;
-    arStream.WriteCount(n);
+    arStream.DoWrite(n);
     for (unsigned int i = 0; i < n; ++i) {
         VelocityObstacle::ObstaclePolygon* data = (arVal.capAndFlags & 0x80000000)
             ? (VelocityObstacle::ObstaclePolygon*)&arVal.inlineData[0]

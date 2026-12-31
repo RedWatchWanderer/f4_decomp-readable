@@ -174,7 +174,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thre
 
 struct hkMemoryAllocator {
     virtual void Unused0();
-    virtual void* BlockAlloc(int size);
+    virtual void* blockAlloc(int size);
 };
 
 struct LocalBSAssignVariablesModifier;
@@ -186,7 +186,7 @@ void* BSAssignVariablesModifier_ctor_2(void* memory, const LocalBSAssignVariable
 void* BSAssignVariablesModifier_cloneNode(const LocalBSAssignVariablesModifier* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->BlockAlloc(0x118);
+    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0x118);
     if (memory) {
         return BSAssignVariablesModifier_ctor_2(memory, object);
     }

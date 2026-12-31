@@ -567,7 +567,7 @@ public:
     virtual void LoadGame();
     virtual void Unk05();
     virtual void Unk06();
-    virtual bool CheckStance(const ActorStance& arStance, const NiPoint3& arLocation);  // +0x38 (reasoned name)
+    virtual bool CheckAim(const ActorStance& arStance, const NiPoint3& arLocation);  // +0x38 (reasoned name)
     virtual void Unk08();
     virtual void Unk09();
 
@@ -772,7 +772,7 @@ void CombatBehaviorCrouch::Enter()
                     CombatAimController* pAimController = pController->pActiveAimController;
                     if (pAimController && pAimController->QFlag(7) && !pAimController->QFlag(5)) {
                         ActorStance crouchStance(1, spattacker->GetFullStance());
-                        if (pAimController->CheckStance(crouchStance, spattacker->GetPosition())) {
+                        if (pAimController->CheckAim(crouchStance, spattacker->GetPosition())) {
                             CombatController_ChangeStance(pController, COMBAT_STANCE_CROUCH);
                             CrouchTimer.Start(CombatAIFormulas::CalcCrouchTime(spattacker));
                         }

@@ -218,7 +218,7 @@ public:
   virtual void FindClosestPointOnPath(); virtual void GetDistanceToParameter(); virtual void GetDistanceToStoppingPoint(); virtual void GetStoppingPoint();
   virtual void GetNextAction(); virtual void GetNumNodesRemaining(); virtual void GetNextNode(); virtual void GetLastNode();
   virtual void GetLastNodeIndex(); virtual void IterateOverNextNodes();
-  virtual bool GetPathTangent(NiPoint3 &arTangent);
+  virtual bool GetCurrentPathDirection(NiPoint3 &arTangent);
 };
 struct InterfaceID { char id; };
 extern InterfaceID IMovementQueryPathFollowing_TypeString;
@@ -324,7 +324,7 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
         if (pRegisterInterface) {
           IMovementQueryPathFollowing *pqueryPath = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
           NiPoint3A pathTangent;
-          if (pqueryPath && pqueryPath->GetPathTangent(pathTangent))
+          if (pqueryPath && pqueryPath->GetCurrentPathDirection(pathTangent))
             ComputeEulerAngles(pathTangent, pathVector.Angle);
         }
         ModifyTranslationForObstacles(arRetUpdateData, pathVector);

@@ -206,7 +206,7 @@ struct Object2
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual void vf61(void*);
+    virtual void DetachChild(void*);
     int refCount;
 };
 
@@ -231,7 +231,7 @@ void MagicLight_dtor(MagicLight* apThis)
 {
     if (apThis->pParent != 0)
     {
-        apThis->pParent->vf61(apThis->LightData);
+        apThis->pParent->DetachChild(apThis->LightData);
     }
     if ((&apThis->pParent)[0] != 0)
     {

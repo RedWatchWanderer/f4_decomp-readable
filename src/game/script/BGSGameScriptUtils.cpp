@@ -132,7 +132,7 @@ struct VisitedObject {
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
-    virtual void Apply();
+    virtual void UpdateFromExternalAlias();
 };
 
 // Visitor callback: apply slot 6 to `apAlias` when there is one; always continue (returns 1).
@@ -140,7 +140,7 @@ int32_t BGSGameScriptUtils_lambda_54585f80_operator_call(void* context, VisitedO
 {
     if (apAlias != NULL)
     {
-        apAlias->Apply();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -154,14 +154,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSGameScriptUtils_lambda_54585f80_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -1640,7 +1640,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetName() const;   // slot 58
+    virtual const char* GetFormEditorID() const;   // slot 58
 
     char unk08[0x14 - 0x08];
     uint32_t formID;   // 14
@@ -1658,7 +1658,7 @@ void QuestTracker::Describe(BSFixedString& arError)
     DebugString buffer;
     TESQuest* trackedQuest = quest;
     uint32_t formID = trackedQuest->formID;
-    buffer.BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF("Quest %s (%08X) being tracked...", trackedQuest->GetName(), formID);
+    buffer.BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF("Quest %s (%08X) being tracked...", trackedQuest->GetFormEditorID(), formID);
     arError = buffer.c_str();
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_3f05b228_operator_call
@@ -2435,13 +2435,13 @@ struct Wrapper
 struct IObjectHandlePolicy
 {
     virtual void slot_00();
-    virtual bool slot_08(uint32_t value, void* item);
+    virtual bool HandleIsType(uint32_t value, void* item);
     virtual void slot_10();
     virtual void slot_18();
     virtual void slot_20();
     virtual void slot_28();
-    virtual void* slot_30();
-    virtual void* slot_38(uint32_t size, void* owner);
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t size, void* owner);
 };
 
 struct Registry;
@@ -2461,7 +2461,7 @@ struct IVirtualMachine
     virtual void slot_48();
     virtual void slot_50();
     virtual void slot_58();
-    virtual bool slot_60(void* key, uint32_t* result);
+    virtual bool GetTypeIDForScriptObject(void* key, uint32_t* result);
     virtual void slot_68();
     virtual void slot_70();
     virtual void slot_78();
@@ -2502,7 +2502,7 @@ struct IVirtualMachine
     virtual void slot_190();
     virtual void slot_198();
     virtual void slot_1a0();
-    virtual Registry* slot_1a8();
+    virtual Registry* GetObjectBindPolicy();
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
@@ -2514,10 +2514,10 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(Wrapper* wra
         shared = wrapper->node->shared;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (arVM->slot_60(&shared->field_10, &value)) {
-        void* item = akHandlePolicy->slot_38(0x40, akCObj);
-        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
+    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
+        if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
         }
     }
     if (shared) {
@@ -2793,13 +2793,13 @@ class IObjectHandlePolicy
 {
 public:
     virtual void d0();
-    virtual bool Check(uint32_t value, uint64_t pos);
+    virtual bool HandleIsType(uint32_t value, uint64_t pos);
     virtual void d2();
     virtual void d3();
     virtual void d4();
     virtual void d5();
-    virtual uint64_t GetEnd();
-    virtual uint64_t Seek(uint32_t count, uint64_t pos);
+    virtual uint64_t EmptyHandle();
+    virtual uint64_t GetHandleForObject(uint32_t count, uint64_t pos);
 };
 
 class IVirtualMachine
@@ -2817,7 +2817,7 @@ public:
     virtual void d9();
     virtual void d10();
     virtual void d11();
-    virtual bool Lookup(void* key, uint32_t* out);
+    virtual bool GetTypeIDForScriptObject(void* key, uint32_t* out);
     virtual void d13();
     virtual void d14();
     virtual void d15();
@@ -2858,7 +2858,7 @@ public:
     virtual void d50();
     virtual void d51();
     virtual void d52();
-    virtual Target* GetTarget();
+    virtual Target* GetObjectBindPolicy();
 };
 
 class ObjectTypeInfo
@@ -2892,11 +2892,11 @@ void Holder::BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(uint64_
         c = inner->pType;
         _InterlockedIncrement((long*)&c->uiRefCount);
     }
-    if (arVM->Lookup(c->key, &value))
+    if (arVM->GetTypeIDForScriptObject(c->key, &value))
     {
-        uint64_t p = akHandlePolicy->Seek(4, akCObj);
-        if (akHandlePolicy->Check(value, p) || p == akHandlePolicy->GetEnd())
-            arVM->GetTarget()->BSScript_ObjectBindPolicy_BindObject(this, p);
+        uint64_t p = akHandlePolicy->GetHandleForObject(4, akCObj);
+        if (akHandlePolicy->HandleIsType(value, p) || p == akHandlePolicy->EmptyHandle())
+            arVM->GetObjectBindPolicy()->BSScript_ObjectBindPolicy_BindObject(this, p);
     }
     if (c && _InterlockedDecrement((long*)&c->uiRefCount) == 0)
         c->Destroy(1);

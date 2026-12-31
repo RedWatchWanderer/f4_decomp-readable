@@ -155,7 +155,7 @@ public:
     NiNode* extra;                // 0x28
     virtual void GetRTTI();
     virtual void slot3();
-    virtual void* GetTarget();
+    virtual void* IsNode();
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
@@ -186,7 +186,7 @@ void MuzzleFlash::MuzzleFlash_dtor()
         if (first->extra)
             TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, first);
         if (bMPSEnabled)
-            TESObjectREFR_RemoveMasterParticleAddonNodes(first->GetTarget());
+            TESObjectREFR_RemoveMasterParticleAddonNodes(first->IsNode());
     }
     NiAVObject* a = first;
     if (a) {
@@ -298,7 +298,7 @@ struct NiAVObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual void* vf4();
+    virtual void* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -385,14 +385,14 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
     {
         if (bMPSEnabled == 0)
         {
-            void* result4 = spAVObject->vf4();
+            void* result4 = spAVObject->IsNode();
             TESObjectREFR_AddMasterParticleAddonNodes(result4, badjust1stPerson);
             bMPSEnabled = 1;
         }
     }
     if (bEnabled == 0 && bMPSEnabled != 0)
     {
-        void* result6 = spAVObject->vf4();
+        void* result6 = spAVObject->IsNode();
         TESObjectREFR_RemoveMasterParticleAddonNodes(result6);
         bMPSEnabled = 0;
     }

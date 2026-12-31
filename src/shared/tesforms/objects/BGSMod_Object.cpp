@@ -2637,7 +2637,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Slot3();
-    virtual NiNode* GetAsNode();
+    virtual NiNode* IsNode();
 };
 
 class BGSModelMaterialSwap
@@ -2693,7 +2693,7 @@ uint32_t Mod::Attach3D(LoadData& arData, const char* apSuffix) const
         NiObject* pchild = arData.stack[index];
         if (pchild)
         {
-            NiNode* a = pchild->GetAsNode();
+            NiNode* a = pchild->IsNode();
             if (a)
             {
                 materialSwap.SwapMaterials(a);
@@ -4374,7 +4374,7 @@ struct NiObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual void* unk20();
+    virtual void* IsNode();
 };
 
 struct Source
@@ -4411,7 +4411,7 @@ void BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b(Source* s
         NiObject* element = source->elements[index];
         if (element != 0)
         {
-            void* candidate = element->unk20();
+            void* candidate = element->IsNode();
             if (candidate != 0)
             {
                 void* current = *arFunctor->current;
@@ -4433,7 +4433,7 @@ void BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b(Source* s
         NiObject* element = source->elements[index];
         if (element != 0)
         {
-            void* candidate = element->unk20();
+            void* candidate = element->IsNode();
             if (candidate != 0)
             {
                 void* current = *arFunctor->current;
@@ -7123,7 +7123,7 @@ namespace ns_init_BGSMod_Attachment_iDefaultObjectModKeywordChance {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7138,7 +7138,7 @@ int RegisterIDefaultObjectModKeywordChance() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(BGSMod_Attachment_iDefaultObjectModKeywordChance);
+    SettingT_GameSettingCollection_pCollection->Add(BGSMod_Attachment_iDefaultObjectModKeywordChance);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_BGSMod_Attachment_iDefaultObjectModKeywordChance);
 }
@@ -7149,7 +7149,7 @@ namespace ns_init_iLootJoyEpicTiersAllowedBelow {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7164,7 +7164,7 @@ int RegisterILootJoyEpicTiersAllowedBelow() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(iLootJoyEpicTiersAllowedBelow);
+    SettingT_GameSettingCollection_pCollection->Add(iLootJoyEpicTiersAllowedBelow);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_iLootJoyEpicTiersAllowedBelow);
 }
@@ -7175,7 +7175,7 @@ namespace ns_init_iLootJoyLevelsPerTier {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7190,7 +7190,7 @@ int RegisterILootJoyLevelsPerTier() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(iLootJoyLevelsPerTier);
+    SettingT_GameSettingCollection_pCollection->Add(iLootJoyLevelsPerTier);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_iLootJoyLevelsPerTier);
 }
@@ -7201,7 +7201,7 @@ namespace ns_init_iLootJoyLvlsPerTierScaledOffset {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7216,7 +7216,7 @@ int RegisterILootJoyLvlsPerTierScaledOffset() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(iLootJoyLvlsPerTierScaledOffset);
+    SettingT_GameSettingCollection_pCollection->Add(iLootJoyLvlsPerTierScaledOffset);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_iLootJoyLvlsPerTierScaledOffset);
 }
@@ -7227,7 +7227,7 @@ namespace ns_init_iLootJoyMaxRankDefault {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7242,7 +7242,7 @@ int RegisterILootJoyMaxRankDefault() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(iLootJoyMaxRankDefault);
+    SettingT_GameSettingCollection_pCollection->Add(iLootJoyMaxRankDefault);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_iLootJoyMaxRankDefault);
 }
@@ -7295,7 +7295,7 @@ namespace ns_init_sRankSuffix00 {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7310,7 +7310,7 @@ int RegisterSRankSuffix00() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffix00);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffix00);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffix00);
 }
@@ -7321,7 +7321,7 @@ namespace ns_init_sRankSuffix01 {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7336,7 +7336,7 @@ int RegisterSRankSuffix01() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffix01);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffix01);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffix01);
 }
@@ -7347,7 +7347,7 @@ namespace ns_init_sRankSuffix02 {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7362,7 +7362,7 @@ int RegisterSRankSuffix02() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffix02);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffix02);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffix02);
 }
@@ -7373,7 +7373,7 @@ namespace ns_init_sRankSuffix03 {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7388,7 +7388,7 @@ int RegisterSRankSuffix03() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffix03);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffix03);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffix03);
 }
@@ -7399,7 +7399,7 @@ namespace ns_init_sRankSuffix04 {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7414,7 +7414,7 @@ int RegisterSRankSuffix04() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffix04);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffix04);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffix04);
 }
@@ -7425,7 +7425,7 @@ namespace ns_init_sRankSuffix05 {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7440,7 +7440,7 @@ int RegisterSRankSuffix05() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffix05);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffix05);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffix05);
 }
@@ -7451,7 +7451,7 @@ namespace ns_init_sRankSuffix06 {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7466,7 +7466,7 @@ int RegisterSRankSuffix06() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffix06);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffix06);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffix06);
 }
@@ -7477,7 +7477,7 @@ namespace ns_init_sRankSuffix07 {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7492,7 +7492,7 @@ int RegisterSRankSuffix07() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffix07);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffix07);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffix07);
 }
@@ -7503,7 +7503,7 @@ namespace ns_init_sRankSuffix08 {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7518,7 +7518,7 @@ int RegisterSRankSuffix08() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffix08);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffix08);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffix08);
 }
@@ -7529,7 +7529,7 @@ namespace ns_init_sRankSuffix09 {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7544,7 +7544,7 @@ int RegisterSRankSuffix09() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffix09);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffix09);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffix09);
 }
@@ -7555,7 +7555,7 @@ namespace ns_init_sRankSuffix10 {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7570,7 +7570,7 @@ int RegisterSRankSuffix10() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffix10);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffix10);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffix10);
 }
@@ -7581,7 +7581,7 @@ namespace ns_init_sRankSuffixXX {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7596,7 +7596,7 @@ int RegisterSRankSuffixXX() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sRankSuffixXX);
+    SettingT_GameSettingCollection_pCollection->Add(sRankSuffixXX);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sRankSuffixXX);
 }

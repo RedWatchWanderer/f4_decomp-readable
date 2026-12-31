@@ -163,7 +163,7 @@ public:
     virtual void Slot0();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* Alloc(int* pBytes); // slot 3
+    virtual void* bufAlloc(int* pBytes); // slot 3
 };
 
 // Allocates room for count spheres and corrects count to the number of
@@ -171,7 +171,7 @@ public:
 hkSphere* hkMemoryAllocator_bufAlloc_hkSphere(hkMemoryAllocator& alloc, int& reqNumInOut)
 {
     int bytes = reqNumInOut * static_cast<int>(sizeof(hkSphere));
-    void* pBuffer = alloc.Alloc(&bytes);
+    void* pBuffer = alloc.bufAlloc(&bytes);
     reqNumInOut = bytes / static_cast<int>(sizeof(hkSphere));
     return static_cast<hkSphere*>(pBuffer);
 }

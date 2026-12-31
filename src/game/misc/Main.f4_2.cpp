@@ -93,7 +93,7 @@ struct RegionSet {
 class Shape {
 public:
     virtual void vfunc00();
-    virtual uint32_t GetKind();
+    virtual uint32_t GetType();
 
     char field_08[0x98];
     float firstPoint;
@@ -128,7 +128,7 @@ public:
     virtual void vfunc21();
     virtual void vfunc22();
     virtual void vfunc23();
-    virtual uint32_t GetStartIndex();
+    virtual uint32_t GetLastNodeIndex();
 };
 
 struct Context {
@@ -159,14 +159,14 @@ void PreloadCellsOnPath(Walker* apQueryPathFollowing, RegionSet** aspSolution, S
     }
     uint32_t limit = iPreloadPlayerFlyMountPathCellsMax_uValue_str;
     Combo spdummy;
-    for (uint32_t index = apQueryPathFollowing->GetStartIndex(); index < (*aspSolution)->entryCount && spdummy.cells.base.size < limit; ++index) {
+    for (uint32_t index = apQueryPathFollowing->GetLastNodeIndex(); index < (*aspSolution)->entryCount && spdummy.cells.base.size < limit; ++index) {
         PreloadCellAtLocation(&(*aspSolution)->entries[index].x, &spdummy.cells);
     }
-    if ((*aspRequest)->GetKind() == PathingRequestFlyOrbit_GetClassType()) {
+    if ((*aspRequest)->GetType() == PathingRequestFlyOrbit_GetClassType()) {
         PreloadCellAtLocation(&(*aspRequest)->firstPoint, &spdummy.cells);
-    } else if ((*aspRequest)->GetKind() == PathingRequestFlyHover_GetClassType()) {
+    } else if ((*aspRequest)->GetType() == PathingRequestFlyHover_GetClassType()) {
         PreloadCellAtLocation(&(*aspRequest)->secondPoint, &spdummy.cells);
-    } else if ((*aspRequest)->GetKind() == PathingRequestFlyLand_GetClassType()) {
+    } else if ((*aspRequest)->GetType() == PathingRequestFlyLand_GetClassType()) {
         PreloadCellAtLocation(&(*aspRequest)->thirdPoint, &spdummy.cells);
     }
     for (uint32_t index = 0; index < spdummy.cells.base.size; ++index) {

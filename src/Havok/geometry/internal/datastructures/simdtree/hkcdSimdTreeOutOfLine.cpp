@@ -10,7 +10,7 @@
 struct CallbackTarget
 {
     virtual void unk00() = 0;
-    virtual void unk08(void* buffer, int32_t count) = 0;
+    virtual void addLeaves(void* buffer, int32_t count) = 0;
 };
 
 struct WorkBuffer
@@ -30,7 +30,7 @@ void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, CallbackTarget*
     hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb(self, aabb, &buffer);
     int32_t count = buffer.count;
     if (count > 0)
-        buffer.target->unk08(&buffer, count);
+        buffer.target->addLeaves(&buffer, count);
 }
 
 // @f4 0x14184be90  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:429
@@ -3132,7 +3132,7 @@ struct BufferOwner
 struct BufferInterface
 {
     virtual void unk00();
-    virtual void unk08(BufferOwner* owner, uint8_t* buffer, int32_t count);
+    virtual void addPairs(BufferOwner* owner, uint8_t* buffer, int32_t count);
 };
 
 void hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded(BufferOwner* owner)
@@ -3141,7 +3141,7 @@ void hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded(BufferOwner* owner)
     if (count >= 0xc0)
     {
         BufferInterface* iface = (BufferInterface*)owner->iface;
-        iface->unk08(owner, owner->buffer, count);
+        iface->addPairs(owner, owner->buffer, count);
         owner->count = 0;
     }
 }

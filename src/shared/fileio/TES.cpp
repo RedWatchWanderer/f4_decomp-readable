@@ -3808,7 +3808,7 @@ public:
 class GridArray {
 public:
     virtual ~GridArray();
-    virtual void KillAll();
+    virtual void DetachAll();
     virtual void Detach(unsigned int x, unsigned int y);
     virtual bool SetCenter(int x, int y);
 
@@ -3925,7 +3925,7 @@ void TES::PreloadWorld(TESWorldSpace* apWorld, int aiCellX, int aiCellY, bool ab
             if (pInteriorCell && BSTSingletonSDMBase_pinstanceS_TESDataHandler) {
                 GridCellArray* grid = pGridCellA;
                 grid->EnableQueuedCellAttachDetach(false);
-                pGridCellA->KillAll();
+                pGridCellA->DetachAll();
                 TESObjectLAND_ClearLandShaderBuffers();
                 grid->EnableQueuedCellAttachDetach(true);
             }
@@ -4904,7 +4904,7 @@ struct BSMultiBoundRoom : NiRefObject {
     virtual void UpdateDownwardPass();
     virtual void UpdateSelectedDownwardPass();
     virtual void UpdateRigidDownwardPass();
-    virtual void Reset();
+    virtual void UpdateWorldBound();
     virtual void UpdateWorldData();
     virtual void UpdateTransformAndBounds();
     virtual void UpdateTransforms();
@@ -4920,8 +4920,8 @@ struct BSMultiBoundRoom : NiRefObject {
     virtual void V040();
     virtual void V041();
     virtual void UpdateUpwardPass();
-    virtual void* GetController();
-    virtual bool Contains(Point3* point);
+    virtual void* GetMultiBoundRoom();
+    virtual bool QPointWithin(Point3* point);
     uint8_t data10[0x130];
     CollisionData* spMultiBound;
 };
@@ -5118,7 +5118,7 @@ void TES::UpdateMultiBoundVisibility(BSCullingProcess* apCullingProcess)
             (*shape)->uiWorldID = BSShaderManager_St->pBSPortalGraph->uiWorldID;
         }
         if (found) {
-            if (!found->Contains(&kcamerapos))
+            if (!found->QPointWithin(&kcamerapos))
                 found = 0;
             else
                 ShadowSceneNode_UpdateRoomAndPortalVisibility(pssn, found, apCullingProcess, bodyPos, true, false);
@@ -5128,7 +5128,7 @@ void TES::UpdateMultiBoundVisibility(BSCullingProcess* apCullingProcess)
             BSPortalGraph* list = *phases;
             for (uint32_t i = 0; i < list->lMultiBoundRoomList_iSize; ++i) {
                 BSMultiBoundRoom* item = list->lMultiBoundRoomList_pBuffer[i];
-                if (item && item->Contains(&kcamerapos)) {
+                if (item && item->QPointWithin(&kcamerapos)) {
                     ShadowSceneNode_UpdateRoomAndPortalVisibility(pssn, item, apCullingProcess, bodyPos, first, false);
                     if (!found) {
                         found = item;
@@ -5154,7 +5154,7 @@ void TES::UpdateMultiBoundVisibility(BSCullingProcess* apCullingProcess)
             {
                 for (uint32_t i = 0; i < group->count; ++i) {
                     BSMultiBoundRoom* child = group->children[i];
-                    if (child && !child->GetController())
+                    if (child && !child->GetMultiBoundRoom())
                         refresh(child);
                 }
             }
@@ -5179,7 +5179,7 @@ void TES::UpdateMultiBoundVisibility(BSCullingProcess* apCullingProcess)
                             for (uint32_t i = 0; i < group->count; ++i) {
                                 child = group->children[i];
                                 if (child) {
-                                    child->Reset();
+                                    child->UpdateWorldBound();
                                     refresh(child);
                                 }
                             }
@@ -7710,14 +7710,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the given object when present; the owning cell is untouched.
 int TES_lambda_e4dbd311_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -7733,14 +7733,14 @@ struct BGSBaseAlias {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int TES_lambda_e4dbd311_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }

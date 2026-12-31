@@ -11341,7 +11341,7 @@ public:
     virtual ~BGSSaveGameBuffer();
     virtual void vb01();
     virtual void vb02();
-    virtual TESObjectREFR* GetReference() const;   // slot 3 (src: reasoned name)
+    virtual TESObjectREFR* GetActor() const;   // slot 3 (src: reasoned name)
 
     void SaveFormID(const TESForm* apForm, uint32_t auiFlags);
     void SaveDataEndian(const void* apData, uint32_t auiSize, uint32_t auiElementSize, uint32_t auiFlags);
@@ -11442,7 +11442,7 @@ void ExtraAttachedArrows3D::DataItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
         uint16_t usindex;
         bool bdataOK = false;
         if (spArrow3D.m_pObject) {
-            NiAVObject* proot3D = GetCurrent3D(apSaveGameBuffer->GetReference());
+            NiAVObject* proot3D = GetCurrent3D(apSaveGameBuffer->GetActor());
             bdataOK = GetArrowIndex(proot3D, usindex);
         }
         if (!bdataOK)
@@ -15736,14 +15736,14 @@ struct NiAVObject {
     virtual void* f43();
     virtual void* f44();
     virtual void* f45();
-    virtual void* f46(void*);
+    virtual void* GetObjectByName(void*);
 };
 
 extern char DestructionNodeNameSC;
 
 bool ExtraObjectBreakable_ContainsBreakableData(NiAVObject& ar3d)
 {
-    return ar3d.f46(&DestructionNodeNameSC) != nullptr;
+    return ar3d.GetObjectByName(&DestructionNodeNameSC) != nullptr;
 }
 }   // namespace ns_ExtraObjectBreakable_ContainsBreakableData
 
@@ -16106,13 +16106,13 @@ struct TESObjectREFR {
     virtual void* f137();
     virtual void* f138();
     virtual void* f139();
-    virtual void* f140();
+    virtual void* Get3D();
 };
 extern void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void*, void*);
 
 void ExtraObjectBreakable_FinishLoadGame(ExtraObjectBreakable* self, TESObjectREFR& arRefr)
 {
-    void* p3d = arRefr.f140();
+    void* p3d = arRefr.Get3D();
     if (p3d)
         ExtraObjectBreakable_AttachBodiesBasedOnHealth(self, p3d);
 }

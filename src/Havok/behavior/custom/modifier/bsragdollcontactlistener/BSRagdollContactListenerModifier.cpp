@@ -177,7 +177,7 @@ struct Listener {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void Accept(Visitor* visitor);
+    virtual void collectBindables(Visitor* visitor);
 };
 
 // src: RTTI (slot 4 of BSRagdollContactListenerModifier's vtable); the function's name is not known. Lets the visitor
@@ -187,7 +187,7 @@ void BSRagdollContactListenerModifier_collectBindables(char* object, Visitor* vi
     visitor->Visit(object);
     Listener* listener = *reinterpret_cast<Listener**>(object + 0x68);
     if (listener) {
-        listener->Accept(visitor);
+        listener->collectBindables(visitor);
     }
 }
 

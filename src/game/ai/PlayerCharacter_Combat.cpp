@@ -1658,7 +1658,7 @@ public:
     virtual void Unk158();
     virtual void Unk159();
     virtual void Unk160();
-    virtual void* GetSlot(uint8_t which);
+    virtual void* GetBiped(uint8_t which);
 };
 
 struct Opt { int v; };
@@ -1667,8 +1667,8 @@ void Actor_AttachArrow(LocalPC* self, void* p, Opt o);
 
 void PlayerCharacter_AttachArrow(LocalPC* self, void* unused, Opt value)
 {
-    Actor_AttachArrow(self, self->GetSlot(0), value);
-    Actor_AttachArrow(self, self->GetSlot(1), value);
+    Actor_AttachArrow(self, self->GetBiped(0), value);
+    Actor_AttachArrow(self, self->GetBiped(1), value);
 }
 
 // @f4 0x140eff970  game/ai/PlayerCharacter_Combat.cpp:1911
@@ -3070,7 +3070,7 @@ void ProcessLists::ForHighProcessArray(void* destination)
 namespace ns_PlayerMagnetismUtil_ActorTargetFinder_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct Actor {
@@ -3088,7 +3088,7 @@ static inline void DecRef(Actor* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }

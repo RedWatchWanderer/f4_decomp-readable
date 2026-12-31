@@ -73,7 +73,7 @@ class AvmDisplayObj {
     virtual void unk48(); virtual void unk50(); virtual void unk58();
     virtual void unk60(); virtual void unk68(); virtual void unk70();
     virtual void unk78(); virtual void unk80(); virtual void unk88();
-    virtual void handleLocal(LocalObject*, bool);
+    virtual void PropagateEvent(LocalObject*, bool);
     uintptr_t currentHandle;
     uintptr_t nextHandle;
     Context* context;
@@ -129,7 +129,7 @@ void Scaleform::GFx::AS3::AvmDisplayObj::OnRemoved(bool byTimeline)
             active->refresh();
             LocalObject* evt;
             Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(active->info->handler, &evt, &active->arg260, false, false);
-            owner->handleLocal(evt, !useFlag);
+            owner->PropagateEvent(evt, !useFlag);
             ReleaseLocal(evt);
         }
     }
@@ -1919,7 +1919,7 @@ public:
     virtual void slot9() = 0;
     virtual void slot10() = 0;
     virtual void slot11() = 0;
-    virtual void Release(void* data) = 0;
+    virtual void Free(void* data) = 0;
 };
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void* val);
@@ -1938,7 +1938,7 @@ public:
     __forceinline void ReleaseWeakRef() {
         long* rdx = (long*)Bonus;
         if (--*rdx == 0) {
-            Scaleform_Memory_pGlobalHeap->Release(rdx);
+            Scaleform_Memory_pGlobalHeap->Free(rdx);
         }
         Bonus = 0;
         Flags &= 0xfffffde0;
@@ -2052,7 +2052,7 @@ public:
     virtual int64_t unknown038();
     virtual int unknown040();
     virtual int unknown048();
-    virtual int unknown050(unsigned char* buffer, int count);
+    virtual int Read(unsigned char* buffer, int count);
 };
 
 }
@@ -2061,7 +2061,7 @@ unsigned char Scaleform_File_PRead8(Scaleform::File* const object)
 {
     unsigned char v;
     v = 0;
-    object->unknown050(&v, 1);
+    object->Read(&v, 1);
     return v;
 }
 }   // namespace ns_Scaleform_File_PRead8
@@ -2789,7 +2789,7 @@ struct MemoryHeap {
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60(uint32_t* count) = 0;
+    virtual void Free(uint32_t* count) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2804,7 +2804,7 @@ void Value::Pick(Value** v)
         if ((uint8_t)(flags >> 9) & 1) {
             uint32_t* count = refCount;
             if (--(*count) == 0)
-                Scaleform_Memory_pGlobalHeap->unk60(count);
+                Scaleform_Memory_pGlobalHeap->Free(count);
             refCount = 0;
             unk10 = 0;
             unk18 = 0;
@@ -2930,7 +2930,7 @@ public:
     virtual void slot9() = 0;
     virtual void slot10() = 0;
     virtual void slot11() = 0;
-    virtual void Release(void* p) = 0;
+    virtual void Free(void* p) = 0;
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2948,7 +2948,7 @@ void Scaleform_GFx_AS3_Value_Pick_Object(Scaleform::GFx::AS3::Value* self, Scale
         {
             Value::Extra* extra = self->Bonus;
             if (--extra->RefCount == 0)
-                Scaleform_Memory_pGlobalHeap->Release(extra);
+                Scaleform_Memory_pGlobalHeap->Free(extra);
             self->Bonus = 0;
             self->value.lo = 0;
             self->value.hi = 0;
@@ -3003,7 +3003,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 struct VM
@@ -3035,7 +3035,7 @@ void VM::PickResult(Value* result)
             void* value = result->m8;
             if (--result->m8->m0 == 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value);
+                Scaleform_Memory_pGlobalHeap->Free(value);
             }
             result->m8 = 0;
             result->m0 &= -0x220;
@@ -3604,7 +3604,7 @@ struct MemoryHeap {
     virtual void Unk_09();
     virtual void Unk_0A();
     virtual void Unk_0B();
-    virtual void Unk_0C(__int64);
+    virtual void Free(__int64);
 };
 
 extern __int64 Scaleform_Memory_pGlobalHeap;
@@ -3621,7 +3621,7 @@ __int64 Scaleform_GFx_AS3_VSBase_PopBack(__int64 obj)
             ptr2 = *(__int64*)(ptr + 8);
             *(int*)ptr2 -= 1;
             if (*(int*)ptr2 == 0) {
-                ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0C(ptr2);
+                ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(ptr2);
             }
             *(int*)ptr &= -544;
             *(__int64*)(ptr + 8) = 0;
@@ -9154,7 +9154,7 @@ public:
     virtual int64_t unknown038();
     virtual int unknown040();
     virtual int unknown048();
-    virtual int unknown050(unsigned char* buffer, int count);
+    virtual int Read(unsigned char* buffer, int count);
 };
 
 }
@@ -9163,7 +9163,7 @@ unsigned char Scaleform_File_ReadUByte(Scaleform::File* const object)
 {
     unsigned char v;
     v = 0;
-    object->unknown050(&v, 1);
+    object->Read(&v, 1);
     return v;
 }
 }   // namespace ns_Scaleform_File_ReadUByte
@@ -12857,7 +12857,7 @@ struct MemoryHeap
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60(void* owner) = 0;
+    virtual void Free(void* owner) = 0;
 };
 
 extern MemoryManager* Scaleform_Memory_pGlobalHeap;
@@ -12874,7 +12874,7 @@ void Value::Release()
     {
         WeakProxy* item = this->item;
         if (--item->refCount == 0)
-            (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(item);
+            (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(item);
 
         this->item = 0;
         this->flags &= 0xfffffde0;
@@ -13607,7 +13607,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(uint32_t* refCount);
+    virtual void Free(uint32_t* refCount);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13643,7 +13643,7 @@ void Scaleform::GFx::AS3::Value::ReleaseWeakRef()
     uint32_t* refCount = Bonus.refCount;
     if (--*refCount == 0)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(refCount);
+        Scaleform_Memory_pGlobalHeap->Free(refCount);
     }
     Bonus.refCount = nullptr;
     value.unknown000 = 0;
@@ -13774,7 +13774,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13791,7 +13791,7 @@ void Scaleform_ArrayBase_RemoveAt_Accelerometer(ArrayData* object, uint64_t inde
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
-                allocator->unknown060(elements);
+                allocator->Free(elements);
                 object->elements = NULL;
             }
             object->unknown010 = 0;
@@ -13823,7 +13823,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13840,7 +13840,7 @@ void Scaleform_ArrayBase_RemoveAt_fl_external(ArrayData* object, uint64_t index)
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
-                allocator->unknown060(elements);
+                allocator->Free(elements);
                 object->elements = NULL;
             }
             object->unknown010 = 0;
@@ -13872,7 +13872,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13889,7 +13889,7 @@ void Scaleform_ArrayBase_RemoveAt_Geolocation(ArrayData* object, uint64_t index)
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
-                allocator->unknown060(elements);
+                allocator->Free(elements);
                 object->elements = NULL;
             }
             object->unknown010 = 0;
@@ -13921,7 +13921,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13938,7 +13938,7 @@ void Scaleform_ArrayBase_RemoveAt_GlobalObject(ArrayData* object, uint64_t index
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
-                allocator->unknown060(elements);
+                allocator->Free(elements);
                 object->elements = NULL;
             }
             object->unknown010 = 0;
@@ -13970,7 +13970,7 @@ struct MemoryHeap
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Free(void* pointer);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -13987,7 +13987,7 @@ void Scaleform_ArrayBase_RemoveAt_VMAbcFile(ArrayData* object, uint64_t index)
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
-                allocator->unknown060(elements);
+                allocator->Free(elements);
                 object->elements = NULL;
             }
             object->unknown010 = 0;
@@ -14724,7 +14724,7 @@ struct MemoryHeap {
     virtual void Unk_09();
     virtual void Unk_0A();
     virtual void Unk_0B();
-    virtual void Unk_0C(__int64);
+    virtual void Free(__int64);
 };
 
 extern __int64 Scaleform_Memory_pGlobalHeap;
@@ -14785,7 +14785,7 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int evtId, __int
                                 if (ptr7 != 0) {
                                     *(int*)ptr7 -= 1;
                                     if (*(int*)ptr7 == 0) {
-                                        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0C(ptr7);
+                                        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(ptr7);
                                     }
                                 }
                                 *(__int64*)ptr8 = 0;
@@ -20595,7 +20595,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -20612,9 +20612,9 @@ void Scaleform_AutoPtr_Reset_ArrayPOD(Object* apArg1, void* p, unsigned char own
             apArg1->m8 = 0;
             if (value->m0 != 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value->m0);
+                Scaleform_Memory_pGlobalHeap->Free(value->m0);
             }
-            Scaleform_Memory_pGlobalHeap->vf12(value);
+            Scaleform_Memory_pGlobalHeap->Free(value);
             value2 = value;
         }
         apArg1->m0 = (Object2*)p;
@@ -20765,7 +20765,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -20782,8 +20782,8 @@ void Scaleform_AutoPtr_Scaleform_GFx_AS3_VTable_Reset(Object* apArg1, void* p, u
             Object2* value = apArg1->m0;
             apArg1->m8 = 0;
             Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(value->m8, value->m10, owner);
-            Scaleform_Memory_pGlobalHeap->vf12(value->m8);
-            Scaleform_Memory_pGlobalHeap->vf12(value);
+            Scaleform_Memory_pGlobalHeap->Free(value->m8);
+            Scaleform_Memory_pGlobalHeap->Free(value);
             value2 = value;
         }
         apArg1->m0 = (Object2*)p;

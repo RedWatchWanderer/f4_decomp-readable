@@ -1006,7 +1006,7 @@ public:
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetHidden(bool hidden);
-    virtual NiNode* FindByName(const StringHandle& name);
+    virtual NiNode* GetObjectByName(const StringHandle& name);
 };
 
 struct ModelEntry;
@@ -1049,7 +1049,7 @@ void Actor_AdjustArrowsInQuiver(ModelOwner* owner, ModelHolder* aspBiped, int aE
     NiNode* root = apQuiverBone ? apQuiverBone : BSUtilities_GetObjectByName(aspBiped->root->GetResources(), &FixedStrings_strArrowQuiver, true, true);
     if (!root)
         return;
-    NiNode* base = root->FindByName(FixedStrings_strArrow0);
+    NiNode* base = root->GetObjectByName(FixedStrings_strArrow0);
     if (base)
         base->SetHidden(false);
     for (int i = 1; i < iMaxArrowsInQuiver_uValue_str; i++) {
@@ -1058,7 +1058,7 @@ void Actor_AdjustArrowsInQuiver(ModelOwner* owner, ModelHolder* aspBiped, int aE
         StringHandle handle;
         char* buffer = arrowName.data;
         const char* text = buffer ? buffer : "";
-        NiNode* part = root->FindByName(*BSFixedString_ctor_char(&handle, text));
+        NiNode* part = root->GetObjectByName(*BSFixedString_ctor_char(&handle, text));
         BSFixedString_dtor(&handle);
         if (part)
             part->SetHidden(i >= count);
@@ -4994,12 +4994,12 @@ public:
     virtual void s100();
     virtual void s101();
     virtual void s102();
-    virtual int GetType();
+    virtual int GetSpellType();
 };
 
 void Actor::DoCombatSpellApply(MagicItem& spell, TESObjectREFR* target)
 {
-    bool bdisease = spell.GetType() == 1;
+    bool bdisease = spell.GetSpellType() == 1;
     bool bapply = true;
     if (bdisease) {
         float roll = BSRandom_Float(0.0f, real_42c80000);
@@ -9815,7 +9815,7 @@ struct TBO_InstanceData {
     virtual void* GetBlockBashData();
     virtual void* DeleteBlockBashData();
     virtual void* CreateBlockBashData();
-    virtual void* GetTarget();
+    virtual void* GetEnchantmentArray();
 };
 
 
@@ -9833,7 +9833,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_bfc5a609(TESForm* apForm,
             apData = ExtraDataList_GetInstanceData(apExtra);
         }
         if (apData) {
-            void* pencharray = apData->GetTarget();
+            void* pencharray = apData->GetEnchantmentArray();
             if (pencharray) {
                 BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_bfc5a609(pencharray, arFunc);
             }

@@ -670,7 +670,7 @@ public:
 	virtual void DeleteThis();
 	virtual void GetRTTI();
 	virtual void V3();
-	virtual unsigned __int64 V4();
+	virtual unsigned __int64 IsNode();
 };
 
 unsigned char BSProceduralLightningController_TargetIsRequiredType(const BSProceduralLightningController* apThis)
@@ -678,7 +678,7 @@ unsigned char BSProceduralLightningController_TargetIsRequiredType(const BSProce
 	NiObjectNET* p382 = apThis->m_pkTarget;
 	if (p382)
 	{
-	unsigned __int64 r0 = p382->V4();
+	unsigned __int64 r0 = p382->IsNode();
 	unsigned __int64 v1 = r0;
 	if (v1)
 	{
@@ -950,7 +950,7 @@ struct vc0 {
     virtual void s29();
     virtual void s30();
     virtual void s31();
-    virtual void s32(__int64);
+    virtual void ProcessClone(__int64);
 };
 struct vc1 {
     virtual void s0();
@@ -1028,7 +1028,7 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
         if (v1022 != (__int64)0) {
             (*(__int64*)((char*)(v1022)));
             v1024 = (__int64)(v1005);
-            ((vc0*)(v1022))->s32((__int64)(v1024));
+            ((vc0*)(v1022))->ProcessClone((__int64)(v1024));
         }
         v1020 = (__int64)(v1020 + (__int64)8);
         v1021 = (__int64)(v1021 - (__int64)1);
@@ -1425,7 +1425,7 @@ struct NiObject
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual void* GetResult();
+    virtual void* IsGeometry();
 };
 
 struct Group
@@ -1462,7 +1462,7 @@ void* BSProceduralLightningController::BSProceduralLightningController_GetProper
         {
             NiObject* ppropObj = *ptargetNode->items;
             if (ppropObj)
-                return ppropObj->GetResult();
+                return ppropObj->IsGeometry();
         }
     }
     return 0;
@@ -2177,7 +2177,7 @@ namespace ns_BSProceduralLightningTasklet_GetShape {
 struct BSDynamicTriShape
 {
     virtual void Unk00();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -2201,7 +2201,7 @@ void BSProceduralLightningTasklet::GetShape(BSDynamicTriShape** aspShape)
         *aspShape = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->Release();
+            previous->DeleteThis();
     }
 }
 }   // namespace ns_BSProceduralLightningTasklet_GetShape

@@ -1448,7 +1448,7 @@ struct VirtualObject
     virtual void unknown078();
     virtual void unknown080();
     virtual void unknown088();
-    virtual void unknown090();
+    virtual void DestroyVoice();
 };
 
 struct ObjectHolder
@@ -1460,7 +1460,7 @@ struct ObjectHolder
 int MonitorReleaser_operator_call(void* self, ObjectHolder* arMonitor)
 {
     if (arMonitor->unknown008 != NULL)
-        arMonitor->unknown008->unknown090();
+        arMonitor->unknown008->DestroyVoice();
     if (arMonitor->unknown000 != NULL)
         arMonitor->unknown000->unknown070(1);
     return 1;
@@ -1842,17 +1842,17 @@ namespace ns_BSXAudio2Graph_ApplyReverbType {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
 
 struct BSIReverbType {
-    virtual int Get00();
-    virtual int Get08();
-    virtual float Get10();
-    virtual float Get18();
-    virtual int Get20();
-    virtual float Get28();
-    virtual int Get30();
-    virtual float Get38();
-    virtual float Get40();
-    virtual float Get48();
-    virtual float Get50();
+    virtual int DoGetRoomLevel();
+    virtual int DoGetRoomHFLevel();
+    virtual float DoGetDecayTime();
+    virtual float DoGetDecayHFRatio();
+    virtual int DoGetReflectionLevel();
+    virtual float DoGetReflectionDelay();
+    virtual int DoGetReverbLevel();
+    virtual float DoGetReverbDelay();
+    virtual float DoGetDiffusion();
+    virtual float DoGetDensity();
+    virtual float DoGetHFReference();
 };
 
 struct ReverbSendData {
@@ -1903,17 +1903,17 @@ void BSXAudio2Graph::BSXAudio2Graph_ApplyReverbType(uint8_t aucReverbIndex, BSIR
     c->startTick = uicurTick;
     c->TargetParams_RoomRolloffFactor = 0;
     c->endTick = uicurTick + auiTransitionMS;
-    c->TargetParams_Room = apReverb->Get00();
-    c->TargetParams_RoomHF = apReverb->Get08();
-    c->TargetParams_DecayTime = apReverb->Get10();
-    c->TargetParams_DecayHFRatio = apReverb->Get18();
-    c->TargetParams_Reflections = apReverb->Get20();
-    c->TargetParams_ReflectionsDelay = apReverb->Get28();
-    c->TargetParams_Reverb = apReverb->Get30();
-    c->TargetParams_ReverbDelay = apReverb->Get38();
-    c->TargetParams_Density = apReverb->Get48();
-    c->TargetParams_Diffusion = apReverb->Get40();
-    c->TargetParams_HFReference = apReverb->Get50();
+    c->TargetParams_Room = apReverb->DoGetRoomLevel();
+    c->TargetParams_RoomHF = apReverb->DoGetRoomHFLevel();
+    c->TargetParams_DecayTime = apReverb->DoGetDecayTime();
+    c->TargetParams_DecayHFRatio = apReverb->DoGetDecayHFRatio();
+    c->TargetParams_Reflections = apReverb->DoGetReflectionLevel();
+    c->TargetParams_ReflectionsDelay = apReverb->DoGetReflectionDelay();
+    c->TargetParams_Reverb = apReverb->DoGetReverbLevel();
+    c->TargetParams_ReverbDelay = apReverb->DoGetReverbDelay();
+    c->TargetParams_Density = apReverb->DoGetDensity();
+    c->TargetParams_Diffusion = apReverb->DoGetDiffusion();
+    c->TargetParams_HFReference = apReverb->DoGetHFReference();
 }
 }   // namespace ns_BSXAudio2Graph_ApplyReverbType
 

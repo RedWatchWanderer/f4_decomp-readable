@@ -55,7 +55,7 @@ struct hkMemoryAllocator
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* buffer, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
-    virtual void BufferFree(void* buffer, int32_t bytes);
+    virtual void bufFree(void* buffer, int32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -82,7 +82,7 @@ struct DeformationBuffer
         if (capacity >= 0)
         {
             hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-            heap->BufferFree(entries, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Entry)));
+            heap->bufFree(entries, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Entry)));
         }
         entries = 0;
         capacityAndFlags = INT_MIN;

@@ -171,7 +171,7 @@ public:
     virtual void unknown008();
     virtual void unknown010();
     virtual void unknown018();
-    virtual void unknown020(void* buffer, int32_t numBytes);
+    virtual void bufFree(void* buffer, int32_t numBytes);
 };
 
 class hkArray
@@ -194,7 +194,7 @@ void hkArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockP_clearAndDeallocate(Me
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
-        allocator.unknown020(_data, (_capacityAndFlags & kCapacityMask) * sizeof(Element256));
+        allocator.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(Element256));
     _data = 0;
     _capacityAndFlags = kDontDeallocate;
 }

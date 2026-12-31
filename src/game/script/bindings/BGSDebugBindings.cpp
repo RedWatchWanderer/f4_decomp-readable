@@ -139,13 +139,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // BGSDebugBindings_lambda_9cd50435_operator_call: notify the optional object, then report success.
 int BGSDebugBindings_lambda_9cd50435_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -158,14 +158,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int BGSDebugBindings_lambda_9cd50435_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -977,7 +977,7 @@ struct IVirtualMachine
     virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent();
     virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy* vf51();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
     virtual void vf52();
     virtual void vf53();
     virtual void vf54();
@@ -1029,7 +1029,7 @@ void GameScript_st_Debug_StopStackRootProfiling(IVirtualMachine* apVM, int auiSt
             GameScript_Profiler_UnregisterStackRootForProfile(pprofiler, arg1, result2);
             return;
         }
-        IObjectHandlePolicy* result4 = apVM->vf51();
+        IObjectHandlePolicy* result4 = apVM->GetObjectHandlePolicy();
         void* result5 = result4->EmptyHandle();
         GameScript_Profiler_UnregisterStackRootForProfile(pprofiler, arg1, result5);
     }
@@ -1170,7 +1170,7 @@ struct IVirtualMachine {
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void TraceStack(const CachedErrorMessage& message, unsigned int stackId, int severity);
+    virtual void PostCachedErrorToLogger(const CachedErrorMessage& message, unsigned int stackId, int severity);
 };
 
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
@@ -1195,7 +1195,7 @@ void GameScript_st_Debug_TraceFunction(IVirtualMachine* apVM, unsigned int auiSt
             message.text = sbuffer;
             BSFixedString temp;
             BSFixedString_ctor(&temp);
-            apVM->TraceStack(message, auiStackID, 2);
+            apVM->PostCachedErrorToLogger(message, auiStackID, 2);
             BSFixedString_dtor(&temp);
             BSScript_ICachedErrorMessage_dtor(&message);
         } else {
@@ -1273,7 +1273,7 @@ struct IVirtualMachine
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void* vf60(void*, int, uint32_t);
+    virtual void* PostCachedErrorToLogger(void*, int, uint32_t);
 };
 
 struct StackObj20
@@ -1306,7 +1306,7 @@ void GameScript_st_Debug_TraceStack(IVirtualMachine* apVM, int auiStackID, void*
             tmp2.m0 = BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
             tmp2.m8 = sbuffer;
             BSFixedString_ctor(tmp3);
-            apVM->vf60(&tmp2, auiStackID, 2);
+            apVM->PostCachedErrorToLogger(&tmp2, auiStackID, 2);
             BSFixedString_dtor(tmp3);
             BSScript_ICachedErrorMessage_dtor(&tmp2);
             return;
@@ -1316,7 +1316,7 @@ void GameScript_st_Debug_TraceStack(IVirtualMachine* apVM, int auiStackID, void*
         tmp2.m8 = result7;
         tmp2.m0 = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         BSFixedString_ctor(tmp3);
-        apVM->vf60(&tmp2, auiStackID, arg2);
+        apVM->PostCachedErrorToLogger(&tmp2, auiStackID, arg2);
         BSFixedString_dtor(tmp3);
         BSScript_ICachedErrorMessage_dtor(&tmp2);
     }
@@ -3723,7 +3723,7 @@ struct Node
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
-    virtual Ref* query();
+    virtual Ref* QType();
 };
 
 Node* BGSLocAlias_IsLocAlias_BGSDebugBindings(Node* apBase)
@@ -3731,7 +3731,7 @@ Node* BGSLocAlias_IsLocAlias_BGSDebugBindings(Node* apBase)
     Node* pretalias = 0;
     if (apBase != 0)
     {
-        Ref* ref = apBase->query();
+        Ref* ref = apBase->QType();
         if (ref->field0 == BGSLocAlias_Type)
             pretalias = apBase;
     }
@@ -4578,7 +4578,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -4590,7 +4590,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x50, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x50, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }

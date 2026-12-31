@@ -4090,7 +4090,7 @@ public:
   virtual unsigned int VSlot2();
   virtual unsigned int VSlot3();
   virtual unsigned int VSlot4();
-  virtual unsigned int GetLine();
+  virtual unsigned int getLastLine();
 };
     struct CodeGenerator { char pad[0x20]; CompilerStateInterface* m_stateInterface;
     unsigned int appendCodeABC(unsigned int op, unsigned int a, unsigned int b, unsigned int c);
@@ -4099,7 +4099,7 @@ unsigned int hkbInternal_hks_CodeGenerator_appendCode(CodeGenerator* cg, unsigne
 unsigned int CodeGenerator::appendCodeABC(unsigned int op, unsigned int a, unsigned int b, unsigned int c)
 {
   unsigned int instr = (unsigned int)((((unsigned long long)c << 8) & 0x1ff00u) | (((unsigned long long)op << 25) & 0xfe000000u) | (((unsigned long long)b << 17) & 0x3fe0000u) | (a & 0xffu));
-  return hkbInternal_hks_CodeGenerator_appendCode(this, instr, m_stateInterface->GetLine());
+  return hkbInternal_hks_CodeGenerator_appendCode(this, instr, m_stateInterface->getLastLine());
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_appendCodeABC
 
@@ -4118,7 +4118,7 @@ public:
     virtual void slot2();
     virtual void slot3();
     virtual void slot4();
-    virtual unsigned int getLineNumber();
+    virtual unsigned int getLastLine();
 };
 
 class CodeGenerator {
@@ -4136,7 +4136,7 @@ protected:
 
 unsigned int CodeGenerator::appendCodeABx(Opcode op, int a, unsigned int bc)
 {
-    return appendCode((unsigned int)(((unsigned long long)(unsigned int)op << 25) & 0xfe000000) | (a & 0xff) | (bc << 8), m_stateInterface->getLineNumber());
+    return appendCode((unsigned int)(((unsigned long long)(unsigned int)op << 25) & 0xfe000000) | (a & 0xff) | (bc << 8), m_stateInterface->getLastLine());
 }
 
 }
@@ -4151,7 +4151,7 @@ struct CompilerStateInterface {
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual int unk28();
+    virtual int getLastLine();
 };
 
 struct CodeGenerator {
@@ -4167,7 +4167,7 @@ void hkbInternal_hks_CodeGenerator_appendCode(CodeGenerator* self, int index, in
 
 void CodeGenerator::appendCodeLiteral(unsigned int val)
 {
-    int value = inner->unk28();
+    int value = inner->getLastLine();
     hkbInternal_hks_CodeGenerator_appendCode(this, val, value);
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_appendCodeLiteral
@@ -4189,7 +4189,7 @@ public:
     virtual void Reserved2();
     virtual void Reserved3();
     virtual void Reserved4();
-    virtual unsigned int GetPosition();
+    virtual unsigned int getLastLine();
 };
 
 class CodeGenerator
@@ -4211,7 +4211,7 @@ unsigned int CodeGenerator::appendCodeAsBx(unsigned int op, int a, int sBx)
 {
     return appendCode((static_cast<unsigned long long>(op) << 25) & 0xfe000000
                           | (sBx + 0xffff) << 8 | (unsigned char)a,
-                      m_codeStream->GetPosition());
+                      m_codeStream->getLastLine());
 }
 
 } // namespace hks
@@ -11076,7 +11076,7 @@ public:
     virtual void vfunc5() = 0;
     virtual void vfunc6() = 0;
     virtual void vfunc7() = 0;
-    virtual void* getState() = 0;
+    virtual void* getLexer() = 0;
 };
 
 } // namespace hks
@@ -11141,7 +11141,7 @@ public:
 
         PreprocessorStateProxy(lua_State* L, CompilerStateInterface* stateInterface)
             : StateProxyBase(L) {
-            unk10 = stateInterface->getState();
+            unk10 = stateInterface->getLexer();
         }
     };
 
@@ -11686,11 +11686,11 @@ public:
   virtual void VSlot0();
   virtual void VSlot1();
   virtual void VSlot2();
-  virtual unsigned int Slot3();
+  virtual unsigned int getCurrentLine();
   virtual void VSlot4();
-  virtual unsigned int Slot5();
+  virtual unsigned int getLastLine();
   virtual void VSlot6();
-  virtual const CompilerToken* Slot7();
+  virtual const CompilerToken* getCurrentToken();
 };
 struct Action {
   unsigned int m_type; unsigned int m_currentLine; unsigned int m_lastLine; unsigned int pad;
@@ -11700,9 +11700,9 @@ struct Action {
 void Action::initStringString(unsigned int type, CompilerStateInterface* stateInterface, unsigned long long arg1, unsigned long long arg2)
 {
   m_type = type;
-  m_currentLine = stateInterface->Slot3();
-  m_lastLine = stateInterface->Slot5();
-  m_token = *stateInterface->Slot7();
+  m_currentLine = stateInterface->getCurrentLine();
+  m_lastLine = stateInterface->getLastLine();
+  m_token = *stateInterface->getCurrentToken();
   m_arg1 = arg1;
   m_arg2 = arg2;
 }
@@ -11717,11 +11717,11 @@ public:
   virtual void VSlot0();
   virtual void VSlot1();
   virtual void VSlot2();
-  virtual unsigned int Slot3();
+  virtual unsigned int getCurrentLine();
   virtual void VSlot4();
-  virtual unsigned int Slot5();
+  virtual unsigned int getLastLine();
   virtual void VSlot6();
-  virtual const CompilerToken* Slot7();
+  virtual const CompilerToken* getCurrentToken();
 };
 struct Action {
   unsigned int m_type; unsigned int m_currentLine; unsigned int m_lastLine; unsigned int pad;
@@ -11731,9 +11731,9 @@ struct Action {
 void Action::initUint64Tid(unsigned int type, CompilerStateInterface* stateInterface, unsigned long long arg1, int arg2)
 {
   m_type = type;
-  m_currentLine = stateInterface->Slot3();
-  m_lastLine = stateInterface->Slot5();
-  m_token = *stateInterface->Slot7();
+  m_currentLine = stateInterface->getCurrentLine();
+  m_lastLine = stateInterface->getLastLine();
+  m_token = *stateInterface->getCurrentToken();
   m_arg1 = arg1;
   m_arg2 = arg2;
 }
@@ -11751,7 +11751,7 @@ public:
     virtual void v4();
     virtual unsigned int getLastLine();
     virtual void v6();
-    virtual const CompilerToken* getToken();
+    virtual const CompilerToken* getCurrentToken();
 };
 struct Preprocessor {
     enum ActionType { T0 };
@@ -11769,7 +11769,7 @@ void Preprocessor::Action::initBoolUint(ActionType type, CompilerStateInterface*
     m_type = type;
     m_currentLine = stateInterface->getCurrentLine();
     m_lastLine = stateInterface->getLastLine();
-    m_token = *stateInterface->getToken();
+    m_token = *stateInterface->getCurrentToken();
     m_arg1 = arg1;
     m_arg2 = arg2;
 }
@@ -11796,7 +11796,7 @@ public:
     virtual void v4();
     virtual uint32_t getLastLine();
     virtual void v6();
-    virtual const CompilerToken& getToken();
+    virtual const CompilerToken& getCurrentToken();
 };
 
 class Preprocessor
@@ -11825,7 +11825,7 @@ void hkbInternal::hks::Preprocessor::Action::initNumber(ActionType type, Compile
     m_type = type;
     m_currentLine = stateInterface->getCurrentLine();
     m_lastLine = stateInterface->getLastLine();
-    m_token = stateInterface->getToken();
+    m_token = stateInterface->getCurrentToken();
     m_number = arg1;
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_Action_initNumber
@@ -22088,7 +22088,7 @@ struct Visitor
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23(void*);
+    virtual void visit_children(void*);
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
@@ -22127,7 +22127,7 @@ struct Visitor
     virtual void vf59();
     virtual void vf60();
     virtual void vf61();
-    virtual void vf62(void*);
+    virtual void target(void*);
     virtual void vf63();
     virtual void vf64();
     virtual void vf65();
@@ -22166,7 +22166,7 @@ struct Visitor
     virtual void vf98();
     virtual void vf99();
     virtual void vf100();
-    virtual void vf101(void*);
+    virtual void pre(void*);
     virtual void vf102();
     virtual void vf103();
     virtual void vf104();
@@ -22205,7 +22205,7 @@ struct Visitor
     virtual void vf137();
     virtual void vf138();
     virtual void vf139();
-    virtual void vf140(void*);
+    virtual void post(void*);
 };
 
 
@@ -22215,10 +22215,10 @@ void hkbInternal_hks_Visitor_visit_children_UpValue(Visitor* apArg1, UpValue* ob
     if (obj->loc == &obj->m10)
     {
         void* value = obj->loc;
-        apArg1->vf62(obj->loc);
-        apArg1->vf101(value);
-        apArg1->vf23(value);
-        apArg1->vf140(value);
+        apArg1->target(obj->loc);
+        apArg1->pre(value);
+        apArg1->visit_children(value);
+        apArg1->post(value);
         value2 = value;
     }
 }
@@ -22393,7 +22393,7 @@ struct Object2
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23(void*);
+    virtual void visit_children(void*);
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
@@ -22432,7 +22432,7 @@ struct Object2
     virtual void vf59();
     virtual void vf60();
     virtual void vf61();
-    virtual void vf62(void*);
+    virtual void target(void*);
     virtual void vf63();
     virtual void vf64();
     virtual void vf65();
@@ -22471,7 +22471,7 @@ struct Object2
     virtual void vf98();
     virtual void vf99();
     virtual void vf100();
-    virtual void vf101(void*);
+    virtual void pre(void*);
     virtual void vf102();
     virtual void vf103();
     virtual void vf104();
@@ -22510,7 +22510,7 @@ struct Object2
     virtual void vf137();
     virtual void vf138();
     virtual void vf139();
-    virtual void vf140(void*);
+    virtual void post(void*);
 };
 
 void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_HashTable(void*, void*);
@@ -22529,10 +22529,10 @@ void hkbInternal_hks_Visitor_visit_children_cclosure(Object2* apArg1, cclosure* 
             uintptr_t base = (uintptr_t)obj + 0x30;
             uint8_t* elem = (uint8_t*)(base + ((uintptr_t)cur << 4));
             value3 = elem;
-            apArg1->vf62(elem);
-            apArg1->vf101(elem);
-            apArg1->vf23(elem);
-            apArg1->vf140(elem);
+            apArg1->target(elem);
+            apArg1->pre(elem);
+            apArg1->visit_children(elem);
+            apArg1->post(elem);
             cur = 1 + cur;
         } while ((cur) < obj->m20);
         value8 = cur;
@@ -22991,7 +22991,7 @@ public:
     virtual void unke8();
     virtual void unkf0();
     virtual void unkf8();
-    virtual void unk100(WeakStack_Entry* item);
+    virtual void visit_children(WeakStack_Entry* item);
     virtual void unk108();
     virtual void unk110();
     virtual void unk118();
@@ -23029,7 +23029,7 @@ public:
     virtual void unk218();
     virtual void unk220();
     virtual void unk228();
-    virtual void unk230(WeakStack_Entry* item);
+    virtual void target(WeakStack_Entry* item);
     virtual void unk238();
     virtual void unk240();
     virtual void unk248();
@@ -23068,7 +23068,7 @@ public:
     virtual void unk350();
     virtual void unk358();
     virtual void unk360();
-    virtual void unk368(WeakStack_Entry* item);
+    virtual void pre(WeakStack_Entry* item);
     virtual void unk370();
     virtual void unk378();
     virtual void unk380();
@@ -23107,7 +23107,7 @@ public:
     virtual void unk488();
     virtual void unk490();
     virtual void unk498();
-    virtual void unk4a0(WeakStack_Entry* item);
+    virtual void post(WeakStack_Entry* item);
 
     Node* node;
 };
@@ -23119,7 +23119,7 @@ void hkbInternal_hks_Visitor_visit_children_WeakStack(Visitor* manager, WeakStac
 {
     for (int index = 0; index < obj->m_numEntries; index++) {
         WeakStack_Entry* item = &obj->m_storage[index];
-        manager->unk230(item);
+        manager->target(item);
         if (item != 0) {
             Node* node = manager->node;
             bool found = false;
@@ -23134,9 +23134,9 @@ void hkbInternal_hks_Visitor_visit_children_WeakStack(Visitor* manager, WeakStac
             }
             if (!found) {
                 hkbInternal_hks_Visitor_addToVisitedList(manager, item);
-                manager->unk368(item);
-                manager->unk100(item);
-                manager->unk4a0(item);
+                manager->pre(item);
+                manager->visit_children(item);
+                manager->post(item);
             }
         }
     }
@@ -23174,7 +23174,7 @@ struct Visitor {
     virtual void unk0a0();
     virtual void unk0a8();
     virtual void unk0b0();
-    virtual void unk0b8(void* item);
+    virtual void visit_children(void* item);
     virtual void unk0c0();
     virtual void unk0c8();
     virtual void unk0d0();
@@ -23213,7 +23213,7 @@ struct Visitor {
     virtual void unk1d8();
     virtual void unk1e0();
     virtual void unk1e8();
-    virtual void unk1f0(void* item);
+    virtual void target(void* item);
     virtual void unk1f8();
     virtual void unk200();
     virtual void unk208();
@@ -23252,7 +23252,7 @@ struct Visitor {
     virtual void unk310();
     virtual void unk318();
     virtual void unk320();
-    virtual void unk328(void* item);
+    virtual void pre(void* item);
     virtual void unk330();
     virtual void unk338();
     virtual void unk340();
@@ -23291,7 +23291,7 @@ struct Visitor {
     virtual void unk448();
     virtual void unk450();
     virtual void unk458();
-    virtual void unk460(void* item);
+    virtual void post(void* item);
 };
 
 void hkbInternal_hks_Visitor_visit_children_GreyStack(Visitor* processor, GreyStack* obj)
@@ -23299,10 +23299,10 @@ void hkbInternal_hks_Visitor_visit_children_GreyStack(Visitor* processor, GreySt
     for (uint64_t i = 0; i < obj->m_numEntries; ++i)
     {
         void* item = obj->m_storage + i * 0x10;
-        processor->unk1f0(item);
-        processor->unk328(item);
-        processor->unk0b8(item);
-        processor->unk460(item);
+        processor->target(item);
+        processor->pre(item);
+        processor->visit_children(item);
+        processor->post(item);
     }
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_children_GreyStack
@@ -24019,7 +24019,7 @@ struct Visitor
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23(void*);
+    virtual void visit_children(void*);
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
@@ -24058,7 +24058,7 @@ struct Visitor
     virtual void vf59();
     virtual void vf60();
     virtual void vf61();
-    virtual void vf62(void*);
+    virtual void target(void*);
     virtual void vf63();
     virtual void vf64();
     virtual void vf65();
@@ -24097,7 +24097,7 @@ struct Visitor
     virtual void vf98();
     virtual void vf99();
     virtual void vf100();
-    virtual void vf101(void*);
+    virtual void pre(void*);
     virtual void vf102();
     virtual void vf103();
     virtual void vf104();
@@ -24136,7 +24136,7 @@ struct Visitor
     virtual void vf137();
     virtual void vf138();
     virtual void vf139();
-    virtual void vf140(void*);
+    virtual void post(void*);
 };
 
 void hkbInternal_hks_Visitor_visit_item_hkbInternal_lua_State(void*, void*);
@@ -24145,10 +24145,10 @@ void hkbInternal_hks_Visitor_visit_item_hkbInternal_LuaPlus_LuaObject(void*, voi
 void hkbInternal_hks_Visitor_visit_children_LuaPlus(Visitor* apArg1, LuaObject* obj)
 {
     hkbInternal_hks_Visitor_visit_item_hkbInternal_lua_State(apArg1, obj->m_state);
-    apArg1->vf62(&obj->m8);
-    apArg1->vf101(&obj->m8);
-    apArg1->vf23(&obj->m8);
-    apArg1->vf140(&obj->m8);
+    apArg1->target(&obj->m8);
+    apArg1->pre(&obj->m8);
+    apArg1->visit_children(&obj->m8);
+    apArg1->post(&obj->m8);
     hkbInternal_hks_Visitor_visit_item_hkbInternal_LuaPlus_LuaObject(apArg1, obj->m_next);
     hkbInternal_hks_Visitor_visit_item_hkbInternal_LuaPlus_LuaObject(apArg1, obj->m_prev);
 }
@@ -25097,7 +25097,7 @@ struct Visitor {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* item);
+    virtual void visit_children(void* item);
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
@@ -25136,7 +25136,7 @@ struct Visitor {
     virtual void unk140();
     virtual void unk148();
     virtual void unk150();
-    virtual void unk158(void* item);
+    virtual void target(void* item);
     virtual void unk160();
     virtual void unk168();
     virtual void unk170();
@@ -25175,7 +25175,7 @@ struct Visitor {
     virtual void unk278();
     virtual void unk280();
     virtual void unk288();
-    virtual void unk290(void* item);
+    virtual void pre(void* item);
     virtual void unk298();
     virtual void unk2a0();
     virtual void unk2a8();
@@ -25214,17 +25214,17 @@ struct Visitor {
     virtual void unk3b0();
     virtual void unk3b8();
     virtual void unk3c0();
-    virtual void unk3c8(void* item);
+    virtual void post(void* item);
 };
 
 void hkbInternal_hks_Visitor_visit_children_Array_LocalInfo(Visitor* processor, ItemList* obj)
 {
     for (uint32_t i = 0; i < obj->count; ++i) {
         void* item = (uint8_t*)obj->items + ((uint64_t)i << 4);
-        processor->unk158(item);
-        processor->unk290(item);
-        processor->unk20(item);
-        processor->unk3c8(item);
+        processor->target(item);
+        processor->pre(item);
+        processor->visit_children(item);
+        processor->post(item);
     }
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_children_Array_LocalInfo

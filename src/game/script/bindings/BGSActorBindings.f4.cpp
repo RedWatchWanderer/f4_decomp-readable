@@ -257,7 +257,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -277,7 +277,7 @@ bool PlayIdleAction(Actor* apActor, BGSAction* apAction, TESObjectREFR* apTarget
         apVM->PostErrorToLogger("Cannot run a None action.", auiStackID, BSScript::ErrorLogger::Severity_Error);
         return false;
     }
-    apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot run an action on a None actor"), auiStackID, BSScript::Severity_Error);
+    apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot run an action on a None actor"), auiStackID, BSScript::Severity_Error);
     return false;
 }
 } // namespace GameScript
@@ -357,7 +357,7 @@ public:
     virtual void ClampToGround(); virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
     virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void Unk8B();
     // src: reasoned name (the loaded 3D of the reference, or none)
-    virtual NiAVObject* GetCurrent3D() const;  // 8C
+    virtual NiAVObject* Get3D() const;  // 8C
     virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad(); virtual void GetTESModel(); virtual void GetVisualsRace();
     virtual void GetPhysicsTransform(); virtual void GetBoundMin(); virtual void GetBoundMax(); virtual void GetBehaviorRootNameOverrides(); virtual void GetBehaviorRootNameReplacement();
     virtual void GetBehaviorRootData(); virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation(); virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData();
@@ -600,7 +600,7 @@ BSScript::Variable GameScript::ResurrectFunctor::operator()()
             uiID, 2);
     }
     else
-        ptargetActor->Resurrect(true, ptargetActor->GetCurrent3D() != 0);
+        ptargetActor->Resurrect(true, ptargetActor->Get3D() != 0);
 
     // Q14: the function-local static is written out as its guard bit, construction and exit registration; a plain
     // 'static BSScript::Variable noneVar;' gets a guard and exit function of its own instead of the game's.
@@ -881,7 +881,7 @@ public:
     virtual void Reserved57();
     virtual void Reserved58();
     virtual void Reserved59();
-    virtual void PostError(const ICachedErrorMessage& message, unsigned int stackId, int severity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& message, unsigned int stackId, int severity);
 };
 
 }
@@ -895,7 +895,7 @@ bool mem_Actor_HasPerk(BSScript::IVirtualMachine* apVM, unsigned int auiStackID,
     if (arg1) {
         hasPerk = apSelf->GetPerkRank(arg1) != 0;
     } else {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("HasPerk called with invalid Perk"), auiStackID, 2);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("HasPerk called with invalid Perk"), auiStackID, 2);
     }
     return hasPerk;
 }
@@ -1003,7 +1003,7 @@ struct IVirtualMachine {
     virtual void v57() = 0;
     virtual void v58() = 0;
     virtual void v59() = 0;
-    virtual void ReportError(Packet* pkt, uint32_t stackId, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(Packet* pkt, uint32_t stackId, uint32_t severity) = 0;
 };
 
 // Validates the Papyrus script argument, dispatching to the engine helper or logging an error on null.
@@ -1013,7 +1013,7 @@ void PapyrusDispatch(IVirtualMachine* apVM, uint32_t auiStackID, void* apSelf, v
         Actor_RemovePerk(apSelf, arg1); return;
     } else {
         Packet pkt(str_RemovePerk_called_with_invalid_Perk);
-        apVM->ReportError(&pkt, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&pkt, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_Actor_RemovePerk
@@ -1125,7 +1125,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -1151,7 +1151,7 @@ bool GameScript_mem_Actor_HasMagicEffectWithKeyword(BSScript::IVirtualMachine* a
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_HasMagicEffectWithKeyword_called_with_in), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_HasMagicEffectWithKeyword_called_with_in), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -1416,7 +1416,7 @@ namespace BSScript
         virtual void Unk30(); virtual void Unk31(); virtual void Unk32(); virtual void Unk33();
         virtual void Unk34(); virtual void Unk35(); virtual void Unk36(); virtual void Unk37();
         virtual void Unk38(); virtual void Unk39(); virtual void Unk3A(); virtual void Unk3B();
-        virtual void PostError(const ICachedErrorMessage& arMessage, unsigned int auiStackID,
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, unsigned int auiStackID,
                                ErrorLogger::Severity aeSeverity);
     };
 }
@@ -1442,7 +1442,7 @@ namespace GameScript
                 }
             } else {
                 BSScript::Internal::CachedErrorMessageImpl<const char*> message("No Spell passed to HasSpell");
-                apVM->PostError(message, auiStackID, BSScript::ErrorLogger::SEVERITY_ERROR);
+                apVM->PostCachedErrorToLogger(message, auiStackID, BSScript::ErrorLogger::SEVERITY_ERROR);
             }
             return bResult;
         }
@@ -2160,7 +2160,7 @@ public:
     virtual void v39();
     virtual void v3a();
     virtual void v3b();
-    virtual void LogError(const ICachedErrorMessage& message, uint32_t stackID, uint32_t severity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& message, uint32_t stackID, uint32_t severity);
 };
 
 class __declspec(novtable) ICachedErrorMessage {
@@ -2209,7 +2209,7 @@ void GameScript_mem_Actor_EquipSpell(BSScript::IVirtualMachine* apVM, uint32_t a
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> error("Cannot equip a None spell");
-        apVM->LogError(error, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(error, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_Actor_EquipSpell
@@ -2319,7 +2319,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -2378,7 +2378,7 @@ SpellItem* GameScript_mem_Actor_GetEquippedSpell(BSScript::IVirtualMachine* apVM
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Invalid casting source specified"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Invalid casting source specified"), auiStackID, BSScript::Severity_Error);
     }
     return pSpell;
 }
@@ -2489,7 +2489,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -2508,7 +2508,7 @@ int GameScript_mem_Actor_GetFactionRank(BSScript::IVirtualMachine* apVM, unsigne
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot get the faction rank with a None faction"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot get the faction rank with a None faction"), auiStackID, BSScript::Severity_Error);
     }
     return result;
 }
@@ -2619,7 +2619,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -2675,7 +2675,7 @@ bool GameScript_mem_Actor_HasAssociation(BSScript::IVirtualMachine* apVM, unsign
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_check_if_an_actor_has_a_None_asso), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_check_if_an_actor_has_a_None_asso), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -2786,7 +2786,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -2833,7 +2833,7 @@ bool GameScript_mem_Actor_HasParentRelationship(BSScript::IVirtualMachine* apVM,
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_check_if_an_actor_has_a_parent_re), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_check_if_an_actor_has_a_parent_re), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -3395,7 +3395,7 @@ public:
     virtual void V57();
     virtual void V58();
     virtual void V59();
-    virtual void PostError(const ICachedErrorMessage& arMessage, unsigned int auiStackID, int aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, unsigned int auiStackID, int aeSeverity);
 };
 
 }
@@ -3407,7 +3407,7 @@ void GameScript_mem_Actor_ModFactionRank(BSScript::IVirtualMachine* apVM, unsign
         apSelf->ModFactionRank(arg1, (char)arg2, apSelf == TESObjectREFR_pPlayerRefr);
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> kError("Cannot modify the faction rank with a None faction");
-        apVM->PostError(kError, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(kError, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_Actor_ModFactionRank
@@ -4619,7 +4619,7 @@ struct IVirtualMachine {
     virtual void v57() = 0;
     virtual void v58() = 0;
     virtual void v59() = 0;
-    virtual void ReportError(Packet* pkt, uint32_t stackId, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(Packet* pkt, uint32_t stackId, uint32_t severity) = 0;
 };
 
 // Validates the Papyrus script argument, dispatching to the engine helper or logging an error on null.
@@ -4629,7 +4629,7 @@ void PapyrusDispatch(IVirtualMachine* apVM, uint32_t auiStackID, void* apSelf, v
         Actor_TrespassAlarm(arg1, apSelf, *reinterpret_cast<void**>(static_cast<uint8_t*>(apSelf) + 0xe0), 0xffffffffu); return;
     } else {
         Packet pkt(str_Cannot_sound_trespass_alarm_on_a_None_ac);
-        apVM->ReportError(&pkt, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&pkt, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_Actor_SendTrespassAlarm
@@ -5163,7 +5163,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -5210,7 +5210,7 @@ void mem_Actor_SetRelationshipRank(BSScript::IVirtualMachine* apVM, unsigned int
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot set relationship rank with a None actor"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot set relationship rank with a None actor"), auiStackID, BSScript::Severity_Error);
     }
 }
 } // namespace GameScript
@@ -6102,7 +6102,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -6142,7 +6142,7 @@ void mem_Actor_StartVampireFeed(BSScript::IVirtualMachine* apVM, unsigned int au
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot start vampire feed with a None actor"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot start vampire feed with a None actor"), auiStackID, BSScript::Severity_Error);
     }
 }
 } // namespace GameScript
@@ -7179,7 +7179,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -7196,7 +7196,7 @@ bool GameScript_mem_Actor_WouldBeStealing(BSScript::IVirtualMachine* apVM, unsig
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check stealing on a none ref"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check stealing on a none ref"), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }
@@ -7287,7 +7287,7 @@ public:
     virtual void VirtualFunction30();
     virtual void VirtualFunction31();
     virtual void VirtualFunction32();
-    virtual TESObjectREFR* AsReference(); // slot 51
+    virtual TESObjectREFR* IsReference(); // slot 51
 
     char pad08[0x1a - 0x08];
     uint8_t eFormType;
@@ -7552,7 +7552,7 @@ namespace {
             return;
         }
 
-        TESObjectREFR* pRef = apForm->AsReference();
+        TESObjectREFR* pRef = apForm->IsReference();
         TESBoundObject* pObj = nullptr;
         if (pRef) {
             pObj = pRef->pBaseObject;
@@ -8204,7 +8204,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -8279,11 +8279,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x2b, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x2b, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESObjectWEAP(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_TESObjectWEAP(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -8343,7 +8343,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -8418,11 +8418,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x1d, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x1d, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESObjectARMO(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_TESObjectARMO(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -9269,14 +9269,14 @@ public:
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
 void BSScript_IVirtualMachine_PostErrorToLogger_char_26(IVirtualMachine* handler, const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    handler->Report(&message, aStackID, aSeverity);
+    handler->PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_26
 

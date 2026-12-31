@@ -1574,12 +1574,12 @@ struct StandInCombatPath {
     virtual void V8(); virtual void V9(); virtual void V10(); virtual void V11();
     virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
     virtual void V16();
-    virtual StandInPathSource* GetPathSource();   // vtable +0x88
+    virtual StandInPathSource* GetRequest();   // vtable +0x88
 };
 
 // src: PC_PDB_2019 0x1411f8d30
 uint32_t CombatPathUtilities_GetStartIndex(StandInCombatPath* apPath) {
-    StandInPathSource* src = apPath->GetPathSource();
+    StandInPathSource* src = apPath->GetRequest();
     if (!src) return 0;
     uint32_t n = src->numPoints;
     uint32_t i = 0;
@@ -1639,7 +1639,7 @@ struct IMovementState
     virtual void DoGetEulerAngles();
     virtual void DoGetMovementSpeed();
     virtual void DoGetAnimationSpeed();
-    virtual float GetValue();
+    virtual float DoGetCurrentSpeed();
     virtual void DoGetRotationSpeed();
     virtual void DoGetMovementRotation();
     virtual void DoGetCurrentMaxSpeeds();
@@ -1663,7 +1663,7 @@ struct IMovementState
     virtual void DoShouldDecelerateToStop();
     virtual void DoGetMaxAngles();
     virtual void DoGetLookingLocation();
-    virtual bool IsMax();
+    virtual bool DoGetSprinting();
 };
 
 struct Actor
@@ -1679,10 +1679,10 @@ float CombatPath_GetNormalizedSpeed(int level);
 
 int Actor::CombatPathUtilities_GetCurrentSpeed()
 {
-    if (source.IsMax())
+    if (source.DoGetSprinting())
         return 7;
 
-    float value = IMovementState_NormalizeSpeed(&source, source.GetValue());
+    float value = IMovementState_NormalizeSpeed(&source, source.DoGetCurrentSpeed());
     int result = 0;
     for (int level = 5; level >= 1; --level)
     {
@@ -2715,7 +2715,7 @@ public:
 
 struct BSNavmesh {
     virtual void unused0();
-    virtual unsigned int GetNavmeshID();
+    virtual unsigned int QNavmeshID();
 };
 
 struct BSFastNavmeshTriLocation {
@@ -2769,7 +2769,7 @@ public:
 CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyFollow::IsGoal(const CombatNavmeshSearchNode& arNode)
 {
     int result = 0;
-    unsigned int key = (arNode.pNavmesh->GetNavmeshID() << 16) | arNode.usTriangle;
+    unsigned int key = (arNode.pNavmesh->QNavmeshID() << 16) | arNode.usTriangle;
     int found = -1;
     bool hit = false;
     if (kGoalLocations.size == 0) {
@@ -4397,7 +4397,7 @@ public:
     virtual void GetPathingRequest();
     virtual void GetPathType();
     virtual void GetRequestType();
-    virtual void Setup(CreateFlags flags); // A8
+    virtual void BuildRequest(CreateFlags flags); // A8
 };
 
 struct CombatGroup
@@ -4480,7 +4480,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
             result = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
-    result->Setup(aParameters);
+    result->BuildRequest(aParameters);
     return result;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationActor
@@ -4525,7 +4525,7 @@ struct CombatPath
     virtual void GetPathingRequest();
     virtual void GetPathType();
     virtual void GetRequestType();
-    virtual void Initialize(NodeFlags flags);  // 0xa8
+    virtual void BuildRequest(NodeFlags flags);  // 0xa8
 };
 
 struct CombatGroup
@@ -4712,7 +4712,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
             node = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
-    node->Initialize(aParameters);
+    node->BuildRequest(aParameters);
     return node;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
@@ -5803,7 +5803,7 @@ public:
     virtual void CalculatePathLocation(); virtual void V13(); virtual void V14(); virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest(); virtual void GetRequest(); virtual void GetPathingRequest(); virtual void GetPathType();
     virtual void GetRequestType();
-    virtual void SetFlags(HandlerFlags flags);   // +0xa8
+    virtual void BuildRequest(HandlerFlags flags);   // +0xa8
 };
 
 class Actor
@@ -5865,7 +5865,7 @@ CombatPath* Actor::CombatPathUtilities_CreateCombatPath_CombatPathRequestStandar
             handler = mem ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
         }
     }
-    handler->SetFlags(aParameters);
+    handler->BuildRequest(aParameters);
     return handler;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationRef
@@ -21402,7 +21402,7 @@ struct CombatPathingRequest {
     virtual void CheckValid();
     virtual void PrintDebugText();
     virtual void UpdateRequest();
-    virtual bool Check(CombatNavmeshSearch* search);
+    virtual bool SetupSearch(CombatNavmeshSearch* search);
 };
 
 class CombatNavmeshSearch {
@@ -21492,7 +21492,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicySta
     : CombatNavmeshSearch(apBuilder, arspRequest)
 {
     vftable = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyFollow;
-    if (!pCheck->Check(this)) {
+    if (!pCheck->SetupSearch(this)) {
         uiErrorState = 2;
     }
     CombatPathingGoalPolicyFollow::Setup(this);

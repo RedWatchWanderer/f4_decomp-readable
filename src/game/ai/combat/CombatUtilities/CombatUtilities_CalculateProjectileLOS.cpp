@@ -155,7 +155,7 @@ class hknpCollisionQueryCollector {
     virtual void getHints();
     virtual bool hasHit() const;
     virtual unsigned getNumHits() const;
-    virtual const hknpCollisionResult &getHit() const;
+    virtual const hknpCollisionResult &getHits() const;
 };
 class hknpBSWorld;
 extern void hknpBSWorld_markForRead(const hknpBSWorld *);
@@ -288,7 +288,7 @@ NiAVObject *CombatUtilities::CalculateProjectileLOS(Actor *apActor, BGSProjectil
         world->spWorldNP->castShape(query, rot, arPickData.pnpCollector, 0);
 
         if (arPickData.pnpCollector->hasHit()) {
-            const hknpCollisionResult &hit = arPickData.pnpCollector->getHit();
+            const hknpCollisionResult &hit = arPickData.pnpCollector->getHits();
             const float hitDistance = hit.m_fraction.val();
             hkSimdFloat32 distance = hkSimdFloat32::fromFloat(hitDistance);
             hkSimdFloat32 length = query.m_ray.m_direction.getComponent<3>();

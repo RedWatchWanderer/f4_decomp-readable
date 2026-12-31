@@ -222,7 +222,7 @@ bool BSInstanceGroup::CullInstances(BSCullingProcess &arCuller) {
 // @f4 0x1428a1b20  bsshader/BSInstanceGroup.cpp:242
 struct vc0 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -338,7 +338,7 @@ __int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
                 t19 = (int)_InterlockedDecrement((long*)(t17));
                 if (t19 == (int)0) {
                     v1053 = (__int64)(*(__int64*)((char*)(v1052)));
-                    ((vc0*)(v1052))->s1();
+                    ((vc0*)(v1052))->DeleteThis();
                 }
             }
         }

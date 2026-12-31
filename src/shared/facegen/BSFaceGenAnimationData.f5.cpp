@@ -73,7 +73,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -89,7 +89,7 @@ int init_fBlendInTimeAtStartOfLineGeneratedLips()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
-	SettingT_GameSettingCollection_pCollection->Register(&fBlendInTimeAtStartOfLineGeneratedLips);
+	SettingT_GameSettingCollection_pCollection->Add(&fBlendInTimeAtStartOfLineGeneratedLips);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyGameSetting_fBlendInTimeAtStartOfLineGeneratedLips);
 }
@@ -103,7 +103,7 @@ class SettingCollection
 {
 public:
 	virtual void Unk00();
-	virtual void Register(void* a_setting);  // 08
+	virtual void Add(void* a_setting);  // 08
 };
 
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -119,7 +119,7 @@ int init_fBlendOutTimeAtEndOfLine()
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
-	SettingT_GameSettingCollection_pCollection->Register(&fBlendOutTimeAtEndOfLine);
+	SettingT_GameSettingCollection_pCollection->Add(&fBlendOutTimeAtEndOfLine);
 	etMemContextS = saved;
 	return atexit_atonexit(DestroyGameSetting_fBlendOutTimeAtEndOfLine);
 }

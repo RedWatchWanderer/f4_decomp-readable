@@ -527,7 +527,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkDataObject_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -537,7 +537,7 @@ void hkArrayBase_hkDataObject_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAl
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -553,7 +553,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -565,7 +565,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
@@ -581,7 +581,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -593,7 +593,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
@@ -965,7 +965,7 @@ struct Entry
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010(uint64_t, int);
+    virtual void blockFree(uint64_t, int);
 };
 
 void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear();
@@ -975,7 +975,7 @@ void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clearAndDeallocate(Objec
     hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear();
     if ((object->unknown008 & 0x80000000) == 0)
     {
-        alloc->unknown010(object->unknown000, (object->unknown00c + 1) * 0x18);
+        alloc->blockFree(object->unknown000, (object->unknown00c + 1) * 0x18);
     }
     object->unknown00c = 0xffffffff;
     object->unknown000 = 0;
@@ -2336,7 +2336,7 @@ struct hkDataWorld {
     virtual void Lookup(hkDataRefCounted** out, Entry* e);     // +0x58
 };
 struct hkDataClassImpl { virtual void v0(); virtual hkDataWorld* GetTable(); };
-struct hkDataObjectImpl { virtual void v0(); virtual void getHandle(); virtual hkDataClassImpl* GetInner(); };
+struct hkDataObjectImpl { virtual void v0(); virtual void getHandle(); virtual hkDataClassImpl* getClass(); };
 struct Owner { char pad[120]; Entry* entries; int count; };   // +0x78, +0x80
 
 void hkOArchive_write8u(Owner*, unsigned char);
@@ -2346,7 +2346,7 @@ void Writer_writeObjectReal(Owner*, hkDataRefCounted**);
 
 int* Writer_writeObjectTree(Owner* self, int* result, hkDataObjectImpl** topObj)
 {
-    hkDataWorld* table = (*topObj)->GetInner()->GetTable();
+    hkDataWorld* table = (*topObj)->getClass()->GetTable();
     Writer_writeHeader(self);
     Writer_scanObjectTree(self, table, topObj, 0);
     for (int i = 1; i < self->count; ++i) {

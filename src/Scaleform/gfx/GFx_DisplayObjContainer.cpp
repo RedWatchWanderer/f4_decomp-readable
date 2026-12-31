@@ -109,7 +109,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -121,8 +121,8 @@ void Scaleform_GFx_DisplayList_dtor(DisplayList* apArg1)
     if (apArg1->m18 != 0)
     {
         void* value = apArg1->m18;
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m18->Array_Data_Data);
-        Scaleform_Memory_pGlobalHeap->vf12(value);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1->m18->Array_Data_Data);
+        Scaleform_Memory_pGlobalHeap->Free(value);
         value2 = value;
     }
     Scaleform_ArrayDataBase_dtor_DisplayEntry(apArg1);
@@ -216,7 +216,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 struct DepthToIndexContainer
@@ -228,10 +228,10 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_GFx_DisplayList_DepthToIndexContainer_scalar_deleting_dtor(DepthToIndexContainer* apArg1, int apArg2)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->Array_Data_Data);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->Array_Data_Data);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -255,7 +255,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -266,7 +266,7 @@ void* Scaleform_GFx_DisplayObjContainer_scalar_deleting_dtor(void* apArg1, int a
     Scaleform_GFx_DisplayObjContainer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }

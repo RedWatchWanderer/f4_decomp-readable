@@ -255,7 +255,7 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
-    virtual int32_t Base();  // slot 5
+    virtual int32_t GetParamCount();  // slot 5
     char pad08[0x30];
     uint16_t first;  // 38
     uint16_t last;   // 3A
@@ -265,7 +265,7 @@ public:
 int32_t BSScript_Internal_ScriptFunction_GetStackFrameSize(ScriptFunction* object)
 {
     int32_t span = object->last - object->first;
-    return object->Base() + span;
+    return object->GetParamCount() + span;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetStackFrameSize
 

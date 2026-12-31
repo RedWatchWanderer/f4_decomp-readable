@@ -947,7 +947,7 @@ public:
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult(float, float);
   virtual void GetPathRequest();
-  virtual CombatPathingRequest *GetPathingRequest();
+  virtual CombatPathingRequest *GetRequest();
 };
 
 extern NiPoint3 NiPoint3_ZERO;
@@ -1178,7 +1178,7 @@ void CombatBehaviorCoverRush::Enter() {
                                       CombatPathingSearchPolicyStandard()),
                           findAttackLocationDestination, parameters);
         NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, path);
-        spPath.ptr->GetPathingRequest()->Flags |= 0x10;
+        spPath.ptr->GetRequest()->Flags |= 0x10;
         CombatPath_SetSearchDistance(spPath.ptr, distance - limit +
                                       fCombatCoverRushSearchDistance.uValue.f);
         spPath.ptr->Queue();
@@ -1450,7 +1450,7 @@ class CombatPath : public CombatObject
 public:
     virtual void Start();                                                   // 0x1411d91a0
     virtual void Unk_008();
-    virtual bool GetRushDestination(BSPathingLocation& arDestination) const;
+    virtual bool GetPathDestination(BSPathingLocation& arDestination) const;
 
     void Stop();                                                            // 0x1411d9300
 
@@ -1834,7 +1834,7 @@ void CombatBehaviorCoverRush::Update()
         const CombatPath* const pRushPath = spPath.m_pObject;
 
         if (pRushPath->QDestinationUnreachable() ||
-            !pRushPath->GetRushDestination(rushDestination) ||
+            !pRushPath->GetPathDestination(rushDestination) ||
             !GetContext()->RequestSuppressiveFire(rushDestination.Location,
                                                  spSuppressiveFireBehavior) ||
             (spSuppressiveFireBehavior->Flags.Flags & 1) != 0)

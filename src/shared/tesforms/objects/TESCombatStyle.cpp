@@ -1263,7 +1263,7 @@ class DebugTextOutput
 public:
     virtual void vfn00();
     virtual void vfn01();
-    virtual void Break(int column, int lines);
+    virtual void SkipLine(int column, int lines);
     virtual void vfn03();
     virtual void vfn04();
     virtual void vfn05();
@@ -1332,7 +1332,7 @@ public:
     virtual void vfn37();
     virtual void vfn38();
     virtual void vfn39();
-    virtual const char* GetEditorID();   // 0x1d0
+    virtual const char* GetFormEditorID();   // 0x1d0
 
     uint8_t unk008[0xe0 - 0x08];
     uint8_t flags;                       // 0xe0
@@ -1363,45 +1363,45 @@ extern uint32_t uiFlightMemberCount;
 // Prints a combat style's settings, group by group, to the debug text output.
 void TESCombatStyle_DisplayDebugText(StyleForm* style, DebugTextOutput* output)
 {
-    output->Print(0, 1, "COMBAT STYLE: %s", style->GetEditorID());
-    output->Break(0, 1);
-    output->Break(2, 2);
-    output->Break(1, 2);
+    output->Print(0, 1, "COMBAT STYLE: %s", style->GetFormEditorID());
+    output->SkipLine(0, 1);
+    output->SkipLine(2, 2);
+    output->SkipLine(1, 2);
 
     output->Print(0, 1, "General:");
     for (uint32_t i = 0; i < uiGeneralMemberCount; ++i)
         output->Print(0, 1, "%s: %.2f", GeneralMembers[i].name, GeneralMembers[i].get(style));
-    output->Break(0, 1);
+    output->SkipLine(0, 1);
 
     output->Print(0, 1, "Melee:");
     for (uint32_t i = 0; i < uiMeleeMemberCount; ++i)
         output->Print(0, 1, "%s: %.2f", MeleeMembers[i].name, MeleeMembers[i].get(style));
-    output->Break(0, 1);
+    output->SkipLine(0, 1);
 
     output->Print(0, 1, "Ranged:");
     for (uint32_t i = 0; i < uiRangedMemberCount; ++i)
         output->Print(0, 1, "%s: %.2f", RangedMembers[i].name, RangedMembers[i].get(style));
-    output->Break(0, 1);
+    output->SkipLine(0, 1);
 
     output->Print(2, 1, "Close Range( %s ):", (style->flags & 1) ? "Dueling" : "Flanking");
     for (uint32_t i = 0; i < uiCloseRangeMemberCount; ++i)
         output->Print(2, 1, "%s: %.2f", CloseRangeMembers[i].name, CloseRangeMembers[i].get(style));
-    output->Break(2, 1);
+    output->SkipLine(2, 1);
 
     output->Print(2, 1, "Long Range:");
     for (uint32_t i = 0; i < uiLongRangeMemberCount; ++i)
         output->Print(2, 1, "%s: %.2f", LongRangeMembers[i].name, LongRangeMembers[i].get(style));
-    output->Break(2, 1);
+    output->SkipLine(2, 1);
 
     output->Print(2, 1, "Cover:");
     for (uint32_t i = 0; i < uiCoverMemberCount; ++i)
         output->Print(2, 1, "%s: %.2f", CoverMembers[i].name, CoverMembers[i].get(style));
-    output->Break(2, 1);
+    output->SkipLine(2, 1);
 
     output->Print(2, 1, "Flight:");
     for (uint32_t i = 0; i < uiFlightMemberCount; ++i)
         output->Print(2, 1, "%s: %.2f", FlightMembers[i].name, FlightMembers[i].get(style));
-    output->Break(2, 1);
+    output->SkipLine(2, 1);
 }
 
 // @f4 0x14030f860  bsmain/BSQueuedResourceCollection.h:216

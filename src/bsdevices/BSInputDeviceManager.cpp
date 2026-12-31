@@ -15,7 +15,7 @@
 namespace ns_BSInputDeviceManager_ctor {
 struct BSInputDevice {
     virtual void Initialize(); virtual void Poll(); virtual void Shutdown();
-    virtual bool Check();
+    virtual bool IsConnected();
 };
 #pragma pack(push,1)
 struct BSInputDeviceManager {
@@ -54,7 +54,7 @@ BSInputDeviceManager* BSInputDeviceManager_ctor(BSInputDeviceManager* self) {
     self->f20 = 0;
     self->f28 = 0;
     BSInputDeviceManager_CreateInputDevices(self);
-    if (self->dev && self->dev->Check())
+    if (self->dev && self->dev->IsConnected())
         BSTSingletonSDMBase_pinstanceS_ControlMap->flag = 1;
     else
         BSTSingletonSDMBase_pinstanceS_ControlMap->flag = 0;
@@ -184,7 +184,7 @@ struct BSInputDevice {
     virtual void Initialize();
     virtual void Poll();
     virtual void Shutdown();
-    virtual bool Check() = 0;  // vtable +0x18
+    virtual bool IsConnected() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x18.  src: reasoned name
@@ -198,7 +198,7 @@ struct BSInputDeviceManager {
 // True when there is a part and it says yes.
 bool BSInputDeviceManager::BSInputDeviceManager_QUsingGamepad() const
 {
-    return part && part->Check();
+    return part && part->IsConnected();
 }
 }   // namespace ns_BSInputDeviceManager_QUsingGamepad
 
@@ -209,7 +209,7 @@ struct BSInputDevice {
     virtual void Initialize();
     virtual void Poll();
     virtual void Shutdown();
-    virtual bool Check() = 0;  // vtable +0x18
+    virtual bool IsConnected() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x18.  src: reasoned name
@@ -223,7 +223,7 @@ struct BSInputDeviceManager {
 // True when there is a part and it says yes.
 bool BSInputDeviceManager::BSInputDeviceManager_IsGamepadConnected() const
 {
-    return part && part->Check();
+    return part && part->IsConnected();
 }
 }   // namespace ns_BSInputDeviceManager_IsGamepadConnected
 
@@ -234,7 +234,7 @@ struct BSInputDevice {
     virtual void Initialize();
     virtual void Poll();
     virtual void Shutdown();
-    virtual bool Check() = 0;  // vtable +0x18
+    virtual bool IsConnected() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x20.  src: reasoned name
@@ -248,7 +248,7 @@ struct BSInputDeviceManager {
 // True when there is a part and it says yes.
 bool BSInputDeviceManager::BSInputDeviceManager_IsDebugGamepadConnected() const
 {
-    return part && part->Check();
+    return part && part->IsConnected();
 }
 }   // namespace ns_BSInputDeviceManager_IsDebugGamepadConnected
 
@@ -340,7 +340,7 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
+    virtual void ClearInputState();
 };
 
 struct Manager {
@@ -354,7 +354,7 @@ void BSInputDeviceManager_ClearInputState(Manager* manager)
     for (int i = 0; i < 5; ++i) {
         Device* device = manager->devices[i];
         if (device) {
-            device->Slot05();
+            device->ClearInputState();
         }
     }
 }

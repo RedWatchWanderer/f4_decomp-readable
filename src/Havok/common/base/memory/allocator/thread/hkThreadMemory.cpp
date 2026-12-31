@@ -96,7 +96,7 @@ struct Object2;
 struct hkThreadMemory
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void blockAlloc(int);
 };
 
 struct Object2
@@ -107,7 +107,7 @@ struct Object2
 
 void hkThreadMemory_bufAlloc(hkThreadMemory* apArg1, Object2* reqNumInOut)
 {
-    apArg1->vf1(reqNumInOut->m0);
+    apArg1->blockAlloc(reqNumInOut->m0);
 }
 }   // namespace ns_hkThreadMemory_bufAlloc
 

@@ -5,7 +5,7 @@
 // @f4 0x1429b3740  shared/misc/PowerArmor_Shared.cpp:74
 struct SettingMgr {
     virtual void v0();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern "C" {
@@ -23,7 +23,7 @@ int init_PowerArmor_fWorkbenchMaxPowerArmorDistance() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(&PowerArmor_fWorkbenchMaxPowerArmorDistance);
+    SettingT_GameSettingCollection_pCollection->Add(&PowerArmor_fWorkbenchMaxPowerArmorDistance);
     etMemContextS = prev;
     return atexit_atonexit(atexit_PowerArmor_fWorkbenchMaxPowerArmorDistance);
 }

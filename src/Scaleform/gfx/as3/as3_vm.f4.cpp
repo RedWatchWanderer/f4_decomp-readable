@@ -79458,7 +79458,7 @@ public:
     virtual void Slot09();
     virtual void Slot10();
     virtual void Slot11();
-    virtual void ReleaseManaged(ManagedValue* value);
+    virtual void Free(ManagedValue* value);
 };
 
 extern "C" ValueManager* Scaleform_Memory_pGlobalHeap;
@@ -79471,7 +79471,7 @@ public:
             if (static_cast<unsigned char>(Flags >> 9) & 1) {
                 ManagedValue* managed = pManaged;
                 if (--managed->RefCount == 0)
-                    Scaleform_Memory_pGlobalHeap->ReleaseManaged(managed);
+                    Scaleform_Memory_pGlobalHeap->Free(managed);
             } else {
                 ReleaseInternal(kind);
             }

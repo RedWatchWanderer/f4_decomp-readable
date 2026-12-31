@@ -464,7 +464,7 @@ public:
     virtual void QType();
     virtual void QMultiBoundRadius();
     virtual uint32_t TestSlot42(void* argument);
-    virtual uint32_t TestSlot43(void* argument);
+    virtual uint32_t CheckBound(void* argument);
 };
 
 // src: RTTI (.?AVBSMultiBound@@); its shape at +0x18
@@ -555,7 +555,7 @@ public:
 // bound, keeping the last non-zero answer and stopping once it is 1.
 uint32_t TestRoomSlot43(BSMultiBoundRoom* room, void* aTargetBound)
 {
-    uint32_t result = room->multiBound->shape->TestSlot43(aTargetBound);
+    uint32_t result = room->multiBound->shape->CheckBound(aTargetBound);
     if (result != 1 && room->portalCount != 0) {
         MultiBoundListNode* kiter = room->portals;
         do {
@@ -563,7 +563,7 @@ uint32_t TestRoomSlot43(BSMultiBoundRoom* room, void* aTargetBound)
                 break;
             }
             BSMultiBound* portal = GetNextBound(kiter);
-            uint32_t portalResult = portal->shape->TestSlot43(aTargetBound);
+            uint32_t portalResult = portal->shape->CheckBound(aTargetBound);
             if (portalResult != 0) {
                 result = portalResult;
             }
@@ -620,7 +620,7 @@ public:
     virtual void IsNiControllerManager();
     virtual void QType();
     virtual void QMultiBoundRadius();
-    virtual uint32_t TestSlot42(void* argument);
+    virtual uint32_t CheckBound(void* argument);
     virtual uint32_t TestSlot43(void* argument);
 };
 
@@ -712,7 +712,7 @@ public:
 // bound, keeping the last non-zero answer and stopping once it is 1.
 uint32_t TestRoomSlot42(BSMultiBoundRoom* room, void* aTargetBound)
 {
-    uint32_t result = room->multiBound->shape->TestSlot42(aTargetBound);
+    uint32_t result = room->multiBound->shape->CheckBound(aTargetBound);
     if (result != 1 && room->portalCount != 0) {
         MultiBoundListNode* kiter = room->portals;
         do {
@@ -720,7 +720,7 @@ uint32_t TestRoomSlot42(BSMultiBoundRoom* room, void* aTargetBound)
                 break;
             }
             BSMultiBound* portal = GetNextBound(kiter);
-            uint32_t portalResult = portal->shape->TestSlot42(aTargetBound);
+            uint32_t portalResult = portal->shape->CheckBound(aTargetBound);
             if (portalResult != 0) {
                 result = portalResult;
             }

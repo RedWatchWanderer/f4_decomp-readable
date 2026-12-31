@@ -302,7 +302,7 @@ struct IVirtualMachine {
     virtual void UnregisterForLogEvent() {}
     virtual void RegisterForStatsEvent() {}
     virtual void UnregisterForStatsEvent() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+    virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
 
@@ -338,7 +338,7 @@ void GameScript_mem_Location_SetKeywordData(IVirtualMachine* apVM, uint32_t auiS
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         errorMessage.message = "Cannot set keyword data with a None keyword";
         BSFixedString_ctor(&errorMessage.name);
-        apVM->LogError(&errorMessage, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
     }
@@ -356,7 +356,7 @@ struct IVirtualMachine {
     virtual void UpdateTasklets() = 0;
     virtual void SetOverstressed() = 0;
     virtual void IsCompletelyFrozen() = 0;
-    virtual int getValue(int index, const char* name) = 0;   // vtable entry at +0x38
+    virtual int RegisterObjectType(int index, const char* name) = 0;   // vtable entry at +0x38
 };
 
 struct ValueHolder {
@@ -365,7 +365,7 @@ struct ValueHolder {
 
 int GameScript_BindBGSLocationTypeToScript(ValueHolder* apVM)
 {
-    return apVM->provider->getValue(0x6b, "Location");
+    return apVM->provider->RegisterObjectType(0x6b, "Location");
 }
 }   // namespace ns_GameScript_BindBGSLocationTypeToScript
 
@@ -2542,7 +2542,7 @@ struct IObjectHandlePolicy {
     virtual void Slot0();
     virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
     virtual void GetHandleType();
-    virtual bool HandleIsType(uint64_t handle);
+    virtual bool IsHandleLoaded(uint64_t handle);
     virtual void Slot4();
     virtual void ShouldAttemptToCleanHandle();
     virtual void EmptyHandle();
@@ -2579,7 +2579,7 @@ void* UnpackScriptForm_1413ade50(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x5u, handle);
             }
         }
@@ -4010,7 +4010,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall Check(uint32_t id, void* val);
+    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -4022,7 +4022,7 @@ bool __fastcall CheckSlot(void* akVar) {
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
-        if (sub && BSScript_Object_pHandlePolicy->Check(0x5, BSScript_Object_GetHandle(sub))) {
+        if (sub && BSScript_Object_pHandlePolicy->HandleIsType(0x5, BSScript_Object_GetHandle(sub))) {
             return true;
         }
     }

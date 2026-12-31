@@ -387,7 +387,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface141bb0b20_41 {
 public:
@@ -402,7 +402,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface141bb0b20_51 {
 public:
@@ -417,7 +417,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface141bb0b20_6e {
 public:
@@ -435,11 +435,11 @@ uint64_t BSGeometry_SaveBinary(uint64_t self, uint64_t kStream)
     NiAVObject_SaveBinary();
     NiBound_SaveBinary(self + 0x120, kStream);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x140);
-    reinterpret_cast<DispatchInterface141bb0b20_31*>(kStream)->Invoke(value4);
+    reinterpret_cast<DispatchInterface141bb0b20_31*>(kStream)->SaveLinkID(value4);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x138);
-    reinterpret_cast<DispatchInterface141bb0b20_41*>(kStream)->Invoke(value7);
+    reinterpret_cast<DispatchInterface141bb0b20_41*>(kStream)->SaveLinkID(value7);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x130);
-    reinterpret_cast<DispatchInterface141bb0b20_51*>(kStream)->Invoke(value10);
+    reinterpret_cast<DispatchInterface141bb0b20_51*>(kStream)->SaveLinkID(value10);
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
     const uint64_t callResult6 = reinterpret_cast<DispatchInterface141bb0b20_6e*>(value12)->Invoke(self + 0x150, 8);
     *reinterpret_cast<uint64_t*>(value12 + 0x8) = (*reinterpret_cast<const uint64_t*>(value12 + 0x8) + callResult6);
@@ -662,7 +662,7 @@ public:
     virtual void Slot55();
     virtual void Slot56();
     virtual void Slot57();
-    virtual void Traverse(ParticleTraversal* traversal);
+    virtual void UpdatePropertyControllers(ParticleTraversal* traversal);
 
     char base[0x130];
     ParticleProperty* property;
@@ -676,7 +676,7 @@ void BSGeometry_UpdateDownwardPass(ParticleObject* object, ParticleTraversal* tr
     NiAVObject_UpdateDownwardPass(object, traversal);
 
     if (traversal->flags & 1)
-        object->Traverse(traversal);
+        object->UpdatePropertyControllers(traversal);
 
     ParticleProperty* property = object->property;
     if (property && (property->flags & (UINT64_C(1) << 62)) > 0)
@@ -1813,7 +1813,7 @@ void* BSGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
 class ParticleData {
 public:
     virtual void Reserved();
-    virtual void Destroy();
+    virtual void DeleteThis();
 
     long referenceCount;
 };
@@ -1834,7 +1834,7 @@ void BSGeometry_AttachProperty_NiAlphaProperty(Particles* particles, ParticleDat
 
     particles->data = apProp;
     if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
-        previous->Destroy();
+        previous->DeleteThis();
 }
 
 // @f4 0x141bb18e0  gamebryo/corelibs/nimain/BSGeometry.h:98

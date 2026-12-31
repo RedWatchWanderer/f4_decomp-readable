@@ -670,7 +670,7 @@ struct NiObject
 {
     virtual void unk00();
     virtual void DeleteThis();
-    virtual void* type();
+    virtual void* GetRTTI();
 };
 
 
@@ -707,7 +707,7 @@ BSRenderPass* BSEffectShaderProperty::CreateVatsMaskRenderPass(BSGeometry* apGeo
     if (apGeom == 0)
         isTagType = false;
     else
-        isTagType = ((NiObject*)apGeom)->type() == &BSStripParticleSystem_ms_RTTI;
+        isTagType = ((NiObject*)apGeom)->GetRTTI() == &BSStripParticleSystem_ms_RTTI;
 
     if (differentType || isTagType || property->alpha <= 0.0f)
         return 0;
@@ -860,7 +860,7 @@ struct BSGeometry {
   virtual void *AsNiGeometry();
   virtual void *AsNiTriBasedGeom();
   virtual void *AsNiTriShape();
-  virtual EffectParticles *AsParticles();
+  virtual EffectParticles *IsParticlesGeom();
   char sceneData[0x158];
 };
 struct EffectParticles : BSGeometry {
@@ -887,7 +887,7 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
   bool bskinned = property->has(1);
   bool bfalloff = property->has(6);
   bool bRGBfalloff = property->has(8);
-  bool bparticles = apGeom && apGeom->AsParticles() &&
+  bool bparticles = apGeom && apGeom->IsParticlesGeom() &&
                            apGeom->GetRTTI() != &BSStripParticleSystem_ms_RTTI;
   bool bstripparticles;
   if (!apGeom)
@@ -923,7 +923,7 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
     bfalloff = false;
     bRGBfalloff = false;
   }
-  if (apGeom && apGeom->AsParticles())
+  if (apGeom && apGeom->IsParticlesGeom())
     particleTexture =
         static_cast<EffectParticles *>(apGeom)->particleData->count > 0;
   if (apAlpha) {

@@ -61,7 +61,7 @@ void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 struct NiTimeController
 {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -103,7 +103,7 @@ void NiObjectNET_LinkObject(NiObjectNET* self, Stream_141b97500* kStream)
             _InterlockedIncrement(&newObj->refCount);
         self->held = newObj;
         if (old && AtomicDecrement(&old->refCount) == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
 }
 }   // namespace ns_NiObjectNET_LinkObject
@@ -383,7 +383,7 @@ extern "C" volatile long NiRefObject_ms_uiObjects;
 struct NiRefObject
 {
     virtual void m_vfunc00();
-    virtual void m_vfunc08();
+    virtual void DeleteThis();
 
     volatile long m_uRefCount;  // 0x08
 };
@@ -407,7 +407,7 @@ void NiObjectNET_dtor(NiObjectNET* self)
     if (object)
     {
         if (_InterlockedDecrement(&object->m_uRefCount) == 0)
-            object->m_vfunc08();
+            object->DeleteThis();
     }
 
     BSFixedString_dtor(self->m_auString10);
@@ -768,7 +768,7 @@ void NiObjectNET::NiObjectNET_SetControllers(NiTimeController* pkControl)
 class DispatchInterface141b97d20_1d {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void NiObjectNET_RemoveAllControllers(uint64_t self)
@@ -782,7 +782,7 @@ void NiObjectNET_RemoveAllControllers(uint64_t self)
     if (atomicValue3 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface141b97d20_1d*>(value1)->Invoke();
+    reinterpret_cast<DispatchInterface141b97d20_1d*>(value1)->DeleteThis();
     return;
 }
 
@@ -927,7 +927,7 @@ public:
     virtual void Unknown0E8();
     virtual void Unknown0F0();
     virtual void Unknown0F8();
-    virtual void Clone(Cloning_141b97e70* cloning);   // 0x100
+    virtual void ProcessClone(Cloning_141b97e70* cloning);   // 0x100
 };
 
 class Cloning_141b97e70;
@@ -953,7 +953,7 @@ void NiProperty::NiObjectNET_ProcessClone(Cloning_141b97e70* cloning)
     if (other)
         NiExtraDataContainer_ProcessClone(other, cloning);
     if (child)
-        child->Clone(cloning);
+        child->ProcessClone(cloning);
 }
 
 // @f4 0x141b97ec0  gamebryo/corelibs/nimain/NiObjectNET.cpp:485

@@ -323,7 +323,7 @@ namespace ns_CombatBehaviorTrackTarget_LoadGame {
 // src: reasoned — BSAutoQueuedResource-style shared-pointer assignment (lock inc/dec + virtual release slot 1)
 struct BGSLoadFormBuffer {
     virtual void slot0() {}
-    virtual void GetVersion() {}
+    virtual void DeleteThis() {}
     volatile long ref;   // +0x08
 };
 
@@ -343,7 +343,7 @@ void CombatBehaviorTrackTarget::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     spAimController = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
-            old->GetVersion();
+            old->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorTrackTarget_LoadGame
@@ -1612,7 +1612,7 @@ struct CombatPath
     virtual void LoadGame();
     virtual void Update();
     virtual void Queue();
-    virtual void Call(); // slot 7
+    virtual void Start(); // slot 7
 };
 
 struct CombatBehaviorFollowPath
@@ -1625,7 +1625,7 @@ struct CombatBehaviorFollowPath
 // Forwards to the target.
 void CombatBehaviorFollowPath::CombatBehaviorFollowPath_Enter()
 {
-    target->Call();
+    target->Start();
 }
 }   // namespace ns_CombatBehaviorFollowPath_Enter
 
@@ -1839,7 +1839,7 @@ class BGSLoadFormBuffer;
 
 struct NiRefObject {
     virtual void slot0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     unsigned int m_uiRefCount;                 // 0x8
 };
 
@@ -1863,7 +1863,7 @@ void CombatBehaviorReturnToCombatArea::LoadGame(BGSLoadFormBuffer* apLoadGameBuf
         if (previous != nullptr) {
             unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
             if (newRefCount == 0) {
-                previous->Destroy();
+                previous->DeleteThis();
             }
         }
     }
@@ -1877,7 +1877,7 @@ void CombatBehaviorReturnToCombatArea::LoadGame(BGSLoadFormBuffer* apLoadGameBuf
         if (previous != nullptr) {
             unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
             if (newRefCount == 0) {
-                previous->Destroy();
+                previous->DeleteThis();
             }
         }
     }
@@ -15840,14 +15840,14 @@ struct Handler {
     virtual void slot_0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyStandard(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyStandard
 
@@ -15990,7 +15990,7 @@ void* CombatPathingRequestGeneric_ctor_CombatBehaviorMisc_2(void* mem);
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     virtual void GetType();
-    virtual void Attach(CombatPathingRequest* other);
+    virtual void CopyTo(CombatPathingRequest* other);
     long uiRefCount;
 };
 
@@ -16017,7 +16017,7 @@ CombatPathingRequest* AttachNewChild(Ptr* self) {
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x198, 0, false);
     CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorMisc_2(mem) : 0;
-    self->ptr->Attach(pnewRequest);
+    self->ptr->CopyTo(pnewRequest);
     return self->Assign(pnewRequest);
 }
 }   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindValidLocation

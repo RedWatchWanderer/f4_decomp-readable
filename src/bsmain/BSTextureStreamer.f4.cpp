@@ -185,7 +185,7 @@ public:
     virtual void va0(); virtual void va8(); virtual void IncRefLines(); virtual void DecRefLines();
     virtual void IncRefDynamicLines(); virtual void DecRefDynamicLines(); virtual void LoadTexture(); virtual void CreateStreamingTexture();
     virtual void ReadStreamingTextureData(); virtual void CreateStreamingTextureArraySlice(); virtual void ReadStreamingTextureDataToArraySlice();
-    virtual void CreateTexture(NiTexture* apTexture);   // +0xf8
+    virtual void FinishStreamingTexture(NiTexture* apTexture);   // +0xf8
 };
 
 extern "C" IRendererResourceManager* IRendererResourceManager_pInstance;
@@ -234,7 +234,7 @@ struct lambda
 {
     NiTexture* operator()() const
     {
-        IRendererResourceManager_pInstance->CreateTexture(pTexture);
+        IRendererResourceManager_pInstance->FinishStreamingTexture(pTexture);
         return pTexture;
     }
     NiTexture* pTexture;
@@ -2755,7 +2755,7 @@ public:
     virtual void ReadStreamingTextureData();
     virtual void CreateStreamingTextureArraySlice();
     virtual void ReadStreamingTextureDataToArraySlice();
-    virtual void OnTextureLoaded(NiTexture* apTexture);
+    virtual void FinishStreamingTexture(NiTexture* apTexture);
     virtual void IncRefTexture();
     virtual void DecRefTexture();
     virtual void GetTextureWidthHeight();
@@ -2763,7 +2763,7 @@ public:
     virtual void UpdateTextureToDesiredMipLevel();
     virtual void LoadUpgradeTextureData();
     virtual void UpdateStreamingTextureToDesiredMipLevel();
-    virtual void OnTextureModified(NiTexture* apTexture);
+    virtual void FinishStreamingTextureUpgade(NiTexture* apTexture);
 };
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
 extern BSResource::IEntryDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -3116,7 +3116,7 @@ unsigned int BSTextureStreamer::Manager::ThreadProc()
                 case TextureRequest::RT_UPGRADE_LOAD:
                     {
                         AutoMemContext notifyContext(MEM_CONTEXT_TEXTURE_STREAMER, false, __FILE__, __LINE__);
-                        IRendererResourceManager_pInstance->OnTextureModified(preq->spTexture);
+                        IRendererResourceManager_pInstance->FinishStreamingTextureUpgade(preq->spTexture);
                     }
                     break;
                 case TextureRequest::RT_LOAD_TO_ARRAY_SLICE:
@@ -3131,7 +3131,7 @@ unsigned int BSTextureStreamer::Manager::ThreadProc()
                         NiPointer<NiTexture> spTexture(0);
                         {
                             AutoMemContext loadContext(MEM_CONTEXT_TEXTURE_STREAMER, false, __FILE__, __LINE__);
-                            IRendererResourceManager_pInstance->OnTextureLoaded(preq->spTexture);
+                            IRendererResourceManager_pInstance->FinishStreamingTexture(preq->spTexture);
                             spTexture = preq->spTexture;
                         }
                         preq->Handle->spObject = spTexture;

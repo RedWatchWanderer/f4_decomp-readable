@@ -216,7 +216,7 @@ public:
 	virtual void GetBufferInfo();
 	virtual void DoRead();
 	virtual void DoWrite();
-	virtual void V7(unsigned __int64, unsigned int);
+	virtual void Seek(unsigned __int64, unsigned int);
 };
 
 extern Type* pSaveLoadManager;
@@ -230,7 +230,7 @@ void BGSSaveLoadFile::SeekSet(int aiPosition)
 	iSimulatedFilePosition = (unsigned int)aiPosition;
 	return;
 	}
-	pFile->V7((int)((unsigned int)aiPosition), NiFile_ms_iSeekSet);
+	pFile->Seek((int)((unsigned int)aiPosition), NiFile_ms_iSeekSet);
 }
 }   // namespace ns_BGSSaveLoadFile_SeekSet
 
@@ -266,7 +266,7 @@ public:
 	virtual void GetBufferInfo();
 	virtual void DoRead();
 	virtual void DoWrite();
-	virtual void V7(unsigned __int64, unsigned int);
+	virtual void Seek(unsigned __int64, unsigned int);
 };
 
 extern Type* pSaveLoadManager;
@@ -280,7 +280,7 @@ void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 	iSimulatedFilePosition = iSimulatedFilePosition + (unsigned int)aiPosition;
 	return;
 	}
-	pFile->V7((int)((unsigned int)aiPosition), NiFile_ms_iSeekCur);
+	pFile->Seek((int)((unsigned int)aiPosition), NiFile_ms_iSeekCur);
 }
 }   // namespace ns_BGSSaveLoadFile_SeekCurrent
 

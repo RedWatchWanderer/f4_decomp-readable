@@ -375,7 +375,7 @@ class RefCountedObject
 {
 public:
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     int32_t refCount;
 };
@@ -397,7 +397,7 @@ void NiFloatInterpolator_SetPoseValue(FloatHolder_141c1e040* self, float fPoseVa
     {
         self->object = 0;
         if (_InterlockedDecrement((long*)&object->refCount) == 0)
-            object->unk08();
+            object->DeleteThis();
     }
     self->value = fPoseValue;
 }

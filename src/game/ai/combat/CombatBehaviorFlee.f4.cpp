@@ -1516,7 +1516,7 @@ public:
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void Update();
-    virtual void Start();                       // 0x30
+    virtual void Queue();                       // 0x30
     virtual void Unk_07();
     virtual void Unk_08();
     virtual void Unk_09();
@@ -1527,7 +1527,7 @@ public:
     virtual void Unk_0E();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual PathingRequestData* GetRequestData();   // 0x88
+    virtual PathingRequestData* GetRequest();   // 0x88
 
     void SetSearchRadius(float afDistance);
     void SetSearchDistance(float afDistance);
@@ -1603,9 +1603,9 @@ void CombatBehaviorFleeToCover::Enter()
     spCombatPath->SetSearchRadius(fCombatFleeCoverSearchRadius.uValue.f);
     spCombatPath->SetSearchDistance(fCombatFleeCoverSearchDistance.uValue.f);
     CombatPath* ppath = spCombatPath;
-    ppath->GetRequestData()->SetAllowWalk(spattacker.pObject->DoesSwim());
+    ppath->GetRequest()->SetAllowWalk(spattacker.pObject->DoesSwim());
     CombatBehaviorContextFlee::AddFleeAvoidNodes(spCombatPath, FLT_MAX);
-    spCombatPath->Start();
+    spCombatPath->Queue();
 }
 }   // namespace ns_CombatBehaviorFleeToCover_Enter
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

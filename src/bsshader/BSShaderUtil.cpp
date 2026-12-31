@@ -2373,7 +2373,7 @@ class NiRefObject
 {
 public:
     virtual void Dummy0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;     // 0x08
 };
 
@@ -2409,10 +2409,10 @@ void BSShaderUtil_UndoTintGeometry(BSGeometry* apGeom, void* unused)
             _InterlockedIncrement(&prawdata->refCount);
         apGeom->ref = prawdata;
         if (old && AtomicDecrement(&old->refCount) == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
     if (prawdata && AtomicDecrement(&prawdata->refCount) == 0)
-        prawdata->Destroy();
+        prawdata->DeleteThis();
     pextra->value = 0;
     pextra->ref = 0;
     NiObjectNET_RemoveExtraData(apGeom, &UndoTintExtraTag);
@@ -2537,8 +2537,8 @@ public:
 	virtual void GetNumberofPasses();
 	virtual void GetRenderDepthPass();
 	virtual void CanMerge();
-	virtual void SetAlpha(float afAlpha);  // 190
-	virtual float GetAlpha() const;        // 198
+	virtual void SetMaterialAlpha(float afAlpha);  // 190
+	virtual float QMaterialAlpha() const;        // 198
 
 	void SetMaterial(BSShaderMaterial* apMaterial, bool abUnique);
 
@@ -2566,10 +2566,10 @@ struct SetGeometryAlphaFunctor
 uint32_t SetGeometryAlphaFunctor::BSShaderUtil_lambda_053cdb09_operator_call(BSGeometry* apGeometry)
 {
 	BSShaderProperty* pshaderProp = apGeometry->pShaderProperty;
-	if (pshaderProp && (!bOnlyIfLower || pshaderProp->GetAlpha() > fAlpha)) {
+	if (pshaderProp && (!bOnlyIfLower || pshaderProp->QMaterialAlpha() > fAlpha)) {
 		if (pshaderProp->pMaterial->uiRefCount == 0)
 			pshaderProp->SetMaterial(pshaderProp->pMaterial, true);
-		pshaderProp->SetAlpha(fAlpha);
+		pshaderProp->SetMaterialAlpha(fAlpha);
 	}
 	return BSVisit::Continue;
 }
@@ -4162,11 +4162,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -4184,9 +4184,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(NiAVObject* apAVObject,
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSShaderUtil_lambda_053cdb09_operator_call(visitor, pgeom);
-        } else if (Node* pnode = apAVObject->AsNode()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == 1)
@@ -4466,11 +4466,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -4488,9 +4488,9 @@ int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(NiAVObject* apAVO
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = DoSetProjectedUVColor_operator_call(visitor, pgeom);
-        } else if (Node* pnode = apAVObject->AsNode()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == 1)
@@ -4516,11 +4516,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -4538,9 +4538,9 @@ int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(NiAVObject* apAVOb
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = DoSetProjectedUVData_operator_call(visitor, pgeom);
-        } else if (Node* pnode = apAVObject->AsNode()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == 1)
@@ -4566,11 +4566,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -4588,9 +4588,9 @@ int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(NiAVObject* apAV
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = DoSetProjectedUVParams_operator_call(visitor, pgeom);
-        } else if (Node* pnode = apAVObject->AsNode()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == 1)
@@ -4615,7 +4615,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -4662,7 +4662,7 @@ int BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(NiAVObject* a
             }
             if (visitor->bShadowReceiverFound != 0 && visitor->bShadowCasterFound != 0)
                 return BSVisit::Stop;
-        } else if (Node* pnode = apAVObject->unk20()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             uint32_t i = 0;
             for (; i < icount; ++i) {
@@ -5049,7 +5049,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetSkinnedDecalsEnabled(bool abEnabled);
+    virtual void SetAppCulled(bool abEnabled);
 
     char pad08[0x130 - 8];
     BSGeometryRendererData* pRendererData;
@@ -5074,7 +5074,7 @@ BSVisit::BSVisitControl DoEnableWeaponBlood::operator()(NiAVObject* apAVObject)
         BSShaderProperty* pprop = pgeom->pShaderProperty;
         if (pprop && pprop->GetFlag(uiFlag) && !pprop->GetFlag(35))
         {
-            pgeom->SetSkinnedDecalsEnabled(!bEnabled);
+            pgeom->SetAppCulled(!bEnabled);
             pprop->SetFlag(0x31, true);
             BSGeometryRendererData* pRendererData = pgeom->pRendererData;
             if (pRendererData && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
@@ -5239,7 +5239,7 @@ struct BSLightingShaderProperty
     virtual void v39() {}
     virtual void v40() {}
     virtual void v41() {}
-    virtual void Update(void* apAVObject) {}  // vtable slot 42, +0x150
+    virtual void SetupGeometry(void* apAVObject) {}  // vtable slot 42, +0x150
 
     char pad[0x68];
     float projectedUVParams[4];  // 0x70
@@ -5274,7 +5274,7 @@ int DoSetProjectedUVData_operator_call(DoSetProjectedUVData* apThis, NiUpdateDat
         property->projectedUVColor[1] = color->g;
         property->projectedUVColor[2] = color->b;
         property->projectedUVColor[3] = color->a;
-        property->Update(apAVObject);
+        property->SetupGeometry(apAVObject);
     }
     return BSVisit::Continue;
 }
@@ -5337,12 +5337,12 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsGeometry() = 0;
 };
 
 bool FindBloodDecalGeometryVisitor_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
-    const uint64_t pgeom = reinterpret_cast<DispatchInterface_16*>(apAVObject)->Invoke();
+    const uint64_t pgeom = reinterpret_cast<DispatchInterface_16*>(apAVObject)->IsGeometry();
     if (!(pgeom == 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(pgeom + 0x138);
         if (!(value301 == 0)) {

@@ -1435,7 +1435,7 @@ public:
   virtual void vf13();
   virtual void SetAccelerationDecelerationMult();
   virtual void GetPathRequest();
-  virtual CombatPathParameters *GetParameters() throw();
+  virtual CombatPathParameters *GetRequest() throw();
 };
 
 class CombatPathingRequest {
@@ -1513,8 +1513,8 @@ void CombatBehaviorFindValidLocation::Enter() {
   CombatPath *pPath = CombatPathUtilities::CreateCombatPath(pAttacker, Request(ucTraversalFlags, CombatPathingSearchPolicyStandard()),
                                                             destination, CombatFlagsT<__int64>(0x405));
   spPath = pPath;
-  spPath->GetParameters()->ucFlags |= 2;
-  spPath->GetParameters()->ucFlags &= ~0x10;
+  spPath->GetRequest()->ucFlags |= 2;
+  spPath->GetRequest()->ucFlags &= ~0x10;
   spPath->Start();
 }
 }   // namespace ns_CombatBehaviorFindValidLocation_Enter

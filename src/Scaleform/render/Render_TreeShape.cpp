@@ -674,7 +674,7 @@ struct MemoryHeap
     virtual void Realloc();
     virtual void Free();
     virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void AllocAutoHeap(void*, void*, void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -683,7 +683,7 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_68_operator_new(void*
 {
     int tmp;
     tmp = 0x44;
-    Scaleform_Memory_pGlobalHeap->vf14(adr, sz, &tmp);
+    Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_68_operator_new
 
@@ -1724,7 +1724,7 @@ struct TreeCacheShapeLayer
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38(uint32_t value);
+    virtual void propagateEdgeAA(uint32_t value);
 
     uint64_t unk08Data;
     uint64_t unk10Data;
@@ -1776,7 +1776,7 @@ void Scaleform_Render_TreeCacheShapeLayer_HandleChanges(TreeCacheShapeLayer* obj
                 value = fallback;
         }
 
-        obj->unk38(value);
+        obj->propagateEdgeAA(value);
     }
 
     if (changeBits & 0x10)

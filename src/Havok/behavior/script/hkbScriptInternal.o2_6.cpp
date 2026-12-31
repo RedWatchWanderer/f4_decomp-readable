@@ -1370,7 +1370,7 @@ struct netTransportTCPIP
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void* vf5();
+    virtual void* Shutdown();
     uint8_t pad8[0x8];
     int m10; // +0x10
     uint8_t pad14[0x1c];
@@ -1401,7 +1401,7 @@ int hkbInternal_hks_netTransportTCPIP_CheckForNewClient(netTransportTCPIP* apArg
             int result4 = hkbInternal_hks_netTransportTCPIP_isInvalidSocket(apArg1->m30);
             if (result4 != 0)
             {
-                apArg1->vf5();
+                apArg1->Shutdown();
                 return -1;
             }
             apArg1->m10 = 2;
@@ -4049,7 +4049,7 @@ struct LuaStateOutFile
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void Close();
     void* field08;
 };
 
@@ -4060,7 +4060,7 @@ void* hkbInternal_hksf_fopen(void* arg, const char* name, void* a, void* b);
 
 bool hkbInternal_LuaPlus_LuaStateOutFile_Open(LuaStateOutFile* self, void* s, void* fileName)
 {
-    self->unk10();
+    self->Close();
 
     void* local;
     void* result = hkbInternal_lua_getallocf(s, &local);

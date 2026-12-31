@@ -747,7 +747,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Entry* buffer) = 0;
+    virtual void Free(Entry* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -763,7 +763,7 @@ void Scaleform_Hash_dtor_FontGlyphPacker(Object* object)
                 object->buffer[i].unknown010 = -2;
         }
         Entry* buffer = object->buffer;
-        Scaleform_Memory_pGlobalHeap->unknown060(buffer);
+        Scaleform_Memory_pGlobalHeap->Free(buffer);
         object->buffer = NULL;
     }
 }
@@ -798,7 +798,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Entry* buffer) = 0;
+    virtual void Free(Entry* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -814,7 +814,7 @@ void Scaleform_HashLH_dtor_FontGlyphPacker(Object* object)
                 object->buffer[i].unknown010 = -2;
         }
         Entry* buffer = object->buffer;
-        Scaleform_Memory_pGlobalHeap->unknown060(buffer);
+        Scaleform_Memory_pGlobalHeap->Free(buffer);
         object->buffer = NULL;
     }
 }
@@ -900,7 +900,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Entry* buffer) = 0;
+    virtual void Free(Entry* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -916,7 +916,7 @@ void Scaleform_HashSetBase_dtor_FontGlyphPacker(Object* object)
                 object->buffer[i].unknown010 = -2;
         }
         Entry* buffer = object->buffer;
-        Scaleform_Memory_pGlobalHeap->unknown060(buffer);
+        Scaleform_Memory_pGlobalHeap->Free(buffer);
         object->buffer = NULL;
     }
 }
@@ -940,7 +940,7 @@ public:
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
@@ -976,7 +976,7 @@ struct TableRef
                 if (table->entries[index].key != -2)
                     table->entries[index].key = -2;
             }
-            ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->unk60(table);
+            ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(table);
             table = 0;
         }
     }
@@ -1161,7 +1161,7 @@ public:
 	virtual void Unknown09();
 	virtual void Unknown10();
 	virtual void Unknown11();
-	virtual void Deallocate(void* apMemory);
+	virtual void Free(void* apMemory);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1171,7 +1171,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontGlyphPacker(void* apThi
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
-		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
+		Scaleform_Memory_pGlobalHeap->Free(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontGlyphPacker
@@ -1390,7 +1390,7 @@ struct MemoryHeap
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
     virtual void unknown058() = 0;
-    virtual void unknown060(Entry* buffer) = 0;
+    virtual void Free(Entry* buffer) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1406,7 +1406,7 @@ void Scaleform_Hash_Clear_GFx(Object* object)
                 object->buffer[i].unknown010 = -2;
         }
         Entry* buffer = object->buffer;
-        Scaleform_Memory_pGlobalHeap->unknown060(buffer);
+        Scaleform_Memory_pGlobalHeap->Free(buffer);
         object->buffer = NULL;
     }
 }
@@ -2433,9 +2433,9 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10();
-    virtual void* Reallocate(void* data, uint64_t size);                    // 0x58
+    virtual void* Realloc(void* data, uint64_t size);                    // 0x58
     virtual void v12(); virtual void v13();
-    virtual void* Allocate(void* owner, uint64_t size, uint32_t* event);    // 0x70
+    virtual void* AllocAutoHeap(void* owner, uint64_t size, uint32_t* event);    // 0x70
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2458,17 +2458,17 @@ void PagedArray::Scaleform_ArrayPagedBase_allocatePage_uint(uint64_t nb)
     {
         if (pages)
         {
-            pages = (void**)Scaleform_Memory_pGlobalHeap->Reallocate(pages, capacity * 8 + 0x200);
+            pages = (void**)Scaleform_Memory_pGlobalHeap->Realloc(pages, capacity * 8 + 0x200);
         }
         else
         {
             event = 2;
-            pages = (void**)Scaleform_Memory_pGlobalHeap->Allocate(this, 0x200, &event);
+            pages = (void**)Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x200, &event);
         }
         capacity += 0x40;
     }
     event = 2;
-    pages[nb] = Scaleform_Memory_pGlobalHeap->Allocate(this, 0x100, &event);
+    pages[nb] = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x100, &event);
     ++count;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_uint

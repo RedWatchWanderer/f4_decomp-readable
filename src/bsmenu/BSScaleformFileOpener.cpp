@@ -2186,7 +2186,7 @@ struct MemoryHeap {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual void s12(__int64);
+    virtual void Free(__int64);
 };
 
 extern unsigned char ScaleformFile_MemoryFile_vftable[];
@@ -2248,7 +2248,7 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
     if (t10 == (int)0) {
         v1046 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
         __assume(v1046 != 0);
-        ((MemoryHeap*)(v1046))->s12((__int64)(v1045));
+        ((MemoryHeap*)(v1046))->Free((__int64)(v1045));
     }
     v1061 = (__int64)(v1006);
     Scaleform_RefCountImplCore_dtor((__int64)(v1061));
@@ -2762,7 +2762,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void Realloc();
-    virtual void Release(void* object);
+    virtual void Free(void* object);
 };
 
 struct MemoryFile
@@ -2781,7 +2781,7 @@ MemoryFile* Scaleform_MemoryFile_scalar_deleting_dtor(MemoryFile* ptr, uint32_t 
     if (_InterlockedDecrement(&object->refCount) == 0)
     {
         MemoryHeap* manager = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
-        manager->Release(object);
+        manager->Free(object);
     }
 
     Scaleform_RefCountImplCore_dtor(reinterpret_cast<Owner*>(ptr));
@@ -2789,7 +2789,7 @@ MemoryFile* Scaleform_MemoryFile_scalar_deleting_dtor(MemoryFile* ptr, uint32_t 
     if (flags & 1)
     {
         MemoryHeap* manager = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
-        manager->Release(ptr);
+        manager->Free(ptr);
     }
 
     return ptr;
@@ -3961,7 +3961,7 @@ struct Stream {
     virtual void DoStartTaggedPrioritizedRead();
     virtual void DoWaitTags();
     virtual void DoPrefetchAll();
-    virtual bool Matches(BSFixedString* name);
+    virtual bool DoGetName(BSFixedString* name);
 
     uint32_t uiTotalSize;
     uint32_t uiFlags;
@@ -3996,7 +3996,7 @@ int BSResource_EntryDBBase_DemandEntry_TRI(void* first, const char* apNameText, 
         BSFixedString streamName;
         BSFixedString_ctor(&streamName);
         if (apNameText == nullptr || *apNameText == 0) {
-            if (pcurr->Matches(&streamName)) {
+            if (pcurr->DoGetName(&streamName)) {
                 apNameText = BSFixedString_QString(&streamName);
             }
         }

@@ -26,7 +26,7 @@ class InputEvent
 public:
     virtual void Unk00();
     virtual void HasIDCode();
-    virtual BSFixedString* GetName() const;
+    virtual BSFixedString* QUserEvent() const;
     unsigned int eDevice;
     int iDeviceID;
     unsigned int eEventType;
@@ -63,7 +63,7 @@ bool ExamineConfirmMenu::ShouldHandleEvent(InputEvent const* apEvent)
         atexit(atexit_UserEvents_QLeftStick_LeftStickStr);
     }
 
-    if (apEvent->GetName()->m_data != UserEvents_QLeftStick_LeftStickStr.m_data)
+    if (apEvent->QUserEvent()->m_data != UserEvents_QLeftStick_LeftStickStr.m_data)
     {
         if (!(UserEvents_QAccept_local_static_guard & 1))
         {
@@ -72,12 +72,12 @@ bool ExamineConfirmMenu::ShouldHandleEvent(InputEvent const* apEvent)
             atexit(atexit_UserEvents_QAccept_AcceptStr);
         }
 
-        if (apEvent->GetName()->m_data != UserEvents_QAccept_AcceptStr.m_data)
+        if (apEvent->QUserEvent()->m_data != UserEvents_QAccept_AcceptStr.m_data)
         {
             if (apEvent->eEventType != IET_BUTTON || apEvent->pUserData != UserEvents::QActivate().m_data)
             {
                 BSFixedString const* cancel = &UserEvents::QCancel();
-                if (apEvent->GetName()->m_data != cancel->m_data)
+                if (apEvent->QUserEvent()->m_data != cancel->m_data)
                     return false;
             }
         }

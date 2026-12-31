@@ -237,7 +237,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteEnchantmentArray() = 0;
 };
 class DispatchInterface_28 {
 public:
@@ -269,7 +269,7 @@ uint64_t TESObjectARMO_InstanceData_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESObjectARMO_InstanceData_vftable);
     TESObjectARMO_dtor_data();
-    reinterpret_cast<InstanceData*>(self)->Invoke();
+    reinterpret_cast<InstanceData*>(self)->DeleteEnchantmentArray();
     reinterpret_cast<DispatchInterface_28*>(self)->DeleteMaterialSwapArray();
     reinterpret_cast<DispatchInterface_31*>(self)->DeleteKeywordData();
     BGSTypedFormValuePair_Clear(self + 0x30);
@@ -2943,7 +2943,7 @@ public:
     virtual void DecRef();
     virtual void LoadGraphics();
     virtual void CreateInstanceData();
-    virtual LinkedHandleOwner* GetLinkedOwner();  // slot 87
+    virtual LinkedHandleOwner* GetBaseInstanceData();  // slot 87
 };
 
 uint32_t BGSMod_Property_Mod_StepValue_int(void* table, uint32_t oldHandle, uint32_t newHandle, bool flag);
@@ -2951,7 +2951,7 @@ uint32_t BGSMod_Property_Mod_StepValue_int(void* table, uint32_t oldHandle, uint
 // src: reasoned name (replaces the owner's handle with the one the source links to, or none)
 void UpdateLinkedHandle(LinkedHandleOwner* arData, void* arMod, TESBoundObject* apObj, bool acRank)
 {
-    uint32_t newHandle = apObj && apObj->GetLinkedOwner() ? apObj->GetLinkedOwner()->handle : 0;
+    uint32_t newHandle = apObj && apObj->GetBaseInstanceData() ? apObj->GetBaseInstanceData()->handle : 0;
     arData->handle = BGSMod_Property_Mod_StepValue_int(arMod, arData->handle, newHandle, acRank);
 }
 }   // namespace ns_ModuiValue
@@ -3143,7 +3143,7 @@ public:
     virtual void DecRef();
     virtual void LoadGraphics();
     virtual void CreateInstanceData();
-    virtual Data* GetData();      // 0x2b8
+    virtual Data* GetBaseInstanceData();      // 0x2b8
 };
 
 uint16_t BGSMod_Property_Mod_StepValue_int(void* a, uint32_t current, uint32_t other, uint32_t flag);
@@ -3159,8 +3159,8 @@ struct Holder
 void Holder::ModusRating(void* arMod, TESBoundObject* apObj, uint8_t acRank)
 {
     uint16_t other;
-    if (apObj && apObj->GetData())
-        other = apObj->GetData()->value;
+    if (apObj && apObj->GetBaseInstanceData())
+        other = apObj->GetBaseInstanceData()->value;
     else
         other = 0;
     value = BGSMod_Property_Mod_StepValue_int(arMod, value, other, acRank);
@@ -3340,7 +3340,7 @@ struct TESBoundObject {
     virtual void DecRef();
     virtual void LoadGraphics();
     virtual void CreateInstanceData();
-    virtual LoadedData* getData();
+    virtual LoadedData* GetBaseInstanceData();
 };
 
 struct AlphaTarget {
@@ -3355,7 +3355,7 @@ float BGSMod_Property_Mod_StepValue_float(void* target, float current, float lim
 void AlphaTarget::ModfColorRemappingIndex_TESObjectARMO(void* arMod, TESBoundObject* apObj, bool acRank)
 {
     this->alpha = BGSMod_Property_Mod_StepValue_float(arMod, this->alpha,
-                                (apObj != 0 && apObj->getData() != 0) ? apObj->getData()->alpha : 0.0f,
+                                (apObj != 0 && apObj->GetBaseInstanceData() != 0) ? apObj->GetBaseInstanceData()->alpha : 0.0f,
                                 acRank);
 }
 }   // namespace ns_ModfColorRemappingIndex_TESObjectARMO

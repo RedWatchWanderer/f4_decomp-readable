@@ -242,7 +242,7 @@ struct NiAVObject // src: PDB 1.10.155
     virtual void DeleteThis() = 0;
     virtual void GetRTTI() = 0;
     virtual void unk3() = 0;
-    virtual NiNode* IsNode_2() = 0;
+    virtual NiNode* IsNode() = 0;
 };
 
 extern "C" void BSVisit_TraverseScenegraphNodes_lambda_1f95e83f(NiAVObject* apModel, void* apVisitor);
@@ -265,7 +265,7 @@ NiNode* PassengerInteraction_GetAttachNode(NiAVObject* apModel, const BGSKeyword
             if (pattachNode != nullptr)
                 return pattachNode;
         }
-        return apModel->IsNode_2();
+        return apModel->IsNode();
     }
     return nullptr;
 }
@@ -1795,7 +1795,7 @@ struct Object
     virtual void    DeleteThis(uint32_t free); // slot 0
     virtual void    QueuedSync();
     virtual void    GetTargetActorHandle();
-    virtual int32_t GetKind();                  // slot 3
+    virtual int32_t QInteractMethod();                  // slot 3
 
     volatile long refCount; // 0x08
     uint8_t       unk0C[0x14];
@@ -1815,7 +1815,7 @@ struct Visitor
 int32_t Visitor::PassengerInteraction_lambda_6b1d99af_operator_call(Object** aspInteraction)
 {
     int32_t result = 1;
-    if (*aspInteraction && (*aspInteraction)->GetKind() == 1 && *aspInteraction)
+    if (*aspInteraction && (*aspInteraction)->QInteractMethod() == 1 && *aspInteraction)
     {
         void*** w = watched;
         void** slot = *w;
@@ -1836,7 +1836,7 @@ struct Obj {
     virtual void Destroy(int flag);
     virtual void v1();
     virtual void v2();
-    virtual int GetState();
+    virtual int QInteractMethod();
 };
 
 struct Inner {
@@ -1856,7 +1856,7 @@ int PassengerInteraction_lambda_e152ac11_operator_call(Context* ctx, Param* p)
 {
     int result = 1;
     if (p->ptr) {
-        if (p->ptr->GetState() == result) {
+        if (p->ptr->QInteractMethod() == result) {
             Obj* o = p->ptr;
             if (o) {
                 Inner* in = ctx->inner;

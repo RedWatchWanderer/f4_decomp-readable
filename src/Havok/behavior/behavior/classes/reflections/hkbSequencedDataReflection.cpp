@@ -1083,7 +1083,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbBoolVariableSequencedData_Sample_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -1093,7 +1093,7 @@ void hkArrayBase_hkbBoolVariableSequencedData_Sample_clearAndDeallocate(ValueBuf
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1111,7 +1111,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbIntVariableSequencedData_Sample_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -1121,7 +1121,7 @@ void hkArrayBase_hkbIntVariableSequencedData_Sample_clearAndDeallocate(ValueBuff
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1139,7 +1139,7 @@ public:
     virtual void Entry08();
     virtual void Entry10();
     virtual void Entry18();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkArrayBase_hkbRealVariableSequencedData_Sample_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -1149,7 +1149,7 @@ void hkArrayBase_hkbRealVariableSequencedData_Sample_clearAndDeallocate(ValueBuf
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->Deallocate(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

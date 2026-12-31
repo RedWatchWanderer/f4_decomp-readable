@@ -420,7 +420,7 @@ struct hkbNode {
     virtual void Unused11();
     virtual void Unused12();
     virtual void Unused13();
-    virtual void Run(void* context);
+    virtual void precompute(void* context);
 };
 
 // src: RTTI (slot 14 of BSModifyOnceModifier's vtable); the function's name is not known. Passes the call on to both
@@ -430,11 +430,11 @@ void BSModifyOnceModifier_precompute(BSModifyOnceModifier* object, void* arConte
     char* bytes = reinterpret_cast<char*>(object);
     hkbNode* first = *reinterpret_cast<hkbNode**>(bytes + 0x60);
     if (first) {
-        first->Run(arContext);
+        first->precompute(arContext);
     }
     hkbNode* second = *reinterpret_cast<hkbNode**>(bytes + 0x70);
     if (second) {
-        second->Run(arContext);
+        second->precompute(arContext);
     }
 }
 }   // namespace ns_BSModifyOnceModifier_precompute

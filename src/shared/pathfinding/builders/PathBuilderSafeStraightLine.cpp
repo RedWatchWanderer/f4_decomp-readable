@@ -118,7 +118,7 @@ struct Pathing {
     virtual ~Pathing();
     virtual void Update();
     virtual void Clear();
-    virtual void GetLoadedMeshes(ScrapArray&);
+    virtual void GetAllLoadedNavmeshes(ScrapArray&);
     bool BSPathing_PiecewiseSmoothPath_BSPathfind(Request&, Solution&, const NiPoint3&, const NiPoint3&, const ScrapArray&, const ScrapArray&);
 };
 extern Pathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
@@ -146,7 +146,7 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& req
                     ExpiredNavmeshesAutoReadLock_ctor(&lock);
                     {
                         ScrapArray loadedMeshes;
-                        BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetLoadedMeshes(loadedMeshes);
+                        BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetAllLoadedNavmeshes(loadedMeshes);
                         ScrapArray ignoreBadNodes;
                         Search straightLinePointSearch;
                         NavMeshSearchSLPoint_ctor(&straightLinePointSearch, *request, loadedMeshes, ignoreBadNodes);

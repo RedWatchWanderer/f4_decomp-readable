@@ -4790,7 +4790,7 @@ struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void Release();
+    virtual void deleteThisReferencedObject();
     union {
         long m_memSizeAndRefCount;   // +0x08 as a dword, for the interlocked update
         struct {
@@ -4813,7 +4813,7 @@ void hkRefPtr_hknpShape_dtor(hkReferencedObject** pp) {
             newVal = cur ^ (((cur - 1) ^ cur) & 0xFFFF);
         } while (_InterlockedCompareExchange(&p->m_memSizeAndRefCount, newVal, cur) != cur);
         if ((unsigned short)newVal == 0) {
-            p->Release();
+            p->deleteThisReferencedObject();
         }
     }
     *pp = 0;
@@ -4829,7 +4829,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -4856,7 +4856,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -5000,7 +5000,7 @@ void Workshop_GroundInfo_dtor(GroundInfo* self)
 namespace ns_Workshop_ItemDestroyedEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -5018,7 +5018,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -5032,7 +5032,7 @@ void Workshop_ItemDestroyedEvent_dtor(ItemDestroyedEvent* p) {
 namespace ns_Workshop_ItemGrabbedEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -5050,7 +5050,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -5064,7 +5064,7 @@ void Workshop_ItemGrabbedEvent_dtor(ItemGrabbedEvent* p) {
 namespace ns_Workshop_ItemMovedEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -5082,7 +5082,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -5096,7 +5096,7 @@ void Workshop_ItemMovedEvent_dtor(ItemMovedEvent* p) {
 namespace ns_Workshop_ItemPlacedEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -5114,7 +5114,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -5327,7 +5327,7 @@ void Workshop_PlacementItemData_dtor(PlacementItemData* apThis)
 namespace ns_Workshop_PowerOnEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -5345,7 +5345,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }
@@ -8257,7 +8257,7 @@ public:
 struct hkMemoryAllocator {
     virtual void open();
     virtual void close();
-    virtual void registerObject(void* object, unsigned int size);   // vft[2] = +0x10
+    virtual void blockFree(void* object, unsigned int size);   // vft[2] = +0x10
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // slot index into the per-thread block
@@ -8272,7 +8272,7 @@ hkBaseObject* Workshop_CheckBuildRadiusCollector_scalar_deleting_dtor(hkBaseObje
         void* threadBlock = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* registrar = *reinterpret_cast<hkMemoryAllocator**>(
             static_cast<char*>(threadBlock) + 0x58);
-        registrar->registerObject(self, 0xA0);
+        registrar->blockFree(self, 0xA0);
     }
 
     return self;
@@ -8293,7 +8293,7 @@ public:
 struct hkMemoryAllocator {
     virtual void open();
     virtual void close();
-    virtual void registerObject(void* object, unsigned int size);   // vft[2] = +0x10
+    virtual void blockFree(void* object, unsigned int size);   // vft[2] = +0x10
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // slot index into the per-thread block
@@ -8307,7 +8307,7 @@ hkBaseObject* Workshop_ForwardCastCollector_scalar_deleting_dtor(hkBaseObject* s
         void* threadBlock = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* registrar = *reinterpret_cast<hkMemoryAllocator**>(
             static_cast<char*>(threadBlock) + 0x58);
-        registrar->registerObject(self, 0xA0);
+        registrar->blockFree(self, 0xA0);
     }
 
     return self;
@@ -8328,7 +8328,7 @@ public:
 struct hkMemoryAllocator {
     virtual void open();
     virtual void close();
-    virtual void registerObject(void* object, unsigned int size);   // vft[2] = +0x10
+    virtual void blockFree(void* object, unsigned int size);   // vft[2] = +0x10
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // slot index into the per-thread block
@@ -8342,7 +8342,7 @@ hkBaseObject* Workshop_GroundIntersectCollector_scalar_deleting_dtor(hkBaseObjec
         void* threadBlock = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* registrar = *reinterpret_cast<hkMemoryAllocator**>(
             static_cast<char*>(threadBlock) + 0x58);
-        registrar->registerObject(self, 0xA0);
+        registrar->blockFree(self, 0xA0);
     }
 
     return self;

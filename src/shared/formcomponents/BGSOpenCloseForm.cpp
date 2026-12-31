@@ -228,9 +228,9 @@ class BGSOpenCloseForm
 {
 public:
     virtual void Unk00();
-    virtual void OnDraw(void* actor, ItemForm* item, bool instant);      // +0x08
-    virtual void OnSheathe(void* actor, ItemForm* item, bool instant);   // +0x10
-    virtual void OnDrawDone(void* actor, ItemForm* item);                // +0x18
+    virtual void HandleOpenStart(void* actor, ItemForm* item, bool instant);      // +0x08
+    virtual void HandleCloseStart(void* actor, ItemForm* item, bool instant);   // +0x10
+    virtual void HandleOpenFinish(void* actor, ItemForm* item);                // +0x18
     virtual void OnSheatheDone(void* actor, ItemForm* item);             // +0x20
 };
 
@@ -347,13 +347,13 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
                 second = nodeB;
                 TESObjectREFR_SetAction(this, OBJECT_ACTION_OPEN);
                 if (pocform)
-                    pocform->OnDraw(this, apActionRef, bsnapped);
+                    pocform->HandleOpenStart(this, apActionRef, bsnapped);
             } else {
                 first = nodeB;
                 second = nodeA;
                 TESObjectREFR_ClearAction(this, OBJECT_ACTION_OPEN);
                 if (pocform)
-                    pocform->OnSheathe(this, apActionRef, bsnapped);
+                    pocform->HandleCloseStart(this, apActionRef, bsnapped);
             }
             if (!bAnimateDoorPhysics_uValue_str && apActionRef) {
                 ItemForm* weapon = apActionRef->formType == 0x41 ? apActionRef : 0;
@@ -373,7 +373,7 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
                 return;
             if (pocform) {
                 if (draw)
-                    pocform->OnDrawDone(this, apActionRef);
+                    pocform->HandleOpenFinish(this, apActionRef);
                 else
                     pocform->OnSheatheDone(this, apActionRef);
             }
@@ -390,11 +390,11 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
             if (draw) {
                 TESObjectREFR_SetAction(this, OBJECT_ACTION_OPEN);
                 if (pocform)
-                    pocform->OnDraw(this, apActionRef, false);
+                    pocform->HandleOpenStart(this, apActionRef, false);
             } else {
                 TESObjectREFR_ClearAction(this, OBJECT_ACTION_OPEN);
                 if (pocform)
-                    pocform->OnSheathe(this, apActionRef, false);
+                    pocform->HandleCloseStart(this, apActionRef, false);
             }
             return;
         }
@@ -418,7 +418,7 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
     }
     if (pocform) {
         if (draw)
-            pocform->OnDrawDone(this, apActionRef);
+            pocform->HandleOpenFinish(this, apActionRef);
         else
             pocform->OnSheatheDone(this, apActionRef);
     }
@@ -1441,7 +1441,7 @@ struct TESObjectREFR {
     virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround();
     virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
     virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void unk458();
-    virtual void* unk460();
+    virtual void* Get3D();
 };
 
 struct Reference : TESObjectREFR {
@@ -1480,13 +1480,13 @@ void PlayOpenCloseAnimHelper(Reference* arRef, Flags* arManager,
         UpdateData.unk10 = 1;
         UpdateData.unk18 = 0;
 
-        void* node = arRef->unk460();
+        void* node = arRef->Get3D();
         NiAVObject_Update(node, &UpdateData);
 
         arSequenceToStop->Deactivate(0.0f, false);
         TESObjectREFR_SetLastFinishedSequence(arRef, BSFixedString_QString(&arSequenceToPlay->m_kName));
 
-        node = arRef->unk460();
+        node = arRef->Get3D();
         if (bAnimateDoorPhysics_uValue_str == 0 && arRef->HasFlag0())
             TaskQueueInterface_QueueHavokAdd(TaskQueueInterface_pInstance, node, 0, 0, NUMFILTERPARTS);
 

@@ -129,7 +129,7 @@ namespace ns_IPathBuilderTracker_Message {
 struct IPathBuilderTracker {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void Print(uint32_t level, const char* format, va_list arguments);
+    virtual void TrackMessage(uint32_t level, const char* format, va_list arguments);
 };
 
 // Formats a message with the log's third virtual function at level 0.
@@ -137,7 +137,7 @@ void IPathBuilderTracker_Message(IPathBuilderTracker* log, const char* apFormatS
 {
     va_list arguments;
     va_start(arguments, apFormatString);
-    log->Print(0, apFormatString, arguments);
+    log->TrackMessage(0, apFormatString, arguments);
 }
 }   // namespace ns_IPathBuilderTracker_Message
 
@@ -146,7 +146,7 @@ namespace ns_IPathBuilderTracker_Warning {
 struct IPathBuilderTracker {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void Print(uint32_t level, const char* format, va_list arguments);
+    virtual void TrackMessage(uint32_t level, const char* format, va_list arguments);
 };
 
 // Formats a message with the log's third virtual function at level 1.
@@ -154,7 +154,7 @@ void IPathBuilderTracker_Warning(IPathBuilderTracker* log, const char* apFormatS
 {
     va_list arguments;
     va_start(arguments, apFormatString);
-    log->Print(1, apFormatString, arguments);
+    log->TrackMessage(1, apFormatString, arguments);
 }
 }   // namespace ns_IPathBuilderTracker_Warning
 
@@ -163,7 +163,7 @@ namespace ns_IPathBuilderTracker_Error {
 struct IPathBuilderTracker {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void Print(uint32_t level, const char* format, va_list arguments);
+    virtual void TrackMessage(uint32_t level, const char* format, va_list arguments);
 };
 
 // Formats a message with the log's third virtual function at level 2.
@@ -171,7 +171,7 @@ void IPathBuilderTracker_Error(IPathBuilderTracker* log, const char* apFormatStr
 {
     va_list arguments;
     va_start(arguments, apFormatString);
-    log->Print(2, apFormatString, arguments);
+    log->TrackMessage(2, apFormatString, arguments);
 }
 }   // namespace ns_IPathBuilderTracker_Error
 
@@ -179,7 +179,7 @@ void IPathBuilderTracker_Error(IPathBuilderTracker* log, const char* apFormatStr
 namespace ns_IPathBuilderTracker_MessageWithPathingLocation {
 struct IPathBuilderTracker {
     virtual void Unused0();
-    virtual void Print(void* channel, uint32_t level, const char* format, va_list arguments);
+    virtual void TrackMessageWithPathingLocation(void* channel, uint32_t level, const char* format, va_list arguments);
 };
 
 // Formats a message on the given channel with the log's second virtual function at level 0.
@@ -187,7 +187,7 @@ void IPathBuilderTracker_MessageWithPathingLocation(IPathBuilderTracker* log, vo
 {
     va_list arguments;
     va_start(arguments, apFormatString);
-    log->Print(arLocation, 0, apFormatString, arguments);
+    log->TrackMessageWithPathingLocation(arLocation, 0, apFormatString, arguments);
 }
 }   // namespace ns_IPathBuilderTracker_MessageWithPathingLocation
 

@@ -24,7 +24,7 @@ struct BSAutoReadLock {
 };
 
 struct BSInputEventReceiver {
-    virtual void ProcessEvent(void*);
+    virtual void PerformInputProcessing(void*);
     int32_t iLastEventTime;
 };
 
@@ -36,6 +36,6 @@ void LocalFn(BSInputEventQueue* self, BSInputEventReceiver& arReceiver) {
         BSAutoReadLock inner(&self->InputLock);
         arReceiver.iLastEventTime = (int32_t)self->uiEventTimeCounter;
     } else {
-        arReceiver.ProcessEvent(BSInputEventQueue_GetQueueHead(self, &arReceiver.iLastEventTime));
+        arReceiver.PerformInputProcessing(BSInputEventQueue_GetQueueHead(self, &arReceiver.iLastEventTime));
     }
 }

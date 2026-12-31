@@ -1203,7 +1203,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1218,7 +1218,7 @@ void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* apArg1)
         tmp = apArg1;
         Scaleform_HashSetBase_RemoveAlt_ParagraphFormat(value, &tmp);
     }
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m10);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m10);
     apArg1->m10 = 0;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_dtor
@@ -1332,7 +1332,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual uint32_t* unk50(size_t size, uint32_t flags);
     virtual void unk58();
-    virtual void unk60(void* ptr);
+    virtual void Free(void* ptr);
 };
 
 struct ParagraphFormat {
@@ -1346,7 +1346,7 @@ extern void* Scaleform_Memory_pGlobalHeap;
 
 void ParagraphFormat::AllocTabStops(uint32_t num)
 {
-    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(this->data);
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(this->data);
     this->data = 0;
 
     uint32_t* data = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk50((size_t)(num + 1) * 4, 0);
@@ -1723,7 +1723,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* ptr);
+    virtual void Free(void* ptr);
 };
 
 struct ParagraphFormat {
@@ -1742,7 +1742,7 @@ struct ParagraphFormat {
 void ParagraphFormat::ClearTabStops()
 {
     MemoryHeap* manager = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
-    manager->unk60(pointer);
+    manager->Free(pointer);
     pointer = 0;
     PresentMask &= 0xffbf;
 }
@@ -1959,7 +1959,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 struct ParagraphFormat
@@ -1973,7 +1973,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void ParagraphFormat::FreeTabStops()
 {
-    Scaleform_Memory_pGlobalHeap->vf12(m10);
+    Scaleform_Memory_pGlobalHeap->Free(m10);
     m10 = 0;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_FreeTabStops

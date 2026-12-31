@@ -277,7 +277,7 @@ struct Actor {
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v458();
-    virtual void* getTarget460();
+    virtual void* Get3D();
     uint8_t pad08[0xf8];
     ExtraDataList* spExtraList;
     uint8_t pad108[0x1f8];
@@ -294,7 +294,7 @@ void Actor_SetRefraction(Actor* self, bool abEnable, float afRefractionPower)
     if (abEnable && !(fpower > 0.0f))
         useFlag = 0;
 
-    void* target = self->getTarget460();
+    void* target = self->Get3D();
     BSLightingShaderProperty_SetRefractionRecurse(target, useFlag, fpower, 0);
     ExtraDataList_SetRefractionPropertyExtra(self->spExtraList, useFlag, afRefractionPower);
 }
@@ -913,10 +913,10 @@ public:
     virtual void QSupportsCountPerInstance(); virtual void SetObjectVoiceType(); virtual void GetObjectVoiceType(); virtual void GetSoundForTag(); virtual void v094();
     virtual void v095(); virtual void GetActivateText(); virtual void CalculateDoFavor(); virtual void HandleRemoveItemFromContainer(); virtual void OnRemove3D();
     virtual void OnCheckModels(); virtual void OnCopyReference(); virtual void OnFinishScale();
-    virtual int GetType() const;
+    virtual int GetSpellType() const;
     virtual void w000(); virtual void w001(); virtual void w002(); virtual void w003(); virtual void w004();
     virtual void w005(); virtual void w006(); virtual void w007(); virtual void w008();
-    virtual bool IsFoodOrPoison() const;
+    virtual bool IsFood() const;
 };
 namespace MagicUtilities { const ActorValueInfo* GetSpellResistance(const MagicItem& s); }
 struct CombatFormulas { static float CalcResistedPercentage(const ActorValueInfo& av, float mag, float cur); };
@@ -931,13 +931,13 @@ float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffec
 {
     if (apSpell && apEffect)
     {
-        if (apSpell->GetType() == 6)
+        if (apSpell->GetSpellType() == 6)
         {
             EffectSetting* es = apEffect->pEffectSetting;
             if (es && es->data_eCastingType == 0 && es->data_eDelivery == 0 && apSource && ((const TESObjectREFR*)(this - 0x110))->WearingObject(apSource, 0))
                 return real_3f800000;
         }
-        if (apSpell->GetType() != 8 || !apSpell->IsFoodOrPoison())
+        if (apSpell->GetSpellType() != 8 || !apSpell->IsFood())
         {
             const ActorValueInfo* av = MagicUtilities::GetSpellResistance(*apSpell);
             const float one = real_3f800000;
@@ -3211,7 +3211,7 @@ public:
     virtual void DeselectSpellImpl();
     virtual void SetSkipCheckCast();
     virtual void SetCastingTimerForCharge();
-    virtual uint32_t GetIndex();     // 0xb0
+    virtual uint32_t GetCastingSource();     // 0xb0
     char pad[0x28 - 8];
     Owner* pCurrentSpell;           // 0x28
 };
@@ -3230,7 +3230,7 @@ bool Actor::IsCasting(Owner* apSpell)
     for (uint32_t i = 0; i < 4 && keepGoing; ++i) {
         ActorMagicCaster* slot = slots[i];
         if (slot) {
-            uint32_t index = slot->GetIndex();
+            uint32_t index = slot->GetCastingSource();
             Owner* o = slot->pCurrentSpell;
             if (o && (!apSpell || o == apSpell))
                 mask |= (uint8_t)(1 << index);
@@ -3340,7 +3340,7 @@ public:
     virtual void DoCanRotate(); virtual void DoUpdatePathingRequest(); virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll();
     virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation();
 
-    virtual bool Check();   // slot 0x1f
+    virtual bool DoGetSprinting();   // slot 0x1f
 };
 
 // The actor.  src: PC_PDB_2019 0x140e13870
@@ -3360,7 +3360,7 @@ extern "C" unsigned char* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 bool Actor::ShouldRestoreActionPoints()
 {
-    if (!((ActorState*)((char*)this + 0x128))->Check() || IsOnMount())
+    if (!((ActorState*)((char*)this + 0x128))->DoGetSprinting() || IsOnMount())
     {
         if (this != TESObjectREFR_pPlayerRefr || BSTSingletonSDMBase_pinstanceS_PlayerCamera[0x1a5] == 0)
             return true;
@@ -6253,13 +6253,13 @@ struct Owner6 {
     virtual void Slot3() = 0;
     virtual void Slot4() = 0;
     virtual void Slot5() = 0;
-    virtual void Notify() = 0;
+    virtual void UpdateFromExternalAlias() = 0;
 };
 
 // Actor_Magic_lambda_b6bbf88c_operator_call: notify the optional object, then report success.
 int Actor_Magic_lambda_b6bbf88c_operator_call(void* self, Owner6* apAlias)
 {
-    if (apAlias) apAlias->Notify();
+    if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
 }
 
@@ -6272,14 +6272,14 @@ struct Closable221 {
     virtual void query0();
     virtual void scan0();
     virtual void mark0();
-    virtual void close();          // 0x30
+    virtual void UpdateFromExternalAlias();          // 0x30
 };
 
 // Closes the object when it exists; always reports success.
 int Actor_Magic_lambda_b6bbf88c_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
-        apAlias->close();
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -6741,13 +6741,13 @@ uint32_t Actor_Magic_lambda_0143ac9f_operator_call(uint64_t self, uint64_t apEnc
 
 // @f4 0x140e165f0  game/ai/Actor_Magic.cpp:1013
 namespace ns_Actor_Magic_lambda_91def568_operator_call {
-struct Actor { virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void v50(); virtual void v51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing(); virtual void IsAutoCalc(); virtual void SetAutoCalc(); virtual void IsTalking(); virtual void ForceEditorLocation(); virtual void Update3DPosition(); virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch(); virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue(); virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter(); virtual void GetActorHeightOrRefBound();  virtual int IsDead(); virtual void GetStartingLocation(); virtual int IsUnconscious(); };
+struct Actor { virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void v50(); virtual void v51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing(); virtual void IsAutoCalc(); virtual void SetAutoCalc(); virtual void IsTalking(); virtual void ForceEditorLocation(); virtual void Update3DPosition(); virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch(); virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue(); virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter(); virtual void GetActorHeightOrRefBound();  virtual int GetCastingType(); virtual void GetStartingLocation(); virtual int GetDelivery(); };
 struct Caps {
     bool* found;
     bool Actor_Magic_lambda_91def568_operator_call(Actor* a);
 };
 bool Caps::Actor_Magic_lambda_91def568_operator_call(Actor* apEnch) {
-    if (apEnch && !apEnch->IsDead() && !apEnch->IsUnconscious()) *found = true;
+    if (apEnch && !apEnch->GetCastingType() && !apEnch->GetDelivery()) *found = true;
     return !*found;
 }
 }   // namespace ns_Actor_Magic_lambda_91def568_operator_call
@@ -10784,7 +10784,7 @@ class ActorMagicCaster
 {
 public:
     virtual void Slot0();
-    virtual void SetValue(float value);
+    virtual void Update(float value);
 };
 
 class Actor
@@ -10801,7 +10801,7 @@ void Actor::Actor_ForEachMagicCaster_UpdateMagicCasterVisitor(const float* visit
     for (int i = 0; i < 4; ++i)
     {
         if (children[i])
-            children[i]->SetValue(*visitor);
+            children[i]->Update(*visitor);
     }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_UpdateMagicCasterVisitor
@@ -12428,7 +12428,7 @@ uint64_t UnloadWornItemEnchantsVisitor_operator_call(uint64_t argument1,uint64_t
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(float) = 0;
+    virtual uint64_t Update(float) = 0;
 };
 
 uint8_t UpdateMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
@@ -12437,7 +12437,7 @@ uint8_t UpdateMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
         return 1;
     }
     const float value1 = *reinterpret_cast<const float*>(arg1);
-    reinterpret_cast<DispatchInterface_13*>(apCaster)->Invoke(value1);
+    reinterpret_cast<DispatchInterface_13*>(apCaster)->Update(value1);
     return 1;
 }
 

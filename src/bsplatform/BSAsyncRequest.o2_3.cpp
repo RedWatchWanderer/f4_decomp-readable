@@ -91,7 +91,7 @@ struct Target {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual int unk20(uint64_t step, void* handle);
+    virtual int Read(uint64_t step, void* handle);
 };
 
 struct Source {
@@ -130,7 +130,7 @@ bool BSPlatform_BSUploadRequest_PrepareNextChunk(Source* source)
             source->progress += step;
             if (source->current == source->count - 1)
                 source->step = source->total - source->progress;
-            if (!callback->unk20(source->step, handle))
+            if (!callback->Read(source->step, handle))
                 bresult = true;
         }
     }

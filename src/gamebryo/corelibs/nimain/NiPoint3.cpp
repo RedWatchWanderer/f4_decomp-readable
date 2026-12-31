@@ -227,7 +227,7 @@ struct SubObject
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual uint64_t unknown028(uint64_t value, uint64_t count);
+    virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t total;
 };
 
@@ -240,7 +240,7 @@ struct Object
 void NiStreamLoadBinary_float_NiStream(Object* kStream, uint64_t value)
 {
     SubObject* subObject = kStream->unknown398;
-    uint64_t result = subObject->unknown028(value, 4);
+    uint64_t result = subObject->DoRead(value, 4);
     subObject->total += result;
 }
 

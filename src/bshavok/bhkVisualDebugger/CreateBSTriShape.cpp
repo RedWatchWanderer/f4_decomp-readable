@@ -29,7 +29,7 @@ namespace bhkVisualDebugger {
 struct ColorQueryI {
     virtual ~ColorQueryI();
     virtual void Reset();
-    virtual void Begin(const hkGeometry&, const hknpBody*);
+    virtual void SetVertexColor(const hkGeometry&, const hknpBody*);
     virtual NiColor GetColor(const hkVector4f&);
 };
 }
@@ -57,7 +57,7 @@ BSTriShape* CreateBSTriShape(const hkGeometry& arhkGeom, const hknpBody* apBody,
     BSTriShape* ptri = nullptr;
     if (arhkGeom.m_vertices.getSize() > 0 && arhkGeom.m_triangles.getSize() > 0) {
         if (pColorQuery)
-            pColorQuery->Begin(arhkGeom, apBody);
+            pColorQuery->SetVertexColor(arhkGeom, apBody);
 
         int ivertCountC = arhkGeom.m_vertices.getSize();
         ScrapHeap* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();

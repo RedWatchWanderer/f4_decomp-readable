@@ -439,7 +439,7 @@ public:
 	virtual void SaveGame();
 	virtual void LoadGame();
 	virtual void GetMinRange();
-	virtual float GetReach() const;   // +0x30
+	virtual float GetMaxRange() const;   // +0x30
 	uint8_t pad08[0x10 - 0x8];
 };
 
@@ -529,7 +529,7 @@ CombatBehaviorContextMelee::CombatBehaviorContextMelee(const CombatInventoryItem
 	else if (weapon.pObject && (uint8_t)(((uint8_t*)weapon.pObject)[0x2cf] - 7) <= 2)
 		fReach = CombatUtilities::GetWeaponReach(spattacker.pPointer, weapon);
 	else
-		fReach = apEquippedItem->GetReach();
+		fReach = apEquippedItem->GetMaxRange();
 	float fSpeed;
 	fSpeedMult = (eType != ATTACK_TYPE_1 && (fSpeed = CombatFormulas::CalcWeaponAnimationSpeed(spattacker.pPointer, weapon, EquipIndex)) > 0.0f) ? real_3f800000 / fSpeed : real_3f800000;
 	if (eType != ATTACK_TYPE_1)

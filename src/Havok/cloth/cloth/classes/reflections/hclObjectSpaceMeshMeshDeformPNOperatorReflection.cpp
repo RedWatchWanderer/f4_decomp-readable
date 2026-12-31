@@ -618,7 +618,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void ReturnMemory(void*, int);
+    virtual void bufFree(void*, int);
 };
 struct Array
 {
@@ -632,7 +632,7 @@ void Array::hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallo
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        alloc.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(OneBlendEntryBlock));
+        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(OneBlendEntryBlock));
     data = 0;
     capacity = 0x80000000;
 }
@@ -739,7 +739,7 @@ public:
     virtual void* Allocate(uint32_t size);
     virtual void Free(void* block, uint32_t size);
     virtual void bufAlloc();
-    virtual void Release(void* block, uint32_t sizeKey);
+    virtual void bufFree(void* block, uint32_t sizeKey);
 };
 
 extern void* hkContainerHeapAllocator_s_alloc;
@@ -750,7 +750,7 @@ void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPN(BSTArrayStor
     array->count = 0;
     if (!(array->capacityAndFlags & 0x80000000)) {
         uint32_t capacity = array->capacityAndFlags;
-        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->Release(array->data, (capacity & 0x3fffffff) * 256u);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(array->data, (capacity & 0x3fffffff) * 256u);
     }
     array->data = nullptr;
     array->capacityAndFlags = 0x80000000;
@@ -786,7 +786,7 @@ struct hkMemoryAllocator
     virtual void CommitSlot();
     virtual void AllocateBlock();
     virtual void ResizeBlock();
-    virtual void FreeBlock(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -803,7 +803,7 @@ struct EntryBuffer
 inline void FreeEntries(void* entries, uint32_t bytes)
 {
     hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-    allocator->FreeBlock(entries, bytes);
+    allocator->bufFree(entries, bytes);
 }
 
 void EntryBuffer::hkArray_clearAndDeallocate_hclObjectSpaceDeformer_OneBlendEntryBlock()

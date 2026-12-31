@@ -19,7 +19,7 @@ public:
     virtual void Realloc();
     virtual void Free();
     virtual void Method13();
-    virtual void* Allocate(void const* ptr, unsigned long long size, unsigned int* align);
+    virtual void* AllocAutoHeap(void const* ptr, unsigned long long size, unsigned int* align);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -39,7 +39,7 @@ namespace Scaleform
         unsigned int line)
     {
         unsigned int alignment = N;
-        return Scaleform_Memory_pGlobalHeap->Allocate(pheapAddr, size, &alignment);
+        return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pheapAddr, size, &alignment);
     }
 
     template class AllocatorBaseLH<264>;

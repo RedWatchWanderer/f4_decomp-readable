@@ -283,8 +283,8 @@ public:
     virtual void GetRefDistanceSqFrom();
     virtual void IsRefAt();
     virtual void GetOrientation();
-    virtual const NiPoint3 &GetLocation() const;
-    virtual TESObjectCELL *GetCell() const;
+    virtual const NiPoint3 &GetLocationCoord() const;
+    virtual TESObjectCELL *GetParentCell() const;
     virtual TESWorldSpace *GetWorldSpace() const;
     virtual void GetOuterBoundRadius();
     virtual void GetRadius();
@@ -398,10 +398,10 @@ void BGSProcedureOrbit::InitActorLocation(BGSProcessContext &arContext, BGSVisit
     if (rexecState->pLocation && rexecState->pLocation->IsValid()) {
         Actor *ractor = arContext.package->rProcessingActor;
         const IAIWorldLocation *loc = rexecState->pLocation;
-        NiPoint3 elevatedPos = loc->GetLocation();
+        NiPoint3 elevatedPos = loc->GetLocationCoord();
         elevatedPos.z += GetFloat(arContext, 3, 1000.0f);
         ractor->SetLocationOnReference(elevatedPos);
-        TESObjectCELL *pintcell = loc->GetCell();
+        TESObjectCELL *pintcell = loc->GetParentCell();
         TESWorldSpace *pWorld = loc->GetWorldSpace();
         TaskQueueInterface *pQueue = TaskQueueInterface_pInstance;
         pQueue->QueueActorSetPosition(ractor, pintcell, elevatedPos, ractor->vtbl->GetHeading(ractor), false, false);
@@ -968,7 +968,7 @@ public:
     virtual void IsMobile(); virtual void GetPathingShouldOrientAtEnd(); virtual void GetPreferSoftPathing(); virtual void GetPathingOrientAtEndTolerance();
     virtual void GetWorldLocation(); virtual void IsSpherical(); virtual void GetAsRef(); virtual void IsValid();
     virtual void IsAirborne(); virtual void GetHeight(); virtual void SetRadius();
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 };
 
@@ -991,7 +991,7 @@ void BGSProcedureOrbitExecState::BGSProcedureOrbitExecState_SaveGame(BGSSaveGame
     bool bhasTargetLocation = pTargetLocation != 0;
     apSaveGameBuffer->SaveData(&bhasTargetLocation, sizeof(bool), 2, 0);
     if (bhasTargetLocation) {
-        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(pTargetLocation->GetSaveTypeName().BSFixedString_QString(), 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(pTargetLocation->QType().BSFixedString_QString(), 0);
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
     bHasPathingRequest = spPathRequest != 0;
@@ -1325,7 +1325,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk139();
-    virtual void* GetPackageData(); // slot 140
+    virtual void* Get3D(); // slot 140
 };
 
 bool Actor_DoesFly(Actor* actor);
@@ -1346,7 +1346,7 @@ public:
 void BGSProcedureOrbitExecState::CleanUp(Actor** arCleanUpContext)
 {
     Actor* ractor = *arCleanUpContext;
-    if (Actor_DoesFly(ractor) && active && ractor->GetPackageData())
+    if (Actor_DoesFly(ractor) && active && ractor->Get3D())
     {
         active = false;
         Actor_StartFlight(ractor, FLY_STATE_CRUISING);

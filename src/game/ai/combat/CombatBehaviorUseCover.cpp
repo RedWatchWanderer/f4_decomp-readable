@@ -2114,7 +2114,7 @@ inline long AtomicDecrement(volatile long* value)
 class NiRefObject {
 public:
     virtual void FUN_slot0();
-    virtual void FUN_Destroy();
+    virtual void DeleteThis();
     volatile long ref;
 };
 
@@ -2136,14 +2136,14 @@ void CombatBehaviorCoverRush::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spPath = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
     n = CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(apLoadGameBuffer);
     old = spSuppressiveFireBehavior;
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spSuppressiveFireBehavior = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
     AITimer_LoadGame(f10, apLoadGameBuffer);
 }
@@ -2770,7 +2770,7 @@ inline long AtomicDecrement(volatile long* value)
 class NiRefObject {
 public:
     virtual void FUN_slot0();
-    virtual void FUN_Destroy();
+    virtual void DeleteThis();
     volatile long ref;
 };
 
@@ -2793,14 +2793,14 @@ void CombatBehaviorChangeCoverPosition::CombatBehaviorChangeCoverPosition_LoadGa
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spPath = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
     n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     old = spCoverLocation;
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spCoverLocation = n;
-        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+        if (old && AtomicDecrement(&old->ref) == 0) old->DeleteThis();
     }
     AITimer_LoadGame(f14, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiConnectedCoverDirection, 4, 4);
@@ -12228,7 +12228,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -12261,7 +12261,7 @@ LayoutData40* CombatStaticBlackboard_ctor_CombatBehaviorContextCover(LayoutData4
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -17394,14 +17394,14 @@ struct Handler {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard
 

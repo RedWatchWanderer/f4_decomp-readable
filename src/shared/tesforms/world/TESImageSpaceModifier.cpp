@@ -1045,7 +1045,7 @@ void* ImageSpaceManager_QInitBaseData()
 class Inner_14039c2e0 {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -1059,7 +1059,7 @@ struct Object_14039c2e0 {
 void Object_14039c2e0::NiPointer_NiColorInterpolator_Release(Inner_14039c2e0* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 
@@ -1070,7 +1070,7 @@ void Object_14039c2e0::NiPointer_NiColorInterpolator_Release(Inner_14039c2e0* ap
 class Inner_14039c300 {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -1084,7 +1084,7 @@ struct Object_14039c300 {
 void Object_14039c300::NiPointer_NiFloatInterpolator_Release(Inner_14039c300* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 

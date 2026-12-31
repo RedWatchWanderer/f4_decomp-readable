@@ -17,7 +17,7 @@ __declspec(nothrow) void atexit_atonexit(char* aRegistry);
 struct MovementControllerAI {
     virtual void onUnused0() = 0;
     virtual void onUnused1() = 0;
-    virtual void onEvent(BSFixedString& aName) = 0;
+    virtual void GetInterface(BSFixedString& aName) = 0;
 };
 
 void MovementControllerAI_GetInterface_IMovementSetSprinting_MovementControllerNPC_2(MovementControllerAI* self)
@@ -28,5 +28,5 @@ void MovementControllerAI_GetInterface_IMovementSetSprinting_MovementControllerN
         new (&IMovementSetSprinting_QClassType_typeString) BSFixedString("IMovementSetSprinting");
         atexit_atonexit(&atexit_IMovementSetSprinting_QClassType_typeString);
     }
-    self->onEvent(IMovementSetSprinting_QClassType_typeString);
+    self->GetInterface(IMovementSetSprinting_QClassType_typeString);
 }

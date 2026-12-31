@@ -157,7 +157,7 @@ public:
     virtual void GetCastingType(); virtual void SetDelivery(); virtual void GetDelivery(); virtual void IsValidDelivery();
     virtual void GetFixedCastDuration(); virtual void GetRange(); virtual void IgnoreResistance(); virtual void IgnoreLOS();
     virtual void IsFood(); virtual void GetNoAbsorb(); virtual void GetNoDualCastModifications(); virtual void GetSkillUsageData();
-    virtual bool IsEnchantment();
+    virtual bool IsPoison();
     uint8_t m_unk08[0x14 - 0x08];
     uint32_t m_formID;
 };
@@ -178,7 +178,7 @@ void CreatedObjectManager::IncrementRef(TESForm* apAlchItem) {
         return;
     }
     BSAutoLock<BSSpinLock> guard(m_lock);
-    TableWrapper* wrapper = apAlchItem->IsEnchantment() ? &m_tableB : &m_tableA;
+    TableWrapper* wrapper = apAlchItem->IsPoison() ? &m_tableB : &m_tableA;
     BSTScatterTableKernel<CreatedMagicItemTraits>* table = &wrapper->m_base;
     CreatedMagicItemEntry* found;
     if (table->FindEntry(apAlchItem->m_formID, found)) {

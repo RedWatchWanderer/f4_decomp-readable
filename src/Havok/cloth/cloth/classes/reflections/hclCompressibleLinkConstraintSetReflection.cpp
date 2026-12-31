@@ -179,7 +179,7 @@ struct hkMemoryAllocator
     virtual void* Allocate(uint32_t bytes);
     virtual void* AllocateBuffer(uint32_t& bytes);
     virtual void FreeBuffer(void* buffer, uint32_t bytes);
-    virtual void Free(void* buffer, uint32_t bytes);
+    virtual void bufFree(void* buffer, uint32_t bytes);
 };
 
 struct BlockArray
@@ -196,7 +196,7 @@ void BlockArray::hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeall
     int32_t capacity = capacityAndFlags;
     count = 0;
     if (capacity >= 0)
-        alloc->Free(entries, (capacity & 0x3fffffffu) * 16u);
+        alloc->bufFree(entries, (capacity & 0x3fffffffu) * 16u);
     entries = 0;
     capacityAndFlags = static_cast<int32_t>(0x80000000);
 }
@@ -210,7 +210,7 @@ struct hkMemoryAllocator
     virtual void Commit();
     virtual void Allocate();
     virtual void Reallocate();
-    virtual void Free(void* memory, uint32_t bytes);
+    virtual void bufFree(void* memory, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -229,7 +229,7 @@ void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet(InlineArrayStor
     if (capacityAndFlags >= 0)
     {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Free(array->entries, (static_cast<uint32_t>(capacityAndFlags) & 0x3fffffffu) * 16u);
+        allocator->bufFree(array->entries, (static_cast<uint32_t>(capacityAndFlags) & 0x3fffffffu) * 16u);
     }
     array->entries = 0;
     array->capacityAndFlags = INT_MIN;

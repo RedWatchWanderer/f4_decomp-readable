@@ -82,7 +82,7 @@ public:
     virtual void v30();
     virtual void v31();
     virtual void v32();
-    virtual Sub* GetSub();
+    virtual Sub* IsReference();
 };
 
 RefObject* ExtraDataList_GetInstanceData(void* node);
@@ -102,9 +102,9 @@ Link* Link::BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r)
     ref = r;
     if (r)
         _InterlockedIncrement(&r->refCount);
-    if (t && t->GetSub() && !r)
+    if (t && t->IsReference() && !r)
     {
-        RefObject* newRef = ExtraDataList_GetInstanceData(t->GetSub()->node);
+        RefObject* newRef = ExtraDataList_GetInstanceData(t->IsReference()->node);
         RefObject* old = ref;
         if (newRef != old)
         {
@@ -343,13 +343,13 @@ class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetReference() = 0;
 };
 uint64_t BGSObjectInstance_SaveGame_BGSSaveGameBuffer(uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t BGSObjectInstance_SaveGame_BGSSaveFormBuffer(uint64_t self, uint64_t apSaveGameBuffer)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apSaveGameBuffer)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apSaveGameBuffer)->GetReference();
     return BGSObjectInstance_SaveGame_BGSSaveGameBuffer(self, apSaveGameBuffer, callResult1, 0);
 }
 

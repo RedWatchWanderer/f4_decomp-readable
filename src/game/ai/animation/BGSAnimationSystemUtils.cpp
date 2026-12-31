@@ -2155,7 +2155,7 @@ public:
     virtual void Slot08F();
     virtual void Slot090();
     virtual void Slot091();
-    virtual void Describe(GetReferenceTransformFromContext_Info* info);
+    virtual void GetPhysicsTransform(GetReferenceTransformFromContext_Info* info);
 
     char unknown8[0x12];
     uint8_t formType;
@@ -2206,7 +2206,7 @@ bool GetReferenceTransformFromContext_Source::GetReferenceTransformFromContext(v
                 NI2HKNS(output, &info);
                 return true;
             }
-            pref->Describe(&info);
+            pref->GetPhysicsTransform(&info);
             NI2HKNS(output, &info);
             return true;
         }

@@ -4142,7 +4142,7 @@ public:
     virtual void vf40(); virtual void vf48(); virtual void vf50(); virtual void vf58();
     virtual void vf60(); virtual void vf68(); virtual void vf70(); virtual void vf78();
     virtual void vf80(); virtual void vf88();
-    virtual MemoryHeap* GetHeap();
+    virtual MemoryHeap* GetBindDataHeap();
 
     uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20;
     uint64_t unk28; uint64_t unk30;
@@ -4212,7 +4212,7 @@ Scaleform::GFx::MovieBindProcess::MovieBindProcess(Scaleform::GFx::LoadStates* p
         FileOpenerBase* pfo = pls->pBindStates->pFileOpener;
         Log* plog = pls->GetLog();
         icreateInfo.SetStates(plog, pfo, pifhr);
-        icreateInfo.pHeap = pdefImpl->GetHeap();
+        icreateInfo.pHeap = pdefImpl->GetBindDataHeap();
 
         ImageCreator* pcreator = pls->pBindStates->pImageCreator;
         pImagePacker = ppackParams->Begin(&GlyphTextureIdGen, pcreator, &icreateInfo);

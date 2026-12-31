@@ -471,7 +471,7 @@ struct hkMemoryAllocator
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
-    virtual void BufferFree(void* memory, int32_t bytes);
+    virtual void bufFree(void* memory, int32_t bytes);
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -510,7 +510,7 @@ void SolverBuffer::hkLocalArray_hkQsTransformf_dtor()
     if (capacity >= 0)
     {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->BufferFree(blocks, (capacity & 0x3fffffff) * sizeof(hkQsTransformf));
+        heap->bufFree(blocks, (capacity & 0x3fffffff) * sizeof(hkQsTransformf));
     }
     blocks = 0;
     capacityAndFlags = INT32_MIN;

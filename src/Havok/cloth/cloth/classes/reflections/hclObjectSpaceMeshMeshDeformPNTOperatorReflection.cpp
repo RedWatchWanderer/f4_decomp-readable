@@ -165,7 +165,7 @@ public:
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
-    virtual void Free(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate_Buffer {
@@ -179,7 +179,7 @@ void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate(hkArray
 {
     buffer->used = 0;
     if (buffer->capacity >= 0) {
-        allocator->Free(buffer->data, (buffer->capacity & 0x3fffffff) * 0x180);
+        allocator->bufFree(buffer->data, (buffer->capacity & 0x3fffffff) * 0x180);
     }
     buffer->data = 0;
     buffer->capacity = 0x80000000;

@@ -147,7 +147,7 @@ struct ItemArray {
 
 struct Source {
     virtual void unk00();
-    virtual uint8_t unk08();
+    virtual uint8_t GetVersion();
 };
 
 struct Task {
@@ -176,7 +176,7 @@ void HelpMessageManager_LoadGame(Task* self, Source* source)
         HelpMessageManager_Data_LoadGame(&self->items.data[i], source);
 
     BGSLoadGameBuffer_LoadDataEndian(source, &self->unk38, 4, 4);
-    if (source->unk08() >= 5)
+    if (source->GetVersion() >= 5)
         BGSLoadGameBuffer_LoadDataEndian(source, &self->unk3c, 4, 4);
 
     self->flag48 = 1;

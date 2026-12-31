@@ -170,7 +170,7 @@ public:
     virtual void unresolved_vfunc_33();
     virtual void unresolved_vfunc_34();
     virtual void unresolved_vfunc_35();
-    virtual int GetSitSleepState() const;   // slot 36 (+0x120)
+    virtual int GetOnLocalMap() const;   // slot 36 (+0x120)
 };
 
 // The player character (the shared headers declare it by name only).
@@ -507,7 +507,7 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
         AIProcess* pproc = pact->pCurrentProcess;
         if (pproc)
         {
-            if (reinterpret_cast<const ActorStateSlots*>(static_cast<const ActorState*>(pact))->GetSitSleepState())
+            if (reinterpret_cast<const ActorStateSlots*>(static_cast<const ActorState*>(pact))->GetOnLocalMap())
             {
                 BSUntypedPointerHandle<21, 5> furnitureHandle;
                 const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pFurnitureHandle =

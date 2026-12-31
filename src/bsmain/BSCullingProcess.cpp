@@ -1989,7 +1989,7 @@ struct NiAccumulator {
     virtual void RegisterObjectArray();
     virtual void StartGroupingAlphas();
     virtual void StopGroupingAlphas();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0x168
+    virtual void RegisterObject(Arg* arg) = 0;  // vtable +0x168
 };
 
 // An object with an optional part at +0x190.  src: reasoned name
@@ -2004,7 +2004,7 @@ struct BSCullingProcess {
 void BSCullingProcess::BSCullingProcess_AppendVirtual(Arg* kVisible)
 {
     if (part)
-        part->Handle(kVisible);
+        part->RegisterObject(kVisible);
 }
 }   // namespace ns_BSCullingProcess_AppendVirtual
 

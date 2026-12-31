@@ -3182,7 +3182,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Register(void* setting) = 0;
+    virtual void __fastcall Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_GameSettingCollection_pCollection;
@@ -3203,7 +3203,7 @@ Setting::Setting(void* a2, uint32_t a3)
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(this);
+    SettingT_GameSettingCollection_pCollection->Add(this);
     etMemContextS = saved;
 }
 
@@ -4215,7 +4215,7 @@ namespace ns_init_iLootJoyEpicCollectionLevelsAllowedBelow {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4230,7 +4230,7 @@ int RegisterILootJoyEpicCollectionLevelsAllowedBelow() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(iLootJoyEpicCollectionLevelsAllowedBelow);
+    SettingT_GameSettingCollection_pCollection->Add(iLootJoyEpicCollectionLevelsAllowedBelow);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_iLootJoyEpicCollectionLevelsAllowedBelow);
 }
@@ -4278,7 +4278,7 @@ class GameSettingCollection {
 public:
     virtual ~GameSettingCollection();
     virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
+    virtual void Remove(Setting* setting);
 };
 
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
@@ -4290,7 +4290,7 @@ public:
     virtual ~SettingT()
     {
         SettingT_GameSettingCollection_InitCollection();
-        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        SettingT_GameSettingCollection_pCollection->Remove(this);
         Setting_dtor(this);
     }
 };

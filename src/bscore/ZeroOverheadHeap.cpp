@@ -111,13 +111,13 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void* Slot04(unsigned long long size, unsigned int alignment);
+    virtual void* AllocateAlignImpl(unsigned long long size, unsigned int alignment);
 };
 
 // src: reasoned; allocates the size with 8-byte alignment through vtable slot 4. Name unknown.
 void* ZeroOverheadHeap_Allocate(Heap_141b1ab10* heap, unsigned long long size)
 {
-    return heap->Slot04(size, 8);
+    return heap->AllocateAlignImpl(size, 8);
 }
 
 // @f4 0x141b1ab30  bscore/ZeroOverheadHeap.cpp:94
@@ -241,12 +241,12 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetName() = 0;
 };
 
 uint32_t ZeroOverheadHeap_GetMemoryStats(uint64_t self, uint64_t apStats)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141b1ac40_13*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141b1ac40_13*>(self)->GetName();
     *reinterpret_cast<uint64_t*>(apStats) = callResult1;
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x18);

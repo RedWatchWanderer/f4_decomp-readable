@@ -1946,15 +1946,15 @@ public:
     virtual void ReservedSlot102() = 0;
     virtual uint32_t GetSpellType() const = 0;
     virtual void ReservedSlot104() = 0;
-    virtual uint32_t GetPrimaryMode() const = 0;
+    virtual uint32_t GetCastingType() const = 0;
     virtual void ReservedSlot106() = 0;
-    virtual uint32_t GetSecondaryMode() const = 0;
+    virtual uint32_t GetDelivery() const = 0;
 };
 
 // src: reasoned name; requires both virtual mode queries to have the requested value.
 bool HasUnitMagicItemModes(const MagicItem* item)
 {
-    if (item->GetPrimaryMode() == 1 && item->GetSecondaryMode() == 1)
+    if (item->GetCastingType() == 1 && item->GetDelivery() == 1)
         return true;
     return false;
 }
@@ -2069,15 +2069,15 @@ public:
     virtual void ReservedSlot102() = 0;
     virtual uint32_t GetSpellType() const = 0;
     virtual void ReservedSlot104() = 0;
-    virtual uint32_t GetPrimaryMode() const = 0;
+    virtual uint32_t GetCastingType() const = 0;
     virtual void ReservedSlot106() = 0;
-    virtual uint32_t GetSecondaryMode() const = 0;
+    virtual uint32_t GetDelivery() const = 0;
 };
 
 // src: reasoned name; requires both virtual mode queries to have the requested value.
 bool HasZeroMagicItemModes(const MagicItem* item)
 {
-    if (item->GetPrimaryMode() == 0 && item->GetSecondaryMode() == 0)
+    if (item->GetCastingType() == 0 && item->GetDelivery() == 0)
         return true;
     return false;
 }

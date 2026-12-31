@@ -3406,7 +3406,7 @@ public:
     virtual void ClearData();
     virtual void VFunc04();
     virtual void Copy(BGSSceneAction* apCopy);
-    virtual bool QLoops() const;
+    virtual bool QIsLooping() const;
     virtual bool QFaceHeadTrackTarget(const BGSScene* apScene) const;
     virtual unsigned int GetType() const = 0;
     virtual void QActionCanEnd();
@@ -3461,7 +3461,7 @@ BSContainer::ForEachResult BGSScene::StopAllActionsFunctor::operator()(BGSSceneA
 {
     if (apAction->bActive) {
         NiPointer<TESObjectREFR> spref(pParentScene->GetParentQuest()->GetAliasedRef(apAction->iActorID));
-        if ((!spref || !CastRefToActor(spref)) && !apAction->QLoops()) {
+        if ((!spref || !CastRefToActor(spref)) && !apAction->QIsLooping()) {
             apAction->bActionComplete = true;
         }
         apAction->EndAction(pParentScene);
@@ -3597,8 +3597,8 @@ public:
     virtual void GetAllowPromoteToPersistent();
     virtual void DoesFloat();
     virtual void CheckForCurrentAliasPackage();
-    virtual struct BGSScene* GetGroup();
-    virtual void SetGroup(struct BGSScene* group);
+    virtual struct BGSScene* GetCurrentScene();
+    virtual void SetCurrentScene(struct BGSScene* group);
     virtual void UpdateInDialogue();
     virtual void GetExclusiveBranch();
     virtual void SetExclusiveBranch();
@@ -3697,7 +3697,7 @@ public:
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool IsInCombatState(bool any);
+    virtual bool IsDead(bool any);
     virtual void ProcessInWater();
     virtual void ApplyCurrent();
     virtual void GetDecalGroup();
@@ -3825,12 +3825,12 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
         TESObjectREFR* ref = spref;
         if (ref) {
             RefRelease release(ref);
-            BGSScene* pactorscene = ref->GetGroup();
+            BGSScene* pactorscene = ref->GetCurrentScene();
             if (pactorscene != request->owner) {
                 TESObjectREFR* actor = ref->formType == 0x41 ? ref : 0;
                 if (pactorscene) {
                     if (!(pactorscene->m_uFlags & 1)) {
-                        ref->SetGroup(0);
+                        ref->SetCurrentScene(0);
                         pactorscene = 0;
                     } else if (GroupFlag5(request->owner)) {
                         int index = BGSScene_GetReferencesSceneID(pactorscene, ref);
@@ -3838,7 +3838,7 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                             BGSScene_EvaluateProgressionFlag(pactorscene, BGSScene_GetSceneProgressionType(pactorscene, index, ACTOR_ACTION_PLAYER_DIALOGUE), 0, ACTOR_ACTION_PLAYER_DIALOGUE);
                     }
                 }
-                if (actor && (actor->IsInCombatState(true) || (actor->actorFlags & 0x1e0000) == 0x80000)) {
+                if (actor && (actor->IsDead(true) || (actor->actorFlags & 0x1e0000) == 0x80000)) {
                     BGSScene* owner = request->owner;
                     int index = BGSScene_GetReferencesSceneID(owner, actor);
                     if (index != -1)
@@ -3858,7 +3858,7 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                             actor->actorFlags2 &= ~0x10;
                         }
                         pactorscene->m_uFlags |= 0x100000;
-                        ref->SetGroup(0);
+                        ref->SetCurrentScene(0);
                     }
                 }
                 bool join;
@@ -3894,7 +3894,7 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                                    && pactorscene != PlayerCharacter_QHoloTapeScene(pPlayer_2)) {
                             pactorscene->m_uFlags |= 0x100000;
                         }
-                        actor->SetGroup(0);
+                        actor->SetCurrentScene(0);
                     }
                     request->result = true;
                 } else if (GroupFlag5(request->owner) && actor && Actor_GetProcessLevel(actor)) {

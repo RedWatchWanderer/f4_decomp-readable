@@ -70,7 +70,7 @@ public:
     VF_PAD10(a); VF_PAD10(b); VF_PAD10(c); VF_PAD10(d); VF_PAD10(e); VF_PAD10(f);
     VF_PAD10(g); VF_PAD10(h); VF_PAD10(i); VF_PAD10(j); VF_PAD10(k); VF_PAD10(l);
     VF_PAD(m0); VF_PAD(m1); VF_PAD(m2); VF_PAD(m3); VF_PAD(m4); VF_PAD(m5);
-    virtual void* vf460();
+    virtual void* Get3D();
 
     bool IsCreated() const;
     void SetInGameFormFlags(unsigned short flags, bool set);
@@ -102,7 +102,7 @@ void AttachRefHelper(TESObjectREFR* arAttachParent, TESObjectREFR* arAttachChild
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hchildRef = arAttachChild->GetHandle();
     do {
-        if (arAttachParent->vf460()) {
+        if (arAttachParent->Get3D()) {
             bool has = false;
             {
                 ExtraDataList* extra = arAttachParent->extraList;
@@ -118,7 +118,7 @@ void AttachRefHelper(TESObjectREFR* arAttachParent, TESObjectREFR* arAttachChild
         arAttachParent->extraList->AddAttachRefChild(hchildRef);
     } while (false);
 
-    if (arAttachChild->vf460()) {
+    if (arAttachChild->Get3D()) {
         if (!bUseAttachRefController_uValue_str) {
             arAttachChild->UnregisterFromPrecomputedVisibility();
         }

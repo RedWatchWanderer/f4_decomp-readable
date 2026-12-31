@@ -2128,7 +2128,7 @@ struct Arr {
 
 struct Sub1E0 {
     virtual void v00();
-    virtual void v08(Arr* a1, Arr* a2);
+    virtual void AppendShaderFXInfos(Arr* a1, Arr* a2);
 };
 
 struct Sub438 {
@@ -2161,7 +2161,7 @@ void WorkshopMenu_CacheShaderFXQuadsForRenderer_Impl(Obj* self) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(&self->arr190);
             self->arr190.size = 0;
         }
-        self->ptr438->ptr1e0->v08(&self->arr178, &self->arr190);
+        self->ptr438->ptr1e0->AppendShaderFXInfos(&self->arr178, &self->arr190);
     }
     GameMenuBase_CacheShaderFXQuadsForRenderer_Impl(self);
 }

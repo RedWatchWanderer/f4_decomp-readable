@@ -74,7 +74,7 @@ public:
     virtual void RegisterAgent0();
     virtual void RegisterAgent1();
     virtual void RegisterAgent2();
-    virtual void UnregisterAgent(const void* apKey);   // slot 4
+    virtual void UnregisterInterface(const void* apKey);   // slot 4
 };
 
 // src: PC_PDB_2019 (MovementAgent)
@@ -107,7 +107,7 @@ public:
 MovementAgentActorAvoider::~MovementAgentActorAvoider()
 {
     if (pRegisterInterface) {
-        pRegisterInterface->UnregisterAgent(IMovementQueryActorAvoidance_TypeString);
+        pRegisterInterface->UnregisterInterface(IMovementQueryActorAvoidance_TypeString);
         pRegisterInterface = 0;
     }
 }

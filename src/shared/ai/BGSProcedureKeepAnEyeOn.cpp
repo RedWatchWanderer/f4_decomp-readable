@@ -628,7 +628,7 @@ public:
     virtual void vfn189();
     virtual void vfn190();
     virtual void vfn191();
-    virtual bool IsDisabledVirtual(int flag);
+    virtual bool IsDead(int flag);
     char pad[0x130 - 8];
     unsigned int uiFormFlags;
     char pad1[0x2d0 - 0x134];
@@ -673,7 +673,7 @@ bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget, BGSProcessC
     ExecState* rexecState = arContext.rExecState;
     Actor* ractor = params->rProcessingActor;
     bool result = false;
-    if (apTarget && ractor != apTarget && !apTarget->IsDisabledVirtual(0)
+    if (apTarget && ractor != apTarget && !apTarget->IsDead(0)
         && (apTarget->uiFormFlags & 0x1e0000) != 0x20000
         && !apTarget->IsKnockedOut()
         && !((unsigned char)(apTarget->uiActorFlags >> 31) & 1)

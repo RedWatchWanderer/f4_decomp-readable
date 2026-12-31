@@ -1425,7 +1425,7 @@ struct IVMSaveLoadInterface
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void* vf8(void*);
+    virtual void* GetSaveHandleForObject(void*);
 };
 
 struct BSStorage
@@ -1456,7 +1456,7 @@ extern "C" int BSStorage_PrepareStreamBuffer(void*, unsigned __int64);
 
 unsigned int BGSGameScriptMenuEventHandler_lambda_641fe83a_operator_call(Object2* apArg1, Object* apObj)
 {
-    void* tmp = apArg1->m8->vf8(apObj->m0);
+    void* tmp = apArg1->m8->GetSaveHandleForObject(apObj->m0);
     BSStorage* storage = apArg1->m0;
     int result;
     if (storage->UseStreamBuffer != 0 && storage->upStreamBuffer != 0)
@@ -1492,7 +1492,7 @@ struct IVMSaveLoadInterface {
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
-    virtual bool check(void* captured, void* arg);
+    virtual bool GetObjectBySaveHandle(void* captured, void* arg);
 };
 
 struct Context {
@@ -1578,7 +1578,7 @@ struct IVirtualMachine {
     virtual void unk1d0();
     virtual void unk1d8();
     virtual void unk1e0();
-    virtual void report(ErrorCapture* capture, uint32_t flags);
+    virtual void PostCachedErrorToLogger(ErrorCapture* capture, uint32_t flags);
     long refCount;
 };
 
@@ -1608,7 +1608,7 @@ bool BGSGameScriptMenuEventHandler_lambda_fe3797e5_operator_call(Context* self, 
     captured = (rc == 0) ? found : captured;
     bool failed = (rc == 0);
 
-    if (failed && !self->validator->check(captured, arpObj))
+    if (failed && !self->validator->GetObjectBySaveHandle(captured, arpObj))
     {
         *arValueValid = false;
 
@@ -1626,7 +1626,7 @@ bool BGSGameScriptMenuEventHandler_lambda_fe3797e5_operator_call(Context* self, 
         msg.m_functor = &msg.m_captured;
         BSFixedString_ctor((ErrorString*)&msg.m_msg);
 
-        handler->report((ErrorCapture*)&msg.m_vtable, 2);
+        handler->PostCachedErrorToLogger((ErrorCapture*)&msg.m_vtable, 2);
 
         BSFixedString_dtor((ErrorString*)&msg.m_msg);
         BSScript_ICachedErrorMessage_dtor((ErrorCapture*)&msg.m_vtable);
@@ -2010,7 +2010,7 @@ namespace BSScript
         virtual void Unk08();
         virtual void Unk09();
         virtual void Unk0A();
-        virtual bool GetObjectFromHandle(uint64_t aHandle, BSTSmartPointer<Object>& arspObject) const;    // 0x0b
+        virtual bool GetObjectBySaveHandle(uint64_t aHandle, BSTSmartPointer<Object>& arspObject) const;    // 0x0b
     };
 }
 
@@ -2030,7 +2030,7 @@ namespace GameScript
                 {
                     bResult = true;
                     BSTSmartPointer<BSScript::Object> pobj;
-                    if (aSaveLoadInterface.GetObjectFromHandle(hObject, pobj))
+                    if (aSaveLoadInterface.GetObjectBySaveHandle(hObject, pobj))
                         arListenerArray.Add(pobj);
                     else
                         arDataValid = false;
@@ -2981,7 +2981,7 @@ struct IVirtualMachine {
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool Resolve(const char* name, uint32_t* outId);
+    virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
         return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
@@ -3002,7 +3002,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->Resolve(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
         void* val = akHandlePolicy->GetHandleForObject(0x6c, akCObj);
         if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
@@ -3790,7 +3790,7 @@ public:
     virtual void Slot5();
     virtual void Slot6();
     virtual void Slot7();
-    virtual uint64_t GetObjectID(const Object*);
+    virtual uint64_t GetSaveHandleForObject(const Object*);
 };
 }
 
@@ -3915,7 +3915,7 @@ void BSTScatterTableBase<TableTraits>::ForEachImpl(const SaveFunctor& aFunctor) 
     Visit visit = Continue;
     while (current != end && visit == Continue) {
         const lambda_641fe83ae00fadf93497ef97a39c3a2f& save = aFunctor.callback;
-        BSStorageDefs::ErrorCode error = save.storage.WriteID(save.ids.GetObjectID(current->value.ptr));
+        BSStorageDefs::ErrorCode error = save.storage.WriteID(save.ids.GetSaveHandleForObject(current->value.ptr));
         visit = error == BSStorageDefs::Success ? Continue : Stop;
         do {
             ++current;

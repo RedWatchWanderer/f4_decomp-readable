@@ -1870,7 +1870,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(size_t size, const void* info);
+    virtual void* Alloc(size_t size, const void* info);
 };
 
 struct VM
@@ -1909,7 +1909,7 @@ struct ClassTraits
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -1925,7 +1925,7 @@ struct EventDispatcher
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_vftable;
     }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -1937,7 +1937,7 @@ struct Class
 
     Class(ClassTraits* classTraits) { Scaleform_GFx_AS3_Class_ctor(this, classTraits); }
 
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 

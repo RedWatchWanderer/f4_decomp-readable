@@ -14,7 +14,7 @@ struct File
     virtual int32_t LGetLength() = 0;
     virtual int32_t GetErrorCode() = 0;
     virtual int32_t Write() = 0;
-    virtual int32_t read(void* dest, int32_t count) = 0;
+    virtual int32_t Read(void* dest, int32_t count) = 0;
 };
 
 struct Stream
@@ -64,7 +64,7 @@ bool Stream::PopulateBuffer(int32_t size)
     if (source != nullptr)
     {
         int32_t space = (int32_t)(stream->BufferSize - stream->DataSize);
-        int32_t read = source->read(stream->pBuffer + stream->DataSize, space);
+        int32_t read = source->Read(stream->pBuffer + stream->DataSize, space);
         if (read < space)
         {
             if (read > 0)

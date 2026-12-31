@@ -30,8 +30,8 @@ struct TimerOverride
 {
     virtual void unk00();
     virtual void unk08();
-    virtual uint64_t unk10(uint64_t counter);
-    virtual uint64_t unk18(uint64_t frequency);
+    virtual uint64_t GetRawTicks(uint64_t counter);
+    virtual uint64_t GetRawFrequency(uint64_t frequency);
 };
 
 extern CounterTarget* TimerOverrideInstance;
@@ -46,7 +46,7 @@ uint64_t Scaleform_Timer_GetProfileTicks()
     uint64_t ticks;
     if (provider != 0)
     {
-        ticks = provider->unk10(counter.QuadPart);
+        ticks = provider->GetRawTicks(counter.QuadPart);
         provider = (*reinterpret_cast<TimerOverride**>(&TimerOverrideInstance));
     }
     else
@@ -65,7 +65,7 @@ uint64_t Scaleform_Timer_GetProfileTicks()
     }
 
     if (provider != 0)
-        frequency = provider->unk18(frequency);
+        frequency = provider->GetRawFrequency(frequency);
 
     return ticks * 1000000 / frequency;
 }

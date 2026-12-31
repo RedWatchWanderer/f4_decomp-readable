@@ -233,7 +233,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -244,7 +244,7 @@ void* Scaleform_GFx_Button_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_GFx_Button_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2417,7 +2417,7 @@ public:
     virtual void unknown308();
     virtual void unknown310();
     virtual void unknown318();
-    virtual void unknown320(Args* args);
+    virtual void OnMouseEvent(Args* args);
 };
 
 } }
@@ -2434,7 +2434,7 @@ void Scaleform_GFx_Button_OnGettingKeyboardFocus(Scaleform::GFx::Button* object,
     args.unknown011 = (uint8_t)controllerIdx;
     args.unknown012 = 0;
     args.unknown013 = 0;
-    object->unknown320(&args);
+    object->OnMouseEvent(&args);
 }
 }   // namespace ns_Scaleform_GFx_Button_OnGettingKeyboardFocus
 
@@ -2563,7 +2563,7 @@ struct Button
     virtual void unk308();
     virtual void unk310();
     virtual void unk318();
-    virtual void unk320(Args& args);
+    virtual void OnMouseEvent(Args& args);
 
     uint64_t unk08;
     uint64_t unk10;
@@ -2585,7 +2585,7 @@ bool Scaleform_GFx_Button_OnLosingKeyboardFocus(Button* subject, void*, uint32_t
         args.unk10 = 0;
         args.unk12 = 0x0; args.unk12_hi = 0x0;
         args.index = (uint8_t)controllerIdx;
-        subject->unk320(args);
+        subject->OnMouseEvent(args);
     }
     return true;
 }
@@ -2943,7 +2943,7 @@ struct Button
     virtual void vf69();
     virtual void vf70();
     virtual void vf71();
-    virtual void vf72(EventId*);
+    virtual void OnEvent(EventId*);
 };
 
 void Scaleform_GFx_InteractiveObject_DoMouseDrag(void*, int);
@@ -2954,7 +2954,7 @@ void Scaleform_GFx_Button_PropagateMouseEvent(Button* apArg1, EventId* evt)
     {
         Scaleform_GFx_InteractiveObject_DoMouseDrag(apArg1, evt->ControllerIndex);
     }
-    apArg1->vf72(evt);
+    apArg1->OnEvent(evt);
 }
 }   // namespace ns_Scaleform_GFx_Button_PropagateMouseEvent
 

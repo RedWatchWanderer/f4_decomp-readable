@@ -457,7 +457,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -470,7 +470,7 @@ void* Scaleform_GFx_State_scalar_deleting_dtor(State* apArg1, int apArg2)
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -736,12 +736,12 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t GetStateAddRef(uint32_t) = 0;
 };
 
 uint64_t Scaleform_GFx_StateBag_GetFileOpener(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_11*>(arg1)->Invoke(12);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_11*>(arg1)->GetStateAddRef(12);
     *reinterpret_cast<uint64_t*>(arg2) = callResult1;
     return arg2;
 }

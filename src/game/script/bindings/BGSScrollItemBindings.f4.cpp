@@ -58,9 +58,9 @@ struct IVirtualMachine {
     virtual void Pad16() = 0; virtual void Pad17() = 0; virtual void Pad18() = 0; virtual void Pad19() = 0;
     virtual void Pad20() = 0; virtual void Pad21() = 0; virtual void Pad22() = 0; virtual void Pad23() = 0;
     virtual void Pad24() = 0; virtual void Pad25() = 0; virtual void Pad26() = 0;
-    virtual void RegisterFunction(NativeFn* fn) = 0;
+    virtual void BindNativeMethod(NativeFn* fn) = 0;
     virtual void Pad28() = 0;
-    virtual void SetFunctionFlag(const char* clsName, const char* fnName, bool flag) = 0;
+    virtual void SetCallableFromTasklets(const char* clsName, const char* fnName, bool flag) = 0;
 };
 
 struct VMHolder {
@@ -83,8 +83,8 @@ void BindScrollItemToScript(VMHolder* holder) {
     } else {
         obj0 = 0;
     }
-    holder->vm->RegisterFunction(obj0);
-    holder->vm->SetFunctionFlag("Scroll", "Cast", true);
+    holder->vm->BindNativeMethod(obj0);
+    holder->vm->SetCallableFromTasklets("Scroll", "Cast", true);
 }
 
 // @f4 0x1413e6370  bsscript/bsscriptnativefunctionimpl.inl:56

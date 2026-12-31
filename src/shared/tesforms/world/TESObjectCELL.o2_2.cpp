@@ -616,7 +616,7 @@ namespace ns_init_TESObjectCELL_iHoursToClearCorpses {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -631,7 +631,7 @@ int RegisterIHoursToClearCorpses() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESObjectCELL_iHoursToClearCorpses);
+    SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_iHoursToClearCorpses);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESObjectCELL_iHoursToClearCorpses);
 }
@@ -642,7 +642,7 @@ namespace ns_init_TESObjectCELL_iHoursToRespawnCell {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -657,7 +657,7 @@ int RegisterIHoursToRespawnCell() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESObjectCELL_iHoursToRespawnCell);
+    SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_iHoursToRespawnCell);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESObjectCELL_iHoursToRespawnCell);
 }
@@ -699,7 +699,7 @@ namespace ns_init_TESObjectCELL_sDefaultCellName {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -714,7 +714,7 @@ int RegisterSDefaultCellName() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESObjectCELL_sDefaultCellName);
+    SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_sDefaultCellName);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESObjectCELL_sDefaultCellName);
 }
@@ -725,7 +725,7 @@ namespace ns_init_TESObjectCELL_sDefaultInteriorCubeMapName {
 class GameSettingCollectionForRegistration {
 public:
     virtual void Destroy();
-    virtual void Register(void* setting);
+    virtual void Add(void* setting);
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -740,7 +740,7 @@ int RegisterSDefaultCubeMap() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(TESObjectCELL_sDefaultInteriorCubeMapName);
+    SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_sDefaultInteriorCubeMapName);
     etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESObjectCELL_sDefaultInteriorCubeMapName);
 }
